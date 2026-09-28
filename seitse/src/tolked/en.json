@@ -7,7 +7,8 @@
     "konto": "Account"
   },
   "yldine": {
-    "vaata_koiki": "See all"
+    "vaata_koiki": "See all",
+    "tagasi": "Back"
   },
   "sisselogimine": {
     "pealkiri": "Welcome back"
@@ -35,7 +36,14 @@
     "pealkiri": "Goal"
   },
   "planeerija": {
-    "pealkiri": "Plan"
+    "pealkiri": "Plan",
+    "vali_plaan": "Choose this plan"
+  },
+  "soovitus": {
+    "vaatame_koos": "Let's look together"
+  },
+  "pysikulud": {
+    "lisa": "Add fixed cost"
   },
   "kategooriad": {
     "toit": "Groceries",

@@ -1,7 +1,7 @@
 // Ylevaade.jsx – avaleht: vaba raha, kategooriad ja eesmärgid
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import Aken from "../../components/Aken";
+import Nupp from "../../components/Nupp";
 
 function Ylevaade() {
   const { t } = useTranslation();
@@ -14,8 +14,26 @@ function Ylevaade() {
       <Aken pealkiri={t("ylevaade.sel_perioodil")} sakk>
         <p className="vaike">{t("ylevaade.alusta_kulust")}</p>
       </Aken>
-      <Aken pealkiri={t("ylevaade.eesmargid")} tegevus={<Link to="/eesmargid">{t("yldine.vaata_koiki")}</Link>}>
+      <Aken pealkiri={t("ylevaade.eesmargid")} tegevus={<Nupp variant="tekst" to="/eesmargid">{t("yldine.vaata_koiki")}</Nupp>}>
         <p className="vaike">{t("ylevaade.eesmargid_tyhi")}</p>
+      </Aken>
+
+      {/* Ajutine näide: kõik nupu variandid */}
+      <Aken>
+        <div className="naidis-rida">
+          <Nupp variant="pohi">{t("planeerija.vali_plaan")}</Nupp>
+          <Nupp variant="teisene">{t("soovitus.vaatame_koos")}</Nupp>
+          <Nupp variant="tekst">{t("yldine.vaata_koiki")}</Nupp>
+          <Nupp variant="ikoon" silt={t("yldine.tagasi")}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </Nupp>
+          <Nupp variant="lisa">{t("pysikulud.lisa")}</Nupp>
+        </div>
+        <Nupp variant="pohi">{t("planeerija.vali_plaan")}</Nupp>
+        <Nupp variant="teisene">{t("soovitus.vaatame_koos")}</Nupp>
+        <Nupp variant="lisa">{t("pysikulud.lisa")}</Nupp>
       </Aken>
     </div>
   )

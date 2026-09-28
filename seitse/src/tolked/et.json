@@ -7,7 +7,8 @@
     "konto": "Konto"
   },
   "yldine": {
-    "vaata_koiki": "Vaata kõiki"
+    "vaata_koiki": "Vaata kõiki",
+    "tagasi": "Tagasi"
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi"
@@ -35,7 +36,14 @@
     "pealkiri": "Eesmärk"
   },
   "planeerija": {
-    "pealkiri": "Planeeri"
+    "pealkiri": "Planeeri",
+    "vali_plaan": "Vali see plaan"
+  },
+  "soovitus": {
+    "vaatame_koos": "Vaatame koos"
+  },
+  "pysikulud": {
+    "lisa": "Lisa püsikulu"
   },
   "kategooriad": {
     "toit": "Toit",

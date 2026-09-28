@@ -1,7 +1,8 @@
 /* lehed.css – lehtede paigutus mobiilis ja veebis */
 
 /* SISUKORD
-   1. Lehe raam */
+   1. Lehe raam
+   2. Ajutine: komponentide näidis */
 
 /* ========== 1. LEHE RAAM ========== */
 /* Mobiil: sisu 16px servast, akende vahe 12px */
@@ -20,4 +21,13 @@
     margin: 0 auto;
     padding: 32px var(--veeb-kylg);
   }
+}
+
+/* ========== 2. AJUTINE: KOMPONENTIDE NÄIDIS ========== */
+/* Kustutatakse, kui Ülevaade päriselt valmis saab */
+.naidis-rida {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }

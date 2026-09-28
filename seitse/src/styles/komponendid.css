@@ -1,7 +1,8 @@
 /* komponendid.css – kõikide korduvate komponentide stiilid */
 
 /* SISUKORD
-   1. Aken */
+   1. Aken
+   2. Nupp */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -35,4 +36,84 @@
     radial-gradient(circle at 0 50%, var(--taust) 7px, transparent 7.5px),
     radial-gradient(circle at 100% 50%, var(--taust) 7px, transparent 7.5px),
     var(--aken);
+}
+
+/* ========== 2. NUPP ========== */
+/* Ühised omadused kõigile variantidele */
+.nupp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  background: none;
+  color: var(--tekst-tumedaim);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nupp svg {
+  flex: none;
+  stroke: var(--ikoon);
+}
+
+.nupp:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* Põhinupp: hall gradient */
+.nupp-pohi {
+  height: var(--pohinupp);
+  padding: 0 24px;
+  border-radius: calc(var(--pohinupp) / 2);
+  background: var(--hall-nupp);
+  box-shadow: var(--vari-pohinupp);
+  font-size: 16px;
+}
+
+/* Teisene nupp: hele roosa */
+.nupp-teisene {
+  height: var(--pohinupp);
+  padding: 0 24px;
+  border-radius: calc(var(--pohinupp) / 2);
+  background: var(--teisene-nupp);
+  box-shadow: var(--vari-teisene-nupp);
+  color: var(--tekst);
+  font-size: 16px;
+}
+
+/* Tekstinupp: allajoonitud tekst */
+.nupp-tekst {
+  height: var(--tekstinupp);
+  padding: 0 4px;
+  color: var(--tekst-link);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.nupp-tekst:hover {
+  color: var(--aktsent);
+}
+
+/* Ümar ikoonnupp */
+.nupp-ikoon {
+  flex: none;
+  width: var(--ikoonnupp);
+  height: var(--ikoonnupp);
+  border-radius: 50%;
+  background: var(--ikoonnupu-laige), var(--taust);
+  box-shadow: var(--vari-ikoonnupp);
+}
+
+/* Lisa-nupp: valge, katkendjoonega, "+" märgiga */
+.nupp-lisa {
+  height: var(--pohinupp);
+  padding: 0 24px;
+  border: 1.5px dashed var(--katkendjoon);
+  border-radius: calc(var(--pohinupp) / 2);
+  background: var(--aken);
+  font-size: 15px;
 }

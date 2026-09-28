@@ -42,6 +42,7 @@
   /* ========== 3. PINNAD JA HALL PÕHIVÄRV ========== */
   --taust: #F7F7F7;
   --aken: #FFFFFF;
+  --teisene-nupp: #F1E2E4;
   --hall-nupp: radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, .4), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #DFE4E5, #CFD7D8);
   --banner: radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #DAE0E1, #CFD7D8);
   --kiirtegevus: linear-gradient(180deg, #EEF1F1, #E1E6E7);
