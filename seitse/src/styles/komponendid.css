@@ -2,7 +2,8 @@
 
 /* SISUKORD
    1. Aken
-   2. Nupp */
+   2. Nupp
+   3. Sisend */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -116,4 +117,80 @@
   border-radius: calc(var(--pohinupp) / 2);
   background: var(--aken);
   font-size: 15px;
+}
+
+/* ========== 3. SISEND ========== */
+.sisend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sisend-silt {
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+  font-weight: 600;
+}
+
+/* Hall väli, sees kerge vari */
+.sisend-vali {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--sisend);
+  padding: 0 16px;
+  border-radius: var(--sisendi-raadius);
+  background: var(--taust);
+  box-shadow: var(--vari-sisend);
+}
+
+/* Fookus on näha kogu välja ümber */
+.sisend-vali:focus-within {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.sisend-vali input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--tekst);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sisend-vali input::placeholder {
+  color: var(--tekst-hall);
+  font-weight: 400;
+}
+
+.sisend-lopp {
+  color: var(--tekst-hall);
+  font-size: 16px;
+}
+
+/* Veaolek: valge taust ja punane ääris */
+.sisend-vali-viga {
+  padding: 0 14px;
+  border: 2px solid var(--viga);
+  background: var(--aken);
+  box-shadow: none;
+}
+
+.sisend-viga {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--viga);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+  font-weight: 500;
+}
+
+.sisend-viga svg {
+  flex: none;
+  stroke: var(--viga);
 }

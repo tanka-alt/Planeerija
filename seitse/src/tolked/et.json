@@ -8,7 +8,17 @@
   },
   "yldine": {
     "vaata_koiki": "Vaata kõiki",
-    "tagasi": "Tagasi"
+    "tagasi": "Tagasi",
+    "salvesta": "Salvesta"
+  },
+  "vorm": {
+    "nimi": "Nimi",
+    "summa": "Summa",
+    "kuupaev": "Kuupäev"
+  },
+  "vead": {
+    "summa_tyhi": "Sisesta summa, siis saame eelarve kokku panna.",
+    "kuupaev_vale": "Sellist kuupäeva pole. Proovi uuesti."
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi"
@@ -43,7 +53,8 @@
     "vaatame_koos": "Vaatame koos"
   },
   "pysikulud": {
-    "lisa": "Lisa püsikulu"
+    "lisa": "Lisa püsikulu",
+    "nimi_naide": "nt Lasteaed"
   },
   "kategooriad": {
     "toit": "Toit",

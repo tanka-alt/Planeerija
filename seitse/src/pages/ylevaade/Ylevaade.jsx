@@ -1,10 +1,25 @@
 // Ylevaade.jsx – avaleht: vaba raha, kategooriad ja eesmärgid
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
+import Sisend from "../../components/Sisend";
 
 function Ylevaade() {
   const { t } = useTranslation();
+
+  // Ajutine: summavälja näide
+  const summaRef = useRef();
+  const [summaViga, setSummaViga] = useState("");
+
+  // Ajutine: kontrollib summavälja nagu päris vormis
+  function kontrolli() {
+    if (summaRef.current.value === "") {
+      setSummaViga(t("vead.summa_tyhi"));
+      return;
+    }
+    setSummaViga("");
+  }
 
   return (
     <div className="leht">
@@ -34,6 +49,14 @@ function Ylevaade() {
         <Nupp variant="pohi">{t("planeerija.vali_plaan")}</Nupp>
         <Nupp variant="teisene">{t("soovitus.vaatame_koos")}</Nupp>
         <Nupp variant="lisa">{t("pysikulud.lisa")}</Nupp>
+      </Aken>
+
+      {/* Ajutine näide: tavaline väli, summaväli ja veaolekus väli */}
+      <Aken>
+        <Sisend silt={t("vorm.nimi")} kohatait={t("pysikulud.nimi_naide")} />
+        <Sisend silt={t("vorm.summa")} ref={summaRef} klaviatuur="decimal" kohatait="0,00" lopp="€" viga={summaViga} />
+        <Sisend silt={t("vorm.kuupaev")} vaartus="31.09.2026" viga={t("vead.kuupaev_vale")} />
+        <Nupp variant="pohi" onClick={kontrolli}>{t("yldine.salvesta")}</Nupp>
       </Aken>
     </div>
   )

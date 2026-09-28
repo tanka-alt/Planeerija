@@ -8,7 +8,17 @@
   },
   "yldine": {
     "vaata_koiki": "See all",
-    "tagasi": "Back"
+    "tagasi": "Back",
+    "salvesta": "Save"
+  },
+  "vorm": {
+    "nimi": "Name",
+    "summa": "Amount",
+    "kuupaev": "Date"
+  },
+  "vead": {
+    "summa_tyhi": "Enter an amount so we can put your budget together.",
+    "kuupaev_vale": "That date doesn't exist. Please try again."
   },
   "sisselogimine": {
     "pealkiri": "Welcome back"
@@ -43,7 +53,8 @@
     "vaatame_koos": "Let's look together"
   },
   "pysikulud": {
-    "lisa": "Add fixed cost"
+    "lisa": "Add fixed cost",
+    "nimi_naide": "e.g. Kindergarten"
   },
   "kategooriad": {
     "toit": "Groceries",
