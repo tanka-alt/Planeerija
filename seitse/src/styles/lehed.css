@@ -1,0 +1,23 @@
+/* lehed.css – lehtede paigutus mobiilis ja veebis */
+
+/* SISUKORD
+   1. Lehe raam */
+
+/* ========== 1. LEHE RAAM ========== */
+/* Mobiil: sisu 16px servast, akende vahe 12px */
+.leht {
+  display: flex;
+  flex-direction: column;
+  gap: var(--akende-vahe);
+  padding: 24px var(--mobiil-kylg);
+}
+
+/* Veeb: sisu max 1320px keskel, külgvahe 40px */
+@media (min-width: 1024px) {
+  .leht {
+    max-width: var(--veeb-laius);
+    margin: 0 auto;
+    padding: 32px var(--veeb-kylg);
+    gap: var(--veeb-vahe);
+  }
+}

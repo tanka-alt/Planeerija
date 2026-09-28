@@ -1,0 +1,41 @@
+{
+  "menyy": {
+    "ylevaade": "Ülevaade",
+    "eelarve": "Eelarve",
+    "planeeri": "Planeeri",
+    "eesmargid": "Eesmärgid",
+    "konto": "Konto"
+  },
+  "sisselogimine": {
+    "pealkiri": "Tere tulemast tagasi"
+  },
+  "alustamine": {
+    "pealkiri": "Alustame sinu sissetulekust"
+  },
+  "ylevaade": {
+    "pealkiri": "Ülevaade"
+  },
+  "eelarve": {
+    "pealkiri": "Eelarve"
+  },
+  "kategooria": {
+    "pealkiri": "Kategooria"
+  },
+  "eesmargid": {
+    "pealkiri": "Eesmärgid"
+  },
+  "eesmark": {
+    "pealkiri": "Eesmärk"
+  },
+  "planeerija": {
+    "pealkiri": "Planeeri"
+  },
+  "kategooriad": {
+    "toit": "Toit",
+    "valjas_soomine": "Väljas söömine",
+    "transport": "Transport",
+    "meelelahutus": "Meelelahutus",
+    "riided": "Riided",
+    "muu": "Muu"
+  }
+}

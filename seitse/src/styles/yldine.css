@@ -1,0 +1,120 @@
+/* yldine.css – lehe põhi, pealkirjad ja tekstirollid */
+
+/* SISUKORD
+   1. Põhi
+   2. Pealkirjad
+   3. Tekstirollid
+   4. Lingid */
+
+/* ========== 1. PÕHI ========== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--taust);
+  color: var(--tekst);
+  font-family: var(--font-tekst);
+  font-size: var(--pohitekst);
+  line-height: var(--pohitekst-rida);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ========== 2. PEALKIRJAD ========== */
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--tekst-tumedaim);
+  font-family: var(--font-pealkiri);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: var(--pealkiri-1);
+  line-height: var(--pealkiri-1-rida);
+}
+
+h2 {
+  font-size: var(--pealkiri-2);
+  line-height: var(--pealkiri-2-rida);
+}
+
+/* Akna pealkiri on Figtree, mitte Manrope */
+h3 {
+  font-family: var(--font-tekst);
+  font-size: var(--akna-pealkiri);
+  line-height: var(--akna-pealkiri-rida);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* ========== 3. TEKSTIROLLID ========== */
+.tervitus {
+  color: var(--tekst-tumedaim);
+  font-family: var(--font-pealkiri);
+  font-size: var(--tervitus);
+  line-height: var(--tervitus-rida);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.summa-l,
+.summa-m {
+  color: var(--tekst-tumedaim);
+  font-family: var(--font-pealkiri);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.summa-l {
+  font-size: var(--summa-l);
+  line-height: var(--summa-l-rida);
+  letter-spacing: -0.03em;
+}
+
+.summa-m {
+  font-size: var(--summa-m);
+  line-height: var(--summa-m-rida);
+  letter-spacing: -0.02em;
+}
+
+.vaike {
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+}
+
+.silt {
+  font-size: var(--silt);
+  line-height: var(--silt-rida);
+  font-weight: 600;
+}
+
+/* ========== 4. LINGID ========== */
+a {
+  color: var(--tekst-link);
+}
+
+a:hover {
+  color: var(--aktsent);
+}

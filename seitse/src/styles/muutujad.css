@@ -1,0 +1,178 @@
+/* muutujad.css – kõik disainisüsteemi värvid, fondid ja mõõdud CSS-muutujatena */
+
+/* SISUKORD
+   1. Fondid
+   2. Tüpograafia
+   3. Pinnad ja hall põhivärv
+   4. Rajad ja jooned
+   5. Tekst
+   6. Ikoonid
+   7. Semantilised värvid
+   8. Varjud
+   9. Mõõdud
+   10. Paigutus
+   11. Identiteedivärvid */
+
+:root {
+  /* ========== 1. FONDID ========== */
+  --font-pealkiri: "Manrope", sans-serif;
+  --font-tekst: "Figtree", sans-serif;
+
+  /* ========== 2. TÜPOGRAAFIA ========== */
+  /* suurus / reavahe */
+  --tervitus: 30px;
+  --tervitus-rida: 37px;
+  --pealkiri-1: 24px;
+  --pealkiri-1-rida: 29px;
+  --pealkiri-2: 20px;
+  --pealkiri-2-rida: 24px;
+  --summa-l: 40px;
+  --summa-l-rida: 44px;
+  --summa-m: 28px;
+  --summa-m-rida: 32px;
+  --akna-pealkiri: 16px;
+  --akna-pealkiri-rida: 22px;
+  --pohitekst: 15px;
+  --pohitekst-rida: 22px;
+  --vaike: 13px;
+  --vaike-rida: 18px;
+  --silt: 12px;
+  --silt-rida: 16px;
+
+  /* ========== 3. PINNAD JA HALL PÕHIVÄRV ========== */
+  --taust: #F7F7F7;
+  --aken: #FFFFFF;
+  --hall-nupp: radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, .4), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #DFE4E5, #CFD7D8);
+  --banner: radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #DAE0E1, #CFD7D8);
+  --kiirtegevus: linear-gradient(180deg, #EEF1F1, #E1E6E7);
+  --valitud-segment: radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #DFE4E5, #D4DBDC);
+  --ikoonnupu-laige: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 65%);
+
+  /* ========== 4. RAJAD JA JOONED ========== */
+  --katkendjoon: #D4DBDC;
+  --riba-rada: #DDE3E4;
+  --hele-rada: #EEF1F1;
+  --eraldusjoon: #EDEDED;
+  --soovitame: #F1E2E4;
+
+  /* ========== 5. TEKST ========== */
+  --tekst-tumedaim: #1C2F33;
+  --tekst: #223438;
+  --tekst-link: #445C61;
+  --tekst-hall: #596A6C;
+  --aktsent: #B8484A;
+
+  /* ========== 6. IKOONID ========== */
+  --ikoon: #4A5F63;
+  --ikoon-passiivne: #8A9799;
+  --ikoon-kategooria: #AE7881;
+
+  /* ========== 7. SEMANTILISED VÄRVID ========== */
+  /* Alati koos ikooniga */
+  --edu: #4E7F5E;
+  --edu-silt: #E4EDE7;
+  --edu-tekst: #2F5A3D;
+  --hoiatus: #C8913A;
+  --hoiatus-silt: #F3E6CF;
+  --hoiatus-tekst: #8A5A1E;
+  --viga: #A63A3A;
+
+  /* ========== 8. VARJUD ========== */
+  --vari-aken: 0 1px 2px rgba(28, 47, 51, .05), 0 8px 20px -6px rgba(28, 47, 51, .10);
+  --vari-fookusaken: inset 0 1px 0 rgba(255, 255, 255, .45), 0 1px 3px rgba(28, 47, 51, .07), 0 6px 16px -8px rgba(28, 47, 51, .14);
+  --vari-pohinupp: inset 0 1px 0 rgba(255, 255, 255, .55), 0 1px 2px rgba(28, 47, 51, .09), 0 5px 12px -6px rgba(28, 47, 51, .16);
+  --vari-teisene-nupp: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 2px rgba(28, 47, 51, .12), 0 4px 10px -4px rgba(28, 47, 51, .18);
+  --vari-ikoonnupp: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 0 rgba(28, 47, 51, .06), 0 1px 2px rgba(28, 47, 51, .10), 0 4px 8px -5px rgba(28, 47, 51, .14);
+  --vari-segment: inset 0 1px 0 rgba(255, 255, 255, .5), 0 1px 2px rgba(28, 47, 51, .12), 0 4px 10px -4px rgba(28, 47, 51, .18);
+  --vari-sisend: inset 0 1px 3px rgba(28, 47, 51, .10);
+  --vari-tabiriba: 0 6px 20px rgba(28, 47, 51, .10);
+
+  /* ========== 9. MÕÕDUD ========== */
+  --akna-raadius: 22px;
+  --akende-vahe: 12px;
+  --akna-sisu: 18px;
+  --ruudu-raadius: 20px;
+  --sisendi-raadius: 16px;
+  --pohinupp: 52px;
+  --ikoonnupp: 44px;
+  --tekstinupp: 44px;
+  --sisend: 52px;
+  --riba: 6px;
+  --tabiriba: 78px;
+  --planeeri-mull: 62px;
+  --menyy-ikoon: 24px;
+  --menyy-tekst: 12.5px;
+
+  /* ========== 10. PAIGUTUS ========== */
+  --mobiil-kylg: 16px;
+  --veeb-pais: 96px;
+  --veeb-laius: 1320px;
+  --veeb-kylg: 40px;
+  --veeb-vahe: 24px;
+}
+
+/* ========== 11. IDENTITEEDIVÄRVID ========== */
+/* Eesmärgid, inimesed ja kontod saavad värvi selles järjekorras.
+   Komponendid kasutavad ainult --id-... muutujaid. */
+.id-eukalypt {
+  --id-pind: #DDE9E5;
+  --id-gradient: linear-gradient(180deg, #E7EFEC, #D1E1DB);
+  --id-rida: #E9F0EE;
+  --id-riba: linear-gradient(180deg, #89A69C, #729186);
+  --id-tume: #4D6B61;
+  --id-hele: #B1C7BF;
+}
+
+.id-roosa {
+  --id-pind: #F1E2E4;
+  --id-gradient: linear-gradient(180deg, #F4EAEB, #EAD7D9);
+  --id-rida: #F5ECED;
+  --id-riba: linear-gradient(180deg, #C18F97, #AE7881);
+  --id-tume: #85535C;
+  --id-hele: #D4B9BD;
+}
+
+.id-mauve {
+  --id-pind: #ECE3EB;
+  --id-gradient: linear-gradient(180deg, #F0EBF0, #E4D8E2);
+  --id-rida: #F2EDF1;
+  --id-riba: linear-gradient(180deg, #AB97A8, #968294);
+  --id-tume: #6F5C6D;
+  --id-hele: #CBBBC9;
+}
+
+.id-sinine {
+  --id-pind: #DDE8F0;
+  --id-gradient: linear-gradient(180deg, #E6EEF3, #CFDFE9);
+  --id-rida: #E8F0F4;
+  --id-riba: linear-gradient(180deg, #88A3B3, #718E9F);
+  --id-tume: #4C6778;
+  --id-hele: #AEC5D3;
+}
+
+.id-lilla {
+  --id-pind: #E8E4EF;
+  --id-gradient: linear-gradient(180deg, #EEEBF3, #E0D9E8);
+  --id-rida: #F0EDF4;
+  --id-riba: linear-gradient(180deg, #A498B4, #8F83A0);
+  --id-tume: #695D78;
+  --id-hele: #C5BCD2;
+}
+
+.id-roheline {
+  --id-pind: #E3E9DD;
+  --id-gradient: linear-gradient(180deg, #EAEEE7, #D8E0D0);
+  --id-rida: #ECF0E9;
+  --id-riba: linear-gradient(180deg, #95A587, #7F9070);
+  --id-tume: #5A694B;
+  --id-hele: #BAC5B0;
+}
+
+.id-kollane {
+  --id-pind: #EAE6DA;
+  --id-gradient: linear-gradient(180deg, #F0EDE5, #E2DCCC);
+  --id-rida: #F1EEE7;
+  --id-riba: linear-gradient(180deg, #A99E7E, #958867);
+  --id-tume: #6E6242;
+  --id-hele: #C9C0AA;
+}

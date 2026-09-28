@@ -1,0 +1,96 @@
+// naidisandmed.js – Kertu näidisandmed (periood 10.09–09.10.2026, disainis on täna 23.09)
+
+// Tänane kuupäev, et kõik numbrid klapiksid disainiga
+const tana = "2026-09-23";
+
+// Kasutaja
+const kasutaja = {
+  nimi: "Kertu Tammepuu",
+  epost: "kertutammepuu@naide.ee",
+  palgapaev: 10,
+  varv: "roosa",
+  pilt: "kertu.jpg"
+};
+
+// Kategooriad ja limiidid (kokku 940 €), Toit on kaitstud
+const kategooriad = [
+  { id: "toit", nimi: "Toit", limiit: 350, kaitstud: true },
+  { id: "valjas_soomine", nimi: "Väljas söömine", limiit: 150, kaitstud: false },
+  { id: "transport", nimi: "Transport", limiit: 120, kaitstud: false },
+  { id: "meelelahutus", nimi: "Meelelahutus", limiit: 120, kaitstud: false },
+  { id: "riided", nimi: "Riided", limiit: 100, kaitstud: false },
+  { id: "muu", nimi: "Muu", limiit: 100, kaitstud: false }
+];
+
+// Püsikulud (kokku 835 €)
+const pysikulud = [
+  { id: 1, nimi: "Üür", summa: 650, maksepaev: 1 },
+  { id: 2, nimi: "Kommunaalid", summa: 120, maksepaev: 15 },
+  { id: 3, nimi: "Telefon ja internet", summa: 35, maksepaev: 20 },
+  { id: 4, nimi: "Tellimused", summa: 30, maksepaev: 5 }
+];
+
+// Tuluallikad
+const tuluallikad = [
+  { id: 1, nimi: "Palk", tyyp: "pysiv", summa: 2100, sagedus: "kuu", paev: 10, konto: "palgakonto", arvestaEtte: true },
+  { id: 2, nimi: "Lisatöö", tyyp: "ebaregulaarne", summa: 180, sagedus: "yhekordne", paev: null, konto: "palgakonto", arvestaEtte: false },
+  { id: 3, nimi: "Tulumaksu tagastus", tyyp: "ebaregulaarne", summa: null, sagedus: "aasta", paev: null, kuu: 4, konto: "palgakonto", arvestaEtte: false }
+];
+
+// Kontod (kokku 3 940 €)
+const kontod = [
+  { id: "palgakonto", nimi: "Palgakonto", pank: "Swedbank", numbrid: "4521", pohikonto: true, jaak: 1480, varv: "eukalypt" },
+  { id: "sularaha", nimi: "Sularaha", pank: null, numbrid: null, pohikonto: false, jaak: 60, varv: "roosa" },
+  { id: "saastukonto", nimi: "Säästukonto", pank: "SEB", numbrid: "7730", pohikonto: false, jaak: 2400, varv: "mauve" }
+];
+
+// Pangakaardid, mõlemad seotud Palgakontoga
+const kaardid = [
+  { id: 1, tyyp: "deebet", numbrid: "8812", konto: "palgakonto", limiit: null },
+  { id: 2, tyyp: "krediit", numbrid: "3390", konto: "palgakonto", limiit: 1000 }
+];
+
+// Eesmärgid, plaanitud sissemaksed kokku 160 € (100 + Kertu osa 60 + 0)
+const eesmargid = [
+  { id: 1, nimi: "Uus diivan", ikoon: "home", varv: "roosa", pilt: null, sihtsumma: 3000, kogutud: 1560,
+    tahtaeg: "2027-06-01", plaanitudKuus: 100, liikmed: [] },
+  { id: 2, nimi: "Lissaboni reis", ikoon: "fly", varv: "eukalypt", pilt: "lissabon.jpg", sihtsumma: 2400, kogutud: 960,
+    tahtaeg: "2027-05-01", plaanitudKuus: 60,
+    liikmed: [{ nimi: "Kertu", varv: "roosa", panus: 420 }, { nimi: "Sandra", varv: "mauve", panus: 320 }, { nimi: "Jaan", varv: "eukalypt", panus: 220 }] },
+  { id: 3, nimi: "Puhvrifond", ikoon: "cover", varv: "roosa", pilt: null, sihtsumma: 2000, kogutud: 800,
+    tahtaeg: null, plaanitudKuus: 0, liikmed: [] }
+];
+
+// Tehingud perioodis: kulud kokku 540 €, viimased 7 päeva (17.–23.09) kokku 263 €
+const tehingud = [
+  { id: 1, summa: 2100, tyyp: "tulu", kategooria: null, tuluallikas: 1, konto: "palgakonto", kuupaev: "2026-09-10", marge: "Palk" },
+  { id: 2, summa: 45.2, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-10", marge: "Selver" },
+  { id: 3, summa: 12.5, tyyp: "kulu", kategooria: "valjas_soomine", konto: "palgakonto", kuupaev: "2026-09-10", marge: "Lõunasöök" },
+  { id: 4, summa: 30, tyyp: "kulu", kategooria: "transport", konto: "palgakonto", kuupaev: "2026-09-11", marge: "Bussikaart" },
+  { id: 5, summa: 24.8, tyyp: "kulu", kategooria: "valjas_soomine", konto: "palgakonto", kuupaev: "2026-09-12", marge: "Burgerid" },
+  { id: 6, summa: 23, tyyp: "kulu", kategooria: "meelelahutus", konto: "palgakonto", kuupaev: "2026-09-12", marge: "Kontserdipilet" },
+  { id: 7, summa: 28.9, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-13", marge: "Rimi" },
+  { id: 8, summa: 22.1, tyyp: "kulu", kategooria: "valjas_soomine", konto: "palgakonto", kuupaev: "2026-09-13", marge: "Brunch" },
+  { id: 9, summa: 31, tyyp: "kulu", kategooria: "valjas_soomine", konto: "palgakonto", kuupaev: "2026-09-14", marge: "Õhtusöök sõpradega" },
+  { id: 10, summa: 20, tyyp: "kulu", kategooria: "transport", konto: "palgakonto", kuupaev: "2026-09-14", marge: "Bolt" },
+  { id: 11, summa: 19.5, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-15", marge: "Prisma" },
+  { id: 12, summa: 20, tyyp: "kulu", kategooria: "muu", konto: "palgakonto", kuupaev: "2026-09-15", marge: "Kingitus" },
+  { id: 13, summa: 19, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-17", marge: "Rimi" },
+  { id: 14, summa: 15, tyyp: "kulu", kategooria: "muu", konto: "palgakonto", kuupaev: "2026-09-17", marge: "Apteek" },
+  { id: 15, summa: 180, tyyp: "tulu", kategooria: null, tuluallikas: 2, konto: "palgakonto", kuupaev: "2026-09-18", marge: "Lisatöö", suunatud: false },
+  { id: 16, summa: 15, tyyp: "kulu", kategooria: "transport", konto: "palgakonto", kuupaev: "2026-09-18", marge: "Rongipilet" },
+  { id: 17, summa: 40, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-18", marge: "Prisma" },
+  { id: 18, summa: 42, tyyp: "kulu", kategooria: "valjas_soomine", konto: "palgakonto", kuupaev: "2026-09-19", marge: "Sushi sõbrannadega" },
+  { id: 19, summa: 25, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-19", marge: "Selver" },
+  { id: 20, summa: 17, tyyp: "kulu", kategooria: "meelelahutus", konto: "palgakonto", kuupaev: "2026-09-20", marge: "Kino" },
+  { id: 21, summa: 38.9, tyyp: "kulu", kategooria: "valjas_soomine", konto: "palgakonto", kuupaev: "2026-09-21", marge: "Perega pitsat" },
+  { id: 22, summa: 2.1, tyyp: "kulu", kategooria: "toit", konto: "sularaha", kuupaev: "2026-09-21", marge: "Pagariäri" },
+  { id: 23, summa: 22, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-22", marge: "Rimi" },
+  { id: 24, summa: 14.5, tyyp: "kulu", kategooria: "valjas_soomine", konto: "palgakonto", kuupaev: "2026-09-23", marge: "Lõunasöök" },
+  { id: 25, summa: 4.2, tyyp: "kulu", kategooria: "valjas_soomine", konto: "sularaha", kuupaev: "2026-09-23", marge: "Kohv kaasa" },
+  { id: 26, summa: 8.3, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-23", marge: "Selver" }
+];
+
+const naidisandmed = { tana, kasutaja, kategooriad, pysikulud, tuluallikad, kontod, kaardid, eesmargid, tehingud };
+
+export default naidisandmed

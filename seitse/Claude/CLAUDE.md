@@ -19,6 +19,9 @@ Loe see fail enne iga ülesannet läbi ja järgi seda. Assistendi reeglid on era
 5. Ära muuda minu kirjutatud koodi ilma küsimata. Kui näed viga, ütle ja selgita.
 6. Pärast igat suuremat muudatust kontrolli, et `npm run dev` käivitub vigadeta.
 7. Kui sa pole kindel, mida ma mõtlen, küsi.
+8. Kui disain ja see fail lähevad lahku: visuaali, tekstide, ikoonide ja numbrite puhul on õige disain, koodi stiili puhul see fail.
+9. Kui lisad andmetele uue välja, kirjuta see kohe jaotisesse "Andmete kuju".
+10. Kui disainis endas on vastuolu (näiteks kuupäev ja päeva summa ei klapi), otsusta ise loogika järgi ja ütle mulle, mida muutsid.
 
 ## Tehnoloogia
 
@@ -123,23 +126,34 @@ Erand: `arvutused/` failides on iga funktsiooni juures ka üks kontrollnäide (v
 ## Andmete kuju
 
 ```js
-{ id: 1, summa: 12.5, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-23", marge: "Selver" }                  // tehing
+tana: "2026-09-23"                                                                                                                  // tänane kuupäev (Provideris)
+{ nimi: "Kertu Tammepuu", epost: "kertutammepuu@naide.ee", palgapaev: 10, varv: "roosa", pilt: "kertu.jpg" }                       // kasutaja
+{ id: 1, summa: 12.5, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-23", marge: "Selver" }                  // tehing (kulu)
+{ id: 15, summa: 180, tyyp: "tulu", kategooria: null, tuluallikas: 2, konto: "palgakonto", kuupaev: "2026-09-18", marge: "Lisatöö",
+  suunatud: false }                                                                                                                 // tehing (tulu)
 { id: "toit", nimi: "Toit", limiit: 350, kaitstud: true }                                                                          // kategooria
 { id: 1, nimi: "Üür", summa: 650, maksepaev: 1 }                                                                                   // püsikulu
 { id: 1, nimi: "Palk", tyyp: "pysiv", summa: 2100, sagedus: "kuu", paev: 10, konto: "palgakonto", arvestaEtte: true }              // tuluallikas
+{ id: 3, nimi: "Tulumaksu tagastus", tyyp: "ebaregulaarne", summa: null, sagedus: "aasta", paev: null, kuu: 4,
+  konto: "palgakonto", arvestaEtte: false }                                                                                         // tuluallikas (kord aastas)
 { id: "palgakonto", nimi: "Palgakonto", pank: "Swedbank", numbrid: "4521", pohikonto: true, jaak: 1480, varv: "eukalypt" }       // konto
 { id: 1, tyyp: "deebet", numbrid: "8812", konto: "palgakonto", limiit: null }                                                     // kaart
-{ id: 2, nimi: "Lissaboni reis", ikoon: "travel", varv: "eukalypt", pilt: "lissabon.jpg", sihtsumma: 2400, kogutud: 960,
+{ id: 2, nimi: "Lissaboni reis", ikoon: "fly", varv: "eukalypt", pilt: "lissabon.jpg", sihtsumma: 2400, kogutud: 960,
   tahtaeg: "2027-05-01", plaanitudKuus: 60,
   liikmed: [{ nimi: "Kertu", varv: "roosa", panus: 420 }, { nimi: "Sandra", varv: "mauve", panus: 320 }, { nimi: "Jaan", varv: "eukalypt", panus: 220 }] } // eesmärk
 ```
-- Tähtajata eesmärgil on `tahtaeg: null`. Isiklikul eesmärgil on `liikmed: []`.
+- Tähtajata eesmärgil on `tahtaeg: null`. Isiklikul eesmärgil on `liikmed: []`. Pildita eesmärgil on `pilt: null`.
+- `tana` on näidisandmetes ja Provider jagab seda kogu äpile. Päris kuupäevale üleminek on üks rida Provideris.
+- Tulu tehingul on `kategooria: null` ja `tuluallikas` (tuluallika id). `suunatud: false` tähendab, et ebaregulaarne tulu on laekunud, aga pole veel suunatud (R4). Suunatud või ette arvestatud tulul seda välja pole.
+- Tuluallika `sagedus`: `"kuu"`, `"kaks_nadalat"`, `"aasta"`, `"yhekordne"`. Kord aastas laekuval tulul on `kuu` (1–12).
+- Käsitsi lisatud kontol (näiteks Sularaha) on `pank: null` ja `numbrid: null`.
 - Näidisandmed (Kertu, periood 10.09–09.10) on disainis. Kõik numbrid peavad disainiga klappima.
 
 ## Arvutused (süsteemi süda, peavad olema 100% õiged)
 
 - Kõik arvutused on kaustas `arvutused/` (näiteks `eelarve.js`, `eesmargid.js`, `planeerija.js`, `assistent.js`) tavaliste JS-funktsioonidena. Neis failides ei ole Reacti koodi.
 - Funktsioon saab sisendi parameetritena ja tagastab tulemuse. Ta ei loe ise localStorage'it ega muuda midagi väljaspool ennast.
+- Funktsioonid ei kasuta `new Date()`. Tänane kuupäev antakse parameetrina (`tana`, tuleb Providerist).
 - Samu faile impordib ka assistendi server, seega näitavad äpp ja assistent alati samu numbreid.
 - Iga funktsiooni juures on valem ja üks kontrollnäide:
 ```js

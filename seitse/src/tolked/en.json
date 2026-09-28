@@ -1,0 +1,41 @@
+{
+  "menyy": {
+    "ylevaade": "Overview",
+    "eelarve": "Budget",
+    "planeeri": "Plan",
+    "eesmargid": "Goals",
+    "konto": "Account"
+  },
+  "sisselogimine": {
+    "pealkiri": "Welcome back"
+  },
+  "alustamine": {
+    "pealkiri": "Let's start with your income"
+  },
+  "ylevaade": {
+    "pealkiri": "Overview"
+  },
+  "eelarve": {
+    "pealkiri": "Budget"
+  },
+  "kategooria": {
+    "pealkiri": "Category"
+  },
+  "eesmargid": {
+    "pealkiri": "Goals"
+  },
+  "eesmark": {
+    "pealkiri": "Goal"
+  },
+  "planeerija": {
+    "pealkiri": "Plan"
+  },
+  "kategooriad": {
+    "toit": "Groceries",
+    "valjas_soomine": "Eating out",
+    "transport": "Transport",
+    "meelelahutus": "Entertainment",
+    "riided": "Clothes",
+    "muu": "Other"
+  }
+}
