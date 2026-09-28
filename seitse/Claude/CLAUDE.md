@@ -1,0 +1,311 @@
+# Projekt "7" – juhend Claude'ile
+
+Loe see fail enne iga ülesannet läbi ja järgi seda. Assistendi reeglid on eraldi failis `ASSISTENT.md`.
+
+## Eesmärk
+
+- Front-endi koolituse lõputöö, esitamine 07.10. Mina olen algaja.
+- "7" on eelarve- ja säästurakendus tavainimesele: eelarve palgapäevast palgapäevani, säästueesmärgid (ka ühised pere ja sõpradega) ja assistent, mis aitab eelarvet eesmärkide jaoks ümber korraldada.
+- **Kõige tähtsam: projekt töötab ja MINA saan igast reast aru.**
+- **Kood on võimalikult lühike, aga teeb oma töö korralikult ära.** Nutikas ja kompaktne on parem kui pikk, aga ainult siis, kui ma sellest aru saan.
+- Kirjuta nii, nagu mina olen varem kirjutanud (vt allpool), mitte nii, nagu sina arvad, et peaks.
+
+## Kuidas sa minuga töötad
+
+1. **Ehitame komponendi kaupa, mitte lehe kaupa.** Mina kirjeldan komponendi funktsiooni, sina teed komponendi ja selle CSS-i ning paned selle kõikidele lehtedele, kus seda vaja on (vt "Komponendid").
+2. Üks komponent või leht korraga. Enne kirjutamist ütle lühidalt, mis failid tekivad või muutuvad. Pärast kirjutamist selgita paari lausega, mida tegid.
+3. Kui kasutad midagi, mida ma pole varem kasutanud (uus hook, uus JS-võte, uus teek), selgita seda enne ja küsi, kas sobib.
+4. Ära lisa uusi npm-teeke ilma küsimata.
+5. Ära muuda minu kirjutatud koodi ilma küsimata. Kui näed viga, ütle ja selgita.
+6. Pärast igat suuremat muudatust kontrolli, et `npm run dev` käivitub vigadeta.
+7. Kui sa pole kindel, mida ma mõtlen, küsi.
+
+## Tehnoloogia
+
+- React + Vite, `react-router-dom`, `react-i18next` (õppisime koolitusel), `react-icons` ainult vajadusel.
+- Andmed hoitakse alguses localStorage'is. Kogu andmete lugemine ja salvestamine käib ühest kohast (Context Provider), et hiljem saaks backendi külge panna ühes kohas.
+- **AI API-võti ei ole kunagi front-endi koodis.** AI päringud käivad läbi serveri (`server/` kaust, vt "Assistendi server").
+
+## Kaustastruktuur
+
+```
+src/
+  main.jsx               käivitus: BrowserRouter + Provider + i18n
+  App.jsx                kõik Route'id + TabRiba/VeebiPais
+  i18n.js                i18n seadistus
+  tolked/et.json         eesti tekstid (põhi- ja varukeel)
+  tolked/en.json         inglise tekstid
+  styles/muutujad.css    kõik värvid, fondid, mõõdud CSS-muutujatena
+  styles/yldine.css      body, pealkirjad, põhielemendid
+  styles/komponendid.css kõikide komponentide stiilid
+  styles/lehed.css       lehtede paigutus
+  pages/                 lehed tabide kaupa: sisenemine/ ylevaade/ eelarve/ planeeri/ eesmargid/ konto/
+  components/            korduvad komponendid
+  context/               EelarveContext.jsx + EelarveContextProvider.jsx
+  arvutused/             kõik arvutused puhaste JS-funktsioonidena
+  andmed/naidisandmed.js Kertu näidisandmed
+  assets/                pildid ja ikoonid
+server/                  assistendi server (Node + Express), vt allpool
+```
+
+- Faili- ja komponendinimed on eesti keeles, PascalCase, täpitähtede asemel õ/ö → o, ä → a, ü → y: `Ylevaade.jsx`, `LisaTehing.jsx`, `Edenemisriba.jsx`.
+
+## Kuidas ma koodi kirjutan
+
+**Komponent:**
+```jsx
+import { useState } from "react";
+
+function Nimi({ pealkiri }) {
+  return (
+    <div>...</div>
+  )
+}
+
+export default Nimi
+```
+- Tavaline `function`, `export default` faili lõpus, propsid võetakse lahti sulgudes.
+
+**Nimed** on eesti keeles ja camelCase: `tehingud`, `vabaRaha`, `arvutaVabaRaha`, `kustuta`, `lisa`, `sonum`. Olek: `const [tehingud, setTehingud] = useState(...)`. Massiiv on mitmuses ja üks element ainsuses: `tehingud.map(tehing => ...)`.
+
+**Vormid:** väljad loetakse `useRef` abil (`summaRef.current.value`), numbriks teisendatakse `Number(...)`-iga. Kontrollid on järjest `if`-idega:
+```jsx
+if (summaRef.current.value === "") {
+  setSonum(t("vead.summa_tyhi"));
+  return;
+}
+```
+
+**Andmed:**
+- `fetch().then().then()` stiil. `async/await` ainult siis, kui on mitu üksteisest sõltuvat sammu (näiteks serveris).
+- localStorage: `JSON.parse(localStorage.getItem("voti")) || []` ja `localStorage.setItem("voti", JSON.stringify(...))`.
+- Massiivi muutmisel: muuda (`push`, `splice`, `sort`) ja siis `setX(x.slice())`.
+
+**Context** on kahes failis nagu mul varem: `EelarveContext.jsx` (`createContext()`) ja `EelarveContextProvider.jsx` (useState + Provider).
+
+**Vormistus:** topeltjutumärgid `"..."`, taane 2 tühikut.
+
+## Kommentaarid
+
+Ainult kaks asja, lühidalt ja eesti keeles:
+
+1. Faili alguses: mis see on.
+2. Iga ploki ees (olek, funktsioon, useEffect, suurem JSX-osa): mida see teeb.
+
+```jsx
+// LisaTehing.jsx – alt avanev paneel uue kulu või tulu lisamiseks
+
+// Kontrollib välju ja salvestab tehingu
+function lisa() { ... }
+
+{/* Kategooriate valik */}
+```
+
+Erand: `arvutused/` failides on iga funktsiooni juures ka üks kontrollnäide (vt allpool).
+
+## Sõnastik (kasuta alati neid nimesid)
+
+| Mõiste | Koodis |
+|---|---|
+| Tehing (kulu või tulu) | `tehing` / `tehingud`, `tyyp: "kulu"` / `"tulu"` |
+| Kategooria, limiit | `kategooria` / `kategooriad`, `limiit`, `kulutatud` |
+| Periood, palgapäev | `periood`, `palgapaev` |
+| Püsikulu | `pysikulu` / `pysikulud` |
+| Tuluallikas | `tuluallikas` / `tuluallikad` |
+| Konto, pangakaart | `konto` / `kontod`, `jaak`, `kaart` / `kaardid` |
+| Vaba raha | `vabaRaha` |
+| Eesmärk | `eesmark` / `eesmargid`, `sihtsumma`, `kogutud`, `tahtaeg`, `sissemakse` |
+| Liige, panus | `liige` / `liikmed`, `panus` |
+| Planeerija variant | `variant` / `variandid` |
+| Soovitus (assistent) | `soovitus` / `soovitused` |
+| Identiteedivärv | `varv` (väärtus: `"eukalypt"`, `"roosa"`, `"mauve"`, `"sinine"`, `"lilla"`, `"roheline"`, `"kollane"`) |
+
+## Andmete kuju
+
+```js
+{ id: 1, summa: 12.5, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-23", marge: "Selver" }                  // tehing
+{ id: "toit", nimi: "Toit", limiit: 350, kaitstud: true }                                                                          // kategooria
+{ id: 1, nimi: "Üür", summa: 650, maksepaev: 1 }                                                                                   // püsikulu
+{ id: 1, nimi: "Palk", tyyp: "pysiv", summa: 2100, sagedus: "kuu", paev: 10, konto: "palgakonto", arvestaEtte: true }              // tuluallikas
+{ id: "palgakonto", nimi: "Palgakonto", pank: "Swedbank", numbrid: "4521", pohikonto: true, jaak: 1480, varv: "eukalypt" }       // konto
+{ id: 1, tyyp: "deebet", numbrid: "8812", konto: "palgakonto", limiit: null }                                                     // kaart
+{ id: 2, nimi: "Lissaboni reis", ikoon: "travel", varv: "eukalypt", pilt: "lissabon.jpg", sihtsumma: 2400, kogutud: 960,
+  tahtaeg: "2027-05-01", plaanitudKuus: 60,
+  liikmed: [{ nimi: "Kertu", varv: "roosa", panus: 420 }, { nimi: "Sandra", varv: "mauve", panus: 320 }, { nimi: "Jaan", varv: "eukalypt", panus: 220 }] } // eesmärk
+```
+- Tähtajata eesmärgil on `tahtaeg: null`. Isiklikul eesmärgil on `liikmed: []`.
+- Näidisandmed (Kertu, periood 10.09–09.10) on disainis. Kõik numbrid peavad disainiga klappima.
+
+## Arvutused (süsteemi süda, peavad olema 100% õiged)
+
+- Kõik arvutused on kaustas `arvutused/` (näiteks `eelarve.js`, `eesmargid.js`, `planeerija.js`, `assistent.js`) tavaliste JS-funktsioonidena. Neis failides ei ole Reacti koodi.
+- Funktsioon saab sisendi parameetritena ja tagastab tulemuse. Ta ei loe ise localStorage'it ega muuda midagi väljaspool ennast.
+- Samu faile impordib ka assistendi server, seega näitavad äpp ja assistent alati samu numbreid.
+- Iga funktsiooni juures on valem ja üks kontrollnäide:
+```js
+// Kui palju peab kuus kõrvale panema, et tähtajaks jõuda
+// Kontroll: sihtsumma 2400, kogutud 960, 8 kuud → (2400 - 960) / 8 = 180
+function vajalikSissemakse(sihtsumma, kogutud, kuid) { ... }
+```
+- Raha ümardamine ainult funktsiooniga `umarda()` (`Math.round(summa * 100) / 100`). Kuvamisel `toLocaleString()` valitud keele järgi.
+- Erijuhud: 0, tühi väli, negatiivne arv, jagamine nulliga. Tulemus ei tohi kunagi olla `NaN` ega `Infinity`.
+
+**Põhireeglid:**
+- **Vaba raha** = sissetulek − püsikulud. Perioodi alguses 2100 − 835 = 1265; perioodis alles = vaba raha − kulutatud (1265 − 540 = 725).
+- **Päevarütm** = alles / päevi palgapäevani (725 / 17 ≈ 43).
+- **Kuid tähtajani** = kalendrikuude vahe praegusest kuust tähtaja kuuni (september 2026 → mai 2027 = 8).
+- **Vajalik sissemakse** = (sihtsumma − kogutud) / kuid tähtajani.
+- **Liikme osa ühises eesmärgis** arvutatakse puuduolevast summast: puudu / liikmeid / kuid (1440 / 3 / 8 = 60).
+- **Kasutamata raha** = vaba raha − kategooriate limiidid − eesmärkide plaanitud sissemaksed (1265 − 940 − 160 = 165).
+- Staatus "graafikus" / "veidi maas" / "maas" ja kõik assistendi soovitused: vt `ASSISTENT.md`.
+- Finantsvalemite korral (näiteks laenu kuumakse) kasuta õiget valemit (annuiteet).
+
+## Keeled (i18n)
+
+- Kõik kasutajaliidese tekstid on tõlkevõtmetega: `t("ylevaade.vaba_raha")`. Võtmed on eesti keeles ja järgivad sõnastikku.
+- Tõlked on failides `tolked/et.json` ja `tolked/en.json`. Eesti keel on põhikeel ja varukeel (`fallbackLng: "et"`).
+- Numbritega tekstid muutujatega: `t("ylevaade.paevi_palgapaevani", { paevi: 17 })`, JSON-is `"Palgapäevani {{paevi}} päeva"`. Ainsus ja mitmus i18n abil. **Selgita mõlemat enne esimest kasutamist.**
+- Summad ja kuupäevad vormindatakse keele järgi (`toLocaleString`).
+- Ka kategooriate nimed ja planeerija küsimused on tõlkevõtmetega.
+- Keele valik on Konto → Keel ja salvestatakse localStorage'isse.
+- Ingliskeelsed tõlked tehakse iga lehe lõpus.
+
+## CSS
+
+- **Mobile-first:** põhistiilid on 390px ekraanile, suurematele ekraanidele `@media (min-width: 1024px)`. `max-width` meediapäringuid ei kasuta.
+- Neli faili: `muutujad.css`, `yldine.css`, `komponendid.css`, `lehed.css`.
+- Iga fail algab sisukorraga ja iga osa on eraldatud pealkirjaga:
+```css
+/* SISUKORD
+   1. Aken
+   2. Nupud
+   ... */
+
+/* ========== 1. AKEN ========== */
+```
+- Komponentides ei ole ühtegi otse kirjutatud värvikoodi, ainult `var(--...)`.
+- Klassinimed on eesti keeles, kebab-case: `.aken`, `.pohinupp`, `.tab-riba`.
+- Kontrast vähemalt WCAG AA, puutealad vähemalt 44px, igal väljal `<label>`.
+
+## Disainisüsteem
+
+Allikas: Claude Designi fail "7 Disainisusteem". Musta värvi ei ole.
+
+**Fondid:** Manrope (tervitus, pealkirjad, summad), Figtree (akna pealkiri, põhitekst, sildid).
+
+| Roll | Font | Suurus / reavahe |
+|---|---|---|
+| Tervitus | Manrope 700 | 30 / 37 |
+| Pealkiri 1 | Manrope 700 | 24 / 29 |
+| Pealkiri 2 | Manrope 700 | 20 / 24 |
+| Summa L | Manrope 700 | 40 / 44 |
+| Summa M | Manrope 700 | 28 / 32 |
+| Akna pealkiri | Figtree 600 | 16 / 22 |
+| Põhitekst | Figtree 400 | 15 / 22 |
+| Väike | Figtree 400 | 13 / 18 |
+| Silt | Figtree 600 | 12 / 16 |
+
+**Põhivärvid:**
+- Taust `#F7F7F7`, aken `#FFFFFF`
+- Hall nupp `#DFE4E5 → #CFD7D8`, bänner `#DAE0E1 → #CFD7D8`, kiirtegevus `#EEF1F1 → #E1E6E7`
+- Katkendjoon `#D4DBDC`, riba rada `#DDE3E4`, hele rada `#EEF1F1`, eraldusjoon `#EDEDED`, "Soovitame" silt `#F1E2E4`
+- Tekst: tumedaim `#1C2F33` (ainult tekst), põhitekst `#223438`, tekstilink `#445C61`, hall tekst `#596A6C`
+- Ikoonid: ikoon `#4A5F63`, passiivne `#8A9799`, kategooria ikoon `#AE7881`
+- Aktsent `#B8484A`: ainult lingi hover
+- Edu `#4E7F5E` (silt `#E4EDE7` / tekst `#2F5A3D`), hoiatus `#C8913A` (silt `#F3E6CF` / tekst `#8A5A1E`), viga `#A63A3A`. Alati koos ikooniga.
+- Hall on ainult äpi enda elementidel, mitte eesmärkidel, inimestel ega kontodel.
+
+**Identiteedivärvid** (eesmärgid, inimesed, kontod; antakse selles järjekorras):
+
+| Värv | Pind | Kaardi gradient | Rea taust | Riba | Tume | Ikooni hele |
+|---|---|---|---|---|---|---|
+| 1 Eukalüpt | #DDE9E5 | #E7EFEC → #D1E1DB | #E9F0EE | #89A69C → #729186 | #4D6B61 | #B1C7BF |
+| 2 Roosa | #F1E2E4 | #F4EAEB → #EAD7D9 | #F5ECED | #C18F97 → #AE7881 | #85535C | #D4B9BD |
+| 3 Mauve | #ECE3EB | #F0EBF0 → #E4D8E2 | #F2EDF1 | #AB97A8 → #968294 | #6F5C6D | #CBBBC9 |
+| 4 Sinine | #DDE8F0 | #E6EEF3 → #CFDFE9 | #E8F0F4 | #88A3B3 → #718E9F | #4C6778 | #AEC5D3 |
+| 5 Lilla | #E8E4EF | #EEEBF3 → #E0D9E8 | #F0EDF4 | #A498B4 → #8F83A0 | #695D78 | #C5BCD2 |
+| 6 Roheline | #E3E9DD | #EAEEE7 → #D8E0D0 | #ECF0E9 | #95A587 → #7F9070 | #5A694B | #BAC5B0 |
+| 7 Kollane | #EAE6DA | #F0EDE5 → #E2DCCC | #F1EEE7 | #A99E7E → #958867 | #6E6242 | #C9C0AA |
+
+- Koodis on iga värv klass (`.id-eukalypt` jne), mis määrab muutujad `--id-pind`, `--id-gradient`, `--id-rida`, `--id-riba`, `--id-tume`, `--id-hele`. Komponendid kasutavad ainult neid muutujaid.
+
+**Mõõdud:**
+- Akna raadius 22px, akende vahe 12px
+- Põhinupp 52px kõrge, ikoonnupp ja tekstinupp 44px
+- "+"-ga nupud on valged, katkendjoonega `#D4DBDC`
+
+**Paigutus:**
+- Mobiil: ujuv tabiriba all (Ülevaade, Eelarve, Planeeri, Eesmärgid, Konto), ikoonid 24px, tekst 12.5px, aktiivne punkt töötoonis ja bold. Planeeri on keskmine mull, lugemata soovituste korral väike täpp.
+- Veeb (≥ 1024px): tabiriba asemel ülemine päis 96px (vasakul logo, keskel menüü, paremal "Lisa kulu"), sisu max-laius 1320px, külgvahe 40px, ruudustik 2fr / 1fr, vahe 24px. **Samad komponendid, ainult teine paigutus.**
+
+**Ikoonid:** kahevärvilised SVG-d (svgrepo.com, litsents README-sse). Metaandmed eemaldatakse, SVG teed pannakse faili `assets/ikoonid.js` ja neid joonistab üks komponent `Ikoon`, mis värvib tumeda osa `--id-tume` ja heleda osa `--id-hele` muutujaga.
+
+## Komponendid
+
+Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid, mitte eraldi failid.
+
+| Komponent | Mida teeb | Kus kasutatakse | Etapp |
+|---|---|---|---|
+| `Aken` | valge sisuplokk: pealkiri, parem tegevus, valikuline kaarjas sakk | kõikjal | 1 |
+| `FookusAken` | tume esiletõstetud aken (max 1 ekraanil) | onboardingu kokkuvõte, planeerija tulemus | 1 |
+| `Nupp` | variandid: põhi, teisene, tekst, ikoon, lisa (+) | kõikjal | 1 |
+| `Sisend` | väli koos label'i, € lõpuga ja veateatega | vormid, paneelid | 1 |
+| `Lulitus` | segmenteeritud valik (Kulud/Tulud, Kõik/Minu/Ühised, Isiklik/Ühine) | eelarve, eesmärgid, paneelid | 1 |
+| `Pais` | tagasi, pealkiri, parem ikoonnupp | alamlehed | 1 |
+| `TabRiba` | mobiili alumine menüü | kõik sisselogitud lehed | 1 |
+| `VeebiPais` | veebi ülemine menüü | kõik sisselogitud lehed ≥ 1024px | 1 |
+| `Ikoon` | kahevärviline SVG identiteedivärviga | kõikjal | 1 |
+| `Edenemisriba` | rada ja täide, protsent, identiteedivärv | kategooriad, eesmärgid, bänner | 1 |
+| `KaarBanner` | kaarjas bänner pildiga (vaba raha, koos kogutud) | ülevaade, eesmärgi detail, kutse | 1 |
+| `Taepiring` | täpiring: logo, laadija, % täitmine, assistendi tunnus | laadijad, tähistused, assistent | 1 |
+| `KategooriaRuut` | kategooria, summa / limiit, pehme hoiatus | ülevaade, eelarve | 1 |
+| `NimekirjaRida` | ikoon, nimi, alltekst, summa, parem osa (nool, lüliti, silt) | tehingud, püsikulud, tulud, seaded | 1 |
+| `EesmargiKaart` | identiteedivärviga kaart, %, liikmete mullid, tähtaeg | ülevaade, eesmärkide nimekiri | 1 |
+| `AlumineLeht` | alt avanev paneeli raam | tehing, kandmine, lisamised, menüüd | 1 |
+| `Sammunaidik` | 1/4, 2/5 | onboarding, planeerija küsimused | 1 |
+| `ValikKaart` | valitav ruut ikooniga (üks või mitu valikut) | onboardingu eesmärk, planeerija | 1 |
+| `TuhiOlek` | ikoon või rõngas, tekst, nupp | tühi ülevaade, tühjad eesmärgid | 1 |
+| `Teade` | lühike teade all ("Kulu lisatud") koos "Võta tagasi" | pärast salvestamist | 1 |
+| `Silt` | väike märgis ("Soovitame", "Laekunud", "Tulekul", staatus) | kõikjal | 2 |
+| `LiikmeMull` | K/S/J identiteedivärviga | ühised eesmärgid, kutsumine | 2 |
+| `KinnitusDialoog` | kinnitus enne pöördumatut tegevust | logi välja, kustuta konto/eesmärk | 2 |
+| `HoiatusTeade` | pehme hoiatus (fakt) | eelarve, kategooria detail | 2 |
+| `VihjeRida` | "Assistendil on ettepanek →", avab Planeeri | eelarve, ülevaade, tulud, eesmärgi detail | 2 |
+| `SoovitusKaart` | assistendi kaart; olekud: soovitus, miks, mõtleb, eelvaade, kinnitatud, tagasi võetud, vähe andmeid, viga, positiivne | Planeeri, vestlus | 2 |
+| `Luliti` | sees/väljas lüliti | seaded, püsikulud | 3 |
+| `KontoPakk` | virnastatud kontokaardid (kinnine/avatud) | Konto → kontod | 3 |
+
+## Lehed
+
+| Leht | Route | Sisaldab (olekud) | Etapp |
+|---|---|---|---|
+| Sisselogimine | `/sisselogimine` | | 1 |
+| Alustamine | `/alustamine` | onboarding 4 sammu, vormi viga, lisa püsikulu | 1 |
+| Ülevaade | `/` | tühi olek, privaatsusrežiim | 1 |
+| Eelarve | `/eelarve` | Kulud; tehingu lisamise paneel | 1 |
+| Kategooria | `/eelarve/:kategooria` | | 1 |
+| Eesmärgid | `/eesmargid` | Kõik/Minu/Ühised, tühi olek | 1 |
+| Eesmärk | `/eesmargid/:id` | menüü, kandmise paneel, kustutamise kinnitus | 1 |
+| Planeerija voog | `/planeeri/:teema` | küsimused, mõtleb, tulemus, variant, kinnitatud (Auto) | 1 |
+| Planeeri | `/planeeri` | soovitused, küsi, minu plaanid; kõik korras, uus kasutaja, soovitused väljas; tasakaalustamise paneel | 2 |
+| Tulud | `/eelarve` (Tulud) | tuluallika lisamine, laekumise kinnitus, suunamine | 2 |
+| Uus / muuda eesmärki | `/eesmargid/uus`, `/eesmargid/:id/muuda` | sama komponent; kutsumise paneel | 2 |
+| Kutse | `/kutse/:kood` | Sandra vaade, liitumise kinnitus | 2 |
+| Püsikulud | `/pysikulud` | lisamise paneel | 2 |
+| Konto | `/konto` | väljalogimise kinnitus | 3 |
+| Konto alamlehed | `/konto/profiil`, `/turvalisus`, `/sissetulek`, `/kontod`, `/kategooriad`, `/keel`, `/teavitused`, `/privaatsus` | lisa konto/kaart, kategooria muutmine, kustuta konto | 3 |
+| Vestlus | `/planeeri/vestlus` | mõtleb, viga, internetita, soovituskaart | 3 |
+| Assistendi seaded | `/planeeri/seaded` | | 3 |
+| Registreerimine, parooli taastamine | `/registreerimine`, `/parool` | link saadetud | 3 |
+
+- **Etapp 1** peab 07.10 kindlasti töötama. Etapp 3 tehakse, kui aega jääb. Ehitamata vaated on disainis olemas.
+- Planeerija voog ehitatakse Auto teema jaoks. Reis, Kodu ja Muu on sildiga "Tulekul".
+
+## Assistendi server (etapp 3)
+
+- Põhineb minu repol `vinylhub-agent` (Node + Express + Gemini, tööriistade tsükkel). `server.js` ja `agent.js` jäävad peaaegu samaks, `systemPrompt.js` ja `tools.js` tehakse "7" jaoks ümber.
+- Tööriistad kutsuvad `src/arvutused/` funktsioone. Assistent ei arvuta ise.
+- Front-end saadab serverile ainult koondnumbrid (kategooriate summad, eesmärkide seis, palgapäev), mitte tehinguid ega märkmeid.
+- Võtmed on `.env` failis ja majutuse keskkonnamuutujates. `.env` on `.gitignore`-is.
+- Majutus Renderis, ärkvel hoidmiseks UptimeRobot `/health` aadressile.
+- Serverikood kommenteeritakse samamoodi eesti keeles (mis see on, mida teeb).
