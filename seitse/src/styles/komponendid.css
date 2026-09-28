@@ -1,7 +1,38 @@
 /* komponendid.css – kõikide korduvate komponentide stiilid */
 
 /* SISUKORD
-   Komponendid lisatakse siia ehitamise järjekorras,
-   iga komponent oma pealkirja all:
-   1. Aken
-   2. ... */
+   1. Aken */
+
+/* ========== 1. AKEN ========== */
+.aken {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--akna-sisu);
+  background: var(--aken);
+  border-radius: var(--akna-raadius);
+  box-shadow: var(--vari-aken);
+}
+
+.aken-pais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+/* Sakk täidab akende vahe, külgede kaared on tausta värvi */
+.aken-sakk {
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1 * var(--akende-vahe));
+  width: 64px;
+  height: var(--akende-vahe);
+  margin-left: -32px;
+  background:
+    radial-gradient(circle at 0 50%, var(--taust) 7px, transparent 7.5px),
+    radial-gradient(circle at 100% 50%, var(--taust) 7px, transparent 7.5px),
+    var(--aken);
+}

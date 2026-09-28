@@ -12,12 +12,12 @@
   padding: 24px var(--mobiil-kylg);
 }
 
-/* Veeb: sisu max 1320px keskel, külgvahe 40px */
+/* Veeb: sisu max 1320px keskel, külgvahe 40px.
+   Akende vahe jääb 12px, et sakk ulatuks järgmise aknani */
 @media (min-width: 1024px) {
   .leht {
     max-width: var(--veeb-laius);
     margin: 0 auto;
     padding: 32px var(--veeb-kylg);
-    gap: var(--veeb-vahe);
   }
 }

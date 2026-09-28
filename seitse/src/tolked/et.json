@@ -6,6 +6,9 @@
     "eesmargid": "Eesmärgid",
     "konto": "Konto"
   },
+  "yldine": {
+    "vaata_koiki": "Vaata kõiki"
+  },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi"
   },
@@ -13,7 +16,11 @@
     "pealkiri": "Alustame sinu sissetulekust"
   },
   "ylevaade": {
-    "pealkiri": "Ülevaade"
+    "pealkiri": "Ülevaade",
+    "sel_perioodil": "Sel perioodil",
+    "eesmargid": "Eesmärgid",
+    "alusta_kulust": "Lisa, mille eest täna maksid. Paari päevaga näed juba, kuhu raha läheb ja kui palju jääb vabaks.",
+    "eesmargid_tyhi": "Mille jaoks tahaksid koguda?"
   },
   "eelarve": {
     "pealkiri": "Eelarve"

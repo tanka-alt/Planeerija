@@ -6,6 +6,9 @@
     "eesmargid": "Goals",
     "konto": "Account"
   },
+  "yldine": {
+    "vaata_koiki": "See all"
+  },
   "sisselogimine": {
     "pealkiri": "Welcome back"
   },
@@ -13,7 +16,11 @@
     "pealkiri": "Let's start with your income"
   },
   "ylevaade": {
-    "pealkiri": "Overview"
+    "pealkiri": "Overview",
+    "sel_perioodil": "This period",
+    "eesmargid": "Goals",
+    "alusta_kulust": "Add what you paid for today. In a couple of days you'll see where your money goes and how much stays free.",
+    "eesmargid_tyhi": "What would you like to save for?"
   },
   "eelarve": {
     "pealkiri": "Budget"
