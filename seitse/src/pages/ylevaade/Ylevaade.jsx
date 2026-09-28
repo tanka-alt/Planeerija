@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
 import Sisend from "../../components/Sisend";
+import Pais from "../../components/Pais";
 
 function Ylevaade() {
   const { t } = useTranslation();
@@ -23,6 +24,18 @@ function Ylevaade() {
 
   return (
     <div className="leht">
+      {/* Ajutine näide: alamlehe päis menüünupuga */}
+      <Pais
+        pealkiri={t("eelarve.pealkiri")}
+        parem={
+          <Nupp variant="ikoon" silt={t("yldine.menyy")}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="3.6" strokeLinecap="round" aria-hidden="true">
+              <path d="M12 5h.01M12 12h.01M12 19h.01" />
+            </svg>
+          </Nupp>
+        }
+      />
+
       <h1>{t("ylevaade.pealkiri")}</h1>
 
       {/* Ajutine näide: sakiga aken ja selle all seotud aken */}

@@ -3,7 +3,8 @@
 /* SISUKORD
    1. Aken
    2. Nupp
-   3. Sisend */
+   3. Sisend
+   4. Pais */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -193,4 +194,30 @@
 .sisend-viga svg {
   flex: none;
   stroke: var(--viga);
+}
+
+/* ========== 4. PAIS ========== */
+/* Kolm veergu: nupp, pealkiri, nupp. Pealkiri jääb keskele ka ilma parema nuputa */
+.pais {
+  display: grid;
+  grid-template-columns: var(--ikoonnupp) 1fr var(--ikoonnupp);
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+}
+
+.pais-pealkiri {
+  color: var(--tekst);
+  font-family: var(--font-tekst);
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+/* Hallil taustal on päise nupud valged ja ilma varjuta */
+.pais .nupp-ikoon {
+  background: var(--aken);
+  box-shadow: none;
 }
