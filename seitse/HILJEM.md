@@ -11,10 +11,13 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 - Ülevaate näidise ikoonnuppude SVG-d (tagasi, kolm punkti) → `Ikoon`.
 - CSS: `.nupp svg` värvib praegu `stroke: var(--ikoon)` → vahetada `color: var(--ikoon)` vastu.
 
-## Taepiring
+## Taepiring, laadija viimistlus
 
-- VeebiPaise logo SVG (`components/VeebiPais.jsx`) → `Taepiring`. Koos sellega kaovad CSS-ist `.logo` reeglid ja `muutujad.css`-ist `--logo-keskus`, kui Taepiring neid ei vaja.
-- FookusAkna sildi ikoon (`components/FookusAken.jsx`) on praegu `<Ikoon nimi="planeeri" />` → väike täpiring (assistendi tunnus). Kontrolli, et see oleks sildi tekstiga sama kõrge (16px).
+- Laadija animatsioon on liiga järsk → vajab viimistlemist: sujuvam liikumine ja pehmem üleminek. Seotud kohad: `@keyframes taepiring-komeet` ja `.taepiring-motleb circle` (`komponendid.css`, jaotis „13. Taepiring“) ning viivitus `animationDelay` failis `components/Taepiring.jsx`.
+
+## Taepiring, animatsioonid (hiljem)
+
+- Disainis täituvad "protsent" ja "tais" ringid animatsiooniga (täpid täituvad järjest, "tais" puhul joonistub linnuke) ja tühja oleku täpid ilmuvad ükshaaval. Praegu on need olekud paigal.
 
 ## AlumineLeht
 
@@ -39,7 +42,7 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 
 ## Ülevaate leht
 
-- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, bännerid, fookusaken, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
+- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, bännerid, fookusaken, täpiringid, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
 
 ## Assistent (soovitused, etapp 2)
 

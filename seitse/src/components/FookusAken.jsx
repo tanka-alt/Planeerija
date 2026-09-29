@@ -1,6 +1,6 @@
 // FookusAken.jsx – esiletõstetud hall aken ekraani kõige olulisema info jaoks (max 1 ekraanil)
 import Aken from "./Aken";
-import Ikoon from "./Ikoon";
+import Taepiring from "./Taepiring";
 import RingiMuster from "./RingiMuster";
 
 function FookusAken({ silt, seeme, children }) {
@@ -9,10 +9,10 @@ function FookusAken({ silt, seeme, children }) {
       {/* Ringide muster taustal, pool jääb aknast välja */}
       <RingiMuster variant="fookus" seeme={seeme} />
 
-      {/* Valikuline väike silt üleval, näiteks "Soovitus" */}
+      {/* Valikuline väike silt üleval, näiteks "Soovitus", koos assistendi tunnusega (väike logo) */}
       {silt &&
         <p className="fookus-silt">
-          <Ikoon nimi="planeeri" suurus={16} />
+          <Taepiring suurus={16} />
           {silt}
         </p>
       }

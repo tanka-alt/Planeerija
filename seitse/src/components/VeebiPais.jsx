@@ -6,6 +6,7 @@ import { EelarveContext } from "../context/EelarveContext";
 import { menyypunktid, ilmaMenyyta } from "./menyypunktid";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
+import Taepiring from "./Taepiring";
 
 function VeebiPais() {
   const { t, i18n } = useTranslation();
@@ -29,25 +30,7 @@ function VeebiPais() {
         {/* Vasakul logo ja tänane kuupäev */}
         <div className="veebi-pais-vasak">
           <Link to="/" aria-label={t("menyy.ylevaade")}>
-            <svg className="logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-              <circle className="logo-tume" cx="18" cy="4" r="1.6" />
-              <circle className="logo-tume" cx="23.36" cy="5.07" r="1.6" />
-              <circle className="logo-tume" cx="27.9" cy="8.1" r="1.6" />
-              <circle className="logo-tume" cx="30.93" cy="12.64" r="1.6" />
-              <circle className="logo-tume" cx="32" cy="18" r="1.6" />
-              <circle className="logo-tume" cx="30.93" cy="23.36" r="1.6" />
-              <circle cx="27.9" cy="27.9" r="1.6" />
-              <circle cx="23.36" cy="30.93" r="1.6" />
-              <circle cx="18" cy="32" r="1.6" />
-              <circle cx="12.64" cy="30.93" r="1.6" />
-              <circle cx="8.1" cy="27.9" r="1.6" />
-              <circle cx="5.07" cy="23.36" r="1.6" />
-              <circle cx="4" cy="18" r="1.6" />
-              <circle cx="5.07" cy="12.64" r="1.6" />
-              <circle cx="8.1" cy="8.1" r="1.6" />
-              <circle cx="12.64" cy="5.07" r="1.6" />
-              <circle className="logo-keskus" cx="18" cy="18" r="8" />
-            </svg>
+            <Taepiring />
           </Link>
           <span className="veebi-kuupaev">{kuupaev}</span>
         </div>

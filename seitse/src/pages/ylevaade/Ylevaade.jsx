@@ -10,6 +10,7 @@ import Edenemisriba from "../../components/Edenemisriba";
 import Lulitus from "../../components/Lulitus";
 import FookusAken from "../../components/FookusAken";
 import Banner from "../../components/Banner";
+import Taepiring from "../../components/Taepiring";
 import { vahepunkt } from "../../arvutused/eesmargid";
 import { raha } from "../../arvutused/yldine";
 
@@ -72,6 +73,26 @@ function Ylevaade() {
           {t("eesmark.vahepunkt_" + lissabon.veerandeid, { summa: raha(lissabon.jargmine, i18n.language) })}
         </p>
       </FookusAken>
+
+      {/* Ajutine näide: täpiringi olekud disaini järgi */}
+      <Aken>
+        <div className="naidis-rida">
+          {/* 1. Logo */}
+          <Taepiring />
+          {/* 2. Eesmärkide tühi olek */}
+          <Taepiring suurus={96} ikoon="buy" ring="oota" />
+          {/* 3. Meil saadetud */}
+          <Taepiring suurus={96} ikoon="ymbrik" ring="puudub" />
+          {/* 4. Plaan kinnitatud */}
+          <Taepiring suurus={96} ikoon="linnuke" ring="tais" />
+          {/* 5. Suunamise kinnitus, 58% */}
+          <Taepiring suurus={96} varv="roosa" ikoon="home" ring="protsent" taidetud={.58} />
+          {/* 6. Liitumise kinnitus */}
+          <Taepiring suurus={96} varv="eukalypt" ikoon="fly" ring="puudub" marge="linnuke" />
+          {/* 7. Assistendi laadija */}
+          <Taepiring suurus={96} ikoon="chat" ring="motleb" />
+        </div>
+      </Aken>
 
       {/* Ajutine näide: kaks lülitust, all valitud väärtus */}
       <Lulitus

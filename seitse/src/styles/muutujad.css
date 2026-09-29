@@ -48,6 +48,9 @@
   --kiirtegevus: linear-gradient(180deg, #EEF1F1, #E1E6E7);
   --valitud-segment: radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #DFE4E5, #D4DBDC);
   --logo-keskus: #DFE4E5;
+  --taepiring-hele: #E6EAEB;
+  --kera-algus: #F0F3F3;
+  --kera-laige: radial-gradient(85% 85% at 35% 15%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 60%);
   --riba-laige: linear-gradient(180deg, rgba(255, 255, 255, .18) 0, rgba(255, 255, 255, .18) 1px, rgba(255, 255, 255, 0) 3px);
   --banneri-laige: radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 55%);
   --valge-riba: linear-gradient(180deg, rgba(255, 255, 255, .55) 0, rgba(255, 255, 255, .55) 1px, rgba(255, 255, 255, 0) 3px), linear-gradient(180deg, #FBFCFC, #E4E9EA);
@@ -91,6 +94,8 @@
   --vari-ikoonnupp: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 0 rgba(28, 47, 51, .06), 0 1px 2px rgba(28, 47, 51, .10), 0 4px 8px -5px rgba(28, 47, 51, .14);
   --vari-segment: inset 0 1px 0 rgba(255, 255, 255, .5), 0 1px 2px rgba(28, 47, 51, .12), 0 4px 10px -4px rgba(28, 47, 51, .18);
   --vari-sisend: inset 0 1px 3px rgba(28, 47, 51, .10);
+  --vari-kera: inset 0 0 0 1.5px rgba(255, 255, 255, .45), 0 8px 20px rgba(28, 47, 51, .14);
+  --vari-kera-ikoon: drop-shadow(0 1px 1px rgba(28, 47, 51, .18)) drop-shadow(0 3px 5px rgba(28, 47, 51, .10));
   --vari-rada: inset 0 1px 1.5px rgba(28, 47, 51, .08);
   --vari-taide: 0 1px 1.5px rgba(28, 47, 51, .12);
   --vari-valge-rada: inset 0 1px 2px rgba(28, 47, 51, .12);
@@ -199,14 +204,14 @@
   --id-joon: #958867;
 }
 
-/* Hall: ainult äpi enda elementidel (fookusakna muster),
+/* Hall: ainult äpi enda elementidel (Taepiring: logo, laadija, kinnitused),
    mitte eesmärkidel, inimestel ega kontodel */
 .id-hall {
-  --id-pind: #DEE8EA;
-  --id-gradient: linear-gradient(180deg, #E8EEEF, #D2DFE1);
-  --id-rida: #EAF0F1;
-  --id-riba: linear-gradient(180deg, #8DA3A7, #768E93);
-  --id-tume: #51686C;
-  --id-hele: #B6C4C7;
-  --id-joon: #768E93;
+  --id-pind: #DDE3E4;
+  --id-gradient: linear-gradient(180deg, #F0F3F3, #C4CFD1);
+  --id-rida: #EEF1F1;
+  --id-riba: linear-gradient(180deg, #8A9799, #4A5F63);
+  --id-tume: #4A5F63;
+  --id-hele: #C4CFD1;
+  --id-joon: #8A9799;
 }

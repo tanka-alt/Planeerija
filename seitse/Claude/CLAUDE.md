@@ -246,7 +246,7 @@ Allikas: Claude Designi fail "7 Disainisusteem". Musta värvi ei ole.
 | 7 Kollane | #EAE6DA | #F0EDE5 → #E2DCCC | #F1EEE7 | #A99E7E → #958867 | #6E6242 | #C9C0AA |
 
 - Koodis on iga värv klass (`.id-eukalypt` jne), mis määrab muutujad `--id-pind`, `--id-gradient`, `--id-rida`, `--id-riba`, `--id-tume`, `--id-hele` ja `--id-joon` (riba tumedam ots ühe toonina SVG joonte jaoks). Komponendid kasutavad ainult neid muutujaid.
-- Klass `.id-hall` (pind #DEE8EA, riba #8DA3A7 → #768E93, tume #51686C, hele #B6C4C7) on ainult äpi enda elementidel, näiteks fookusakna mustris.
+- Klass `.id-hall` (pind #DDE3E4, tume #4A5F63, hele #C4CFD1) on ainult äpi enda elementidel, näiteks halli Taepiringi jaoks (logo, laadija, kinnitused).
 
 **Mõõdud:**
 - Akna raadius 22px, akende vahe 12px
@@ -265,7 +265,7 @@ Allikas: Claude Designi fail "7 Disainisusteem". Musta värvi ei ole.
 | `tyyp="illustratsioon"` | sisu: eesmärgid, kategooriad, kontod | kahevärviline: tume osa `--id-tume`, hele osa `--id-hele` |
 
 - Joonikoonid võetakse disaini ekraanidelt (näiteks tabiriba, päis), 24×24 viewBox.
-- Illustratsioonid on kaustas `disain/ikoonid/` (svgrepo.com, litsents README-sse). Uue ikooni teed võetakse sealt otse `ikoonid.js`-i, SVG-faile `src/` alla ei kopeerita.
+- Illustratsioonid on kaustades `disain/ikoonid/` ja `disain/ikoonipakett/` (svgrepo.com, litsents README-sse). Uue ikooni teed võetakse sealt otse `ikoonid.js`-i, SVG-faile `src/` alla ei kopeerita.
 - Mõlema tüübi SVG teed on failis `assets/ikoonid.js`, ikooni nimi on võti (`"tagasi"`, `"fly"` jne). Joonikoon on objektis `jooned` üks `d`-string (ringid kaartena), illustratsioon on objektis `illustratsioonid` kujul `{ tume, hele }`.
 - Illustratsiooni SVG-failis on `class="duotone_een"` tume osa ja `class="duotone_twee"` hele osa.
 - Kasutamine: `<Ikoon nimi="viga" suurus={16} />`, `<span className="id-roosa"><Ikoon tyyp="illustratsioon" nimi="home" suurus={48} /></span>`.
@@ -289,7 +289,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | `Edenemisriba` | rada ja täide, protsent, identiteedivärv. Propsid: `protsent` (piiratakse 0–100), `hele`, `variant="valge"` (fookusaknas), `vahepunktid` (täpid 25/50/75%) | kategooriad, eesmärgid, bänner | 1 |
 | `Banner` | **ainult visuaal, bänneril ei ole teksti, summasid ega riba.** Taustal kasutaja pilt (prop `asetus` = pildi asukoht, nt "center 58%") või pildita eesmärgil identiteedivärvi gradient ja RingiMuster. Propsid: `pilt`, `asetus`, `varv`, `seeme`. 180px kõrge, veebis 320px. **Banner ja FookusAken on eraldi komponendid:** kumbki ei sisalda teist, lehel pannakse need lihtsalt järjest (Banner, selle all FookusAken summadega). Brändi motiiv on ring, kaart pole | ülevaade, eesmärgi detail, kutse | 1 |
 | `RingiMuster` | dekoratiivne ringide SVG muster, värvid `--id-...` muutujatest. `variant="fookus"`: täpselt disaini 1d järgi, SVG 280×260 (right: -120px, top: 10px, pool jääb aknast välja): 2 valget ringi, 1 ring ja punktiirjoon `--soovitame` värvis; seeme nihutab ainult ±3, sisu on mustri kohal (z-index 1). `variant="banner"`: 10 ringi ja 2 punktiirjoont üle kogu bänneri, `preserveAspectRatio="xMidYMid slice"`. Prop `seeme` (nt eesmärgi id) annab igale eesmärgile oma mustri, sama seeme alati sama mustri | Banner (pildita), FookusAken | 1 |
-| `Taepiring` | täpiring: logo, laadija, % täitmine, assistendi tunnus | laadijad, tähistused, assistent | 1 |
+| `Taepiring` | brändi olekuring: keskel kera, ümber täpiring, nurgas valikuline märk. Variante pole, olukorrad on propside kombinatsioonid. Propsid: `suurus`; `ikoon` (Ikooni nimi, illustratsioon või joonikoon, võib puududa); `varv` ("hall" või identiteedivärv, kera ja tumedad täpid tulevad `--id-...` muutujatest); `ring`: "puudub" (ainult kera), "oota" (3/8 täppe tumedad), "motleb" (täpp käib ringiratast, `prefers-reduced-motion` korral paigal), "protsent" (tumedaid `taidetud` 0–1 järgi, ülevalt päripäeva), "tais" (kõik tumedad); `marge` (ikoon nurgas, nt "linnuke"). Alla 64px: 16 täppi, suurem: 40 täppi. **Vaikimisi = logo:** `<Taepiring />` (36px, hall, protsent 2/3, ikoonita). Assistendi tunnus = logo väiksemas suuruses (`<Taepiring suurus={16} />`). Näited: tühi olek `ikoon="buy" ring="oota"`, meil saadetud `ikoon="ymbrik" ring="puudub"`, plaan kinnitatud `ikoon="linnuke" ring="tais"`, suunamine `varv="roosa" ikoon="home" ring="protsent" taidetud={.58}`, liitumine `varv="eukalypt" ikoon="fly" ring="puudub" marge="linnuke"`, assistendi laadija `ikoon="chat" ring="motleb"` (hall, kera sees vestlusmullid kaustast disain/ikoonipakett) | logo, laadijad, kinnitused, tühjad olekud, assistent | 1 |
 | `KategooriaRuut` | kategooria, summa / limiit, pehme hoiatus | ülevaade, eelarve | 1 |
 | `NimekirjaRida` | ikoon, nimi, alltekst, summa, parem osa (nool, lüliti, silt) | tehingud, püsikulud, tulud, seaded | 1 |
 | `EesmargiKaart` | identiteedivärviga kaart, %, liikmete mullid, tähtaeg | ülevaade, eesmärkide nimekiri | 1 |

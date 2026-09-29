@@ -12,7 +12,8 @@
    9. Lulitus
    10. FookusAken
    11. RingiMuster
-   12. Banner */
+   12. Banner
+   13. Taepiring */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -361,19 +362,6 @@
   gap: 14px;
 }
 
-/* Logo täpid */
-.logo circle {
-  fill: var(--katkendjoon);
-}
-
-.logo .logo-tume {
-  fill: var(--ikoon);
-}
-
-.logo .logo-keskus {
-  fill: var(--logo-keskus);
-}
-
 /* Kuupäeva esimene täht suurena: "Kolmapäev, 23. september" */
 .veebi-kuupaev {
   color: var(--tekst-hall);
@@ -700,5 +688,122 @@
 @media (min-width: 1024px) {
   .banner {
     height: 320px;
+  }
+}
+
+/* ========== 13. TAEPIRING ========== */
+/* Olekuring: täpid ringis, keskel kera, nurgas märk. Värvid ümbritsevast .id-... klassist */
+.taepiring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.taepiring > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.taepiring-tume {
+  fill: var(--id-tume);
+}
+
+.taepiring-hele {
+  fill: var(--taepiring-hele);
+}
+
+/* Väikesel ringil (logo) on heledad täpid tumedamad, muidu kaoksid valgel taustal */
+.taepiring-vaike .taepiring-hele {
+  fill: var(--katkendjoon);
+}
+
+/* Kera: valgest identiteedivärvi pinnani ja heledani, läige ja vari */
+.taepiring-kera {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  background: var(--kera-laige), linear-gradient(180deg, var(--kera-algus), var(--id-pind) 55%, var(--id-hele));
+  box-shadow: var(--vari-kera);
+  color: var(--id-tume);
+}
+
+.taepiring-vaike .taepiring-kera {
+  width: 44%;
+  height: 44%;
+  box-shadow: none;
+}
+
+.taepiring-ilma-ringita .taepiring-kera {
+  width: 100%;
+  height: 100%;
+}
+
+/* Illustratsioon kera sees: tume osa identiteedivärvis, hele osa valge */
+.taepiring-kera .ikoon {
+  --id-hele: var(--aken);
+  filter: var(--vari-kera-ikoon);
+}
+
+/* Märk paremas allnurgas, näiteks linnuke */
+.taepiring-marge {
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28%;
+  height: 28%;
+  border: 3px solid var(--taust);
+  border-radius: 50%;
+  background: var(--id-tume);
+  color: var(--aken);
+}
+
+/* Mõtleb: iga täpp läheb hetkeks tumedaks ja kasvab, siis tagasi heledaks; kera hingab */
+.taepiring-motleb circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: taepiring-komeet 3.2s linear infinite;
+}
+
+@keyframes taepiring-komeet {
+  0% {
+    fill: var(--id-tume);
+    transform: scale(1.3);
+    animation-timing-function: cubic-bezier(.25, .6, .4, 1);
+  }
+  55%,
+  100% {
+    fill: var(--taepiring-hele);
+    transform: scale(1);
+  }
+}
+
+.taepiring-motleb .taepiring-kera {
+  animation: taepiring-hingab 2.4s ease-in-out infinite;
+}
+
+@keyframes taepiring-hingab {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+/* Kui kasutaja on süsteemis liikumist vähendanud, animatsiooni pole */
+@media (prefers-reduced-motion: reduce) {
+  .taepiring-motleb circle,
+  .taepiring-motleb .taepiring-kera {
+    animation: none;
   }
 }
