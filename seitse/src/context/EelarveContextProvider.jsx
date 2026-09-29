@@ -17,6 +17,25 @@ function EelarveContextProvider({ children }) {
   const [eesmargid, setEesmargid] = useState(JSON.parse(localStorage.getItem("eesmargid")) || naidisandmed.eesmargid);
   const [tehingud, setTehingud] = useState(JSON.parse(localStorage.getItem("tehingud")) || naidisandmed.tehingud);
 
+  // Lisab tehingu ja salvestab; tagastab uue tehingu id (näiteks "Võta tagasi" jaoks)
+  function lisaTehing(tehing) {
+    const id = Math.max(0, ...tehingud.map(olemasolev => olemasolev.id)) + 1;
+    const uued = tehingud.concat({ ...tehing, id });
+    setTehingud(uued);
+    localStorage.setItem("tehingud", JSON.stringify(uued));
+    return id;
+  }
+
+  // Kustutab tehingu id järgi ja salvestab. setTehingud(vanad => ...) saab alati kõige värskemad tehingud,
+  // ka siis, kui funktsioon kutsutakse hiljem (näiteks teate "Võta tagasi" nupust)
+  function kustutaTehing(id) {
+    setTehingud(vanad => {
+      const alles = vanad.filter(tehing => tehing.id !== id);
+      localStorage.setItem("tehingud", JSON.stringify(alles));
+      return alles;
+    });
+  }
+
   // Kustutab salvestatud andmed ja laadib Kertu näidisandmed uuesti (keele valik jääb alles)
   function taastaNaidisandmed() {
     ["kasutaja", "kategooriad", "pysikulud", "tuluallikad", "kontod", "kaardid", "eesmargid", "tehingud"].forEach(voti => {
@@ -36,6 +55,8 @@ function EelarveContextProvider({ children }) {
     <EelarveContext.Provider value={{
       tana,
       taastaNaidisandmed,
+      lisaTehing,
+      kustutaTehing,
       kasutaja, setKasutaja,
       kategooriad, setKategooriad,
       pysikulud, setPysikulud,

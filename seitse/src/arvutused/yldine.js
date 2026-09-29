@@ -31,3 +31,14 @@ export function protsent(osa, tervik) {
   }
   return umarda((osa || 0) / tervik * 100);
 }
+
+// Loeb kasutaja sisestatud summa numbriks: koma või punkt, tühikud lubatud
+// Kontroll: "24,50" → 24.5, "1 200" → 1200, "10" → 10, "" → null, "abc" → null
+export function loeSumma(tekst) {
+  const puhas = String(tekst || "").replace(/\s/g, "").replace(",", ".");
+  if (puhas === "") {
+    return null;
+  }
+  const arv = Number(puhas);
+  return Number.isFinite(arv) ? umarda(arv) : null;
+}

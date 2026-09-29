@@ -1673,6 +1673,61 @@
   font-weight: 500;
 }
 
+/* --- Mullid (tehingu kategooria, 2h): kõrvale keritav rida ümaraid nuppe --- */
+.valikud-mull .valikud-vabad {
+  display: flex;
+  overflow-x: auto;
+  margin-right: calc(-1 * var(--mobiil-kylg));
+  padding: 4px var(--mobiil-kylg) 4px 2px;
+  scrollbar-width: none;
+}
+
+.valikud-mull .valik-kaart {
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+  width: 76px;
+}
+
+.valikud-mull .valik-ikoon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--aken);
+  box-shadow: none;
+  color: var(--ikoon-kategooria);
+}
+
+.valikud-mull .valik-ikoon svg {
+  stroke-width: 1.8;
+}
+
+/* Valitud: tume rõngas ümber nupu, silt paksem */
+.valikud-mull .valitud .valik-ikoon {
+  box-shadow: 0 0 0 1.5px var(--ikoon), var(--vari-ikoonnupp);
+}
+
+.valikud-mull .valik-silt {
+  width: 100%;
+  font-size: var(--silt);
+  line-height: 15px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.valikud-mull .valitud .valik-silt {
+  font-weight: 700;
+}
+
+.valikud-mull .valik-kaart:has(input:focus-visible) {
+  outline: none;
+}
+
+.valikud-mull .valik-kaart:has(input:focus-visible) .valik-ikoon {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 3px;
+}
+
 /* --- Lukus valikud: hall plokk, luku ikoon, ei saa valida --- */
 .valikud-lukus-pealkiri {
   display: flex;

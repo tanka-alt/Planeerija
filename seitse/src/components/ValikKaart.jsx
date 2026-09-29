@@ -1,4 +1,4 @@
-// ValikKaart.jsx – valitavad kaardid: ruudud (onboarding) või read (planeerija), üks või mitu valikut, lukus valikud
+// ValikKaart.jsx – valitavad kaardid: ruudud (onboarding), read (planeerija) või mullid (tehingu kategooria), üks või mitu valikut, lukus valikud
 import { useTranslation } from "react-i18next";
 import { illustratsioonid } from "../assets/ikoonid";
 import Ikoon from "./Ikoon";
@@ -46,10 +46,10 @@ function ValikKaart({ nimi, silt, valikud, valitud, muuda, mitu, variant = "ruut
               className="peidetud"
             />
 
-            {/* Ruudul ikoon kasti sees ja valitud märk nurgas; real ring või ruut vasakul */}
-            {variant === "ruut"
+            {/* Ruudul ja mullil ikoon (ruudul kastis, mullil ümaras nupus), real ring või ruut vasakul */}
+            {variant !== "rida"
               ? <span className="valik-ikoon">
-                  <Ikoon tyyp={illustratsioonid[valik.ikoon] ? "illustratsioon" : "joon"} nimi={valik.ikoon} suurus={28} />
+                  <Ikoon tyyp={illustratsioonid[valik.ikoon] ? "illustratsioon" : "joon"} nimi={valik.ikoon} suurus={variant === "mull" ? 20 : 28} />
                 </span>
               : <span className="valik-margis" aria-hidden="true">
                   {mitu && onValitud(valik.vaartus) && <Ikoon nimi="linnuke" suurus={16} />}

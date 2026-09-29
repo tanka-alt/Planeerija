@@ -126,3 +126,49 @@ export function tehingudPaevaKaupa(tehingud, kategooriaId, perioodiAlgus, perioo
     });
   return paevad;
 }
+
+// Kategooriate limiidid kokku ("Plaanis 940 € kuus")
+// Kontroll näidisandmetest: 350 + 150 + 120 + 120 + 100 + 100 → 940
+export function limiididKokku(kategooriad) {
+  let kokku = 0;
+  (kategooriad || []).forEach(kategooria => {
+    kokku = kokku + (kategooria.limiit || 0);
+  });
+  return umarda(kokku);
+}
+
+// Mitu kategooriat on perioodis limiidi piires (kulutatud ≤ limiit)
+// Kontroll näidisandmetest: 6 kategooriast ainult Väljas söömine (190 / 150) on üle → 5
+export function kategooriadPiires(kategooriad, tehingud, perioodiAlgus, perioodiLopp) {
+  let piires = 0;
+  (kategooriad || []).forEach(kategooria => {
+    if (kulutatudKategoorias(tehingud, kategooria.id, perioodiAlgus, perioodiLopp) <= (kategooria.limiit || 0)) {
+      piires = piires + 1;
+    }
+  });
+  return piires;
+}
+
+// Viimaste päevade kulud päevade kaupa (täna ees), ka päevad ilma kuludeta; kokku ja suurim päev riba jaoks
+// Kontroll näidisandmetest (tana 2026-09-23, 7 päeva): 27, 22, 41, 17, 67, 55, 34 → kokku 263, suurim 67
+export function viimasedPaevad(tehingud, tana, paevi) {
+  const paevMs = 24 * 60 * 60 * 1000;
+  const tanaMs = Date.parse(tana + "T00:00:00Z");
+  const paevad = [];
+  let kokku = 0;
+  let suurim = 0;
+  for (let i = 0; i < paevi; i++) {
+    const kuupaev = new Date(tanaMs - i * paevMs).toISOString().slice(0, 10);
+    let summa = 0;
+    (tehingud || []).forEach(tehing => {
+      if (tehing.tyyp === "kulu" && tehing.kuupaev === kuupaev) {
+        summa = summa + (tehing.summa || 0);
+      }
+    });
+    summa = umarda(summa);
+    paevad.push({ kuupaev, summa });
+    kokku = kokku + summa;
+    suurim = Math.max(suurim, summa);
+  }
+  return { paevad, kokku: umarda(kokku), suurim };
+}
