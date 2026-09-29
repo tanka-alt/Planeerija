@@ -1,4 +1,4 @@
-// RingiMuster.jsx – dekoratiivne ringide muster fookusakna nurgas või üle kogu bänneri, värvid .id-... klassist
+// RingiMuster.jsx – dekoratiivne ringide muster fookusakna nurgas või üle kogu bänneri, värvid ümbritsevast .id-... klassist
 
 // Ringid: klass, keskpunkt, raadius, läbipaistvus ja nihke number (sama number = ringid liiguvad koos)
 // nihe: kui palju seeme asukohta muudab, suurus: kas seeme muudab ka raadiust (1) või mitte (0)
@@ -35,7 +35,7 @@ const mustrid = {
   }
 };
 
-function RingiMuster({ variant = "fookus", seeme = 0, varv }) {
+function RingiMuster({ variant = "fookus", seeme = 0 }) {
   // Nihe -10…10 numbri järgi. Sama seeme annab alati sama mustri
   // Kontroll: seeme 1, number 1 → (37 + 23) % 21 - 10 = 60 % 21 - 10 = 8
   const s = Number(seeme) || 0;
@@ -44,7 +44,7 @@ function RingiMuster({ variant = "fookus", seeme = 0, varv }) {
 
   return (
     <svg
-      className={varv ? "ringimuster id-" + varv : "ringimuster"}
+      className="ringimuster"
       viewBox={muster.vaade}
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"

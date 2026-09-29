@@ -12,6 +12,7 @@
     "salvesta": "Salvesta",
     "menyy": "Menüü",
     "tana": "Täna",
+    "sulge": "Sulge",
     "lisa_kulu": "Lisa kulu",
     "valitud": "Valitud:"
   },
@@ -63,7 +64,8 @@
     "filter": "Näita eesmärke",
     "koik": "Kõik",
     "minu": "Minu",
-    "yhised": "Ühised"
+    "yhised": "Ühised",
+    "valikus_pole": "Selles valikus eesmärke pole."
   },
   "eesmark": {
     "pealkiri": "Eesmärk",

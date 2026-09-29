@@ -17,7 +17,8 @@
    14. KategooriaRuut
    15. NimekirjaRida
    16. LiikmeMull
-   17. EesmargiKaart */
+   17. EesmargiKaart
+   18. AlumineLeht */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -1165,4 +1166,133 @@
 
 .eesmargi-jalus svg {
   color: var(--ikoon);
+}
+
+/* ========== 18. ALUMINELEHT ========== */
+/* Mobiil: paneel ekraani all kogu laiuses, ülemised nurgad ümarad */
+.alumine-leht {
+  width: 100%;
+  max-width: 100%;
+  max-height: 90vh;
+  margin: auto 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 32px 32px 0 0;
+  background: var(--taust);
+  color: var(--tekst);
+}
+
+/* Fookus on paneelil endal, rõngast pole vaja (nupud näitavad oma fookust ise) */
+.alumine-leht:focus-visible {
+  outline: none;
+}
+
+/* Tume taust paneeli taga */
+.alumine-leht::backdrop {
+  background: var(--tumendus);
+}
+
+.alumine-leht-sisu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 16px 28px;
+}
+
+/* Tõmbesang üleval keskel */
+.alumine-leht-sang {
+  align-self: center;
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--katkendjoon);
+}
+
+.alumine-leht-pais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.alumine-leht-pealkiri {
+  color: var(--tekst);
+  font-family: var(--font-tekst);
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Hallil paneelil on sulgemisnupp valge ja ilma varjuta */
+.alumine-leht .nupp-ikoon {
+  background: var(--aken);
+  box-shadow: none;
+}
+
+/* Avamine: paneel libiseb alt üles, taust tumeneb */
+.alumine-leht[open] {
+  animation: leht-yles .25s ease-out;
+}
+
+.alumine-leht[open]::backdrop {
+  animation: taust-tumeneb .25s ease-out;
+}
+
+@keyframes leht-yles {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes taust-tumeneb {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Veeb: dialoog ekraani keskel, ilma tõmbesangata, suurem pealkiri */
+@media (min-width: 1024px) {
+  .alumine-leht {
+    width: 560px;
+    margin: 120px auto auto;
+    border-radius: 28px;
+    box-shadow: var(--vari-dialoog);
+  }
+
+  .alumine-leht-sisu {
+    gap: 18px;
+    padding: 28px;
+  }
+
+  .alumine-leht-sang {
+    display: none;
+  }
+
+  .alumine-leht-pealkiri {
+    font-family: var(--font-pealkiri);
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .alumine-leht[open] {
+    animation-name: taust-tumeneb;
+  }
+}
+
+/* Vähendatud liikumise korral ilma animatsioonita */
+@media (prefers-reduced-motion: reduce) {
+  .alumine-leht[open],
+  .alumine-leht[open]::backdrop {
+    animation: none;
+  }
 }

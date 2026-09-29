@@ -12,6 +12,7 @@
     "salvesta": "Save",
     "menyy": "Menu",
     "tana": "Today",
+    "sulge": "Close",
     "lisa_kulu": "Add expense",
     "valitud": "Selected:"
   },
@@ -63,7 +64,8 @@
     "filter": "Show goals",
     "koik": "All",
     "minu": "Mine",
-    "yhised": "Shared"
+    "yhised": "Shared",
+    "valikus_pole": "No goals in this view."
   },
   "eesmark": {
     "pealkiri": "Goal",

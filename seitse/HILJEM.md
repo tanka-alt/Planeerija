@@ -26,9 +26,11 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 - Tuluallikate read (3a): 68px kõrged, all eraldusjoon `--eraldusjoon`, summa all roheline silt „Laekunud 10.09“ (`Silt` komponent, `--edu-silt` / `--edu-tekst`, linnukesega) → anda `children` kaudu.
 - Seadete read (Profiil): ikoon 40px (praegu 44px), ainult nimi, paremal `nool`.
 
-## AlumineLeht
+## Tehingu lisamine (AlumineLehe sisu)
 
-- VeebiPaise „Lisa kulu“ nupp ei tee praegu midagi → avab tehingu lisamise paneeli.
+- VeebiPaise „Lisa kulu“ avab nüüd AlumineLehe, aga selles on ainult pealkiri → lisada tehingu vorm disaini 2h järgi (summa, kategooriad, konto, kuupäev, märge, „Kinnita“). Disaini pealkiri on „Uus tehing“.
+- Mobiilis avab paneeli Ülevaate kiirtegevus „Lisa kulu“ (Ülevaate lehe ehitamisel).
+- Paneel sulgub animatsioonita (avamisel libiseb üles). Kui vaja, lisada sulgemise animatsioon.
 
 ## Ülevaate leht (Banner)
 

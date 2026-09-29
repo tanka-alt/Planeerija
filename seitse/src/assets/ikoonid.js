@@ -12,6 +12,7 @@ export const jooned = {
   linnuke: "M6 12l4 4 8-8",
   edasi: "M9 18l6-6-6-6",
   nool: "M5 12h14M13 6l6 6-6 6",
+  sulge: "M18 6L6 18M6 6l12 12",
   hyyumark: "M12 7v6M12 17h.01",
   toit: "M3 9h18l-2 11H5zM8 9l4-6 4 6",
   valjas_soomine: "M7 3v18M4 3v5a3 3 0 0 0 6 0V3M18 3c-2 2-3 5-3 8h3v10",
