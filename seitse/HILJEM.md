@@ -55,7 +55,7 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 ## Ülevaate leht
 
 - Ülevaate kategooriad on disainis (1a) ridadena „Sel perioodil“ aknas (ikoon, nimi, summa paremal, riba all), mitte ruutudena → teha `NimekirjaRida` abil, KategooriaRuutu seal ei kasutata.
-- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, bännerid, fookusaken, täpiringid, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`) ja `styles/lehed.css` jaotis „3. Ajutine: komponentide näidis“ (`.naidis-rida`).
+- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, bännerid, fookusaken, täpiringid, sammunäidikud, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`) ja `styles/lehed.css` jaotis „3. Ajutine: komponentide näidis“ (`.naidis-rida`).
 
 ## Assistent (soovitused, etapp 2)
 

@@ -11,6 +11,7 @@ import Lulitus from "../../components/Lulitus";
 import FookusAken from "../../components/FookusAken";
 import Banner from "../../components/Banner";
 import Taepiring from "../../components/Taepiring";
+import Sammunaidik from "../../components/Sammunaidik";
 import { vahepunkt } from "../../arvutused/eesmargid";
 import { vormindaSumma } from "../../arvutused/yldine";
 
@@ -92,6 +93,13 @@ function Ylevaade() {
           {/* 7. Assistendi laadija */}
           <Taepiring suurus={96} ikoon="chat" ring="motleb" />
         </div>
+      </Aken>
+
+      {/* Ajutine näide: sammunäidik onboardingus (lõigud 1/4) ja planeerijas (riba 3/5) */}
+      <Aken>
+        <Sammunaidik samm={1} kokku={4} />
+        <p className="vaike">{t("planeerija.kysimus", { samm: 3, kokku: 5 })}</p>
+        <Sammunaidik samm={3} kokku={5} variant="riba" />
       </Aken>
 
       {/* Ajutine näide: kaks lülitust, all valitud väärtus */}

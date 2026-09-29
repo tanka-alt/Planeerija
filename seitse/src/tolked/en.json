@@ -13,6 +13,7 @@
     "menyy": "Menu",
     "tana": "Today",
     "sulge": "Close",
+    "samm": "Step {{samm}} of {{kokku}}",
     "lisa_kulu": "Add expense",
     "valitud": "Selected:"
   },
@@ -86,7 +87,8 @@
   },
   "planeerija": {
     "pealkiri": "Plan",
-    "vali_plaan": "Choose this plan"
+    "vali_plaan": "Choose this plan",
+    "kysimus": "Question {{samm}}/{{kokku}}"
   },
   "soovitus": {
     "silt": "Suggestion",

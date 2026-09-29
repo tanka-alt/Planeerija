@@ -29,6 +29,7 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] NimekirjaRida + vormindaSumma
 - [x] EesmargiKaart + LiikmeMull + arvutused/eesmargid.js
 - [x] AlumineLeht (+ "Lisa kulu" avab selle)
+- [x] Sammunaidik (lõigud + riba)
 
 ---
 
@@ -47,7 +48,7 @@ Järgmine komponent: AlumineLeht. Vaata disainist tehingu lisamise paneeli (disa
 Kui valmis, vaata HILJEM.md läbi: "Lisa kulu" nupp avab AlumineLehe (sisu esialgu ainult pealkiri "Lisa kulu").
 ```
 
-### [ ] Sammunaidik
+### [x] Sammunaidik
 
 ```
 Järgmine komponent: Sammunaidik. Vaata disainist onboardingut (disain/7 Sisenemine.dc.html, ekraanid 2b–2f) ja planeerija küsimusi (disain/7 Planeeri.dc.html). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.

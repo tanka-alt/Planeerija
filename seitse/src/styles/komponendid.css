@@ -18,7 +18,8 @@
    15. NimekirjaRida
    16. LiikmeMull
    17. EesmargiKaart
-   18. AlumineLeht */
+   18. AlumineLeht
+   19. Sammunaidik */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -1295,4 +1296,28 @@
   .alumine-leht[open]::backdrop {
     animation: none;
   }
+}
+
+/* ========== 19. SAMMUNAIDIK ========== */
+/* Lõigud: iga samm üks 6px lõik, läbitud ja praegune tumedad */
+.sammunaidik-loigud {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+}
+
+.sammunaidik-loik {
+  flex: 1;
+  height: var(--riba);
+  border-radius: calc(var(--riba) / 2);
+  background: var(--katkendjoon);
+}
+
+.sammunaidik-loik.tehtud {
+  background: var(--ikoon);
+}
+
+/* Riba: pidev Edenemisriba, disainis 4px servast sisse */
+.sammunaidik-riba {
+  margin: 0 4px;
 }

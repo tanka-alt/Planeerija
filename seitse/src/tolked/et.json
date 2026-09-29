@@ -13,6 +13,7 @@
     "menyy": "Menüü",
     "tana": "Täna",
     "sulge": "Sulge",
+    "samm": "Samm {{samm}} / {{kokku}}",
     "lisa_kulu": "Lisa kulu",
     "valitud": "Valitud:"
   },
@@ -86,7 +87,8 @@
   },
   "planeerija": {
     "pealkiri": "Planeeri",
-    "vali_plaan": "Vali see plaan"
+    "vali_plaan": "Vali see plaan",
+    "kysimus": "Küsimus {{samm}}/{{kokku}}"
   },
   "soovitus": {
     "silt": "Soovitus",
