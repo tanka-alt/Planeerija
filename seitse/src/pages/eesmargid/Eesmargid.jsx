@@ -1,12 +1,45 @@
 // Eesmargid.jsx – kõikide eesmärkide nimekiri (Kõik / Minu / Ühised)
+import { useContext } from "react";
 import { useTranslation } from "react-i18next";
+import { EelarveContext } from "../../context/EelarveContext";
+import { kuidTahtajani, vajalikSissemakse, plaanitudKokku, staatus } from "../../arvutused/eesmargid";
+import { protsent } from "../../arvutused/yldine";
+import EesmargiKaart from "../../components/EesmargiKaart";
 
 function Eesmargid() {
   const { t } = useTranslation();
+  const { tana, eesmargid } = useContext(EelarveContext);
+
+  // Staatus ainult tähtajaga eesmärgil: plaanitud sissemakse võrreldes vajalikuga
+  function eesmargiStaatus(eesmark) {
+    if (!eesmark.tahtaeg) {
+      return null;
+    }
+    const kuid = kuidTahtajani(tana, eesmark.tahtaeg);
+    return staatus(plaanitudKokku(eesmark), vajalikSissemakse(eesmark.sihtsumma, eesmark.kogutud, kuid));
+  }
 
   return (
     <div className="leht">
       <h1>{t("eesmargid.pealkiri")}</h1>
+
+      {/* Kõik eesmärgid kaartidena */}
+      {eesmargid.map(eesmark =>
+        <EesmargiKaart
+          key={eesmark.id}
+          id={eesmark.id}
+          nimi={eesmark.nimi}
+          ikoon={eesmark.ikoon}
+          varv={eesmark.varv}
+          pilt={eesmark.pilt}
+          kogutud={eesmark.kogutud}
+          sihtsumma={eesmark.sihtsumma}
+          protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)}
+          tahtaeg={eesmark.tahtaeg}
+          staatus={eesmargiStaatus(eesmark)}
+          liikmed={eesmark.liikmed}
+        />
+      )}
     </div>
   )
 }

@@ -172,7 +172,7 @@ function vajalikSissemakse(sihtsumma, kogutud, kuid) { ... }
 **Põhireeglid:**
 - **Vaba raha** = sissetulek − püsikulud. Perioodi alguses 2100 − 835 = 1265; perioodis alles = vaba raha − kulutatud (1265 − 540 = 725).
 - **Päevarütm** = alles / päevi palgapäevani (725 / 17 ≈ 43).
-- **Kuid tähtajani** = kalendrikuude vahe praegusest kuust tähtaja kuuni (september 2026 → mai 2027 = 8).
+- **Kuid tähtajani** = kalendrikuude vahe praegusest kuust tähtaja kuuni (september 2026 → mai 2027 = 8). Funktsioonid failis `arvutused/eesmargid.js`: `kuidTahtajani()`, `vajalikSissemakse()`, `plaanitudKokku()` (ühisel eesmärgil osa × liikmete arv), `staatus()` ("graafikus" / "veidi_maas" / "maas"), `vahepunkt()`; protsent `yldine.js` failis `protsent()`.
 - **Vajalik sissemakse** = (sihtsumma − kogutud) / kuid tähtajani.
 - **Liikme osa ühises eesmärgis** arvutatakse puuduolevast summast: puudu / liikmeid / kuid (1440 / 3 / 8 = 60).
 - **Kasutamata raha** = vaba raha − kategooriate limiidid − eesmärkide plaanitud sissemaksed (1265 − 940 − 160 = 165).
@@ -293,14 +293,14 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | `Taepiring` | brändi olekuring: keskel kera, ümber täpiring, nurgas valikuline märk. Variante pole, olukorrad on propside kombinatsioonid. Propsid: `suurus`; `ikoon` (Ikooni nimi, illustratsioon või joonikoon, võib puududa); `varv` ("hall" või identiteedivärv, kera ja tumedad täpid tulevad `--id-...` muutujatest); `ring`: "puudub" (ainult kera), "oota" (3/8 täppe tumedad), "motleb" (täpp käib ringiratast, `prefers-reduced-motion` korral paigal), "protsent" (tumedaid `taidetud` 0–1 järgi, ülevalt päripäeva), "tais" (kõik tumedad); `marge` (ikoon nurgas, nt "linnuke"). Alla 64px: 16 täppi, suurem: 40 täppi. **Vaikimisi = logo:** `<Taepiring />` (36px, hall, protsent 2/3, ikoonita). Assistendi tunnus = logo väiksemas suuruses (`<Taepiring suurus={16} />`). Näited: tühi olek `ikoon="buy" ring="oota"`, meil saadetud `ikoon="ymbrik" ring="puudub"`, plaan kinnitatud `ikoon="linnuke" ring="tais"`, suunamine `varv="roosa" ikoon="home" ring="protsent" taidetud={.58}`, liitumine `varv="eukalypt" ikoon="fly" ring="puudub" marge="linnuke"`, assistendi laadija `ikoon="chat" ring="motleb"` (hall, kera sees vestlusmullid kaustast disain/ikoonipakett) | logo, laadijad, kinnitused, tühjad olekud, assistent | 1 |
 | `KategooriaRuut` | kategooria väike aken (link `/eelarve/:kategooria`): ümar ikoon, nimi, "210 € / 350 €" ja riba. Summa rida "190 € / 150 €" on alati. Üle limiidi lisaks: oranž hoiatusmull paremal üleval, summa kõrval hoiatussilt ikooniga "40 € üle plaani" (kui ruumi pole, murdub summa alla) (`--hoiatus-silt` / `--hoiatus-tekst`; kitsas ruudus `@container` abil lühike "+40 €") ja täis oranž riba (`<Edenemisriba hoiatus />`). Ei arvuta ise: propsid `id`, `ikoon`, `nimi`, `kulutatud`, `limiit`, `protsent`, `ule` tulevad lehelt (`arvutused/eelarve.js`: `periood()`, `kulutatudKategoorias()`, `ulePlaani()`; `yldine.js`: `protsent()`) | ülevaade, eelarve | 1 |
 | `NimekirjaRida` | rida: vasakul 44px ümar ikoon (kategooria toon), keskel `nimi` ja `alltekst`, paremal `summa` (`tyyp="tulu"` → "+" ja edu toon, alati sentidega), `children` (nt silt summa all) ja/või `nool`. `to` → kogu rida on Link, `onClick` → nupp; rida vähemalt 60px kõrge | tehingud, püsikulud, tulud, seaded | 1 |
-| `EesmargiKaart` | identiteedivärviga kaart, %, liikmete mullid, tähtaeg | ülevaade, eesmärkide nimekiri | 1 |
+| `EesmargiKaart` | eesmärgi kaart disaini 2i järgi (link `/eesmargid/:id`): üleval 140px Banner (pilt või muster), ikoon 48px ruudus, nimi, tähtaeg (isiklik "Tähtaeg juuni 2027", ühine liikmete mullid + "1. mai 2027", tähtajata "Ilma tähtajata"), protsent `--id-tume` värvis, hele Edenemisriba, kokkuvõte "1 560 € / 3 000 € · ühine · veidi maas" (staatus tekstina, tähtajata eesmärgil staatust pole), jalus "Vaata eesmärki →". Ei arvuta ise: `protsent` ja `staatus` tulevad lehelt | eesmärkide nimekiri | 1 |
 | `AlumineLeht` | alt avanev paneeli raam | tehing, kandmine, lisamised, menüüd | 1 |
 | `Sammunaidik` | 1/4, 2/5 | onboarding, planeerija küsimused | 1 |
 | `ValikKaart` | valitav ruut ikooniga (üks või mitu valikut) | onboardingu eesmärk, planeerija | 1 |
 | `TuhiOlek` | ikoon või rõngas, tekst, nupp | tühi ülevaade, tühjad eesmärgid | 1 |
 | `Teade` | lühike teade all ("Kulu lisatud") koos "Võta tagasi" | pärast salvestamist | 1 |
 | `Silt` | väike märgis ("Soovitame", "Laekunud", "Tulekul", staatus) | kõikjal | 2 |
-| `LiikmeMull` | K/S/J identiteedivärviga | ühised eesmärgid, kutsumine | 2 |
+| `LiikmeMull` | 24px mull liikme esitähega tema `--id-pind` värvil, valge ääris; mitu järjest `.liikmed` sees kattuvad 6px | ühised eesmärgid, kutsumine | 1 |
 | `KinnitusDialoog` | kinnitus enne pöördumatut tegevust | logi välja, kustuta konto/eesmärk | 2 |
 | `HoiatusTeade` | pehme hoiatus (fakt) | eelarve, kategooria detail | 2 |
 | `VihjeRida` | "Assistendil on ettepanek →", avab Planeeri | eelarve, ülevaade, tulud, eesmärgi detail | 2 |

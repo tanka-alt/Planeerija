@@ -15,3 +15,49 @@ export function vahepunkt(sihtsumma, kogutud) {
 
   return { veerandeid, jargmine };
 }
+
+// Kalendrikuude vahe praegusest kuust tähtaja kuuni (päevi ei arvestata); tähtajata eesmärgil null
+// Kontroll: "2026-09-23" → "2027-06-01" = 9, → "2027-05-01" = 8, tähtaeg null → null
+export function kuidTahtajani(tana, tahtaeg) {
+  if (!tahtaeg) {
+    return null;
+  }
+  const [aasta, kuu] = tana.split("-").map(Number);
+  const [tAasta, tKuu] = tahtaeg.split("-").map(Number);
+  return (tAasta - aasta) * 12 + (tKuu - kuu);
+}
+
+// Kui palju peab kuus kõrvale panema, et tähtajaks jõuda: (sihtsumma − kogutud) / kuid
+// Kontroll: diivan (3000 − 1560) / 9 = 160, Lissabon (2400 − 960) / 8 = 180
+// Erijuhud: eesmärk täis → 0; tähtaeg sel kuul või möödas (kuid ≤ 0) → kogu puuduolev summa
+export function vajalikSissemakse(sihtsumma, kogutud, kuid) {
+  const puudu = Math.max((sihtsumma || 0) - (kogutud || 0), 0);
+  if (!(kuid > 0)) {
+    return umarda(puudu);
+  }
+  return umarda(puudu / kuid);
+}
+
+// Plaanitud kuine sissemakse kokku: ühisel eesmärgil iga liikme osa korda liikmete arv
+// Kontroll: diivan (isiklik) 100 → 100, Lissabon 60 × 3 liiget → 180, Puhvrifond 0 → 0
+export function plaanitudKokku(eesmark) {
+  const liikmeid = (eesmark.liikmed || []).length;
+  return umarda((eesmark.plaanitudKuus || 0) * (liikmeid > 0 ? liikmeid : 1));
+}
+
+// Eesmärgi staatus: plaanitud ≥ 100% vajalikust "graafikus", 50–99% "veidi_maas", alla 50% "maas" (ASSISTENT.md R3)
+// Kontroll: diivan 100 / 160 = 62,5% → "veidi_maas", Lissabon 180 / 180 → "graafikus", 40 / 160 → "maas"
+// Erijuht: vajalik 0 (eesmärk täis) → "graafikus"
+export function staatus(plaanitud, vajalik) {
+  if (!(vajalik > 0)) {
+    return "graafikus";
+  }
+  const osa = (plaanitud || 0) / vajalik;
+  if (osa >= 1) {
+    return "graafikus";
+  }
+  if (osa >= .5) {
+    return "veidi_maas";
+  }
+  return "maas";
+}

@@ -24,6 +24,7 @@ export function vormindaSumma(summa, keel, sentidega = false) {
 
 // Mitu protsenti osa on tervikust
 // Kontroll: protsent(210, 350) → 60, protsent(190, 150) → 126.67, protsent(50, 0) → 0 (nulliga ei jaga)
+// Kontroll eesmärkidest: diivan protsent(1560, 3000) → 52, Lissabon protsent(960, 2400) → 40
 export function protsent(osa, tervik) {
   if (!(tervik > 0)) {
     return 0;

@@ -15,7 +15,9 @@
    12. Banner
    13. Taepiring
    14. KategooriaRuut
-   15. NimekirjaRida */
+   15. NimekirjaRida
+   16. LiikmeMull
+   17. EesmargiKaart */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -1030,4 +1032,137 @@
 .rida-nool {
   display: flex;
   color: var(--ikoon-passiivne);
+}
+
+/* ========== 16. LIIKMEMULL ========== */
+/* Liikme esitäht tema identiteedivärvi pinnal, valge äärisega */
+.liikme-mull {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--aken);
+  border-radius: 50%;
+  background: var(--id-pind);
+  color: var(--tekst-tumedaim);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Mitu mulli järjest: kattuvad veidi */
+.liikmed {
+  display: flex;
+}
+
+.liikmed .liikme-mull + .liikme-mull {
+  margin-left: -6px;
+}
+
+/* ========== 17. EESMARGIKAART ========== */
+/* Valge kaart, üleval väike bänner; kogu kaart on link detailile */
+.eesmargi-kaart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+  color: var(--tekst);
+  text-decoration: none;
+}
+
+.eesmargi-kaart:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* Kaardi bänner on madalam ja ilma äärisega, ka veebis */
+.eesmargi-kaart .banner,
+.eesmargi-kaart .banner-muster {
+  height: 140px;
+  border: none;
+  border-radius: 14px;
+}
+
+.eesmargi-sisu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.eesmargi-pais {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Ikoon ümarnurgaga ruudus, illustratsioon eesmärgi värvides */
+.eesmargi-ikoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--taust);
+  box-shadow: var(--vari-eesmargi-ikoon);
+}
+
+.eesmargi-tekst {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.eesmargi-nimi {
+  font-size: var(--akna-pealkiri);
+  line-height: var(--akna-pealkiri-rida);
+  font-weight: 600;
+}
+
+.eesmargi-tahtaeg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+}
+
+.eesmargi-protsent {
+  color: var(--id-tume);
+  font-family: var(--font-pealkiri);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.eesmargi-kokkuvote {
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+}
+
+/* Jalus: "Vaata eesmärki →", eraldusjoon üleval */
+.eesmargi-jalus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  border-top: 1px solid var(--eraldusjoon);
+  color: var(--tekst-link);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.eesmargi-jalus svg {
+  color: var(--ikoon);
 }

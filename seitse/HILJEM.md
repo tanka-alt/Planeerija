@@ -38,8 +38,15 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 
 - Ülevaate vaba raha: riba all on kuupäevade rida („10. sept“ vasakul, „täna graafikus“ graafiku märgi kohal, „9. okt“ paremal, 12px, `--tekst-link`) ja riba kohal ▼ graafiku märk. Teha koos `graafik` prop'iga (vt EesmargiKaart).
 
-## EesmargiKaart (Edenemisriba lisavariandid)
+## EesmargiKaart (lisad)
 
+- „Tee kanne“ nupp (disainis kokkuvõtte kõrval, 40px lisa-nupp) → avab kandmise paneeli (`AlumineLeht`). Nupp ei tohi olla lingi sees: siis ei ole enam kogu kaart link, vaid lingiks jääb jalus „Vaata eesmärki →“ (nagu disainis).
+- Liikme mull: disainis on kasutaja enda mullis tema foto (`"/pildid/" + kasutaja.pilt`), teistel esitäht. Praegu on kõigil esitäht.
+- Pildi asukoht: disainis on Lissaboni pilt kaardil `center 40%`. Eesmärgi andmetes asukoha välja pole; vajadusel lisada `asetus` (ja CLAUDE.md „Andmete kuju“ alla).
+
+## EesmargiKaart, Edenemisriba lisavariandid
+
+- Ülevaate eesmärgid on disainis (1a) kompaktsed read (44px ikoon, nimi, protsendi pill, tume riba, kokkuvõte), mitte kaardid → teha eraldi variandi või reana, kui ehitame Ülevaate.
 - `variant="tume"`: Ülevaate eesmärgiribad, kus rada on `--id-rida` ja täide ühtlane `--id-tume` (koos `--riba-laige`-ga), mitte `--id-riba` gradient.
 - `graafik={60}`: väike ▼ kolmnurk raja kohal (10px lai, 6px kõrge, `--ikoon`, läbipaistvus umbes 0.6) kohas, kus eesmärk peaks tähtaja järgi praegu olema. Tähtajata eesmärgil märki pole.
 
