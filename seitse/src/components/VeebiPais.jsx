@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
 import { menyypunktid, ilmaMenyyta } from "./menyypunktid";
 import Nupp from "./Nupp";
+import Ikoon from "./Ikoon";
 
 function VeebiPais() {
   const { t, i18n } = useTranslation();
@@ -62,10 +63,10 @@ function VeebiPais() {
             >
               {punkt.mull
                 ? <span className="veebi-mull">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{punkt.ikoon}</svg>
+                    <Ikoon nimi={punkt.ikoon} suurus={28} />
                     {lugemata && <span className="tab-tapp"></span>}
                   </span>
-                : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{punkt.ikoon}</svg>
+                : <Ikoon nimi={punkt.ikoon} suurus={20} />
               }
               {t(punkt.nimi)}
             </NavLink>

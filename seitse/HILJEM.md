@@ -2,13 +2,14 @@
 
 Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetatakse. Kui komponent valmib, vaata tema jaotis läbi, tee vahetused ja kustuta tehtud read.
 
-## Ikoon (`tyyp="joon"`)
+## Ikoon (`tyyp="joon"`), ülejäänud
 
-- TabRiba ja VeebiPaise menüüikoonid: `components/menyypunktid.jsx` väli `ikoon` on praegu JSX → asendada ikooni nimega (`"ylevaade"`, `"eelarve"` jne) ja joonistada `Ikoon` komponendiga.
-- Sisendi veateate SVG (`components/Sisend.jsx`) → `Ikoon`.
-- Paisi tagasinoole SVG (`components/Pais.jsx`) → `Ikoon`.
-- Lisa-nupu „+“ SVG (`components/Nupp.jsx`) → `Ikoon`.
-- CSS: `.nupp svg`, `.tab-punkt svg`, `.veebi-punkt svg`, `.sisend-viga svg` värvivad praegu `stroke: var(--...)` → vahetada `color` vastu (ikoon kasutab `currentColor`). Tabiribal peab ikoonil olema oma `color`, sest aktiivse ikooni ja teksti värv on erinev.
+Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `jooned` alla `tagasi`, `pluss` ja `menyy` ning vaheta:
+
+- Paisi tagasinoole SVG (`components/Pais.jsx`) → `<Ikoon nimi="tagasi" suurus={20} />`.
+- Lisa-nupu „+“ SVG (`components/Nupp.jsx`) → `<Ikoon nimi="pluss" suurus={18} />`.
+- Ülevaate näidise ikoonnuppude SVG-d (tagasi, kolm punkti) → `Ikoon`.
+- CSS: `.nupp svg` värvib praegu `stroke: var(--ikoon)` → vahetada `color: var(--ikoon)` vastu.
 
 ## Taepiring
 
@@ -25,7 +26,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Ülevaate leht
 
-- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, aknad, nupud, sisendid, `summaRef`, `kontrolli`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
+- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, aknad, nupud, ikoonid, sisendid, `summaRef`, `kontrolli`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
 
 ## Assistent (soovitused, etapp 2)
 

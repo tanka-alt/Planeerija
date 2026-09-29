@@ -6,7 +6,8 @@
    3. Sisend
    4. Pais
    5. TabRiba
-   6. VeebiPais */
+   6. VeebiPais
+   7. Ikoon */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -193,11 +194,6 @@
   font-weight: 500;
 }
 
-.sisend-viga svg {
-  flex: none;
-  stroke: var(--viga);
-}
-
 /* ========== 4. PAIS ========== */
 /* Kolm veergu: nupp, pealkiri, nupp. Pealkiri jääb keskele ka ilma parema nuputa */
 .pais {
@@ -258,7 +254,7 @@
 }
 
 .tab-punkt svg {
-  stroke: var(--ikoon-passiivne);
+  color: var(--ikoon-passiivne);
   stroke-width: 1.8;
 }
 
@@ -275,7 +271,7 @@
 }
 
 .tab-punkt.aktiivne svg {
-  stroke: var(--ikoon);
+  color: var(--ikoon);
   stroke-width: 2.2;
 }
 
@@ -297,7 +293,7 @@
 }
 
 .tab-punkt .tab-mull svg {
-  stroke: var(--ikoon);
+  color: var(--ikoon);
   stroke-width: 1.9;
 }
 
@@ -403,7 +399,7 @@
 }
 
 .veebi-punkt svg {
-  stroke: var(--ikoon-passiivne);
+  color: var(--ikoon-passiivne);
   stroke-width: 1.8;
 }
 
@@ -419,7 +415,7 @@
 }
 
 .veebi-punkt.aktiivne svg {
-  stroke: var(--ikoon);
+  color: var(--ikoon);
   stroke-width: 2.1;
 }
 
@@ -446,7 +442,7 @@
 }
 
 .veebi-punkt .veebi-mull svg {
-  stroke: var(--ikoon);
+  color: var(--ikoon);
   stroke-width: 1.9;
 }
 
@@ -460,4 +456,18 @@
   height: var(--ikoonnupp);
   padding: 0 20px;
   border-radius: calc(var(--ikoonnupp) / 2);
+}
+
+/* ========== 7. IKOON ========== */
+.ikoon {
+  flex: none;
+}
+
+/* Illustratsiooni värvid tulevad ümbritsevast .id-... klassist */
+.ikoon-tume {
+  fill: var(--id-tume, var(--ikoon));
+}
+
+.ikoon-hele {
+  fill: var(--id-hele, var(--ikoon-passiivne));
 }

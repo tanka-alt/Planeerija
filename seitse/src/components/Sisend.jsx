@@ -1,4 +1,5 @@
 // Sisend.jsx – sisestusväli koos sildi, valikulise lõpu (€) ja veateatega
+import Ikoon from "./Ikoon";
 
 function Sisend({ silt, ref, tyyp = "text", klaviatuur, vaartus, kohatait, lopp, viga }) {
   return (
@@ -21,10 +22,7 @@ function Sisend({ silt, ref, tyyp = "text", klaviatuur, vaartus, kohatait, lopp,
       {/* Veateade koos ikooniga */}
       {viga &&
         <span className="sisend-viga">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 8v5M12 16h.01" />
-          </svg>
+          <Ikoon nimi="viga" suurus={16} />
           {viga}
         </span>
       }

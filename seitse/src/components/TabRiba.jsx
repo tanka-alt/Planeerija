@@ -2,6 +2,7 @@
 import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { menyypunktid, ilmaMenyyta } from "./menyypunktid";
+import Ikoon from "./Ikoon";
 
 function TabRiba() {
   const { t } = useTranslation();
@@ -27,10 +28,10 @@ function TabRiba() {
           {/* Planeeri on mull koos lugemata soovituste täpiga, teised tavaline ikoon */}
           {punkt.mull
             ? <span className="tab-mull">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{punkt.ikoon}</svg>
+                <Ikoon nimi={punkt.ikoon} suurus={26} />
                 {lugemata && <span className="tab-tapp"></span>}
               </span>
-            : <svg width="24" height="24" viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{punkt.ikoon}</svg>
+            : <Ikoon nimi={punkt.ikoon} />
           }
           {t(punkt.nimi)}
         </NavLink>

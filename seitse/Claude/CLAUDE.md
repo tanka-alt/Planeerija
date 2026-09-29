@@ -264,8 +264,10 @@ Allikas: Claude Designi fail "7 Disainisusteem". Musta värvi ei ole.
 | `tyyp="illustratsioon"` | sisu: eesmärgid, kategooriad, kontod | kahevärviline: tume osa `--id-tume`, hele osa `--id-hele` |
 
 - Joonikoonid võetakse disaini ekraanidelt (näiteks tabiriba, päis), 24×24 viewBox.
-- Illustratsioonid on kaustas `disain/ikoonid/` (svgrepo.com, litsents README-sse). Metaandmed eemaldatakse.
-- Mõlema tüübi SVG teed on failis `assets/ikoonid.js`, ikooni nimi on võti (`"tagasi"`, `"fly"` jne).
+- Illustratsioonid on kaustas `disain/ikoonid/` (svgrepo.com, litsents README-sse). Uue ikooni teed võetakse sealt otse `ikoonid.js`-i, SVG-faile `src/` alla ei kopeerita.
+- Mõlema tüübi SVG teed on failis `assets/ikoonid.js`, ikooni nimi on võti (`"tagasi"`, `"fly"` jne). Joonikoon on objektis `jooned` üks `d`-string (ringid kaartena), illustratsioon on objektis `illustratsioonid` kujul `{ tume, hele }`.
+- Illustratsiooni SVG-failis on `class="duotone_een"` tume osa ja `class="duotone_twee"` hele osa.
+- Kasutamine: `<Ikoon nimi="viga" suurus={16} />`, `<span className="id-roosa"><Ikoon tyyp="illustratsioon" nimi="home" suurus={48} /></span>`.
 - Kuni `Ikoon` komponenti pole, on joonikoonid otse JSX-is (TabRiba, Pais, Nupp, Sisendi veateade). Kui `Ikoon` valmib, vahetatakse need selle vastu.
 
 ## Komponendid

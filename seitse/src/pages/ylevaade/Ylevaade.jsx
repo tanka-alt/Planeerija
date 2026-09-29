@@ -5,6 +5,7 @@ import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
 import Sisend from "../../components/Sisend";
 import Pais from "../../components/Pais";
+import Ikoon from "../../components/Ikoon";
 
 function Ylevaade() {
   const { t } = useTranslation();
@@ -62,6 +63,17 @@ function Ylevaade() {
         <Nupp variant="pohi">{t("planeerija.vali_plaan")}</Nupp>
         <Nupp variant="teisene">{t("soovitus.vaatame_koos")}</Nupp>
         <Nupp variant="lisa">{t("pysikulud.lisa")}</Nupp>
+      </Aken>
+
+      {/* Ajutine näide: joonikoonid ja illustratsioonid kahes identiteedivärvis */}
+      <Aken>
+        <div className="naidis-rida">
+          <Ikoon nimi="planeeri" />
+          <Ikoon nimi="eesmargid" />
+          <Ikoon nimi="viga" />
+          <span className="id-eukalypt"><Ikoon tyyp="illustratsioon" nimi="fly" suurus={48} /></span>
+          <span className="id-roosa"><Ikoon tyyp="illustratsioon" nimi="home" suurus={48} /></span>
+        </div>
       </Aken>
 
       {/* Ajutine näide: tavaline väli, summaväli ja veaolekus väli */}
