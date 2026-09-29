@@ -28,14 +28,16 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] KategooriaRuut + arvutused/eelarve.js
 - [x] NimekirjaRida + vormindaSumma
 - [x] EesmargiKaart + LiikmeMull + arvutused/eesmargid.js
-- [x] AlumineLeht (+ "Lisa kulu" avab selle)
-- [x] Sammunaidik (lõigud + riba)
-- [x] ValikKaart (ruudud + read, üks/mitu valikut, lukus)
+- [x] AlumineLeht
+- [x] Sammunaidik
+- [x] ValikKaart
 - [x] TuhiOlek
+- [x] Teade
+- [x] L1 Näidiste leht (/naidised) ja päris Ülevaade
 
 ---
 
-## Järgmised (etapp 1)
+## Etapp 1: komponendid (kõik tehtud)
 
 ### [x] AlumineLeht
 
@@ -81,7 +83,7 @@ Järgmine komponent: TuhiOlek. Vaata disainist tühja ülevaadet (disain/7 Uleva
 Pane Ülevaate lehele näide: eesmärkide tühi olek ("Sul pole veel eesmärke", nupp "Lisa eesmärk").
 ```
 
-### [ ] Teade
+### [x] Teade
 
 ```
 Järgmine komponent: Teade. Vaata disainist kinnitusteateid (näiteks "Kulu lisatud", "Limiidid uuendatud"). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
@@ -94,6 +96,120 @@ Pane Ülevaate lehele nupp, mis näitab teadet "Kulu lisatud" koos "Võta tagasi
 
 ---
 
-## Pärast etapi 1 komponente: lehed
+## Etapp 1: lehed
 
-Kui kõik etapi 1 komponendid on valmis, ehitame lehed komponentidest kokku (Ülevaade, Eelarve, Eesmärgid, Sisselogimine, Alustamine, planeerija Auto voog). Promptid lisatakse siia jooksvalt.
+Iga lehe prompti juurde käib: kasuta olemasolevaid komponente, uusi ainult vajadusel (ja lisa need CLAUDE.md tabelisse). Kõik numbrid tulevad arvutused/ funktsioonidest, lehtedel ei arvutata. Andmed loetakse ja salvestatakse Contexti kaudu. Tekstid tõlkevõtmetega (inglise tõlked võivad esialgu puududa, varukeel on eesti).
+
+### [x] L1 Näidiste leht ja päris Ülevaade
+
+```
+Tõsta kõik komponentide näited Ülevaate lehelt uuele lehele /naidised (Naidised.jsx). Iga näite kohal väike pealkiri komponendi nimega. Lisa sinna ka nupp "Taasta näidisandmed" (tühjendab localStorage'i ja laadib Kertu andmed uuesti). Menüüs /naidised linki pole, see avatakse aadressi kaudu. Uuenda HILJEM.md: näidised enam Ülevaatelt koristada ei tule.
+
+Siis ehita päris Ülevaade disaini järgi (disain/7 Ulevaade.dc.html, ekraan 1a; veebivaade disain/8 Veeb Ulevaade.dc.html). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
+- Tervitus kasutaja nimega, Banner (ülevaate pilt), FookusAken "Vaba raha" (alles 725 € 1 265 €-st, ~43 € päevas, riba), kiirtegevused, kategooriate aken (KategooriaRuudud), eesmärkide aken (EesmargiKaardid), lähenevad püsikulud – nii nagu disainis.
+- Arvutused faili arvutused/eelarve.js (kui pole veel), kontrollnäidetega:
+  - vabaRaha(sissetulek, pysikulud): 2100 − 835 = 1265
+  - allesPerioodis(vabaRaha, kulutatud): 1265 − 540 = 725
+  - paeviPalgapaevani(tana, palgapaev): 2026-09-23, palgapäev 10 → 17
+  - paevaryhm(alles, paevi): 725 / 17 ≈ 43
+- Tänane kuupäev tuleb Providerist.
+- Tühi olek (ekraan 1b), kui tehinguid pole: TuhiOlek.
+- Kiirtegevus "Lisa kulu" avab tehingu lisamise paneeli (järgmine prompt), kuni seda pole, jäta see HILJEM.md-sse.
+Kontrolli, et kõik numbrid klapivad disainiga.
+```
+
+### [ ] L2 Eelarve ja tehingu lisamine
+
+```
+Ehita Eelarve leht (disain/7 Eelarve.dc.html, ekraan 1c) ja tehingu lisamise paneel (ekraan 2h). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
+Eelarve leht:
+- Lulitus Kulud / Tulud. Tulud on etapp 2: seni näita Tulude all TuhiOlek teksti "Tulud tulevad peagi" (lisa HILJEM.md-sse).
+- Kulutatud / alles / plaanis kokkuvõte, viimaste päevade aken, KategooriaRuutude ruudustik – nagu disainis.
+- Üle limiidi hoiatus on ainult fakt (VihjeRida tuleb etapis 2, lisa HILJEM.md-sse).
+Tehingu lisamine (AlumineLeht, pealkiri "Uus tehing"):
+- Summa (Sisend koos €), Lulitus Kulu / Tulu, kategooriad ümarate nuppudena, konto valik, kuupäev (vaikimisi täna), valikuline märge, põhinupp "Lisa".
+- Kontrollid: summa ei tohi olla tühi, 0 ega negatiivne; kulul peab olema kategooria. Veateade Sisendi all.
+- Salvestamine Contexti kaudu (localStorage). Pärast lisamist paneel sulgub ja tuleb Teade "Kulu lisatud" koos "Võta tagasi" nupuga, mis eemaldab tehingu.
+- Kõik numbrid (Eelarve, Ülevaade, kategooriad) uuenevad kohe.
+- Paneel avaneb: Ülevaate kiirtegevusest "Lisa kulu", VeebiPaise "Lisa kulu" nupust ja Eelarve lehe "+" nupust. Vaata HILJEM.md läbi.
+Test: lisa 10 € kulu kategooriasse Riided → Riided 10 / 100, kulutatud kokku 550, alles 715. Siis "Võta tagasi" → numbrid tagasi.
+```
+
+### [ ] L3 Kategooria detail
+
+```
+Viimistle kategooria detaili leht /eelarve/:kategooria (disain/7 Eelarve.dc.html, ekraan 2g). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
+- Pais kategooria nimega, ülal kategooria kokkuvõte (kulutatud / limiit, Edenemisriba, üle plaani hoiatus kui on), all tehingud kuupäevade kaupa (NimekirjaRida).
+- "+" nupp avab tehingu lisamise paneeli selle kategooriaga eelvalitud.
+- Kui kategooriat pole (vale aadress), näita TuhiOlek ja nuppu tagasi Eelarvesse.
+Kontrolli: /eelarve/valjas_soomine → 190 / 150 €, 40 € üle plaani, 8 tehingut.
+```
+
+### [ ] L4 Eesmärkide leht
+
+```
+Viimistle Eesmärkide leht (disain/7 Eesmargid.dc.html, ekraan 2i). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
+- Lulitus Kõik / Minu / Ühised filtreerib eesmärke (Minu = liikmeteta, Ühised = liikmetega).
+- EesmargiKaardid, iga kaart viib detailile.
+- Kui filtri all eesmärke pole: TuhiOlek (hall, ostukorvi ikoon, ring "oota").
+- Nupp "Uus eesmärk" on etapp 2: seni on see keelatud olekus sildiga "Tulekul" – lisa HILJEM.md-sse.
+```
+
+### [ ] L5 Eesmärgi detail ja kandmine
+
+```
+Ehita eesmärgi detaili leht /eesmargid/:id (disain/7 Eesmargid.dc.html, ekraanid 1d ja 4p) ja kandmise paneel. Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
+Detail:
+- Pais (tagasi, "Eesmärk", menüü nupp), Banner (pilt või RingiMuster eesmärgi värvis ja seemnega), nimi, sildid (isiklik/ühine, tähtaeg), FookusAken (kogutud, protsent, riba vahepunktidega, vahepunkti tekst), soovituslik sissemakse, ühisel eesmärgil liikmed ja nende panused.
+- Menüü (AlumineLeht): etapis 1 ainult "Kanna eesmärki". Muuda, Kutsu ja Kustuta on etapp 2, lisa HILJEM.md-sse.
+Kandmine (AlumineLeht, disaini järgi):
+- Summa kiirvalikutega (soovitus = vajalik sissemakse või liikme osa, 100 €, 200 €), konto valik (jääk näha), ühise eesmärgi märkus "Kanne läheb sinu panuseks", eelvaade "Pärast kannet X € / Y € · Z%".
+- Salvestamisel: eesmärgi kogutud suureneb, ühisel eesmärgil suureneb ka Kertu panus, konto jääk väheneb. Teade + "Võta tagasi".
+- Kontroll: summa ei tohi ületada konto jääki ega olla 0.
+- Arvutused arvutused/eesmargid.js failis, kontrollnäide: Lissabon 960 + 60 = 1020 → 43%.
+```
+
+### [ ] L6 Sisselogimine
+
+```
+Ehita sisselogimise leht (disain/7 Sisenemine.dc.html, ekraan 2a). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
+- Backendi veel pole: sisselogimine on näidis. E-post ja parool peavad olema täidetud ja e-post õige kujuga, muidu veateade Sisendi all.
+- Õnnestumisel salvesta localStorage'isse "sisselogitud" ja suuna: kui onboarding on tehtud → Ülevaade, muidu → /alustamine.
+- Kui kasutaja pole sisse logitud, suunatakse kõik teised lehed /sisselogimine peale (va /naidised).
+- "Loo konto" ja "Unustasid parooli?" on etapp 3: seni sildiga "Tulekul" või keelatud – lisa HILJEM.md-sse.
+- Konto lehel (ajutiselt ka /naidised lehel) nupp "Logi välja".
+```
+
+### [ ] L7 Alustamine (onboarding)
+
+```
+Ehita onboarding /alustamine (disain/7 Sisenemine.dc.html, ekraanid 2b–2f). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
+- Neli sammu ühel lehel, Sammunaidik (lõigud) üleval, edasi/tagasi nupud.
+  1. Netosissetulek ja palgapäev (Sisend + päevade valik).
+  2. Püsikulud: eeltäidetud nimekiri lülitite ja muudetavate summadega, all kokku.
+  3. Esimene eesmärk: ValikKaart, vaikimisi "Reis"; "Jätan vahele".
+  4. Kokkuvõte: FookusAken "Sinu vaba raha on X € perioodis" (vabaRaha funktsioon) ja kategooriate jaotus.
+- Kategooriate limiidid: vaikimisi samad mis näidisandmetes; kui vaba raha on väiksem kui limiidid kokku, vähenda limiite proportsionaalselt (funktsioon arvutused/eelarve.js-i koos kontrollnäitega).
+- "Alustame" salvestab andmed Contexti ja suunab Ülevaatele. Märgi onboarding tehtuks.
+- Vormi vead nagu disainis (tühi summa jne).
+Test: sissetulek 2100, palgapäev 10, püsikulud 650+120+35+30 → vaba raha 1265.
+```
+
+### [ ] L8 Planeerija Auto voog
+
+```
+Ehita planeerija Auto voog /planeeri/auto (disain/7 Planeeri.dc.html, ekraanid 2n–2t ja 1e). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
+- Planeeri algusvaates (2n) on etapis 1 ainult "Mida soovid saavutada?" valikud: Auto töötab, Reis/Kodu/Muu sildiga "Tulekul". Assistendi soovitused tulevad etapis 2 (HILJEM.md).
+- Küsimused ükshaaval, Sammunaidik (riba) ja pealkiri "Küsimus X/5": sissemakse summa, millal (6/9/12 kuud/paindlik), millest vähem kulutada (ValikKaart mitu valikut, Toit lukus), kas kasutada sääste, kas arvestada auto igakuiseid kulusid.
+- Mõtleb (Taepiring laadija, chat ikoon) umbes 1,5 sekundit.
+- Tulemus (1e): kolm varianti disaini numbritega: Kiire 6 kuud 500 €/kuus, Tasakaalus 9 kuud 333 €/kuus (soovitus), Mugav 12 kuud 250 €/kuus; kontroll "Pärast ostu jääb vaba raha 920 € kuus".
+- Variandi detail (2s): muudatuste tabel (kategooria, praegu, uus, vahe), "Kinnita plaan".
+- Kinnitatud (2t): Taepiring täis, eelarve limiidid uuenevad, luuakse eesmärk "Auto" (sihtsumma 3000, plaanitud kuus variandi järgi), "Võta tagasi" taastab kõik.
+- Arvutused faili arvutused/planeerija.js. Enne koodi kirjutamist loe disainist variantide kärped välja, leia reegel, mille järgi need on arvutatud (kasutamata raha 165 € + kärped valitud kategooriatest), ja näita mulle reeglit koos kontrollnäidetega. Alles pärast minu kinnitust kirjuta kood.
+```
+
+---
+
+## Etapp 2 ja 3
+
+Promptid lisatakse siia, kui etapp 1 on valmis.

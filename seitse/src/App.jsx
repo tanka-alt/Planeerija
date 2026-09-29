@@ -2,6 +2,7 @@
 import { Routes, Route } from "react-router-dom";
 import TabRiba from "./components/TabRiba";
 import VeebiPais from "./components/VeebiPais";
+import Teade from "./components/Teade";
 import Sisselogimine from "./pages/sisenemine/Sisselogimine";
 import Alustamine from "./pages/sisenemine/Alustamine";
 import Ylevaade from "./pages/ylevaade/Ylevaade";
@@ -10,6 +11,7 @@ import Kategooria from "./pages/eelarve/Kategooria";
 import Eesmargid from "./pages/eesmargid/Eesmargid";
 import Eesmark from "./pages/eesmargid/Eesmark";
 import PlaneerijaVoog from "./pages/planeeri/PlaneerijaVoog";
+import Naidised from "./pages/naidised/Naidised";
 
 function App() {
   return (
@@ -29,10 +31,16 @@ function App() {
         <Route path="/eesmargid" element={<Eesmargid />} />
         <Route path="/eesmargid/:id" element={<Eesmark />} />
         <Route path="/planeeri/:teema" element={<PlaneerijaVoog />} />
+
+        {/* Komponentide näidised (menüüs linki pole) */}
+        <Route path="/naidised" element={<Naidised />} />
       </Routes>
 
       {/* Mobiili menüü */}
       <TabRiba />
+
+      {/* Kinnitusteated (naitaTeadet igalt lehelt) */}
+      <Teade />
     </>
   )
 }

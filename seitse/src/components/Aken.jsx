@@ -1,12 +1,15 @@
-// Aken.jsx – valge sisuplokk: pealkiri, parem tegevus ja valikuline kaarjas sakk
+// Aken.jsx – valge sisuplokk: pealkiri (ja valikuline alapealkiri), parem tegevus ja valikuline kaarjas sakk
 
-function Aken({ pealkiri, tegevus, sakk, fookus, children }) {
+function Aken({ pealkiri, alapealkiri, tegevus, sakk, fookus, children }) {
   return (
     <section className={fookus ? "aken aken-fookus" : "aken"}>
-      {/* Päis: pealkiri vasakul, tegevus paremal */}
+      {/* Päis: pealkiri ja alapealkiri vasakul, tegevus paremal */}
       {pealkiri &&
         <div className="aken-pais">
-          <h3>{pealkiri}</h3>
+          <div className="aken-pealkirjad">
+            <h3>{pealkiri}</h3>
+            {alapealkiri && <p className="aken-alapealkiri">{alapealkiri}</p>}
+          </div>
           {tegevus}
         </div>
       }

@@ -99,6 +99,7 @@
   --vari-kera: inset 0 0 0 1.5px rgba(255, 255, 255, .45), 0 8px 20px rgba(28, 47, 51, .14);
   --vari-kera-ikoon: drop-shadow(0 1px 1px rgba(28, 47, 51, .18)) drop-shadow(0 3px 5px rgba(28, 47, 51, .10));
   --vari-eesmargi-ikoon: inset 0 1px 0 rgba(255, 255, 255, .8), 0 1px 2px rgba(28, 47, 51, .08);
+  --vari-kiirtegevus: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 2px rgba(28, 47, 51, .08);
   --vari-dialoog: 0 30px 80px -20px rgba(28, 47, 51, .5);
   --vari-rada: inset 0 1px 1.5px rgba(28, 47, 51, .08);
   --vari-taide: 0 1px 1.5px rgba(28, 47, 51, .12);

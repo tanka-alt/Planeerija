@@ -1,4 +1,4 @@
-// eelarve.js – eelarve arvutused: periood, kulutatud summa, limiidi ületus (Reacti koodi pole)
+// eelarve.js – eelarve arvutused: periood, vaba raha, kulutatud summa, päevarütm, limiidi ületus (Reacti koodi pole)
 import { umarda } from "./yldine.js";
 
 // Palgaperiood, kuhu tänane päev kuulub: palgapäevast järgmise palgapäeva eelse päevani
@@ -12,6 +12,71 @@ export function periood(tana, palgapaev) {
   const lopp = new Date(Date.UTC(algus.getUTCFullYear(), algus.getUTCMonth() + 1, palgapaev - 1));
 
   return { algus: algus.toISOString().slice(0, 10), lopp: lopp.toISOString().slice(0, 10) };
+}
+
+// Päevi järgmise palgapäevani (perioodi lõpupäevale järgnev päev)
+// Kontroll: tana "2026-09-23", palgapaev 10 → järgmine palgapäev 2026-10-10 → 17
+export function paeviPalgapaevani(tana, palgapaev) {
+  const lopp = periood(tana, palgapaev).lopp;
+  const paevMs = 24 * 60 * 60 * 1000;
+  const tanaMs = Date.parse(tana + "T00:00:00Z");
+  const jargmineMs = Date.parse(lopp + "T00:00:00Z") + paevMs;
+  return Math.round((jargmineMs - tanaMs) / paevMs);
+}
+
+// Kuine sissetulek: ette arvestatud tuluallikad kokku
+// Kontroll näidisandmetest: Palk 2100 (arvestaEtte), Lisatöö ja Tulumaksu tagastus mitte → 2100
+export function sissetulek(tuluallikad) {
+  let kokku = 0;
+  (tuluallikad || []).forEach(allikas => {
+    if (allikas.arvestaEtte) {
+      kokku = kokku + (allikas.summa || 0);
+    }
+  });
+  return umarda(kokku);
+}
+
+// Püsikulud kokku kuus
+// Kontroll näidisandmetest: 650 + 120 + 35 + 30 → 835
+export function pysikuludKokku(pysikulud) {
+  let kokku = 0;
+  (pysikulud || []).forEach(pysikulu => {
+    kokku = kokku + (pysikulu.summa || 0);
+  });
+  return umarda(kokku);
+}
+
+// Vaba raha perioodis = sissetulek − püsikulud
+// Kontroll: vabaRaha(2100, 835) → 1265
+export function vabaRaha(sissetulek, pysikulud) {
+  return umarda((sissetulek || 0) - (pysikulud || 0));
+}
+
+// Kui palju on perioodis kõikidest kategooriatest kokku kulutatud
+// Kontroll näidisandmetest (10.09–09.10): 210 + 190 + 65 + 40 + 0 + 35 → 540
+export function kulutatudPerioodis(tehingud, perioodiAlgus, perioodiLopp) {
+  let kokku = 0;
+  (tehingud || []).forEach(tehing => {
+    if (tehing.tyyp === "kulu" && tehing.kuupaev >= perioodiAlgus && tehing.kuupaev <= perioodiLopp) {
+      kokku = kokku + (tehing.summa || 0);
+    }
+  });
+  return umarda(kokku);
+}
+
+// Kui palju vaba raha on perioodis alles = vaba raha − kulutatud
+// Kontroll: allesPerioodis(1265, 540) → 725
+export function allesPerioodis(vabaRaha, kulutatud) {
+  return umarda((vabaRaha || 0) - (kulutatud || 0));
+}
+
+// Päevarütm: kui palju võib päevas kulutada, et palgapäevani jätkuks = alles / päevi
+// Kontroll: paevarytm(725, 17) → 42.65 (kuvamisel ≈ 43 €); päevi 0 → kogu alles
+export function paevarytm(alles, paevi) {
+  if (!(paevi > 0)) {
+    return umarda(alles || 0);
+  }
+  return umarda((alles || 0) / paevi);
 }
 
 // Kui palju on kategoorias perioodi jooksul kulutatud (ainult kulud, algus- ja lõppkuupäev kaasa arvatud)

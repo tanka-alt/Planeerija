@@ -2,15 +2,6 @@
 
 Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetatakse. Kui komponent valmib, vaata tema jaotis läbi, tee vahetused ja kustuta tehtud read.
 
-## Ikoon (`tyyp="joon"`), ülejäänud
-
-Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `jooned` alla `tagasi`, `pluss` ja `menyy` ning vaheta:
-
-- Paisi tagasinoole SVG (`components/Pais.jsx`) → `<Ikoon nimi="tagasi" suurus={20} />`.
-- Lisa-nupu „+“ SVG (`components/Nupp.jsx`) → `<Ikoon nimi="pluss" suurus={18} />`.
-- Ülevaate näidise ikoonnuppude SVG-d (tagasi, kolm punkti) → `Ikoon`.
-- CSS: `.nupp svg` värvib praegu `stroke: var(--ikoon)` → vahetada `color: var(--ikoon)` vastu.
-
 ## Taepiring, laadija viimistlus
 
 - Laadija animatsioon on liiga järsk → vajab viimistlemist: sujuvam liikumine ja pehmem üleminek. Seotud kohad: `@keyframes taepiring-komeet` ja `.taepiring-motleb circle` (`komponendid.css`, jaotis „13. Taepiring“) ning viivitus `animationDelay` failis `components/Taepiring.jsx`.
@@ -36,12 +27,17 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 - Eesmärkide tühjas olekus (2j) on teksti all kolm kiirvaliku ruutu (Puhvrifond, Reis, Auto; identiteedivärviga, ikoon kastis, 14px tekst) → anda `children` kaudu, kui ehitame Eesmärkide lehe tühja oleku.
 - Disainis vahetuvad tühja oleku täpiringis ikoonid ja täpid käivad ringiratast (nagu "motleb"). Praegu on ring paigal ("oota") ühe ikooniga, nagu kokku lepitud.
 - Nupp viib aadressile `/eesmargid/uus`, mida veel pole (etapp 2).
-- Ülevaate tühi olek (1b) ei kasuta TuhiOlekut: seal on hall FookusAken („Alustame ühest kulust“, tekst, valge nupp „+ Lisa esimene kulu“) ja tühjad aknad „Sel perioodil“ ning „Eesmärgid“ → teha Ülevaate lehe ehitamisel.
+- Ülevaate tühi olek (1b) on tehtud hallina FookusAknana („Alustame ühest kulust“), kui perioodis pole kulusid. Disaini 1b „Sel perioodil“ akna olek ilma püsikuludeta („Palgapäev on 10. kuupäeval. Lisa püsikulud…“ + nupp „Lisa püsikulud“) on veel tegemata → Püsikulude lehe (etapp 2) juures.
+
+## Teade, lisad
+
+- Teade kaob 5 sekundi pärast ka siis, kui kasutaja on sellel hiire või klaviatuuri fookusega („Võta tagasi“ poole teel). WCAG 2.2.1 järgi võiks taimer peatuda, kui teade on hiire all või fookuses → lisada, kui jääb aega.
+- Päris „Võta tagasi“ (tehingu kustutamine andmetest) tuleb koos tehingu lisamise vormiga.
 
 ## Tehingu lisamine (AlumineLehe sisu)
 
 - VeebiPaise „Lisa kulu“ avab nüüd AlumineLehe, aga selles on ainult pealkiri → lisada tehingu vorm disaini 2h järgi (summa, kategooriad, konto, kuupäev, märge, „Kinnita“). Disaini pealkiri on „Uus tehing“.
-- Mobiilis avab paneeli Ülevaate kiirtegevus „Lisa kulu“ (Ülevaate lehe ehitamisel).
+- Ülevaate kiirtegevus „Lisa kulu“ ja tühja oleku nupp „Lisa esimene kulu“ ei tee praegu midagi → avavad tehingu lisamise paneeli (L2).
 - Paneel sulgub animatsioonita (avamisel libiseb üles). Kui vaja, lisada sulgemise animatsioon.
 
 ## Ülevaate leht (Banner)
@@ -60,18 +56,19 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 
 ## EesmargiKaart, Edenemisriba lisavariandid
 
-- Ülevaate eesmärgid on disainis (1a) kompaktsed read (44px ikoon, nimi, protsendi pill, tume riba, kokkuvõte), mitte kaardid → teha eraldi variandi või reana, kui ehitame Ülevaate.
-- `variant="tume"`: Ülevaate eesmärgiribad, kus rada on `--id-rida` ja täide ühtlane `--id-tume` (koos `--riba-laige`-ga), mitte `--id-riba` gradient.
 - `graafik={60}`: väike ▼ kolmnurk raja kohal (10px lai, 6px kõrge, `--ikoon`, läbipaistvus umbes 0.6) kohas, kus eesmärk peaks tähtaja järgi praegu olema. Tähtajata eesmärgil märki pole.
 
-## Ülevaate leht
+## Ülevaate leht, lisad
 
-- Ülevaate kategooriad on disainis (1a) ridadena „Sel perioodil“ aknas (ikoon, nimi, summa paremal, riba all), mitte ruutudena → teha `NimekirjaRida` abil, KategooriaRuutu seal ei kasutata.
-- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, bännerid, fookusaken, täpiringid, sammunäidikud, tühi olek, valikkaardid, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`, `eesmargiValik`, `vahemValik`) ja `styles/lehed.css` jaotis „3. Ajutine: komponentide näidis“ (`.naidis-rida`).
+- Kiirtegevused „Lisa tulu“ ja „Kanna eesmärki“ ei tee praegu midagi → tulu lisamise ja kandmise paneel (etapp 2 / L5).
+- Päise kolme punktiga menüünupp (mobiil) ei tee praegu midagi → disainis avab see menüü (nt privaatsusrežiim, ekraan 4e).
+- Privaatsusrežiim (4e): summad peidetud („•••“) → etapp 3.
+- Veebis on „Sel perioodil“ akna paremal disainis tekstilink „Ava eelarve ↗“, praegu on seal (nagu mobiilis) ümar noolenupp.
 
 ## Assistent (soovitused, etapp 2)
 
 - Eelarve kategooriate all on disainis (1c) vihjerida „Väljas söömine läks plaanist üle 40 € võrra. Assistendil on ettepanek →“ → lisada `VihjeRida` komponendiga.
+- Ülevaates on sama vihjerida Väljas söömise rea all (1a) → samuti `VihjeRida`.
 - `const lugemata = true` failides `TabRiba.jsx` ja `VeebiPais.jsx` → tuleb assistendi soovitustest (lugemata soovitusi on või pole). Siis ka ühte kohta, mitte kahte.
 
 ## Planeerija voog

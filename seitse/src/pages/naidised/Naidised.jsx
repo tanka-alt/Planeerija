@@ -1,0 +1,238 @@
+// Naidised.jsx – kõikide komponentide näited ühel lehel (avatakse aadressilt /naidised, menüüs linki pole)
+import { useContext, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { EelarveContext } from "../../context/EelarveContext";
+import { TeadeContext } from "../../context/TeadeContext";
+import { vahepunkt } from "../../arvutused/eesmargid";
+import { vormindaSumma } from "../../arvutused/yldine";
+import Aken from "../../components/Aken";
+import Nupp from "../../components/Nupp";
+import Sisend from "../../components/Sisend";
+import Pais from "../../components/Pais";
+import Ikoon from "../../components/Ikoon";
+import Edenemisriba from "../../components/Edenemisriba";
+import Lulitus from "../../components/Lulitus";
+import FookusAken from "../../components/FookusAken";
+import Banner from "../../components/Banner";
+import Taepiring from "../../components/Taepiring";
+import Sammunaidik from "../../components/Sammunaidik";
+import ValikKaart from "../../components/ValikKaart";
+import TuhiOlek from "../../components/TuhiOlek";
+
+function Naidised() {
+  const { t, i18n } = useTranslation();
+  const { taastaNaidisandmed } = useContext(EelarveContext);
+  const { naitaTeadet } = useContext(TeadeContext);
+
+  // Lissaboni reisi vahepunkt (sihtsumma 2400, kogutud 960)
+  const lissabon = vahepunkt(2400, 960);
+
+  // Summavälja näide: loetakse useRef abil
+  const summaRef = useRef();
+  const [summaViga, setSummaViga] = useState("");
+
+  // Kontrollib summavälja nagu päris vormis
+  function kontrolli() {
+    if (summaRef.current.value === "") {
+      setSummaViga(t("vead.summa_tyhi"));
+      return;
+    }
+    setSummaViga("");
+  }
+
+  // Lülituste ja valikkaartide valikud
+  const [liik, setLiik] = useState("kulud");
+  const [filter, setFilter] = useState("koik");
+  const [eesmargiValik, setEesmargiValik] = useState("reis");
+  const [vahemValik, setVahemValik] = useState(["valjas_soomine", "meelelahutus", "riided"]);
+
+  // Tühjendab salvestatud andmed ja laadib Kertu andmed uuesti
+  function taasta() {
+    taastaNaidisandmed();
+    naitaTeadet(t("naidised.taastatud"));
+  }
+
+  return (
+    <div className="leht">
+      <h1>{t("naidised.pealkiri")}</h1>
+      <Nupp variant="teisene" onClick={taasta}>{t("naidised.taasta")}</Nupp>
+
+      <h2 className="naidis-pealkiri">Pais</h2>
+      <Pais
+        pealkiri={t("eelarve.pealkiri")}
+        parem={<Nupp variant="ikoon" silt={t("yldine.menyy")}><Ikoon nimi="menyy" suurus={20} /></Nupp>}
+      />
+
+      <h2 className="naidis-pealkiri">Banner</h2>
+      <Banner varv="roosa" seeme={1} />
+      <Banner pilt="lissabon.jpg" />
+
+      <h2 className="naidis-pealkiri">FookusAken</h2>
+      <FookusAken seeme={2}>
+        <div className="fookus-rida">
+          <div>
+            <p className="fookus-silt">{t("eesmark.koos_kogutud")}</p>
+            <p className="summa-l">{vormindaSumma(960, i18n.language)}</p>
+          </div>
+          <p className="fookus-protsent">40%</p>
+        </div>
+        <Edenemisriba protsent={40} variant="valge" vahepunktid />
+        <p className="fookus-vaike">
+          {t("eesmark.vahepunkt_" + lissabon.veerandeid, { summa: vormindaSumma(lissabon.jargmine, i18n.language) })}
+        </p>
+      </FookusAken>
+
+      <h2 className="naidis-pealkiri">Taepiring</h2>
+      <Aken>
+        <div className="naidis-rida">
+          {/* Logo, tühi olek, meil saadetud, plaan kinnitatud, suunamine 58%, liitumine, assistendi laadija */}
+          <Taepiring />
+          <Taepiring suurus={96} ikoon="buy" ring="oota" />
+          <Taepiring suurus={96} ikoon="ymbrik" ring="puudub" />
+          <Taepiring suurus={96} ikoon="linnuke" ring="tais" />
+          <Taepiring suurus={96} varv="roosa" ikoon="home" ring="protsent" taidetud={.58} />
+          <Taepiring suurus={96} varv="eukalypt" ikoon="fly" ring="puudub" marge="linnuke" />
+          <Taepiring suurus={96} ikoon="chat" ring="motleb" />
+        </div>
+      </Aken>
+
+      <h2 className="naidis-pealkiri">Sammunaidik</h2>
+      <Aken>
+        <Sammunaidik samm={1} kokku={4} />
+        <p className="vaike">{t("planeerija.kysimus", { samm: 3, kokku: 5 })}</p>
+        <Sammunaidik samm={3} kokku={5} variant="riba" />
+      </Aken>
+
+      <h2 className="naidis-pealkiri">Teade</h2>
+      <Nupp variant="teisene" onClick={() => naitaTeadet(t("teade.kulu_lisatud"), () => naitaTeadet(t("teade.kulu_eemaldatud")))}>
+        {t("teade.naita")}
+      </Nupp>
+
+      <h2 className="naidis-pealkiri">TuhiOlek</h2>
+      <TuhiOlek
+        ikoon="buy"
+        pealkiri={t("eesmargid.tyhi_pealkiri")}
+        tekst={t("eesmargid.tyhi_tekst")}
+        nupp={t("eesmargid.loo_esimene")}
+        to="/eesmargid/uus"
+      />
+
+      <h2 className="naidis-pealkiri">ValikKaart</h2>
+      <ValikKaart
+        nimi="eesmark"
+        silt={t("alustamine.eesmargi_kysimus")}
+        valikud={[
+          { vaartus: "reis", silt: t("valik.reis"), ikoon: "fly", varv: "eukalypt" },
+          { vaartus: "auto", silt: t("valik.auto"), ikoon: "car", varv: "mauve" },
+          { vaartus: "kodu", silt: t("valik.kodu"), ikoon: "home", varv: "roosa" },
+          { vaartus: "puhvrifond", silt: t("valik.puhvrifond"), ikoon: "cover", varv: "lilla" },
+          { vaartus: "muu", silt: t("valik.muu"), ikoon: "muu", varv: "sinine" }
+        ]}
+        valitud={eesmargiValik}
+        muuda={setEesmargiValik}
+      />
+      <ValikKaart
+        nimi="vahem"
+        silt={t("planeerija.vahem_kysimus")}
+        mitu
+        variant="rida"
+        valikud={[
+          { vaartus: "valjas_soomine", silt: t("kategooriad.valjas_soomine"), alltekst: t("yldine.kuus", { summa: vormindaSumma(150, i18n.language) }) },
+          { vaartus: "meelelahutus", silt: t("kategooriad.meelelahutus"), alltekst: t("yldine.kuus", { summa: vormindaSumma(120, i18n.language) }) },
+          { vaartus: "riided", silt: t("kategooriad.riided"), alltekst: t("yldine.kuus", { summa: vormindaSumma(100, i18n.language) }) },
+          { vaartus: "tellimused", silt: t("valik.tellimused"), alltekst: t("yldine.kuus", { summa: vormindaSumma(30, i18n.language) }) },
+          { vaartus: "toit", silt: t("kategooriad.toit"), alltekst: t("yldine.kuus", { summa: vormindaSumma(350, i18n.language) }), lukus: true },
+          { vaartus: "pysikulud", silt: t("valik.pysikulud"), alltekst: t("yldine.kuus", { summa: vormindaSumma(835, i18n.language) }), lukus: true }
+        ]}
+        valitud={vahemValik}
+        muuda={setVahemValik}
+      />
+
+      <h2 className="naidis-pealkiri">Lulitus</h2>
+      <Lulitus
+        silt={t("eelarve.vaade")}
+        valikud={[
+          { vaartus: "kulud", silt: t("eelarve.kulud") },
+          { vaartus: "tulud", silt: t("eelarve.tulud") }
+        ]}
+        valitud={liik}
+        muuda={setLiik}
+      />
+      <p className="vaike">{t("yldine.valitud")} {t("eelarve." + liik)}</p>
+      <Lulitus
+        silt={t("eesmargid.filter")}
+        valikud={[
+          { vaartus: "koik", silt: t("eesmargid.koik") },
+          { vaartus: "minu", silt: t("eesmargid.minu") },
+          { vaartus: "yhised", silt: t("eesmargid.yhised") }
+        ]}
+        valitud={filter}
+        muuda={setFilter}
+      />
+      <p className="vaike">{t("yldine.valitud")} {t("eesmargid." + filter)}</p>
+
+      <h2 className="naidis-pealkiri">Aken</h2>
+      <Aken pealkiri={t("ylevaade.sel_perioodil")} sakk>
+        <p className="vaike">{t("ylevaade.alusta_kulust")}</p>
+      </Aken>
+      <Aken pealkiri={t("ylevaade.eesmargid")} tegevus={<Nupp variant="tekst" to="/eesmargid">{t("yldine.vaata_koiki")}</Nupp>}>
+        <p className="vaike">{t("ylevaade.eesmargid_tyhi")}</p>
+      </Aken>
+
+      <h2 className="naidis-pealkiri">Nupp</h2>
+      <Aken>
+        <div className="naidis-rida">
+          <Nupp variant="pohi">{t("planeerija.vali_plaan")}</Nupp>
+          <Nupp variant="teisene">{t("soovitus.vaatame_koos")}</Nupp>
+          <Nupp variant="tekst">{t("yldine.vaata_koiki")}</Nupp>
+          <Nupp variant="ikoon" silt={t("yldine.tagasi")}><Ikoon nimi="tagasi" suurus={20} /></Nupp>
+          <Nupp variant="lisa">{t("pysikulud.lisa")}</Nupp>
+        </div>
+        <Nupp variant="pohi">{t("planeerija.vali_plaan")}</Nupp>
+        <Nupp variant="teisene">{t("soovitus.vaatame_koos")}</Nupp>
+        <Nupp variant="lisa">{t("pysikulud.lisa")}</Nupp>
+      </Aken>
+
+      <h2 className="naidis-pealkiri">Ikoon</h2>
+      <Aken>
+        <div className="naidis-rida">
+          <Ikoon nimi="planeeri" />
+          <Ikoon nimi="eesmargid" />
+          <Ikoon nimi="viga" />
+          <span className="id-eukalypt"><Ikoon tyyp="illustratsioon" nimi="fly" suurus={48} /></span>
+          <span className="id-roosa"><Ikoon tyyp="illustratsioon" nimi="home" suurus={48} /></span>
+        </div>
+      </Aken>
+
+      <h2 className="naidis-pealkiri">Edenemisriba</h2>
+      <Aken>
+        <div className="id-roosa">
+          <p className="vaike">Uus diivan · 52%</p>
+          <Edenemisriba protsent={52} />
+        </div>
+        <div className="id-eukalypt">
+          <p className="vaike">Lissaboni reis · 40%</p>
+          <Edenemisriba protsent={40} />
+        </div>
+        <div className="id-roosa">
+          <p className="vaike">Uus diivan · 52% (variant="tume")</p>
+          <Edenemisriba protsent={52} variant="tume" />
+        </div>
+        <div>
+          <p className="vaike">{t("kategooriad.valjas_soomine")} · {vormindaSumma(190, i18n.language)} / {vormindaSumma(150, i18n.language)}</p>
+          <Edenemisriba protsent={100} hoiatus />
+        </div>
+      </Aken>
+
+      <h2 className="naidis-pealkiri">Sisend</h2>
+      <Aken>
+        <Sisend silt={t("vorm.nimi")} kohatait={t("pysikulud.nimi_naide")} />
+        <Sisend silt={t("vorm.summa")} ref={summaRef} klaviatuur="decimal" kohatait="0,00" lopp="€" viga={summaViga} />
+        <Sisend silt={t("vorm.kuupaev")} vaartus="31.09.2026" viga={t("vead.kuupaev_vale")} />
+        <Nupp variant="pohi" onClick={kontrolli}>{t("yldine.salvesta")}</Nupp>
+      </Aken>
+    </div>
+  )
+}
+
+export default Naidised

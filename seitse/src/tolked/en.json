@@ -16,7 +16,8 @@
     "samm": "Step {{samm}} of {{kokku}}",
     "kuus": "{{summa}} a month",
     "lisa_kulu": "Add expense",
-    "valitud": "Selected:"
+    "valitud": "Selected:",
+    "lisa_tulu": "Add income"
   },
   "vorm": {
     "nimi": "Name",
@@ -45,7 +46,17 @@
     "paevas": "~{{summa}} a day",
     "eesmargid": "Goals",
     "alusta_kulust": "Add what you paid for today. In a couple of days you'll see where your money goes and how much stays free.",
-    "eesmargid_tyhi": "What would you like to save for?"
+    "eesmargid_tyhi": "What would you like to save for?",
+    "tere": "Hi, {{nimi}}",
+    "palgapaevani_one": "{{count}} day until payday",
+    "palgapaevani_other": "{{count}} days until payday",
+    "kiirtegevused": "Quick actions",
+    "kanna_eesmarki": "Add to goal",
+    "alustame": "Let’s start with one expense",
+    "lisa_esimene_kulu": "Add your first expense",
+    "ava_eelarve": "Open budget",
+    "kategooriad": "Categories",
+    "lisa_eesmark": "Add a goal"
   },
   "eelarve": {
     "pealkiri": "Budget",
@@ -121,5 +132,16 @@
     "muu": "Other",
     "tellimused": "Subscriptions",
     "pysikulud": "Fixed costs"
+  },
+  "teade": {
+    "kulu_lisatud": "Expense added.",
+    "kulu_eemaldatud": "Expense removed.",
+    "vota_tagasi": "Undo",
+    "naita": "Show message"
+  },
+  "naidised": {
+    "pealkiri": "Samples",
+    "taasta": "Restore sample data",
+    "taastatud": "Sample data restored."
   }
 }

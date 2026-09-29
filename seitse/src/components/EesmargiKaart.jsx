@@ -1,4 +1,5 @@
-// EesmargiKaart.jsx – eesmärgi kaart nimekirjas: bänner, ikoon, nimi, tähtaeg või liikmed, protsent, riba ja kokkuvõte
+// EesmargiKaart.jsx – eesmärgi kaart nimekirjas (bänner, ikoon, nimi, tähtaeg või liikmed, protsent, riba, kokkuvõte)
+// või kompaktne rida Ülevaates
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { vormindaSumma } from "../arvutused/yldine";
@@ -7,7 +8,7 @@ import Ikoon from "./Ikoon";
 import Edenemisriba from "./Edenemisriba";
 import LiikmeMull from "./LiikmeMull";
 
-function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma, protsent, tahtaeg, staatus, liikmed }) {
+function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma, protsent, tahtaeg, staatus, liikmed, variant = "kaart" }) {
   const { t, i18n } = useTranslation();
   const yhine = liikmed.length > 0;
 
@@ -27,6 +28,25 @@ function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma
   }
   if (staatus) {
     osad.push(t("eesmark.staatus_" + staatus));
+  }
+
+  // Rida (Ülevaade 1a): ikoon värvilises ruudus, nimi ja protsendi pill, tume riba, kokkuvõte
+  if (variant === "rida") {
+    return (
+      <Link to={"/eesmargid/" + id} className={"eesmargi-rida id-" + varv}>
+        <span className="eesmargi-rida-ikoon">
+          <Ikoon tyyp="illustratsioon" nimi={ikoon} suurus={24} />
+        </span>
+        <span className="eesmargi-rida-sisu">
+          <span className="eesmargi-rida-ylal">
+            <span className="eesmargi-rida-nimi">{nimi}</span>
+            <span className="eesmargi-pill">{Math.round(protsent)}%</span>
+          </span>
+          <Edenemisriba protsent={protsent} variant="tume" />
+          <span className="eesmargi-kokkuvote">{osad.join(" · ")}</span>
+        </span>
+      </Link>
+    )
   }
 
   return (

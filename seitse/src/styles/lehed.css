@@ -3,7 +3,8 @@
 /* SISUKORD
    1. Lehe raam
    2. Eelarve
-   3. Ajutine: komponentide näidis */
+   3. Ülevaade
+   4. Näidiste leht */
 
 /* ========== 1. LEHE RAAM ========== */
 /* Mobiil: sisu 16px servast, akende vahe 12px.
@@ -50,8 +51,132 @@
   text-transform: uppercase;
 }
 
-/* ========== 3. AJUTINE: KOMPONENTIDE NÄIDIS ========== */
-/* Kustutatakse, kui Ülevaade päriselt valmis saab */
+/* ========== 3. ÜLEVAADE ========== */
+/* Mobiili päis: kuupäev vasakul, menüünupp paremal (valge, ilma varjuta) */
+.ylevaade-pais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding-top: 4px;
+}
+
+.ylevaade-kuupaev {
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  font-weight: 500;
+}
+
+/* "kolmapäev, 23. september" → "Kolmapäev, 23. september" */
+.ylevaade-kuupaev::first-letter {
+  text-transform: uppercase;
+}
+
+.ylevaade-pais .nupp-ikoon {
+  background: var(--aken);
+  box-shadow: none;
+}
+
+/* Tervitus ja palgapäeva pill */
+.ylevaade-tervitus {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px 4px;
+}
+
+.palgapaeva-pill {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  height: 32px;
+  margin-top: 2px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: var(--soovitame);
+  font-size: var(--vaike);
+  font-weight: 600;
+}
+
+.palgapaeva-pill svg {
+  color: var(--ikoon);
+  stroke-width: 1.9;
+}
+
+/* Mobiilis üksteise all: kiirtegevused, sel perioodil, eesmärgid */
+.ylevaade-ruudustik,
+.ylevaade-periood {
+  display: flex;
+  flex-direction: column;
+  gap: var(--akende-vahe);
+}
+
+/* Aknad Ülevaates: suurem vahe sisu vahel nagu disainis */
+.ylevaade .aken {
+  gap: 14px;
+}
+
+.ylevaade-alapealkiri {
+  padding-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ylevaade-kategooriad {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Veeb: mobiili päis peidus (kuupäev on ülemises päises), suurem tervitus, kaks veergu 2fr / 1fr */
+@media (min-width: 1024px) {
+  .ylevaade-pais {
+    display: none;
+  }
+
+  .ylevaade .tervitus {
+    font-size: 40px;
+    line-height: 46px;
+  }
+
+  .ylevaade-ruudustik {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas:
+      "periood kiir"
+      "periood eesmargid";
+    align-items: start;
+    gap: var(--veeb-vahe);
+  }
+
+  .ylevaade-kiir {
+    grid-area: kiir;
+  }
+
+  .ylevaade-periood {
+    grid-area: periood;
+  }
+
+  .ylevaade-eesmargid {
+    grid-area: eesmargid;
+  }
+
+  /* Kategooriad kahes veerus */
+  .ylevaade-kategooriad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+}
+
+/* ========== 4. NÄIDISTE LEHT ========== */
+/* /naidised: iga näite kohal komponendi nimi */
+.naidis-pealkiri {
+  padding-top: 12px;
+  font-size: var(--akna-pealkiri);
+  line-height: var(--akna-pealkiri-rida);
+}
+
 .naidis-rida {
   display: flex;
   flex-wrap: wrap;

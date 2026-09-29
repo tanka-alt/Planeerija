@@ -16,7 +16,8 @@
     "samm": "Samm {{samm}} / {{kokku}}",
     "kuus": "{{summa}} kuus",
     "lisa_kulu": "Lisa kulu",
-    "valitud": "Valitud:"
+    "valitud": "Valitud:",
+    "lisa_tulu": "Lisa tulu"
   },
   "vorm": {
     "nimi": "Nimi",
@@ -45,7 +46,17 @@
     "paevas": "~{{summa}} päevas",
     "eesmargid": "Eesmärgid",
     "alusta_kulust": "Lisa, mille eest täna maksid. Paari päevaga näed juba, kuhu raha läheb ja kui palju jääb vabaks.",
-    "eesmargid_tyhi": "Mille jaoks tahaksid koguda?"
+    "eesmargid_tyhi": "Mille jaoks tahaksid koguda?",
+    "tere": "Tere, {{nimi}}",
+    "palgapaevani_one": "Palgapäevani {{count}} päev",
+    "palgapaevani_other": "Palgapäevani {{count}} päeva",
+    "kiirtegevused": "Kiirtegevused",
+    "kanna_eesmarki": "Kanna eesmärki",
+    "alustame": "Alustame ühest kulust",
+    "lisa_esimene_kulu": "Lisa esimene kulu",
+    "ava_eelarve": "Ava eelarve",
+    "kategooriad": "Kategooriad",
+    "lisa_eesmark": "Lisa eesmärk"
   },
   "eelarve": {
     "pealkiri": "Eelarve",
@@ -121,5 +132,16 @@
     "muu": "Muu",
     "tellimused": "Tellimused",
     "pysikulud": "Püsikulud"
+  },
+  "teade": {
+    "kulu_lisatud": "Kulu lisatud.",
+    "kulu_eemaldatud": "Kulu eemaldatud.",
+    "vota_tagasi": "Võta tagasi",
+    "naita": "Näita teadet"
+  },
+  "naidised": {
+    "pealkiri": "Näidised",
+    "taasta": "Taasta näidisandmed",
+    "taastatud": "Näidisandmed taastatud."
   }
 }

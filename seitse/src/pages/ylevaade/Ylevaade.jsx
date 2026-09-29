@@ -1,238 +1,152 @@
-// Ylevaade.jsx – avaleht: vaba raha, kategooriad ja eesmärgid
-import { useRef, useState } from "react";
+// Ylevaade.jsx – avaleht: tervitus, bänner, kiirtegevused, sel perioodil (vaba raha ja kategooriad), eesmärgid
+import { useContext } from "react";
 import { useTranslation } from "react-i18next";
+import { EelarveContext } from "../../context/EelarveContext";
+import { periood, paeviPalgapaevani, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis, allesPerioodis, paevarytm, kulutatudKategoorias, ulePlaani } from "../../arvutused/eelarve";
+import { eesmargiStaatus } from "../../arvutused/eesmargid";
+import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
-import Sisend from "../../components/Sisend";
-import Pais from "../../components/Pais";
 import Ikoon from "../../components/Ikoon";
-import Edenemisriba from "../../components/Edenemisriba";
-import Lulitus from "../../components/Lulitus";
-import FookusAken from "../../components/FookusAken";
 import Banner from "../../components/Banner";
-import Taepiring from "../../components/Taepiring";
-import Sammunaidik from "../../components/Sammunaidik";
-import ValikKaart from "../../components/ValikKaart";
-import TuhiOlek from "../../components/TuhiOlek";
-import { vahepunkt } from "../../arvutused/eesmargid";
-import { vormindaSumma } from "../../arvutused/yldine";
+import FookusAken from "../../components/FookusAken";
+import Edenemisriba from "../../components/Edenemisriba";
+import Kiirtegevused from "../../components/Kiirtegevused";
+import KategooriaRuut from "../../components/KategooriaRuut";
+import EesmargiKaart from "../../components/EesmargiKaart";
 
 function Ylevaade() {
   const { t, i18n } = useTranslation();
+  const keel = i18n.language;
+  const { tana, kasutaja, kategooriad, tehingud, tuluallikad, pysikulud, eesmargid } = useContext(EelarveContext);
 
-  // Ajutine: Lissaboni reisi vahepunkt (sihtsumma 2400, kogutud 960)
-  const lissabon = vahepunkt(2400, 960);
+  // Periood, vaba raha, kulutatud ja päevarütm (kõik arvutused failist arvutused/eelarve.js)
+  const { algus, lopp } = periood(tana, kasutaja.palgapaev);
+  const vaba = vabaRaha(sissetulek(tuluallikad), pysikuludKokku(pysikulud));
+  const alles = allesPerioodis(vaba, kulutatudPerioodis(tehingud, algus, lopp));
+  const paevi = paeviPalgapaevani(tana, kasutaja.palgapaev);
 
-  // Ajutine: summavälja näide
-  const summaRef = useRef();
-  const [summaViga, setSummaViga] = useState("");
+  // Tühi olek: perioodis pole veel ühtegi kulu
+  const kuludPole = !tehingud.some(tehing => tehing.tyyp === "kulu" && tehing.kuupaev >= algus && tehing.kuupaev <= lopp);
 
-  // Ajutine: kontrollib summavälja nagu päris vormis
-  function kontrolli() {
-    if (summaRef.current.value === "") {
-      setSummaViga(t("vead.summa_tyhi"));
-      return;
-    }
-    setSummaViga("");
-  }
-
-  // Ajutine: lülituste näide
-  const [liik, setLiik] = useState("kulud");
-  const [filter, setFilter] = useState("koik");
-
-  // Ajutine: valikkaartide näide
-  const [eesmargiValik, setEesmargiValik] = useState("reis");
-  const [vahemValik, setVahemValik] = useState(["valjas_soomine", "meelelahutus", "riided"]);
+  // Kuupäevad tekstina: "kolmapäev, 23. september" ja "10. sept – 9. okt"
+  const tanaTekst = new Date(tana).toLocaleDateString(keel, { weekday: "long", day: "numeric", month: "long" });
+  const perioodTekst = new Date(algus).toLocaleDateString(keel, { day: "numeric", month: "short" })
+    + " – " + new Date(lopp).toLocaleDateString(keel, { day: "numeric", month: "short" });
 
   return (
-    <div className="leht">
-      {/* Ajutine näide: alamlehe päis menüünupuga */}
-      <Pais
-        pealkiri={t("eelarve.pealkiri")}
-        parem={
-          <Nupp variant="ikoon" silt={t("yldine.menyy")}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="3.6" strokeLinecap="round" aria-hidden="true">
-              <path d="M12 5h.01M12 12h.01M12 19h.01" />
-            </svg>
-          </Nupp>
-        }
-      />
+    <div className="leht ylevaade">
+      {/* Mobiili päis: kuupäev ja menüü (veebis on kuupäev ülemises päises) */}
+      <div className="ylevaade-pais">
+        <span className="ylevaade-kuupaev">{tanaTekst}</span>
+        <Nupp variant="ikoon" silt={t("yldine.menyy")}><Ikoon nimi="menyy" suurus={20} /></Nupp>
+      </div>
 
-      <h1>{t("ylevaade.pealkiri")}</h1>
+      {/* Tervitus ja päevi palgapäevani */}
+      <div className="ylevaade-tervitus">
+        <h1 className="tervitus">{t("ylevaade.tere", { nimi: kasutaja.nimi.split(" ")[0] })}</h1>
+        <span className="palgapaeva-pill">
+          <Ikoon nimi="kalender" suurus={16} />
+          {t("ylevaade.palgapaevani", { count: paevi })}
+        </span>
+      </div>
 
-      {/* Ajutine näide: bänner graafikaga (Uus diivan) */}
-      <Banner varv="roosa" seeme={1} />
+      <Banner pilt="ulevaade-banner.jpg" asetus="center 58%" />
 
-      {/* Ajutine näide: bänner pildiga (Lissaboni reis) */}
-      <Banner pilt="lissabon.jpg" />
-
-      {/* Ajutine näide: fookusaken "Koos kogutud" vahepunktidega */}
-      <FookusAken seeme={2}>
-        <div className="fookus-rida">
-          <div>
-            <p className="fookus-silt">{t("eesmark.koos_kogutud")}</p>
-            <p className="summa-l">{vormindaSumma(960, i18n.language)}</p>
-          </div>
-          <p className="fookus-protsent">40%</p>
+      {/* Veebis kaks veergu: vasakul "Sel perioodil", paremal kiirtegevused ja eesmärgid */}
+      <div className="ylevaade-ruudustik">
+        <div className="ylevaade-kiir">
+          <Kiirtegevused
+            pealkiri={t("ylevaade.kiirtegevused")}
+            tegevused={[
+              { silt: t("yldine.lisa_kulu"), ikoon: "miinus" },
+              { silt: t("yldine.lisa_tulu"), ikoon: "pluss" },
+              { silt: t("ylevaade.kanna_eesmarki"), ikoon: "eesmargid" },
+              { silt: t("menyy.planeeri"), ikoon: "planeeri", to: "/planeeri" }
+            ]}
+          />
         </div>
-        <Edenemisriba protsent={40} variant="valge" vahepunktid />
-        <p className="fookus-vaike">
-          {t("eesmark.vahepunkt_" + lissabon.veerandeid, { summa: vormindaSumma(lissabon.jargmine, i18n.language) })}
-        </p>
-      </FookusAken>
 
-      {/* Ajutine näide: täpiringi olekud disaini järgi */}
-      <Aken>
-        <div className="naidis-rida">
-          {/* 1. Logo */}
-          <Taepiring />
-          {/* 2. Eesmärkide tühi olek */}
-          <Taepiring suurus={96} ikoon="buy" ring="oota" />
-          {/* 3. Meil saadetud */}
-          <Taepiring suurus={96} ikoon="ymbrik" ring="puudub" />
-          {/* 4. Plaan kinnitatud */}
-          <Taepiring suurus={96} ikoon="linnuke" ring="tais" />
-          {/* 5. Suunamise kinnitus, 58% */}
-          <Taepiring suurus={96} varv="roosa" ikoon="home" ring="protsent" taidetud={.58} />
-          {/* 6. Liitumise kinnitus */}
-          <Taepiring suurus={96} varv="eukalypt" ikoon="fly" ring="puudub" marge="linnuke" />
-          {/* 7. Assistendi laadija */}
-          <Taepiring suurus={96} ikoon="chat" ring="motleb" />
+        <div className="ylevaade-periood">
+          {/* Tühi olek (1b): perioodis pole veel kulusid */}
+          {kuludPole &&
+            <FookusAken>
+              <h2 className="fookus-pealkiri">{t("ylevaade.alustame")}</h2>
+              <p>{t("ylevaade.alusta_kulust")}</p>
+              <Nupp variant="lisa">{t("ylevaade.lisa_esimene_kulu")}</Nupp>
+            </FookusAken>
+          }
+
+          <Aken
+            pealkiri={t("ylevaade.sel_perioodil")}
+            alapealkiri={perioodTekst}
+            tegevus={<Nupp variant="ikoon" to="/eelarve" silt={t("ylevaade.ava_eelarve")}><Ikoon nimi="nool_yles" suurus={18} /></Nupp>}
+          >
+            {/* Vaba raha: alles, sellest päevarütm, riba */}
+            <FookusAken seeme={1}>
+              <div className="fookus-rida">
+                <div>
+                  <p className="fookus-silt">{t("ylevaade.vaba_raha")}</p>
+                  <p className="summa-l">{vormindaSumma(alles, keel)}</p>
+                </div>
+                <p className="fookus-parem">
+                  {t("ylevaade.alles_summast", { summa: vormindaSumma(vaba, keel) })}<br />
+                  {t("ylevaade.paevas", { summa: vormindaSumma(Math.round(paevarytm(alles, paevi)), keel) })}
+                </p>
+              </div>
+              <Edenemisriba protsent={protsent(alles, vaba)} variant="valge" />
+            </FookusAken>
+
+            {/* Kategooriad ridadena (veebis kahes veerus) */}
+            <p className="ylevaade-alapealkiri">{t("ylevaade.kategooriad")}</p>
+            <div className="ylevaade-kategooriad">
+              {kategooriad.map(kategooria => {
+                const kulutatud = kulutatudKategoorias(tehingud, kategooria.id, algus, lopp);
+                return (
+                  <KategooriaRuut
+                    key={kategooria.id}
+                    variant="rida"
+                    id={kategooria.id}
+                    ikoon={kategooria.ikoon}
+                    nimi={t("kategooriad." + kategooria.id, kategooria.nimi)}
+                    kulutatud={kulutatud}
+                    limiit={kategooria.limiit}
+                    protsent={protsent(kulutatud, kategooria.limiit)}
+                    ule={ulePlaani(kulutatud, kategooria.limiit)}
+                  />
+                )
+              })}
+            </div>
+          </Aken>
         </div>
-      </Aken>
 
-      {/* Ajutine näide: sammunäidik onboardingus (lõigud 1/4) ja planeerijas (riba 3/5) */}
-      <Aken>
-        <Sammunaidik samm={1} kokku={4} />
-        <p className="vaike">{t("planeerija.kysimus", { samm: 3, kokku: 5 })}</p>
-        <Sammunaidik samm={3} kokku={5} variant="riba" />
-      </Aken>
-
-      {/* Ajutine näide: eesmärkide tühi olek */}
-      <TuhiOlek
-        ikoon="buy"
-        pealkiri={t("eesmargid.tyhi_pealkiri")}
-        tekst={t("eesmargid.tyhi_tekst")}
-        nupp={t("eesmargid.loo_esimene")}
-        to="/eesmargid/uus"
-      />
-
-      {/* Ajutine näide: eesmärgi valik (üks valik, ruudud) */}
-      <ValikKaart
-        nimi="eesmark"
-        silt={t("alustamine.eesmargi_kysimus")}
-        valikud={[
-          { vaartus: "reis", silt: t("valik.reis"), ikoon: "fly", varv: "eukalypt" },
-          { vaartus: "auto", silt: t("valik.auto"), ikoon: "car", varv: "mauve" },
-          { vaartus: "kodu", silt: t("valik.kodu"), ikoon: "home", varv: "roosa" },
-          { vaartus: "puhvrifond", silt: t("valik.puhvrifond"), ikoon: "cover", varv: "lilla" },
-          { vaartus: "muu", silt: t("valik.muu"), ikoon: "muu", varv: "sinine" }
-        ]}
-        valitud={eesmargiValik}
-        muuda={setEesmargiValik}
-      />
-
-      {/* Ajutine näide: mitu valikut (read), Toit ja püsikulud lukus */}
-      <ValikKaart
-        nimi="vahem"
-        silt={t("planeerija.vahem_kysimus")}
-        mitu
-        variant="rida"
-        valikud={[
-          { vaartus: "valjas_soomine", silt: t("kategooriad.valjas_soomine"), alltekst: t("yldine.kuus", { summa: vormindaSumma(150, i18n.language) }) },
-          { vaartus: "meelelahutus", silt: t("kategooriad.meelelahutus"), alltekst: t("yldine.kuus", { summa: vormindaSumma(120, i18n.language) }) },
-          { vaartus: "riided", silt: t("kategooriad.riided"), alltekst: t("yldine.kuus", { summa: vormindaSumma(100, i18n.language) }) },
-          { vaartus: "tellimused", silt: t("valik.tellimused"), alltekst: t("yldine.kuus", { summa: vormindaSumma(30, i18n.language) }) },
-          { vaartus: "toit", silt: t("kategooriad.toit"), alltekst: t("yldine.kuus", { summa: vormindaSumma(350, i18n.language) }), lukus: true },
-          { vaartus: "pysikulud", silt: t("valik.pysikulud"), alltekst: t("yldine.kuus", { summa: vormindaSumma(835, i18n.language) }), lukus: true }
-        ]}
-        valitud={vahemValik}
-        muuda={setVahemValik}
-      />
-
-      {/* Ajutine näide: kaks lülitust, all valitud väärtus */}
-      <Lulitus
-        silt={t("eelarve.vaade")}
-        valikud={[
-          { vaartus: "kulud", silt: t("eelarve.kulud") },
-          { vaartus: "tulud", silt: t("eelarve.tulud") }
-        ]}
-        valitud={liik}
-        muuda={setLiik}
-      />
-      <p className="vaike">{t("yldine.valitud")} {t("eelarve." + liik)}</p>
-      <Lulitus
-        silt={t("eesmargid.filter")}
-        valikud={[
-          { vaartus: "koik", silt: t("eesmargid.koik") },
-          { vaartus: "minu", silt: t("eesmargid.minu") },
-          { vaartus: "yhised", silt: t("eesmargid.yhised") }
-        ]}
-        valitud={filter}
-        muuda={setFilter}
-      />
-      <p className="vaike">{t("yldine.valitud")} {t("eesmargid." + filter)}</p>
-
-      {/* Ajutine näide: sakiga aken ja selle all seotud aken */}
-      <Aken pealkiri={t("ylevaade.sel_perioodil")} sakk>
-        <p className="vaike">{t("ylevaade.alusta_kulust")}</p>
-      </Aken>
-      <Aken pealkiri={t("ylevaade.eesmargid")} tegevus={<Nupp variant="tekst" to="/eesmargid">{t("yldine.vaata_koiki")}</Nupp>}>
-        <p className="vaike">{t("ylevaade.eesmargid_tyhi")}</p>
-      </Aken>
-
-      {/* Ajutine näide: kõik nupu variandid */}
-      <Aken>
-        <div className="naidis-rida">
-          <Nupp variant="pohi">{t("planeerija.vali_plaan")}</Nupp>
-          <Nupp variant="teisene">{t("soovitus.vaatame_koos")}</Nupp>
-          <Nupp variant="tekst">{t("yldine.vaata_koiki")}</Nupp>
-          <Nupp variant="ikoon" silt={t("yldine.tagasi")}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </Nupp>
-          <Nupp variant="lisa">{t("pysikulud.lisa")}</Nupp>
+        <div className="ylevaade-eesmargid">
+          <Aken pealkiri={t("ylevaade.eesmargid")} tegevus={<Nupp variant="tekst" to="/eesmargid">{t("yldine.vaata_koiki")}</Nupp>}>
+            {/* Eesmärke pole: küsimus ja lisa-nupp (1b) */}
+            {eesmargid.length === 0 &&
+              <>
+                <p className="vaike">{t("ylevaade.eesmargid_tyhi")}</p>
+                <Nupp variant="lisa" to="/eesmargid/uus">{t("ylevaade.lisa_eesmark")}</Nupp>
+              </>
+            }
+            {eesmargid.map(eesmark =>
+              <EesmargiKaart
+                key={eesmark.id}
+                variant="rida"
+                id={eesmark.id}
+                nimi={eesmark.nimi}
+                ikoon={eesmark.ikoon}
+                varv={eesmark.varv}
+                kogutud={eesmark.kogutud}
+                sihtsumma={eesmark.sihtsumma}
+                protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)}
+                staatus={eesmargiStaatus(eesmark, tana)}
+                liikmed={eesmark.liikmed}
+              />
+            )}
+          </Aken>
         </div>
-        <Nupp variant="pohi">{t("planeerija.vali_plaan")}</Nupp>
-        <Nupp variant="teisene">{t("soovitus.vaatame_koos")}</Nupp>
-        <Nupp variant="lisa">{t("pysikulud.lisa")}</Nupp>
-      </Aken>
-
-      {/* Ajutine näide: joonikoonid ja illustratsioonid kahes identiteedivärvis */}
-      <Aken>
-        <div className="naidis-rida">
-          <Ikoon nimi="planeeri" />
-          <Ikoon nimi="eesmargid" />
-          <Ikoon nimi="viga" />
-          <span className="id-eukalypt"><Ikoon tyyp="illustratsioon" nimi="fly" suurus={48} /></span>
-          <span className="id-roosa"><Ikoon tyyp="illustratsioon" nimi="home" suurus={48} /></span>
-        </div>
-      </Aken>
-
-      {/* Ajutine näide: kaks eesmärgiriba ja üle limiidi kategooria (127% → täis riba) */}
-      <Aken>
-        <div className="id-roosa">
-          <p className="vaike">Uus diivan · 52%</p>
-          <Edenemisriba protsent={52} />
-        </div>
-        <div className="id-eukalypt">
-          <p className="vaike">Lissaboni reis · 40%</p>
-          <Edenemisriba protsent={40} />
-        </div>
-        <div>
-          <p className="vaike">{t("kategooriad.valjas_soomine")} · {vormindaSumma(190, i18n.language)} / {vormindaSumma(150, i18n.language)}</p>
-          <Edenemisriba protsent={190 / 150 * 100} />
-        </div>
-      </Aken>
-
-      {/* Ajutine näide: tavaline väli, summaväli ja veaolekus väli */}
-      <Aken>
-        <Sisend silt={t("vorm.nimi")} kohatait={t("pysikulud.nimi_naide")} />
-        <Sisend silt={t("vorm.summa")} ref={summaRef} klaviatuur="decimal" kohatait="0,00" lopp="€" viga={summaViga} />
-        <Sisend silt={t("vorm.kuupaev")} vaartus="31.09.2026" viga={t("vead.kuupaev_vale")} />
-        <Nupp variant="pohi" onClick={kontrolli}>{t("yldine.salvesta")}</Nupp>
-      </Aken>
+      </div>
     </div>
   )
 }

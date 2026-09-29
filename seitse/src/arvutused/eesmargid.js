@@ -45,6 +45,16 @@ export function plaanitudKokku(eesmark) {
   return umarda((eesmark.plaanitudKuus || 0) * (liikmeid > 0 ? liikmeid : 1));
 }
 
+// Eesmärgi staatus tänase päeva järgi (ühendab kuidTahtajani, vajalikSissemakse, plaanitudKokku ja staatus)
+// Kontroll näidisandmetest (tana 2026-09-23): diivan → "veidi_maas", Lissabon → "graafikus", Puhvrifond (tähtajata) → null
+export function eesmargiStaatus(eesmark, tana) {
+  if (!eesmark.tahtaeg) {
+    return null;
+  }
+  const kuid = kuidTahtajani(tana, eesmark.tahtaeg);
+  return staatus(plaanitudKokku(eesmark), vajalikSissemakse(eesmark.sihtsumma, eesmark.kogutud, kuid));
+}
+
 // Eesmärgi staatus: plaanitud ≥ 100% vajalikust "graafikus", 50–99% "veidi_maas", alla 50% "maas" (ASSISTENT.md R3)
 // Kontroll: diivan 100 / 160 = 62,5% → "veidi_maas", Lissabon 180 / 180 → "graafikus", 40 / 160 → "maas"
 // Erijuht: vajalik 0 (eesmärk täis) → "graafikus"

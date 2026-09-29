@@ -17,9 +17,25 @@ function EelarveContextProvider({ children }) {
   const [eesmargid, setEesmargid] = useState(JSON.parse(localStorage.getItem("eesmargid")) || naidisandmed.eesmargid);
   const [tehingud, setTehingud] = useState(JSON.parse(localStorage.getItem("tehingud")) || naidisandmed.tehingud);
 
+  // Kustutab salvestatud andmed ja laadib Kertu näidisandmed uuesti (keele valik jääb alles)
+  function taastaNaidisandmed() {
+    ["kasutaja", "kategooriad", "pysikulud", "tuluallikad", "kontod", "kaardid", "eesmargid", "tehingud"].forEach(voti => {
+      localStorage.removeItem(voti);
+    });
+    setKasutaja(naidisandmed.kasutaja);
+    setKategooriad(naidisandmed.kategooriad);
+    setPysikulud(naidisandmed.pysikulud);
+    setTuluallikad(naidisandmed.tuluallikad);
+    setKontod(naidisandmed.kontod);
+    setKaardid(naidisandmed.kaardid);
+    setEesmargid(naidisandmed.eesmargid);
+    setTehingud(naidisandmed.tehingud);
+  }
+
   return (
     <EelarveContext.Provider value={{
       tana,
+      taastaNaidisandmed,
       kasutaja, setKasutaja,
       kategooriad, setKategooriad,
       pysikulud, setPysikulud,

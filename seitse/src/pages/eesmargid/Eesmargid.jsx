@@ -2,7 +2,7 @@
 import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
-import { kuidTahtajani, vajalikSissemakse, plaanitudKokku, staatus } from "../../arvutused/eesmargid";
+import { eesmargiStaatus } from "../../arvutused/eesmargid";
 import { protsent } from "../../arvutused/yldine";
 import EesmargiKaart from "../../components/EesmargiKaart";
 import Lulitus from "../../components/Lulitus";
@@ -22,15 +22,6 @@ function Eesmargid() {
     }
     return true;
   });
-
-  // Staatus ainult tähtajaga eesmärgil: plaanitud sissemakse võrreldes vajalikuga
-  function eesmargiStaatus(eesmark) {
-    if (!eesmark.tahtaeg) {
-      return null;
-    }
-    const kuid = kuidTahtajani(tana, eesmark.tahtaeg);
-    return staatus(plaanitudKokku(eesmark), vajalikSissemakse(eesmark.sihtsumma, eesmark.kogutud, kuid));
-  }
 
   return (
     <div className="leht">
@@ -62,7 +53,7 @@ function Eesmargid() {
           sihtsumma={eesmark.sihtsumma}
           protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)}
           tahtaeg={eesmark.tahtaeg}
-          staatus={eesmargiStaatus(eesmark)}
+          staatus={eesmargiStaatus(eesmark, tana)}
           liikmed={eesmark.liikmed}
         />
       )}

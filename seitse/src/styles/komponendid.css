@@ -21,7 +21,9 @@
    18. AlumineLeht
    19. Sammunaidik
    20. ValikKaart
-   21. TuhiOlek */
+   21. TuhiOlek
+   22. Teade
+   23. Kiirtegevused */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -41,6 +43,18 @@
   justify-content: space-between;
   gap: 12px;
   min-height: 44px;
+}
+
+.aken-pealkirjad {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aken-alapealkiri {
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
 }
 
 /* Sakk täidab akende vahe, külgede kaared on tausta värvi */
@@ -72,9 +86,14 @@
   cursor: pointer;
 }
 
+/* Ikoonid nupus ikoonivärvis (Ikoon kasutab currentColor) */
 .nupp svg {
   flex: none;
-  stroke: var(--ikoon);
+  color: var(--ikoon);
+}
+
+.nupp-lisa svg {
+  stroke-width: 2.2;
 }
 
 .nupp:focus-visible {
@@ -527,6 +546,15 @@
   opacity: .9;
 }
 
+/* Tume riba (Ülevaate eesmärgid): rada eesmärgi rea toonis, täide ühtlane tume toon */
+.riba-tume {
+  background: var(--id-rida);
+}
+
+.riba-tume .riba-taide {
+  background: var(--riba-laige), var(--id-tume);
+}
+
 /* Üle limiidi: riba on täis ja hoiatuse värvi */
 .riba-hoiatus .riba-taide {
   background: var(--hoiatus);
@@ -586,6 +614,25 @@
   font-size: var(--vaike);
   line-height: var(--vaike-rida);
   font-weight: 600;
+}
+
+/* Fookusakna pealkiri (näiteks tühi olek "Alustame ühest kulust") */
+.fookus-pealkiri {
+  font-size: 22px;
+  line-height: 27px;
+}
+
+/* Fookusaknas on lisa-nupp valge ilma katkendjooneta */
+.aken-fookus .nupp-lisa {
+  border-color: transparent;
+  box-shadow: var(--vari-teisene-nupp);
+}
+
+/* Aknas sees olev fookusaken ulatub akna servadele lähemale */
+.aken .aken-fookus {
+  margin: 0 -12px;
+  padding: 18px 20px;
+  border-radius: 18px;
 }
 
 /* Summa rida: vasakul silt ja summa, paremal protsent või lisatekst */
@@ -947,6 +994,68 @@
   }
 }
 
+/* --- KategooriaRuut variant "rida" (Ülevaade): ikoon, nimi ja summa, all riba ja hoiatus --- */
+.kategooria-rida {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  color: var(--tekst);
+  text-decoration: none;
+}
+
+.kategooria-rida:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.kategooria-rida .kategooria-ikoon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.kategooria-rida-sisu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kategooria-rida-ylal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kategooria-rida .kategooria-nimi {
+  font-size: var(--pohitekst);
+}
+
+/* Üle limiidi: summa tumedam ja paksem */
+.kategooria-rida.yle .kategooria-summa {
+  color: var(--tekst);
+  font-weight: 600;
+}
+
+.kategooria-rida-hoiatus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+  font-weight: 500;
+}
+
+.kategooria-rida-hoiatus .kategooria-hoiatus {
+  width: 18px;
+  height: 18px;
+}
+
+
 /* ========== 15. NIMEKIRJARIDA ========== */
 /* Rida: ikoon, nimi ja alltekst, paremal summa või muu. Vähemalt 60px kõrge (puuteala ≥ 44px) */
 .nimekirja-rida {
@@ -1170,6 +1279,67 @@
 .eesmargi-jalus svg {
   color: var(--ikoon);
 }
+
+/* --- EesmargiKaart variant "rida" (Ülevaade): ikoon värvilises ruudus, nimi, protsendi pill, tume riba --- */
+.eesmargi-rida {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--tekst);
+  text-decoration: none;
+}
+
+.eesmargi-rida:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.eesmargi-rida-ikoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--ikoonnupu-laige), var(--id-pind);
+  box-shadow: var(--vari-ikoonnupp);
+}
+
+.eesmargi-rida-sisu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.eesmargi-rida-ylal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.eesmargi-rida-nimi {
+  font-size: var(--pohitekst);
+  font-weight: 600;
+}
+
+/* Protsent pillis eesmärgi toonides */
+.eesmargi-pill {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 12px;
+  background: var(--id-rida);
+  color: var(--id-tume);
+  font-size: var(--vaike);
+  font-weight: 700;
+}
+
 
 /* ========== 18. ALUMINELEHT ========== */
 /* Mobiil: paneel ekraani all kogu laiuses, ülemised nurgad ümarad */
@@ -1569,4 +1739,161 @@
   color: var(--tekst-hall);
   font-size: var(--pohitekst);
   line-height: var(--pohitekst-rida);
+}
+
+/* ========== 22. TEADE ========== */
+/* Ala ekraani all: mobiilis TabRiba ja sellest kõrgemale tõusva Planeeri mulli kohal, veebis alla keskele */
+.teade-ala {
+  position: fixed;
+  left: var(--mobiil-kylg);
+  right: var(--mobiil-kylg);
+  bottom: 128px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Valge aken nagu disainisüsteemi kinnitusteade: roheline linnukesega ring ja tekst */
+.teade {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+  padding: 14px 14px 14px 16px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-tabiriba);
+  pointer-events: auto;
+  animation: teade-sisse .2s ease-out;
+}
+
+.teade-ikoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ikoonnupu-laige), var(--edu);
+  box-shadow: var(--vari-ikoonnupp);
+  color: var(--aken);
+}
+
+.teade-ikoon svg {
+  stroke-width: 2.4;
+}
+
+.teade-tekst {
+  flex: 1;
+  font-size: var(--pohitekst);
+  line-height: var(--pohitekst-rida);
+}
+
+/* "Võta tagasi": hall ümar nupp nagu disainis (Assistent, kinnitatud) */
+.teade .nupp-tekst {
+  flex: none;
+  padding: 0 18px;
+  border-radius: calc(var(--tekstinupp) / 2);
+  background: var(--taust);
+  color: var(--tekst-tumedaim);
+  text-decoration: none;
+}
+
+@keyframes teade-sisse {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .teade-ala {
+    bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teade {
+    animation: none;
+  }
+}
+
+/* ========== 23. KIIRTEGEVUSED ========== */
+/* Mobiilis 4 ümarat nuppu ilma aknata, veebis valges aknas pealkirjaga */
+.kiirtegevused-pealkiri {
+  display: none;
+}
+
+.kiirtegevused-rida {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.kiirtegevus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ikoon);
+  font-size: var(--silt);
+  line-height: var(--silt-rida);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.kiirtegevus:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.kiirtegevus-mull {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--kiirtegevus);
+  box-shadow: var(--vari-kiirtegevus);
+  color: var(--ikoon-kategooria);
+}
+
+@media (min-width: 1024px) {
+  .kiirtegevused {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: var(--akna-sisu);
+    border-radius: var(--akna-raadius);
+    background: var(--aken);
+    box-shadow: var(--vari-aken);
+  }
+
+  .kiirtegevused-pealkiri {
+    display: block;
+    font-size: 17px;
+  }
+
+  .kiirtegevused-rida {
+    padding: 0;
+  }
+
+  .kiirtegevus-mull {
+    width: 56px;
+    height: 56px;
+  }
 }

@@ -44,9 +44,9 @@ src/
   styles/yldine.css      body, pealkirjad, põhielemendid
   styles/komponendid.css kõikide komponentide stiilid
   styles/lehed.css       lehtede paigutus
-  pages/                 lehed tabide kaupa: sisenemine/ ylevaade/ eelarve/ planeeri/ eesmargid/ konto/
+  pages/                 lehed tabide kaupa: sisenemine/ ylevaade/ eelarve/ planeeri/ eesmargid/ konto/ ja naidised/ (komponentide näidised aadressil /naidised)
   components/            korduvad komponendid
-  context/               EelarveContext.jsx + EelarveContextProvider.jsx
+  context/               EelarveContext.jsx + EelarveContextProvider.jsx (andmed), TeadeContext.jsx + TeadeContextProvider.jsx (teated)
   arvutused/             kõik arvutused puhaste JS-funktsioonidena
   andmed/naidisandmed.js Kertu näidisandmed
   assets/                ikoonid
@@ -171,7 +171,7 @@ function vajalikSissemakse(sihtsumma, kogutud, kuid) { ... }
 - Erijuhud: 0, tühi väli, negatiivne arv, jagamine nulliga. Tulemus ei tohi kunagi olla `NaN` ega `Infinity`.
 
 **Põhireeglid:**
-- **Vaba raha** = sissetulek − püsikulud. Perioodi alguses 2100 − 835 = 1265; perioodis alles = vaba raha − kulutatud (1265 − 540 = 725).
+- **Vaba raha** = sissetulek − püsikulud. Funktsioonid failis `arvutused/eelarve.js`: `periood()`, `paeviPalgapaevani()`, `sissetulek()`, `pysikuludKokku()`, `vabaRaha()`, `kulutatudPerioodis()`, `allesPerioodis()`, `paevarytm()`, `kulutatudKategoorias()`, `ulePlaani()`, `tehingudPaevaKaupa()`. Perioodi alguses 2100 − 835 = 1265; perioodis alles = vaba raha − kulutatud (1265 − 540 = 725).
 - **Päevarütm** = alles / päevi palgapäevani (725 / 17 ≈ 43).
 - **Kuid tähtajani** = kalendrikuude vahe praegusest kuust tähtaja kuuni (september 2026 → mai 2027 = 8). Funktsioonid failis `arvutused/eesmargid.js`: `kuidTahtajani()`, `vajalikSissemakse()`, `plaanitudKokku()` (ühisel eesmärgil osa × liikmete arv), `staatus()` ("graafikus" / "veidi_maas" / "maas"), `vahepunkt()`; protsent `yldine.js` failis `protsent()`.
 - **Vajalik sissemakse** = (sihtsumma − kogutud) / kuid tähtajani.
@@ -279,7 +279,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 
 | Komponent | Mida teeb | Kus kasutatakse | Etapp |
 |---|---|---|---|
-| `Aken` | valge sisuplokk: pealkiri, parem tegevus, valikuline kaarjas sakk | kõikjal | 1 |
+| `Aken` | valge sisuplokk: pealkiri (valikuline `alapealkiri`), parem tegevus, valikuline kaarjas sakk | kõikjal | 1 |
 | `FookusAken` | esiletõstetud hall aken bänneri gradiendiga (max 1 ekraanil), valikuline silt, taustal RingiMuster (variant "fookus", disaini 1d järgi). **Eraldi komponent, Bannerit ei sisalda.** Summa rida disaini 1d järgi: `.fookus-rida` (`.fookus-silt` + `.summa-l`, paremal `.fookus-protsent` või `.fookus-parem`), `<Edenemisriba variant="valge" vahepunktid />`, all `.fookus-vaike` vahepunkti tekstiga (`vahepunkt()` failist `arvutused/eesmargid.js`) | onboardingu kokkuvõte, planeerija tulemus | 1 |
 | `Nupp` | variandid: põhi, teisene, tekst, ikoon, lisa (+) | kõikjal | 1 |
 | `Sisend` | väli koos label'i, € lõpuga ja veateatega | vormid, paneelid | 1 |
@@ -288,18 +288,19 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | `TabRiba` | mobiili alumine menüü | kõik sisselogitud lehed | 1 |
 | `VeebiPais` | veebi ülemine menüü | kõik sisselogitud lehed ≥ 1024px | 1 |
 | `Ikoon` | kahevärviline SVG identiteedivärviga | kõikjal | 1 |
-| `Edenemisriba` | rada ja täide, protsent, identiteedivärv. Propsid: `protsent` (piiratakse 0–100), `hele`, `variant="valge"` (fookusaknas), `vahepunktid` (täpid 25/50/75%) | kategooriad, eesmärgid, bänner | 1 |
+| `Edenemisriba` | rada ja täide, protsent, identiteedivärv. Propsid: `protsent` (piiratakse 0–100), `hele`, `variant="valge"` (fookusaknas), `variant="tume"` (Ülevaate eesmärgid: rada `--id-rida`, täide `--id-tume`), `hoiatus`, `vahepunktid` (täpid 25/50/75%) | kategooriad, eesmärgid, bänner | 1 |
 | `Banner` | **ainult visuaal, bänneril ei ole teksti, summasid ega riba.** Taustal kasutaja pilt (prop `asetus` = pildi asukoht, nt "center 58%") või pildita eesmärgil identiteedivärvi gradient ja RingiMuster. Propsid: `pilt`, `asetus`, `varv`, `seeme`. 180px kõrge, veebis 320px. **Banner ja FookusAken on eraldi komponendid:** kumbki ei sisalda teist, lehel pannakse need lihtsalt järjest (Banner, selle all FookusAken summadega). Brändi motiiv on ring, kaart pole | ülevaade, eesmärgi detail, kutse | 1 |
 | `RingiMuster` | dekoratiivne ringide SVG muster, värvid `--id-...` muutujatest. `variant="fookus"`: täpselt disaini 1d järgi, SVG 280×260 (right: -120px, top: 10px, pool jääb aknast välja): 2 valget ringi, 1 ring ja punktiirjoon `--soovitame` värvis; seeme nihutab ainult ±3, sisu on mustri kohal (z-index 1). `variant="banner"`: 10 ringi ja 2 punktiirjoont üle kogu bänneri, `preserveAspectRatio="xMidYMid slice"`. Prop `seeme` (nt eesmärgi id) annab igale eesmärgile oma mustri, sama seeme alati sama mustri | Banner (pildita), FookusAken | 1 |
 | `Taepiring` | brändi olekuring: keskel kera, ümber täpiring, nurgas valikuline märk. Variante pole, olukorrad on propside kombinatsioonid. Propsid: `suurus`; `ikoon` (Ikooni nimi, illustratsioon või joonikoon, võib puududa); `varv` ("hall" või identiteedivärv, kera ja tumedad täpid tulevad `--id-...` muutujatest); `ring`: "puudub" (ainult kera), "oota" (3/8 täppe tumedad), "motleb" (täpp käib ringiratast, `prefers-reduced-motion` korral paigal), "protsent" (tumedaid `taidetud` 0–1 järgi, ülevalt päripäeva), "tais" (kõik tumedad); `marge` (ikoon nurgas, nt "linnuke"). Alla 64px: 16 täppi, suurem: 40 täppi. **Vaikimisi = logo:** `<Taepiring />` (36px, hall, protsent 2/3, ikoonita). Assistendi tunnus = logo väiksemas suuruses (`<Taepiring suurus={16} />`). Näited: tühi olek `ikoon="buy" ring="oota"`, meil saadetud `ikoon="ymbrik" ring="puudub"`, plaan kinnitatud `ikoon="linnuke" ring="tais"`, suunamine `varv="roosa" ikoon="home" ring="protsent" taidetud={.58}`, liitumine `varv="eukalypt" ikoon="fly" ring="puudub" marge="linnuke"`, assistendi laadija `ikoon="chat" ring="motleb"` (hall, kera sees vestlusmullid kaustast disain/ikoonipakett) | logo, laadijad, kinnitused, tühjad olekud, assistent | 1 |
-| `KategooriaRuut` | kategooria väike aken (link `/eelarve/:kategooria`): ümar ikoon, nimi, "210 € / 350 €" ja riba. Summa rida "190 € / 150 €" on alati. Üle limiidi lisaks: oranž hoiatusmull paremal üleval, summa kõrval hoiatussilt ikooniga "40 € üle plaani" (kui ruumi pole, murdub summa alla) (`--hoiatus-silt` / `--hoiatus-tekst`; kitsas ruudus `@container` abil lühike "+40 €") ja täis oranž riba (`<Edenemisriba hoiatus />`). Ei arvuta ise: propsid `id`, `ikoon`, `nimi`, `kulutatud`, `limiit`, `protsent`, `ule` tulevad lehelt (`arvutused/eelarve.js`: `periood()`, `kulutatudKategoorias()`, `ulePlaani()`; `yldine.js`: `protsent()`) | ülevaade, eelarve | 1 |
+| `KategooriaRuut` | kategooria väike aken (Eelarve) või `variant="rida"` (Ülevaade 1a: ikoon, nimi ja summa ühel real, riba all, üle limiidi hoiatusrida) (link `/eelarve/:kategooria`): ümar ikoon, nimi, "210 € / 350 €" ja riba. Summa rida "190 € / 150 €" on alati. Üle limiidi lisaks: oranž hoiatusmull paremal üleval, summa kõrval hoiatussilt ikooniga "40 € üle plaani" (kui ruumi pole, murdub summa alla) (`--hoiatus-silt` / `--hoiatus-tekst`; kitsas ruudus `@container` abil lühike "+40 €") ja täis oranž riba (`<Edenemisriba hoiatus />`). Ei arvuta ise: propsid `id`, `ikoon`, `nimi`, `kulutatud`, `limiit`, `protsent`, `ule` tulevad lehelt (`arvutused/eelarve.js`: `periood()`, `kulutatudKategoorias()`, `ulePlaani()`; `yldine.js`: `protsent()`) | ülevaade, eelarve | 1 |
 | `NimekirjaRida` | rida: vasakul 44px ümar ikoon (kategooria toon), keskel `nimi` ja `alltekst`, paremal `summa` (`tyyp="tulu"` → "+" ja edu toon, alati sentidega), `children` (nt silt summa all) ja/või `nool`. `to` → kogu rida on Link, `onClick` → nupp; rida vähemalt 60px kõrge | tehingud, püsikulud, tulud, seaded | 1 |
-| `EesmargiKaart` | eesmärgi kaart disaini 2i järgi (link `/eesmargid/:id`): üleval 140px Banner (pilt või muster), ikoon 48px ruudus, nimi, tähtaeg (isiklik "Tähtaeg juuni 2027", ühine liikmete mullid + "1. mai 2027", tähtajata "Ilma tähtajata"), protsent `--id-tume` värvis, hele Edenemisriba, kokkuvõte "1 560 € / 3 000 € · ühine · veidi maas" (staatus tekstina, tähtajata eesmärgil staatust pole), jalus "Vaata eesmärki →". Ei arvuta ise: `protsent` ja `staatus` tulevad lehelt | eesmärkide nimekiri | 1 |
+| `EesmargiKaart` | eesmärgi kaart disaini 2i järgi; `variant="rida"` (Ülevaade 1a): 44px ikoon eesmärgi värvis, nimi ja protsendi pill, tume riba, kokkuvõte. Kaart (link `/eesmargid/:id`): üleval 140px Banner (pilt või muster), ikoon 48px ruudus, nimi, tähtaeg (isiklik "Tähtaeg juuni 2027", ühine liikmete mullid + "1. mai 2027", tähtajata "Ilma tähtajata"), protsent `--id-tume` värvis, hele Edenemisriba, kokkuvõte "1 560 € / 3 000 € · ühine · veidi maas" (staatus tekstina, tähtajata eesmärgil staatust pole), jalus "Vaata eesmärki →". Ei arvuta ise: `protsent` ja `staatus` tulevad lehelt | eesmärkide nimekiri | 1 |
 | `AlumineLeht` | alt avanev paneel (brauseri `<dialog>`, `showModal()`): tume taust, tõmbesang, pealkiri, sulgemisnupp, sisu `children` kaudu. Propsid `avatud`, `sulge`, `pealkiri`. Sulgub tausta klõpsu, Escape ja nupuga; fookus paneelile ja sulgemisel tagasi; avatud ajal lehte ei saa kerida. Veebis 560px dialoog keskel | tehing, kandmine, lisamised, menüüd | 1 |
 | `Sammunaidik` | mitmes samm käib: `variant="loigud"` (onboarding, iga samm üks 6px lõik, läbitud ja praegune tumedad) või `variant="riba"` (planeerija, pidev riba; tekst „Küsimus 2/5“ on lehe Paisi pealkiri). Propsid `samm`, `kokku`. Ekraanilugejale „Samm 2 / 4“ | onboarding, planeerija küsimused | 1 |
 | `ValikKaart` | valitavad kaardid (rühm): `variant="ruut"` (onboarding 2e: identiteedivärviga ruudud 2 veerus, ikoon kastis, valitud = tume ääris ja linnukesega mull) või `variant="rida"` (planeerija: ühe valiku korral eraldi valged read raadionupuga, `mitu` korral read ühes aknas ruutlinnukestega). Propsid `nimi`, `silt`, `valikud` [{ vaartus, silt, alltekst, ikoon, varv, lukus }], `valitud` (väärtus või massiiv), `muuda`, `mitu`. Lukus valikud eraldi hallis plokis „Kaitstud, neid ei puutu“. Sees peidetud päris raadionupud/linnukesed (klaviatuur, ekraanilugeja) | onboardingu eesmärk, planeerija | 1 |
 | `TuhiOlek` | tühja oleku valge aken (disain 2j): keskel 180px Taepiring (hall, `ikoon`, ring "oota"), pealkiri (Manrope 24), hall tekst, valikuline `children` (kiirvalikud); akna all lisa-nupp (`nupp`, `to` või `onClick`) | tühi ülevaade, tühjad eesmärgid | 1 |
-| `Teade` | lühike teade all ("Kulu lisatud") koos "Võta tagasi" | pärast salvestamist | 1 |
+| `Teade` | lühike kinnitusteade ekraani allosas (mobiilis TabRiba ja Planeeri mulli kohal, veebis all keskel): valge aken, roheline linnukesega ring, tekst, valikuline hall „Võta tagasi“ nupp; kaob 5 s pärast; `role="status"`, `aria-live="polite"`. Kutsutakse igalt lehelt: `const { naitaTeadet } = useContext(TeadeContext); naitaTeadet(tekst, tagasiFunktsioon)` | pärast salvestamist | 1 |
+| `Kiirtegevused` | rida ümaraid kiirtegevusi (52px, veebis 56px aknas pealkirjaga): `tegevused` [{ silt, ikoon, to, onClick }] | Ülevaade | 1 |
 | `Silt` | väike märgis ("Soovitame", "Laekunud", "Tulekul", staatus) | kõikjal | 2 |
 | `LiikmeMull` | 24px mull liikme esitähega tema `--id-pind` värvil, valge ääris; mitu järjest `.liikmed` sees kattuvad 6px | ühised eesmärgid, kutsumine | 1 |
 | `KinnitusDialoog` | kinnitus enne pöördumatut tegevust | logi välja, kustuta konto/eesmärk | 2 |
@@ -316,6 +317,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | Sisselogimine | `/sisselogimine` | | 1 |
 | Alustamine | `/alustamine` | onboarding 4 sammu, vormi viga, lisa püsikulu | 1 |
 | Ülevaade | `/` | tühi olek, privaatsusrežiim | 1 |
+| Näidised | `/naidised` | kõikide komponentide näited, nupp „Taasta näidisandmed“ (menüüs linki pole) | 1 |
 | Eelarve | `/eelarve` | Kulud; tehingu lisamise paneel | 1 |
 | Kategooria | `/eelarve/:kategooria` | | 1 |
 | Eesmärgid | `/eesmargid` | Kõik/Minu/Ühised, tühi olek | 1 |
