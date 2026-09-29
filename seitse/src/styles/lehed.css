@@ -5,12 +5,13 @@
    2. Ajutine: komponentide näidis */
 
 /* ========== 1. LEHE RAAM ========== */
-/* Mobiil: sisu 16px servast, akende vahe 12px */
+/* Mobiil: sisu 16px servast, akende vahe 12px.
+   All 120px ruumi, et tabiriba (78px + 18px servast) sisu ei kataks */
 .leht {
   display: flex;
   flex-direction: column;
   gap: var(--akende-vahe);
-  padding: 24px var(--mobiil-kylg);
+  padding: 24px var(--mobiil-kylg) 120px;
 }
 
 /* Veeb: sisu max 1320px keskel, külgvahe 40px.

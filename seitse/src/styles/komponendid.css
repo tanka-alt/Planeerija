@@ -4,7 +4,8 @@
    1. Aken
    2. Nupp
    3. Sisend
-   4. Pais */
+   4. Pais
+   5. TabRiba */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -220,4 +221,100 @@
 .pais .nupp-ikoon {
   background: var(--aken);
   box-shadow: none;
+}
+
+/* ========== 5. TABRIBA ========== */
+/* Ujuv valge riba ekraani all, hõljub sisu kohal */
+.tab-riba {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: 18px;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  height: var(--tabiriba);
+  padding: 0 6px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-tabiriba);
+}
+
+/* Passiivne punkt */
+.tab-punkt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 56px;
+  min-height: 44px;
+  color: var(--tekst-hall);
+  font-size: var(--menyy-tekst);
+  line-height: 16px;
+  text-decoration: none;
+}
+
+.tab-punkt svg {
+  stroke: var(--ikoon-passiivne);
+  stroke-width: 1.8;
+}
+
+.tab-punkt:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* Aktiivne punkt: töötoon ja bold */
+.tab-punkt.aktiivne {
+  color: var(--tekst-tumedaim);
+  font-weight: 700;
+}
+
+.tab-punkt.aktiivne svg {
+  stroke: var(--ikoon);
+  stroke-width: 2.2;
+}
+
+/* Planeeri: keskmine mull tõuseb ribast kõrgemale */
+.tab-punkt-planeeri {
+  margin-top: -38px;
+}
+
+.tab-mull {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--planeeri-mull);
+  height: var(--planeeri-mull);
+  border-radius: 50%;
+  background: var(--hall-nupp);
+  box-shadow: var(--vari-pohinupp);
+}
+
+.tab-punkt .tab-mull svg {
+  stroke: var(--ikoon);
+  stroke-width: 1.9;
+}
+
+/* Lugemata soovituste täpp */
+.tab-tapp {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--aken);
+  border-radius: 50%;
+  background: var(--ikoon-kategooria);
+}
+
+/* Veebis on tabiriba asemel ülemine päis */
+@media (min-width: 1024px) {
+  .tab-riba {
+    display: none;
+  }
 }
