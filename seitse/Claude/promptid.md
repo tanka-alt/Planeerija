@@ -36,6 +36,7 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] L1 Näidiste leht (/naidised) ja päris Ülevaade
 - [x] L2 Eelarve leht ja tehingu lisamine (LisaTehing, HoiatusTeade)
 - [x] L3 Kategooria detail
+- [x] L4 Eesmärkide leht
 
 ---
 
@@ -147,7 +148,7 @@ Viimistle kategooria detaili leht /eelarve/:kategooria (disain/7 Eelarve.dc.html
 Kontrolli: /eelarve/valjas_soomine → 190 / 150 €, 40 € üle plaani, 8 tehingut.
 ```
 
-### [ ] L4 Eesmärkide leht
+### [x] L4 Eesmärkide leht
 
 ```
 Viimistle Eesmärkide leht (disain/7 Eesmargid.dc.html, ekraan 2i). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.

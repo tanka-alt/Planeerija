@@ -1,11 +1,15 @@
-// Eesmargid.jsx – kõikide eesmärkide nimekiri (Kõik / Minu / Ühised)
+// Eesmargid.jsx – kõikide eesmärkide nimekiri (Kõik / Minu / Ühised), all "Uus eesmärk"
 import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import { eesmargiStaatus } from "../../arvutused/eesmargid";
 import { protsent } from "../../arvutused/yldine";
+import Pais from "../../components/Pais";
+import Nupp from "../../components/Nupp";
+import Ikoon from "../../components/Ikoon";
 import EesmargiKaart from "../../components/EesmargiKaart";
 import Lulitus from "../../components/Lulitus";
+import TuhiOlek from "../../components/TuhiOlek";
 
 function Eesmargid() {
   const { t } = useTranslation();
@@ -24,8 +28,11 @@ function Eesmargid() {
   });
 
   return (
-    <div className="leht">
-      <h1>{t("eesmargid.pealkiri")}</h1>
+    <div className="leht eesmargid">
+      <Pais
+        pealkiri={t("eesmargid.pealkiri")}
+        parem={<Nupp variant="ikoon" silt={t("yldine.menyy")}><Ikoon nimi="menyy" suurus={20} /></Nupp>}
+      />
 
       {/* Kõik / Minu / Ühised */}
       <Lulitus
@@ -39,8 +46,12 @@ function Eesmargid() {
         muuda={setFilter}
       />
 
-      {/* Valitud eesmärgid kaartidena */}
-      {naidatavad.length === 0 && <p className="vaike">{t("eesmargid.valikus_pole")}</p>}
+      {/* Valikus pole ühtegi eesmärki */}
+      {naidatavad.length === 0 &&
+        <TuhiOlek ikoon="buy" pealkiri={t("eesmargid.valikus_pole")} tekst={t("eesmargid.valikus_pole_tekst")} />
+      }
+
+      {/* Valitud eesmärgid kaartidena, iga kaart viib detailile */}
       {naidatavad.map(eesmark =>
         <EesmargiKaart
           key={eesmark.id}
@@ -57,6 +68,12 @@ function Eesmargid() {
           liikmed={eesmark.liikmed}
         />
       )}
+
+      {/* Uue eesmärgi loomine tuleb etapis 2, seni keelatud */}
+      <Nupp variant="lisa" keelatud>
+        {t("eesmargid.uus")}
+        <span className="silt-tulekul">{t("yldine.tulekul")}</span>
+      </Nupp>
     </div>
   )
 }

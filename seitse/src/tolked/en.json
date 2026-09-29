@@ -17,7 +17,8 @@
     "kuus": "{{summa}} a month",
     "lisa_kulu": "Add expense",
     "valitud": "Selected:",
-    "lisa_tulu": "Add income"
+    "lisa_tulu": "Add income",
+    "tulekul": "Coming soon"
   },
   "vorm": {
     "nimi": "Name",
@@ -106,7 +107,9 @@
     "valikus_pole": "No goals in this view.",
     "tyhi_pealkiri": "Let’s save for something nice",
     "tyhi_tekst": "A trip, a new sofa or simply a calm cushion. Once a goal has a name, putting money aside is much easier.",
-    "loo_esimene": "Create your first goal"
+    "loo_esimene": "Create your first goal",
+    "uus": "New goal",
+    "valikus_pole_tekst": "Choose “All” to see every goal."
   },
   "eesmark": {
     "pealkiri": "Goal",

@@ -17,7 +17,8 @@
     "kuus": "{{summa}} kuus",
     "lisa_kulu": "Lisa kulu",
     "valitud": "Valitud:",
-    "lisa_tulu": "Lisa tulu"
+    "lisa_tulu": "Lisa tulu",
+    "tulekul": "Tulekul"
   },
   "vorm": {
     "nimi": "Nimi",
@@ -106,7 +107,9 @@
     "valikus_pole": "Selles valikus eesmärke pole.",
     "tyhi_pealkiri": "Kogume millegi ilusa jaoks",
     "tyhi_tekst": "Reis, uus diivan või lihtsalt rahulik tagavara. Kui eesmärgil on nimi, on kõrvale panna palju lihtsam.",
-    "loo_esimene": "Loo esimene eesmärk"
+    "loo_esimene": "Loo esimene eesmärk",
+    "uus": "Uus eesmärk",
+    "valikus_pole_tekst": "Vali „Kõik“, et näha kõiki eesmärke."
   },
   "eesmark": {
     "pealkiri": "Eesmärk",

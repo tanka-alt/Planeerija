@@ -283,7 +283,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 |---|---|---|---|
 | `Aken` | valge sisuplokk: pealkiri (valikuline `alapealkiri`), parem tegevus, valikuline kaarjas sakk | kõikjal | 1 |
 | `FookusAken` | esiletõstetud hall aken bänneri gradiendiga (max 1 ekraanil), valikuline silt, taustal RingiMuster (variant "fookus", disaini 1d järgi). **Eraldi komponent, Bannerit ei sisalda.** Summa rida disaini 1d järgi: `.fookus-rida` (`.fookus-silt` + `.summa-l`, paremal `.fookus-protsent` või `.fookus-parem`), `<Edenemisriba variant="valge" vahepunktid />`, all `.fookus-vaike` vahepunkti tekstiga (`vahepunkt()` failist `arvutused/eesmargid.js`) | onboardingu kokkuvõte, planeerija tulemus | 1 |
-| `Nupp` | variandid: põhi, teisene, tekst, ikoon, lisa (+) | kõikjal | 1 |
+| `Nupp` | variandid: põhi, teisene, tekst, ikoon, lisa (+); `keelatud` → `disabled`, hall tekst ja ikoon. Tulekul-olek: tekst + `<span className="silt-tulekul">` (10px pill, disain 3a) | kõikjal | 1 |
 | `Sisend` | väli koos label'i, € lõpuga ja veateatega | vormid, paneelid | 1 |
 | `Lulitus` | segmenteeritud valik (Kulud/Tulud, Kõik/Minu/Ühised, Isiklik/Ühine) | eelarve, eesmärgid, paneelid | 1 |
 | `Pais` | tagasi, pealkiri, parem ikoonnupp | alamlehed | 1 |
@@ -323,7 +323,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | Näidised | `/naidised` | kõikide komponentide näited, nupp „Taasta näidisandmed“ (menüüs linki pole) | 1 |
 | Eelarve | `/eelarve` | Kulud; tehingu lisamise paneel | 1 |
 | Kategooria | `/eelarve/:kategooria` | disain 2g: päises „+“ (avab LisaTehingu eelvalitud kategooriaga, disainis on seal kolm punkti), kokkuvõte (periood, limiit, kulutatud, paks riba, üle plaani: oranž riba + märk limiidi kohal + skaala), HoiatusTeade, „Tehingud · 8 tehingut“, päevade aknad. Vale aadress: TuhiOlek + „Tagasi eelarvesse“ | 1 |
-| Eesmärgid | `/eesmargid` | Kõik/Minu/Ühised, tühi olek | 1 |
+| Eesmärgid | `/eesmargid` | disain 2i: Pais, Lulitus Kõik/Minu/Ühised (Minu = liikmeteta, Ühised = liikmetega), EesmargiKaardid (link detailile), tühja filtri korral TuhiOlek (`buy`, ring "oota"), all keelatud „Uus eesmärk“ + „Tulekul“ | 1 |
 | Eesmärk | `/eesmargid/:id` | menüü, kandmise paneel, kustutamise kinnitus | 1 |
 | Planeerija voog | `/planeeri/:teema` | küsimused, mõtleb, tulemus, variant, kinnitatud (Auto) | 1 |
 | Planeeri | `/planeeri` | soovitused, küsi, minu plaanid; kõik korras, uus kasutaja, soovitused väljas; tasakaalustamise paneel | 2 |

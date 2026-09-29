@@ -56,6 +56,13 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Ühe päeva tehingud on järjekorras uuem id ees; disainis on 23.09 „Lõunasöök“ enne „Kohv kaasa“ (andmetes kellaaega pole).
 - Veebi paigutus (8 Veeb Eelarve, Kategooria detail) pole veel tehtud.
 
+## Eesmärkide leht (L4)
+
+- „Uus eesmärk“ nupp on keelatud sildiga „Tulekul“ → uue eesmärgi vorm `/eesmargid/uus` (etapp 2), siis `keelatud` ja silt ära.
+- Päise kolme punktiga nupp ei tee praegu midagi.
+- Kui eesmärke pole üldse, näidatakse praegu filtri tühja olekut („Selles valikus eesmärke pole.“). Disainis on selleks 2j: „Kogume millegi ilusa jaoks“ + kiirvalikud + „Loo esimene eesmärk“ (tõlked on juba olemas: `eesmargid.tyhi_pealkiri`, `tyhi_tekst`, `loo_esimene`) → teha koos uue eesmärgi vormiga.
+- Veebi paigutus (8 Veeb Eesmargid) pole veel tehtud.
+
 ## Ülevaate leht (Banner)
 
 - Ülevaate bänneri pilt `ulevaade-banner.jpg` → asendada `kertu-banner.jpg`-ga (mõlemad on kaustas `public/pildid/`).

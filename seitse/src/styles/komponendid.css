@@ -158,6 +158,27 @@
   font-size: 15px;
 }
 
+/* Keelatud nupp: hall tekst ja ikoon, ei reageeri */
+.nupp:disabled {
+  color: var(--ikoon-passiivne);
+  cursor: default;
+}
+
+.nupp:disabled svg {
+  color: var(--ikoon-passiivne);
+}
+
+/* "Tulekul" väike pill nupu tekstis (disain 3a) */
+.silt-tulekul {
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: var(--taust);
+  color: var(--tekst-hall);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+}
+
 /* ========== 3. SISEND ========== */
 .sisend {
   display: flex;
