@@ -14,6 +14,7 @@
     "tana": "Täna",
     "sulge": "Sulge",
     "samm": "Samm {{samm}} / {{kokku}}",
+    "kuus": "{{summa}} kuus",
     "lisa_kulu": "Lisa kulu",
     "valitud": "Valitud:"
   },
@@ -33,7 +34,8 @@
     "pealkiri": "Alustame sinu sissetulekust",
     "vaba_raha_on": "Sinu vaba raha on",
     "perioodis": "perioodis",
-    "vaba_raha_selgitus": "See on sissetulek miinus püsikulud. Sellest jagame raha kategooriatele ja eesmärkidele."
+    "vaba_raha_selgitus": "See on sissetulek miinus püsikulud. Sellest jagame raha kategooriatele ja eesmärkidele.",
+    "eesmargi_kysimus": "Mille jaoks tahaksid koguda?"
   },
   "ylevaade": {
     "pealkiri": "Ülevaade",
@@ -88,7 +90,8 @@
   "planeerija": {
     "pealkiri": "Planeeri",
     "vali_plaan": "Vali see plaan",
-    "kysimus": "Küsimus {{samm}}/{{kokku}}"
+    "kysimus": "Küsimus {{samm}}/{{kokku}}",
+    "vahem_kysimus": "Millest oleksid nõus vähem kulutama?"
   },
   "soovitus": {
     "silt": "Soovitus",
@@ -105,5 +108,15 @@
     "meelelahutus": "Meelelahutus",
     "riided": "Riided",
     "muu": "Muu"
+  },
+  "valik": {
+    "kaitstud": "Kaitstud, neid ei puutu",
+    "reis": "Reis",
+    "auto": "Auto",
+    "kodu": "Kodu",
+    "puhvrifond": "Puhvrifond",
+    "muu": "Muu",
+    "tellimused": "Tellimused",
+    "pysikulud": "Püsikulud"
   }
 }

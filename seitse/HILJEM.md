@@ -26,6 +26,11 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 - Tuluallikate read (3a): 68px kõrged, all eraldusjoon `--eraldusjoon`, summa all roheline silt „Laekunud 10.09“ (`Silt` komponent, `--edu-silt` / `--edu-tekst`, linnukesega) → anda `children` kaudu.
 - Seadete read (Profiil): ikoon 40px (praegu 44px), ainult nimi, paremal `nool`.
 
+## ValikKaart, lisad (kui jõuame onboardingu ja planeerijani)
+
+- Onboardingu eesmärgi valikus (2e) on neljas ruut „Lisa“: valge, katkendjoonega, keskel „+“ ja tekst → oma eesmärgi lisamine, mitte valik. Teha Nupp `lisa` sarnasena ruudustiku sees.
+- Planeerija mitme valiku nupu tekstis on valitute arv („Edasi · 3 valitud“) → vajab i18n mitmust.
+
 ## Tehingu lisamine (AlumineLehe sisu)
 
 - VeebiPaise „Lisa kulu“ avab nüüd AlumineLehe, aga selles on ainult pealkiri → lisada tehingu vorm disaini 2h järgi (summa, kategooriad, konto, kuupäev, märge, „Kinnita“). Disaini pealkiri on „Uus tehing“.
@@ -55,7 +60,7 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 ## Ülevaate leht
 
 - Ülevaate kategooriad on disainis (1a) ridadena „Sel perioodil“ aknas (ikoon, nimi, summa paremal, riba all), mitte ruutudena → teha `NimekirjaRida` abil, KategooriaRuutu seal ei kasutata.
-- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, bännerid, fookusaken, täpiringid, sammunäidikud, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`) ja `styles/lehed.css` jaotis „3. Ajutine: komponentide näidis“ (`.naidis-rida`).
+- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, bännerid, fookusaken, täpiringid, sammunäidikud, valikkaardid, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`, `eesmargiValik`, `vahemValik`) ja `styles/lehed.css` jaotis „3. Ajutine: komponentide näidis“ (`.naidis-rida`).
 
 ## Assistent (soovitused, etapp 2)
 

@@ -6,8 +6,8 @@ function Ikoon({ nimi, tyyp = "joon", suurus = 24 }) {
   if (tyyp === "illustratsioon") {
     return (
       <svg className="ikoon" width={suurus} height={suurus} viewBox="0 0 32 32" aria-hidden="true">
-        <path className="ikoon-tume" d={illustratsioonid[nimi].tume} />
-        <path className="ikoon-hele" d={illustratsioonid[nimi].hele} />
+        <path className="ikoon-tume" fillRule="evenodd" d={illustratsioonid[nimi].tume} />
+        <path className="ikoon-hele" fillRule="evenodd" d={illustratsioonid[nimi].hele} />
       </svg>
     )
   }

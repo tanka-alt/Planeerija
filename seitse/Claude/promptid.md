@@ -30,6 +30,7 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] EesmargiKaart + LiikmeMull + arvutused/eesmargid.js
 - [x] AlumineLeht (+ "Lisa kulu" avab selle)
 - [x] Sammunaidik (lõigud + riba)
+- [x] ValikKaart (ruudud + read, üks/mitu valikut, lukus)
 
 ---
 
@@ -58,7 +59,7 @@ Järgmine komponent: Sammunaidik. Vaata disainist onboardingut (disain/7 Sisenem
 Pane Ülevaate lehele kaks näidet: 1/4 ja 3/5.
 ```
 
-### [ ] ValikKaart
+### [x] ValikKaart
 
 ```
 Järgmine komponent: ValikKaart. Vaata disainist onboardingu eesmärgi valikut (disain/7 Sisenemine.dc.html, ekraan 2e) ja planeerija valikuid (disain/7 Planeeri.dc.html, ekraanid 2n ja küsimused). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.

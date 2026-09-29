@@ -14,6 +14,7 @@
     "tana": "Today",
     "sulge": "Close",
     "samm": "Step {{samm}} of {{kokku}}",
+    "kuus": "{{summa}} a month",
     "lisa_kulu": "Add expense",
     "valitud": "Selected:"
   },
@@ -33,7 +34,8 @@
     "pealkiri": "Let's start with your income",
     "vaba_raha_on": "Your free money is",
     "perioodis": "per period",
-    "vaba_raha_selgitus": "That's your income minus fixed costs. We split it between categories and goals."
+    "vaba_raha_selgitus": "That's your income minus fixed costs. We split it between categories and goals.",
+    "eesmargi_kysimus": "What would you like to save for?"
   },
   "ylevaade": {
     "pealkiri": "Overview",
@@ -88,7 +90,8 @@
   "planeerija": {
     "pealkiri": "Plan",
     "vali_plaan": "Choose this plan",
-    "kysimus": "Question {{samm}}/{{kokku}}"
+    "kysimus": "Question {{samm}}/{{kokku}}",
+    "vahem_kysimus": "Where would you be willing to spend less?"
   },
   "soovitus": {
     "silt": "Suggestion",
@@ -105,5 +108,15 @@
     "meelelahutus": "Entertainment",
     "riided": "Clothes",
     "muu": "Other"
+  },
+  "valik": {
+    "kaitstud": "Protected, I won't touch these",
+    "reis": "Trip",
+    "auto": "Car",
+    "kodu": "Home",
+    "puhvrifond": "Buffer fund",
+    "muu": "Other",
+    "tellimused": "Subscriptions",
+    "pysikulud": "Fixed costs"
   }
 }

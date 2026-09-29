@@ -48,6 +48,7 @@
   --kiirtegevus: linear-gradient(180deg, #EEF1F1, #E1E6E7);
   --valitud-segment: radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #DFE4E5, #D4DBDC);
   --logo-keskus: #DFE4E5;
+  --klaas: rgba(255, 255, 255, .55);
   --taepiring-hele: #E6EAEB;
   --kera-algus: #F0F3F3;
   --tumendus: rgba(28, 47, 51, .5);

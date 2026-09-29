@@ -19,7 +19,8 @@
    16. LiikmeMull
    17. EesmargiKaart
    18. AlumineLeht
-   19. Sammunaidik */
+   19. Sammunaidik
+   20. ValikKaart */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -1320,4 +1321,226 @@
 /* Riba: pidev Edenemisriba, disainis 4px servast sisse */
 .sammunaidik-riba {
   margin: 0 4px;
+}
+
+/* ========== 20. VALIKKAART ========== */
+.valikud {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.valik-kaart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--tekst);
+  cursor: pointer;
+}
+
+/* Klaviatuuri fookus on näha kogu kaardi ümber */
+.valik-kaart:has(input:focus-visible) {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.valik-silt {
+  flex: 1;
+  font-weight: 600;
+}
+
+.valik-alltekst {
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+}
+
+/* --- Ruudud (onboarding): 2 veergu, identiteedivärvi gradient --- */
+.valikud-ruut .valikud-vabad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.valikud-ruut .valik-kaart {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 150px;
+  padding: 16px;
+  border-radius: var(--akna-raadius);
+  background: var(--banneri-laige), var(--id-gradient, var(--aken));
+  box-shadow: var(--vari-fookusaken);
+}
+
+.valikud-ruut .valik-kaart.valitud {
+  box-shadow: 0 0 0 1px var(--id-tume, var(--ikoon)), var(--vari-fookusaken);
+}
+
+.valikud-ruut .valik-silt {
+  flex: none;
+  color: var(--tekst-tumedaim);
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.valikud-ruut .valitud .valik-silt {
+  font-weight: 700;
+}
+
+/* Ikoon poolläbipaistvas kastis */
+.valik-ikoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  background: var(--klaas);
+  box-shadow: var(--vari-eesmargi-ikoon);
+  color: var(--id-tume, var(--ikoon));
+}
+
+/* Valitud märk paremas ülanurgas */
+.valik-mark {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--id-tume, var(--ikoon));
+  color: var(--aken);
+}
+
+/* --- Read (planeerija) --- */
+/* Märgis: ühe valiku korral ring, mitme korral ümarnurgaga ruut */
+.valik-margis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--tekst-hall);
+  border-radius: 50%;
+  color: var(--aken);
+}
+
+/* Üks valik: iga rida eraldi valge kaart */
+.valikud-rida:not(.mitu) .valikud-vabad .valik-kaart {
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 1.5px solid transparent;
+  border-radius: var(--ruudu-raadius);
+  background: var(--aken);
+}
+
+.valikud-rida:not(.mitu) .valikud-vabad .valik-kaart.valitud {
+  border-color: var(--katkendjoon);
+}
+
+.valikud-rida:not(.mitu) .valik-silt {
+  font-size: 16px;
+}
+
+.valikud-rida:not(.mitu) .valitud .valik-silt {
+  font-weight: 700;
+}
+
+/* Valitud ring: tume ääris ja täpp keskel */
+.valikud-rida:not(.mitu) .valitud .valik-margis {
+  border-color: var(--tekst-tumedaim);
+}
+
+.valikud-rida:not(.mitu) .valitud .valik-margis::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ikoon);
+}
+
+/* Mitu valikut: read ühes valges aknas, vahel eraldusjoon */
+.valikud-rida.mitu .valikud-vabad {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 16px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.valikud-rida.mitu .valikud-vabad .valik-kaart {
+  min-height: 60px;
+  border-bottom: 1px solid var(--eraldusjoon);
+}
+
+.valikud-rida.mitu .valikud-vabad .valik-kaart:last-child {
+  border-bottom: none;
+}
+
+.valikud-rida.mitu .valik-margis {
+  border-radius: 7px;
+}
+
+.valikud-rida.mitu .valitud .valik-margis {
+  border-color: var(--ikoon);
+  background: var(--ikoon);
+}
+
+.valikud-rida.mitu .valikud-vabad .valik-kaart:not(.valitud) .valik-silt {
+  font-weight: 500;
+}
+
+/* --- Lukus valikud: hall plokk, luku ikoon, ei saa valida --- */
+.valikud-lukus-pealkiri {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.valikud-lukus-pealkiri svg {
+  color: var(--ikoon);
+  stroke-width: 1.8;
+}
+
+.valikud-lukus {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 16px;
+  border-radius: var(--akna-raadius);
+  background: var(--hele-rada);
+}
+
+.valik-kaart.lukus {
+  min-height: 56px;
+  border-bottom: 1px solid var(--riba-rada);
+  color: var(--tekst-hall);
+  cursor: default;
+}
+
+.valik-kaart.lukus:last-child {
+  border-bottom: none;
+}
+
+.valik-kaart.lukus .valik-margis {
+  border: none;
+  color: var(--ikoon-passiivne);
+}
+
+.valik-kaart.lukus .valik-silt {
+  font-weight: 400;
 }

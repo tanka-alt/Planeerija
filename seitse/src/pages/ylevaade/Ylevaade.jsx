@@ -12,6 +12,7 @@ import FookusAken from "../../components/FookusAken";
 import Banner from "../../components/Banner";
 import Taepiring from "../../components/Taepiring";
 import Sammunaidik from "../../components/Sammunaidik";
+import ValikKaart from "../../components/ValikKaart";
 import { vahepunkt } from "../../arvutused/eesmargid";
 import { vormindaSumma } from "../../arvutused/yldine";
 
@@ -37,6 +38,10 @@ function Ylevaade() {
   // Ajutine: lülituste näide
   const [liik, setLiik] = useState("kulud");
   const [filter, setFilter] = useState("koik");
+
+  // Ajutine: valikkaartide näide
+  const [eesmargiValik, setEesmargiValik] = useState("reis");
+  const [vahemValik, setVahemValik] = useState(["valjas_soomine", "meelelahutus", "riided"]);
 
   return (
     <div className="leht">
@@ -101,6 +106,39 @@ function Ylevaade() {
         <p className="vaike">{t("planeerija.kysimus", { samm: 3, kokku: 5 })}</p>
         <Sammunaidik samm={3} kokku={5} variant="riba" />
       </Aken>
+
+      {/* Ajutine näide: eesmärgi valik (üks valik, ruudud) */}
+      <ValikKaart
+        nimi="eesmark"
+        silt={t("alustamine.eesmargi_kysimus")}
+        valikud={[
+          { vaartus: "reis", silt: t("valik.reis"), ikoon: "fly", varv: "eukalypt" },
+          { vaartus: "auto", silt: t("valik.auto"), ikoon: "car", varv: "mauve" },
+          { vaartus: "kodu", silt: t("valik.kodu"), ikoon: "home", varv: "roosa" },
+          { vaartus: "puhvrifond", silt: t("valik.puhvrifond"), ikoon: "cover", varv: "lilla" },
+          { vaartus: "muu", silt: t("valik.muu"), ikoon: "muu", varv: "sinine" }
+        ]}
+        valitud={eesmargiValik}
+        muuda={setEesmargiValik}
+      />
+
+      {/* Ajutine näide: mitu valikut (read), Toit ja püsikulud lukus */}
+      <ValikKaart
+        nimi="vahem"
+        silt={t("planeerija.vahem_kysimus")}
+        mitu
+        variant="rida"
+        valikud={[
+          { vaartus: "valjas_soomine", silt: t("kategooriad.valjas_soomine"), alltekst: t("yldine.kuus", { summa: vormindaSumma(150, i18n.language) }) },
+          { vaartus: "meelelahutus", silt: t("kategooriad.meelelahutus"), alltekst: t("yldine.kuus", { summa: vormindaSumma(120, i18n.language) }) },
+          { vaartus: "riided", silt: t("kategooriad.riided"), alltekst: t("yldine.kuus", { summa: vormindaSumma(100, i18n.language) }) },
+          { vaartus: "tellimused", silt: t("valik.tellimused"), alltekst: t("yldine.kuus", { summa: vormindaSumma(30, i18n.language) }) },
+          { vaartus: "toit", silt: t("kategooriad.toit"), alltekst: t("yldine.kuus", { summa: vormindaSumma(350, i18n.language) }), lukus: true },
+          { vaartus: "pysikulud", silt: t("valik.pysikulud"), alltekst: t("yldine.kuus", { summa: vormindaSumma(835, i18n.language) }), lukus: true }
+        ]}
+        valitud={vahemValik}
+        muuda={setVahemValik}
+      />
 
       {/* Ajutine näide: kaks lülitust, all valitud väärtus */}
       <Lulitus
