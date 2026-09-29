@@ -277,7 +277,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | Komponent | Mida teeb | Kus kasutatakse | Etapp |
 |---|---|---|---|
 | `Aken` | valge sisuplokk: pealkiri, parem tegevus, valikuline kaarjas sakk | kõikjal | 1 |
-| `FookusAken` | tume esiletõstetud aken (max 1 ekraanil) | onboardingu kokkuvõte, planeerija tulemus | 1 |
+| `FookusAken` | esiletõstetud hall aken bänneri gradiendiga (max 1 ekraanil), valikuline silt | onboardingu kokkuvõte, planeerija tulemus | 1 |
 | `Nupp` | variandid: põhi, teisene, tekst, ikoon, lisa (+) | kõikjal | 1 |
 | `Sisend` | väli koos label'i, € lõpuga ja veateatega | vormid, paneelid | 1 |
 | `Lulitus` | segmenteeritud valik (Kulud/Tulud, Kõik/Minu/Ühised, Isiklik/Ühine) | eelarve, eesmärgid, paneelid | 1 |

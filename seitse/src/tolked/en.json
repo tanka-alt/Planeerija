@@ -27,7 +27,10 @@
     "pealkiri": "Welcome back"
   },
   "alustamine": {
-    "pealkiri": "Let's start with your income"
+    "pealkiri": "Let's start with your income",
+    "vaba_raha_on": "Your free money is",
+    "perioodis": "per period",
+    "vaba_raha_selgitus": "That's your income minus fixed costs. We split it between categories and goals."
   },
   "ylevaade": {
     "pealkiri": "Overview",
@@ -60,6 +63,7 @@
     "vali_plaan": "Choose this plan"
   },
   "soovitus": {
+    "silt": "Suggestion",
     "vaatame_koos": "Let's look together"
   },
   "pysikulud": {

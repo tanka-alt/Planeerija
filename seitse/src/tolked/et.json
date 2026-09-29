@@ -27,7 +27,10 @@
     "pealkiri": "Tere tulemast tagasi"
   },
   "alustamine": {
-    "pealkiri": "Alustame sinu sissetulekust"
+    "pealkiri": "Alustame sinu sissetulekust",
+    "vaba_raha_on": "Sinu vaba raha on",
+    "perioodis": "perioodis",
+    "vaba_raha_selgitus": "See on sissetulek miinus püsikulud. Sellest jagame raha kategooriatele ja eesmärkidele."
   },
   "ylevaade": {
     "pealkiri": "Ülevaade",
@@ -60,6 +63,7 @@
     "vali_plaan": "Vali see plaan"
   },
   "soovitus": {
+    "silt": "Soovitus",
     "vaatame_koos": "Vaatame koos"
   },
   "pysikulud": {

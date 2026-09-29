@@ -8,6 +8,7 @@ import Pais from "../../components/Pais";
 import Ikoon from "../../components/Ikoon";
 import Edenemisriba from "../../components/Edenemisriba";
 import Lulitus from "../../components/Lulitus";
+import FookusAken from "../../components/FookusAken";
 
 function Ylevaade() {
   const { t } = useTranslation();
@@ -44,6 +45,13 @@ function Ylevaade() {
       />
 
       <h1>{t("ylevaade.pealkiri")}</h1>
+
+      {/* Ajutine näide: onboardingu kokkuvõte fookusaknas (silt ainult näitamiseks) */}
+      <FookusAken silt={t("soovitus.silt")}>
+        <p>{t("alustamine.vaba_raha_on")}</p>
+        <p className="summa-m">1 265 € {t("alustamine.perioodis")}</p>
+        <p>{t("alustamine.vaba_raha_selgitus")}</p>
+      </FookusAken>
 
       {/* Ajutine näide: kaks lülitust, all valitud väärtus */}
       <Lulitus

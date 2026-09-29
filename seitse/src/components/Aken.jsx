@@ -1,8 +1,8 @@
 // Aken.jsx – valge sisuplokk: pealkiri, parem tegevus ja valikuline kaarjas sakk
 
-function Aken({ pealkiri, tegevus, sakk, children }) {
+function Aken({ pealkiri, tegevus, sakk, fookus, children }) {
   return (
-    <section className="aken">
+    <section className={fookus ? "aken aken-fookus" : "aken"}>
       {/* Päis: pealkiri vasakul, tegevus paremal */}
       {pealkiri &&
         <div className="aken-pais">

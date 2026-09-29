@@ -14,6 +14,7 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 ## Taepiring
 
 - VeebiPaise logo SVG (`components/VeebiPais.jsx`) → `Taepiring`. Koos sellega kaovad CSS-ist `.logo` reeglid ja `muutujad.css`-ist `--logo-keskus`, kui Taepiring neid ei vaja.
+- FookusAkna sildi ikoon (`components/FookusAken.jsx`) on praegu `<Ikoon nimi="planeeri" />` → väike täpiring (assistendi tunnus). Kontrolli, et see oleks sildi tekstiga sama kõrge (16px).
 
 ## AlumineLeht
 
@@ -35,7 +36,7 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 
 ## Ülevaate leht
 
-- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
+- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, fookusaken, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
 
 ## Assistent (soovitused, etapp 2)
 
