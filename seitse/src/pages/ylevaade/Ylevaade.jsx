@@ -7,6 +7,7 @@ import Sisend from "../../components/Sisend";
 import Pais from "../../components/Pais";
 import Ikoon from "../../components/Ikoon";
 import Edenemisriba from "../../components/Edenemisriba";
+import Lulitus from "../../components/Lulitus";
 
 function Ylevaade() {
   const { t } = useTranslation();
@@ -24,6 +25,10 @@ function Ylevaade() {
     setSummaViga("");
   }
 
+  // Ajutine: lülituste näide
+  const [liik, setLiik] = useState("kulud");
+  const [filter, setFilter] = useState("koik");
+
   return (
     <div className="leht">
       {/* Ajutine näide: alamlehe päis menüünupuga */}
@@ -39,6 +44,29 @@ function Ylevaade() {
       />
 
       <h1>{t("ylevaade.pealkiri")}</h1>
+
+      {/* Ajutine näide: kaks lülitust, all valitud väärtus */}
+      <Lulitus
+        silt={t("eelarve.vaade")}
+        valikud={[
+          { vaartus: "kulud", silt: t("eelarve.kulud") },
+          { vaartus: "tulud", silt: t("eelarve.tulud") }
+        ]}
+        valitud={liik}
+        muuda={setLiik}
+      />
+      <p className="vaike">{t("yldine.valitud")} {t("eelarve." + liik)}</p>
+      <Lulitus
+        silt={t("eesmargid.filter")}
+        valikud={[
+          { vaartus: "koik", silt: t("eesmargid.koik") },
+          { vaartus: "minu", silt: t("eesmargid.minu") },
+          { vaartus: "yhised", silt: t("eesmargid.yhised") }
+        ]}
+        valitud={filter}
+        muuda={setFilter}
+      />
+      <p className="vaike">{t("yldine.valitud")} {t("eesmargid." + filter)}</p>
 
       {/* Ajutine näide: sakiga aken ja selle all seotud aken */}
       <Aken pealkiri={t("ylevaade.sel_perioodil")} sakk>

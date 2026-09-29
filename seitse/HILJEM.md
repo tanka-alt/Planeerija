@@ -35,7 +35,7 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 
 ## Ülevaate leht
 
-- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
+- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
 
 ## Assistent (soovitused, etapp 2)
 

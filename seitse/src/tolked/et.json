@@ -11,7 +11,8 @@
     "tagasi": "Tagasi",
     "salvesta": "Salvesta",
     "menyy": "Menüü",
-    "lisa_kulu": "Lisa kulu"
+    "lisa_kulu": "Lisa kulu",
+    "valitud": "Valitud:"
   },
   "vorm": {
     "nimi": "Nimi",
@@ -36,13 +37,20 @@
     "eesmargid_tyhi": "Mille jaoks tahaksid koguda?"
   },
   "eelarve": {
-    "pealkiri": "Eelarve"
+    "pealkiri": "Eelarve",
+    "vaade": "Kulud või tulud",
+    "kulud": "Kulud",
+    "tulud": "Tulud"
   },
   "kategooria": {
     "pealkiri": "Kategooria"
   },
   "eesmargid": {
-    "pealkiri": "Eesmärgid"
+    "pealkiri": "Eesmärgid",
+    "filter": "Näita eesmärke",
+    "koik": "Kõik",
+    "minu": "Minu",
+    "yhised": "Ühised"
   },
   "eesmark": {
     "pealkiri": "Eesmärk"

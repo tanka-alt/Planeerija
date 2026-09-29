@@ -11,7 +11,8 @@
     "tagasi": "Back",
     "salvesta": "Save",
     "menyy": "Menu",
-    "lisa_kulu": "Add expense"
+    "lisa_kulu": "Add expense",
+    "valitud": "Selected:"
   },
   "vorm": {
     "nimi": "Name",
@@ -36,13 +37,20 @@
     "eesmargid_tyhi": "What would you like to save for?"
   },
   "eelarve": {
-    "pealkiri": "Budget"
+    "pealkiri": "Budget",
+    "vaade": "Expenses or income",
+    "kulud": "Expenses",
+    "tulud": "Income"
   },
   "kategooria": {
     "pealkiri": "Category"
   },
   "eesmargid": {
-    "pealkiri": "Goals"
+    "pealkiri": "Goals",
+    "filter": "Show goals",
+    "koik": "All",
+    "minu": "Mine",
+    "yhised": "Shared"
   },
   "eesmark": {
     "pealkiri": "Goal"

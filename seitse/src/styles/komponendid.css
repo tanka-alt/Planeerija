@@ -8,7 +8,8 @@
    5. TabRiba
    6. VeebiPais
    7. Ikoon
-   8. Edenemisriba */
+   8. Edenemisriba
+   9. Lulitus */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -493,4 +494,38 @@
   border-radius: calc(var(--riba) / 2);
   background: var(--riba-laige), var(--id-riba, var(--ikoon));
   box-shadow: var(--vari-taide);
+}
+
+/* ========== 9. LULITUS ========== */
+/* Valge rööbas, valikud võrdse laiusega kõrvuti (2 või 3) */
+.lulitus {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  height: var(--pohinupp);
+  padding: 4px;
+  border-radius: calc(var(--pohinupp) / 2);
+  background: var(--aken);
+}
+
+.lulitus-valik {
+  border: none;
+  border-radius: calc(var(--pohinupp) / 2 - 4px);
+  background: none;
+  color: var(--tekst);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Aktiivne valik: hall segment ja vari */
+.lulitus-valik.valitud {
+  background: var(--valitud-segment);
+  box-shadow: var(--vari-segment);
+  color: var(--tekst-tumedaim);
+}
+
+.lulitus-valik:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
 }
