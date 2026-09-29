@@ -11,3 +11,12 @@ export function umarda(summa) {
 export function raha(summa, keel) {
   return umarda(summa || 0).toLocaleString(keel, { useGrouping: "always", maximumFractionDigits: 2 }) + " €";
 }
+
+// Mitu protsenti osa on tervikust
+// Kontroll: protsent(210, 350) → 60, protsent(190, 150) → 126.67, protsent(50, 0) → 0 (nulliga ei jaga)
+export function protsent(osa, tervik) {
+  if (!(tervik > 0)) {
+    return 0;
+  }
+  return umarda((osa || 0) / tervik * 100);
+}

@@ -14,12 +14,12 @@ const kasutaja = {
 
 // Kategooriad ja limiidid (kokku 940 €), Toit on kaitstud
 const kategooriad = [
-  { id: "toit", nimi: "Toit", limiit: 350, kaitstud: true },
-  { id: "valjas_soomine", nimi: "Väljas söömine", limiit: 150, kaitstud: false },
-  { id: "transport", nimi: "Transport", limiit: 120, kaitstud: false },
-  { id: "meelelahutus", nimi: "Meelelahutus", limiit: 120, kaitstud: false },
-  { id: "riided", nimi: "Riided", limiit: 100, kaitstud: false },
-  { id: "muu", nimi: "Muu", limiit: 100, kaitstud: false }
+  { id: "toit", nimi: "Toit", ikoon: "toit", limiit: 350, kaitstud: true },
+  { id: "valjas_soomine", nimi: "Väljas söömine", ikoon: "valjas_soomine", limiit: 150, kaitstud: false },
+  { id: "transport", nimi: "Transport", ikoon: "transport", limiit: 120, kaitstud: false },
+  { id: "meelelahutus", nimi: "Meelelahutus", ikoon: "meelelahutus", limiit: 120, kaitstud: false },
+  { id: "riided", nimi: "Riided", ikoon: "riided", limiit: 100, kaitstud: false },
+  { id: "muu", nimi: "Muu", ikoon: "muu", limiit: 100, kaitstud: false }
 ];
 
 // Püsikulud (kokku 835 €)

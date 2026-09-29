@@ -46,7 +46,9 @@
     "pealkiri": "Budget",
     "vaade": "Expenses or income",
     "kulud": "Expenses",
-    "tulud": "Income"
+    "tulud": "Income",
+    "kategooriad": "Categories",
+    "ule_plaani": "{{summa}} over plan"
   },
   "kategooria": {
     "pealkiri": "Category"

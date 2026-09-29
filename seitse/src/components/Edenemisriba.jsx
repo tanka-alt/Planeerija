@@ -1,11 +1,11 @@
 // Edenemisriba.jsx – rada ja täide protsendi järgi, täite värv tuleb ümbritsevast .id-... klassist
 
-function Edenemisriba({ protsent, hele, variant, vahepunktid }) {
-  // Laius alati 0–100%, ka valede andmete korral (tühi või NaN → 0)
-  const laius = Math.min(Math.max(protsent || 0, 0), 100);
+function Edenemisriba({ protsent, hele, variant, vahepunktid, hoiatus }) {
+  // Laius alati 0–100%, ka valede andmete korral (tühi või NaN → 0). Hoiatuse korral on riba täis
+  const laius = hoiatus ? 100 : Math.min(Math.max(protsent || 0, 0), 100);
 
-  // Klassid: hele rada värvilisel pinnal, variant "valge" fookusaknas
-  const klass = "riba" + (hele ? " riba-hele" : "") + (variant ? " riba-" + variant : "");
+  // Klassid: hele rada värvilisel pinnal, variant "valge" fookusaknas, hoiatus üle limiidi
+  const klass = "riba" + (hele ? " riba-hele" : "") + (variant ? " riba-" + variant : "") + (hoiatus ? " riba-hoiatus" : "");
 
   return (
     <div

@@ -9,7 +9,14 @@ export const jooned = {
   konto: "M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21c0-4 4-6 8-6s8 2 8 6",
   viga: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 8v5M12 16h.01",
   ymbrik: "M6 5h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM4 7l8 6 8-6",
-  linnuke: "M6 12l4 4 8-8"
+  linnuke: "M6 12l4 4 8-8",
+  hyyumark: "M12 7v6M12 17h.01",
+  toit: "M3 9h18l-2 11H5zM8 9l4-6 4 6",
+  valjas_soomine: "M7 3v18M4 3v5a3 3 0 0 0 6 0V3M18 3c-2 2-3 5-3 8h3v10",
+  transport: "M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8 21v-3M16 21v-3",
+  meelelahutus: "M9 18V5l12-2v13M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M15 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
+  riided: "M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z",
+  muu: "M4.1 12a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0M11.1 12a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0M18.1 12a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0"
 };
 
 // Illustratsioonid (32×32, svgrepo.com): tume ja hele osa

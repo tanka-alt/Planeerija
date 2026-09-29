@@ -46,7 +46,9 @@
     "pealkiri": "Eelarve",
     "vaade": "Kulud või tulud",
     "kulud": "Kulud",
-    "tulud": "Tulud"
+    "tulud": "Tulud",
+    "kategooriad": "Kategooriad",
+    "ule_plaani": "{{summa}} üle plaani"
   },
   "kategooria": {
     "pealkiri": "Kategooria"

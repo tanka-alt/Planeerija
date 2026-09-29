@@ -13,7 +13,8 @@
    10. FookusAken
    11. RingiMuster
    12. Banner
-   13. Taepiring */
+   13. Taepiring
+   14. KategooriaRuut */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -519,6 +520,11 @@
   opacity: .9;
 }
 
+/* Üle limiidi: riba on täis ja hoiatuse värvi */
+.riba-hoiatus .riba-taide {
+  background: var(--hoiatus);
+}
+
 /* ========== 9. LULITUS ========== */
 /* Valge rööbas, valikud võrdse laiusega kõrvuti (2 või 3) */
 .lulitus {
@@ -806,4 +812,86 @@
   .taepiring-motleb .taepiring-kera {
     animation: none;
   }
+}
+
+/* ========== 14. KATEGOORIARUUT ========== */
+/* Väike valge aken, kogu ruut on link kategooria detailile */
+.kategooria-ruut {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--ruudu-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+  color: var(--tekst);
+  text-decoration: none;
+}
+
+.kategooria-ruut:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.kategooria-ruut-pais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Ümar hall ikoonimull, ikoon kategooria tooniga */
+.kategooria-ikoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ikoonnupu-laige), var(--taust);
+  box-shadow: var(--vari-ikoonnupp);
+  color: var(--ikoon-kategooria);
+}
+
+.kategooria-ikoon svg {
+  stroke-width: 1.8;
+}
+
+/* Hoiatusmull: pehme oranž, mitte punane */
+.kategooria-hoiatus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--hoiatus);
+  color: var(--ikoon);
+}
+
+.kategooria-hoiatus svg {
+  stroke-width: 3;
+}
+
+.kategooria-ruut-tekst {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kategooria-nimi {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.kategooria-summa {
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+}
+
+/* Üle limiidi: tekst tume ja veidi paksem */
+.kategooria-ruut.yle .kategooria-summa {
+  color: var(--tekst);
+  font-weight: 500;
 }
