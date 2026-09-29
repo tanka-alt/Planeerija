@@ -48,7 +48,8 @@
     "kulud": "Kulud",
     "tulud": "Tulud",
     "kategooriad": "Kategooriad",
-    "ule_plaani": "{{summa}} üle plaani"
+    "ule_plaani": "{{summa}} üle plaani",
+    "ule_plaani_luhike": "+{{summa}}"
   },
   "kategooria": {
     "pealkiri": "Kategooria"

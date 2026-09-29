@@ -816,8 +816,10 @@
 
 /* ========== 14. KATEGOORIARUUT ========== */
 /* Väike valge aken, kogu ruut on link kategooria detailile */
+/* container-type: ruudu laiust saab küsida @container päringuga (vt hoiatussilt) */
 .kategooria-ruut {
   display: flex;
+  container-type: inline-size;
   flex-direction: column;
   gap: 10px;
   padding: 14px;
@@ -826,6 +828,11 @@
   box-shadow: var(--vari-aken);
   color: var(--tekst);
   text-decoration: none;
+}
+
+/* Riba ruudu põhjas, et ühe rea ribad oleksid kohakuti ka siis, kui ühes ruudus on hoiatussilt */
+.kategooria-ruut .riba {
+  margin-top: auto;
 }
 
 .kategooria-ruut:focus-visible {
@@ -890,8 +897,45 @@
   line-height: var(--vaike-rida);
 }
 
-/* Üle limiidi: tekst tume ja veidi paksem */
-.kategooria-ruut.yle .kategooria-summa {
-  color: var(--tekst);
-  font-weight: 500;
+/* Summa ja hoiatussilt ühes reas; kui ruumi pole, murdub silt summa alla */
+.kategooria-summa-rida {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+/* Hoiatussilt: pehmed hoiatuse toonid, ikooniga (kontrast 4.78:1) */
+.kategooria-silt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: var(--hoiatus-silt);
+  color: var(--hoiatus-tekst);
+  font-size: var(--silt);
+  line-height: var(--silt-rida);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kategooria-silt svg {
+  stroke-width: 3;
+}
+
+/* Vaikimisi pikk tekst "40 € üle plaani" */
+.silt-luhike {
+  display: none;
+}
+
+/* Kitsas ruut (sisu alla 124px): lühike tekst "+40 €" */
+@container (max-width: 124px) {
+  .silt-pikk {
+    display: none;
+  }
+
+  .silt-luhike {
+    display: inline;
+  }
 }

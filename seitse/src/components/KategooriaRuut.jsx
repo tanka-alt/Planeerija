@@ -9,7 +9,7 @@ function KategooriaRuut({ id, ikoon, nimi, kulutatud, limiit, protsent, ule }) {
   const { t, i18n } = useTranslation();
 
   return (
-    <Link to={"/eelarve/" + id} className={ule > 0 ? "kategooria-ruut yle" : "kategooria-ruut"}>
+    <Link to={"/eelarve/" + id} className="kategooria-ruut">
       {/* Ikoon, üle limiidi korral paremal hoiatusmull */}
       <span className="kategooria-ruut-pais">
         <span className="kategooria-ikoon">
@@ -22,13 +22,19 @@ function KategooriaRuut({ id, ikoon, nimi, kulutatud, limiit, protsent, ule }) {
         }
       </span>
 
-      {/* Nimi ja summa: "210 € / 350 €" või "40 € üle plaani" */}
+      {/* Nimi ja summa "210 € / 350 €" (alati) */}
       <span className="kategooria-ruut-tekst">
         <span className="kategooria-nimi">{nimi}</span>
-        <span className="kategooria-summa">
-          {ule > 0
-            ? t("eelarve.ule_plaani", { summa: raha(ule, i18n.language) })
-            : raha(kulutatud, i18n.language) + " / " + raha(limiit, i18n.language)
+
+        {/* Summa ja hoiatussilt kõrvuti; kui ruumi pole, läheb silt summa alla. Kitsas ruudus lühike tekst ("+40 €") */}
+        <span className="kategooria-summa-rida">
+          <span className="kategooria-summa">{raha(kulutatud, i18n.language) + " / " + raha(limiit, i18n.language)}</span>
+          {ule > 0 &&
+            <span className="kategooria-silt">
+              <Ikoon nimi="hyyumark" suurus={12} />
+              <span className="silt-pikk">{t("eelarve.ule_plaani", { summa: raha(ule, i18n.language) })}</span>
+              <span className="silt-luhike">{t("eelarve.ule_plaani_luhike", { summa: raha(ule, i18n.language) })}</span>
+            </span>
           }
         </span>
       </span>

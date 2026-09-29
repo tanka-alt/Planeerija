@@ -48,7 +48,8 @@
     "kulud": "Expenses",
     "tulud": "Income",
     "kategooriad": "Categories",
-    "ule_plaani": "{{summa}} over plan"
+    "ule_plaani": "{{summa}} over plan",
+    "ule_plaani_luhike": "+{{summa}}"
   },
   "kategooria": {
     "pealkiri": "Category"
