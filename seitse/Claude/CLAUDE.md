@@ -307,7 +307,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | `LiikmeMull` | 24px mull liikme esitähega tema `--id-pind` värvil, valge ääris; mitu järjest `.liikmed` sees kattuvad 6px | ühised eesmärgid, kutsumine | 1 |
 | `KinnitusDialoog` | kinnitus enne pöördumatut tegevust | logi välja, kustuta konto/eesmärk | 2 |
 | `HoiatusTeade` | pehme hoiatus (ainult fakt, disain 1c): 40px oranž ring hüüumärgiga, tekst kõrval `children` kaudu ("Väljas söömine läks plaanist üle 40 € võrra."). Lehel valge `Aken` sees | eelarve, kategooria detail | 1 |
-| `LisaTehing` | tehingu lisamise paneel (disain 2h, `AlumineLeht` „Uus tehing“): summa suurel valgel kaardil, kategooriad (`ValikKaart variant="mull"`), valge aken ridadega Konto (`<select>`, vaikimisi põhikonto), Kuupäev (`<input type="date">`, vaikimisi `tana`), Märge; põhinupp „Kinnita“. Väljad `useRef`, kategooria olekus. Kontroll: summa pole tühi ega ≤ 0 (`loeSumma()`), kategooria valitud; veateade välja all. Salvestab `lisaTehing()` kaudu, sulgub ja näitab Teadet „Kulu lisatud.“ + „Võta tagasi“ (`kustutaTehing(id)`). Propsid `avatud`, `sulge` | Ülevaade, VeebiPais | 1 |
+| `LisaTehing` | tehingu lisamise paneel (disain 2h, `AlumineLeht` „Uus tehing“): summa suurel valgel kaardil, kategooriad (`ValikKaart variant="mull"`), valge aken ridadega Konto (`<select>`, vaikimisi põhikonto), Kuupäev (`<input type="date">`, vaikimisi `tana`), Märge; põhinupp „Kinnita“. Väljad `useRef`, kategooria olekus. Kontroll: summa pole tühi ega ≤ 0 (`loeSumma()`), kategooria valitud; veateade välja all. Salvestab `lisaTehing()` kaudu, sulgub ja näitab Teadet „Kulu lisatud.“ + „Võta tagasi“ (`kustutaTehing(id)`). Propsid `avatud`, `sulge`, `algKategooria` (eelvalitud kategooria; lehel anda ka `key={kategooria.id}`, et vahetuks) | Ülevaade, VeebiPais, kategooria detail | 1 |
 | `VihjeRida` | "Assistendil on ettepanek →", avab Planeeri | eelarve, ülevaade, tulud, eesmärgi detail | 2 |
 | `SoovitusKaart` | assistendi kaart; olekud: soovitus, miks, mõtleb, eelvaade, kinnitatud, tagasi võetud, vähe andmeid, viga, positiivne | Planeeri, vestlus | 2 |
 | `Luliti` | sees/väljas lüliti | seaded, püsikulud | 3 |
@@ -322,7 +322,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | Ülevaade | `/` | tühi olek, privaatsusrežiim | 1 |
 | Näidised | `/naidised` | kõikide komponentide näited, nupp „Taasta näidisandmed“ (menüüs linki pole) | 1 |
 | Eelarve | `/eelarve` | Kulud; tehingu lisamise paneel | 1 |
-| Kategooria | `/eelarve/:kategooria` | | 1 |
+| Kategooria | `/eelarve/:kategooria` | disain 2g: päises „+“ (avab LisaTehingu eelvalitud kategooriaga, disainis on seal kolm punkti), kokkuvõte (periood, limiit, kulutatud, paks riba, üle plaani: oranž riba + märk limiidi kohal + skaala), HoiatusTeade, „Tehingud · 8 tehingut“, päevade aknad. Vale aadress: TuhiOlek + „Tagasi eelarvesse“ | 1 |
 | Eesmärgid | `/eesmargid` | Kõik/Minu/Ühised, tühi olek | 1 |
 | Eesmärk | `/eesmargid/:id` | menüü, kandmise paneel, kustutamise kinnitus | 1 |
 | Planeerija voog | `/planeeri/:teema` | küsimused, mõtleb, tulemus, variant, kinnitatud (Auto) | 1 |

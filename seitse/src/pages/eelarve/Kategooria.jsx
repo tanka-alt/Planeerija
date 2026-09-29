@@ -1,30 +1,51 @@
-// Kategooria.jsx – ühe kategooria limiit, kulutatud summa ja tehingud
-import { useContext } from "react";
+// Kategooria.jsx – ühe kategooria kokkuvõte (limiit, kulutatud, riba, üle plaani) ja tehingud päevade kaupa
+import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
-import { periood, tehingudPaevaKaupa } from "../../arvutused/eelarve";
-import { vormindaSumma } from "../../arvutused/yldine";
+import { periood, kulutatudKategoorias, ulePlaani, tehingudPaevaKaupa } from "../../arvutused/eelarve";
+import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Aken from "../../components/Aken";
+import Nupp from "../../components/Nupp";
+import Ikoon from "../../components/Ikoon";
+import Edenemisriba from "../../components/Edenemisriba";
+import HoiatusTeade from "../../components/HoiatusTeade";
 import NimekirjaRida from "../../components/NimekirjaRida";
+import TuhiOlek from "../../components/TuhiOlek";
+import LisaTehing from "../../components/LisaTehing";
 
 function Kategooria() {
   const { t, i18n } = useTranslation();
+  const keel = i18n.language;
   const { kategooria: kategooriaId } = useParams();
   const { tana, kasutaja, kategooriad, kontod, tehingud } = useContext(EelarveContext);
 
-  // Kategooria aadressist ja tema tehingud selles perioodis päevade kaupa
+  // Tehingu lisamise paneel avatud või kinni
+  const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
+
+  // Kategooria aadressist, periood ja kategooria numbrid
   const kategooria = kategooriad.find(k => k.id === kategooriaId);
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
   const paevad = tehingudPaevaKaupa(tehingud, kategooriaId, algus, lopp);
+  const kulutatud = kulutatudKategoorias(tehingud, kategooriaId, algus, lopp);
+
+  // Tehinguid kokku kõigil päevadel
+  let tehinguid = 0;
+  paevad.forEach(paev => {
+    tehinguid = tehinguid + paev.tehingud.length;
+  });
+
+  // "10. sept – 9. okt"
+  const perioodTekst = new Date(algus).toLocaleDateString(keel, { day: "numeric", month: "short" })
+    + " – " + new Date(lopp).toLocaleDateString(keel, { day: "numeric", month: "short" });
 
   // Päeva pealkiri: "Täna, 23. september" või "pühapäev, 21. september" (esimese tähe teeb suureks CSS)
   function paevaNimi(kuupaev) {
     if (kuupaev === tana) {
-      return t("yldine.tana") + ", " + new Date(kuupaev).toLocaleDateString(i18n.language, { day: "numeric", month: "long" });
+      return t("yldine.tana") + ", " + new Date(kuupaev).toLocaleDateString(keel, { day: "numeric", month: "long" });
     }
-    return new Date(kuupaev).toLocaleDateString(i18n.language, { weekday: "long", day: "numeric", month: "long" });
+    return new Date(kuupaev).toLocaleDateString(keel, { weekday: "long", day: "numeric", month: "long" });
   }
 
   // Konto nimi tehingu alltekstiks
@@ -38,16 +59,75 @@ function Kategooria() {
     return (
       <div className="leht">
         <Pais pealkiri={t("kategooria.pealkiri")} />
-        <p>{t("kategooria.ei_leitud")}</p>
+        <TuhiOlek ikoon="viga" pealkiri={t("kategooria.ei_leitud")} tekst={t("kategooria.ei_leitud_tekst")} />
+        <Nupp variant="teisene" to="/eelarve">{t("kategooria.tagasi_eelarvesse")}</Nupp>
       </div>
     )
   }
 
-  return (
-    <div className="leht">
-      <Pais pealkiri={t("kategooriad." + kategooria.id, kategooria.nimi)} />
+  const nimi = t("kategooriad." + kategooria.id, kategooria.nimi);
+  const ule = ulePlaani(kulutatud, kategooria.limiit);
 
-      <h3>{t("kategooria.tehingud")}</h3>
+  return (
+    <div className="leht kategooria">
+      {/* Päises "+" avab tehingu lisamise, see kategooria on juba valitud */}
+      <Pais
+        pealkiri={nimi}
+        parem={<Nupp variant="ikoon" silt={t("yldine.lisa_kulu")} onClick={() => setLisaKuluAvatud(true)}><Ikoon nimi="pluss" suurus={20} /></Nupp>}
+      />
+
+      {/* Kokkuvõte: periood ja limiit, kulutatud, riba. Üle plaani korral sakk ühendab hoiatusega */}
+      <Aken sakk={ule > 0}>
+        <div className="kategooria-pais">
+          <span className="rida-ikoon"><Ikoon nimi={kategooria.ikoon} suurus={20} /></span>
+          <div className="rida-tekst">
+            <span className="rida-alltekst">{perioodTekst}</span>
+            <span className="kategooria-limiit">{t("kategooria.limiit", { summa: vormindaSumma(kategooria.limiit, keel) })}</span>
+          </div>
+          <Nupp variant="ikoon" silt={t("kategooria.muuda_limiiti")}><Ikoon nimi="pliiats" suurus={18} /></Nupp>
+        </div>
+
+        <div className="kategooria-summa-rida">
+          <div>
+            <p className="vaike">{t("eelarve.kulutatud")}</p>
+            <p className="kategooria-kulutatud">{vormindaSumma(kulutatud, keel)}</p>
+          </div>
+          {ule > 0 &&
+            <p className="kategooria-ule">
+              <span className="kategooria-ule-ikoon"><Ikoon nimi="hyyumark" suurus={14} /></span>
+              {t("eelarve.ule_plaani", { summa: vormindaSumma(ule, keel) })}
+            </p>
+          }
+        </div>
+
+        {/* Riba: üle plaani korral täis oranž ja tume märk limiidi kohal, all skaala */}
+        <div className="kategooria-riba">
+          <Edenemisriba protsent={protsent(kulutatud, kategooria.limiit)} hoiatus={ule > 0} />
+          {ule > 0 && <span className="kategooria-riba-mark" style={{ left: protsent(kategooria.limiit, kulutatud) + "%" }}></span>}
+        </div>
+        <div className="kategooria-skaala">
+          <span>{vormindaSumma(0, keel)}</span>
+          {ule > 0
+            ? <>
+                <span className="kategooria-skaala-limiit" style={{ left: protsent(kategooria.limiit, kulutatud) + "%" }}>{vormindaSumma(kategooria.limiit, keel)}</span>
+                <span>{vormindaSumma(kulutatud, keel)}</span>
+              </>
+            : <span>{vormindaSumma(kategooria.limiit, keel)}</span>
+          }
+        </div>
+      </Aken>
+
+      {/* Üle plaani: ainult fakt, ettepanek (VihjeRida) tuleb etapis 2 */}
+      {ule > 0 &&
+        <Aken>
+          <HoiatusTeade>{t("eelarve.ule_plaani_tekst", { kategooria: nimi, summa: vormindaSumma(ule, keel) })}</HoiatusTeade>
+        </Aken>
+      }
+
+      <div className="kategooria-tehingud-pais">
+        <h3>{t("kategooria.tehingud")}</h3>
+        <span className="vaike">{t("kategooria.tehinguid", { count: tehinguid })}</span>
+      </div>
 
       {/* Tehingud päevade kaupa, iga päev oma aknas; uusim päev üleval */}
       {paevad.length === 0 && <p className="vaike">{t("kategooria.tehinguid_pole")}</p>}
@@ -55,13 +135,13 @@ function Kategooria() {
         <Aken key={paev.kuupaev}>
           <div className="paeva-pais">
             <span className="paeva-nimi">{paevaNimi(paev.kuupaev)}</span>
-            <span>{vormindaSumma(paev.kokku, i18n.language, true)}</span>
+            <span>{vormindaSumma(paev.kokku, keel, true)}</span>
           </div>
           {paev.tehingud.map(tehing =>
             <NimekirjaRida
               key={tehing.id}
               ikoon={kategooria.ikoon}
-              nimi={tehing.marge}
+              nimi={tehing.marge || nimi}
               alltekst={kontoNimi(tehing.konto)}
               summa={tehing.summa}
               tyyp={tehing.tyyp}
@@ -69,6 +149,9 @@ function Kategooria() {
           )}
         </Aken>
       )}
+
+      {/* key: teisel kategooria lehel luuakse paneel uuesti, et eelvalitud kategooria vahetuks */}
+      <LisaTehing key={kategooria.id} avatud={lisaKuluAvatud} sulge={() => setLisaKuluAvatud(false)} algKategooria={kategooria.id} />
     </div>
   )
 }

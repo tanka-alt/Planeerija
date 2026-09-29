@@ -35,6 +35,7 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] Teade
 - [x] L1 Näidiste leht (/naidised) ja päris Ülevaade
 - [x] L2 Eelarve leht ja tehingu lisamine (LisaTehing, HoiatusTeade)
+- [x] L3 Kategooria detail
 
 ---
 
@@ -136,7 +137,7 @@ Tehingu lisamine (AlumineLeht, pealkiri "Uus tehing"):
 Test: lisa 10 € kulu kategooriasse Riided → Riided 10 / 100, kulutatud kokku 550, alles 715. Siis "Võta tagasi" → numbrid tagasi.
 ```
 
-### [ ] L3 Kategooria detail
+### [x] L3 Kategooria detail
 
 ```
 Viimistle kategooria detaili leht /eelarve/:kategooria (disain/7 Eelarve.dc.html, ekraan 2g). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.

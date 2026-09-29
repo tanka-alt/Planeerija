@@ -89,7 +89,13 @@
     "pealkiri": "Category",
     "tehingud": "Transactions",
     "tehinguid_pole": "No transactions in this category this period yet.",
-    "ei_leitud": "Category not found."
+    "ei_leitud": "Category not found.",
+    "limiit": "Limit {{summa}}",
+    "muuda_limiiti": "Edit limit",
+    "tehinguid_one": "{{count}} transaction",
+    "tehinguid_other": "{{count}} transactions",
+    "ei_leitud_tekst": "There may be a typo in the address. All categories are in the budget.",
+    "tagasi_eelarvesse": "Back to budget"
   },
   "eesmargid": {
     "pealkiri": "Goals",

@@ -139,6 +139,100 @@
   gap: 10px;
 }
 
+/* Kategooria detail (2g): kokkuvõtte aknas suurem vahe */
+.kategooria .aken:has(.kategooria-pais) {
+  gap: 12px;
+}
+
+/* Kokkuvõtte päis: ikoon, periood ja limiit, paremal pliiats */
+.kategooria-pais {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kategooria-limiit {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Kulutatud vasakul, üle plaani paremal */
+.kategooria-summa-rida {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kategooria-kulutatud {
+  font-size: var(--summa-m);
+  line-height: var(--summa-m-rida);
+  font-weight: 600;
+}
+
+.kategooria-ule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kategooria-ule-ikoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--hoiatus);
+  color: var(--ikoon);
+}
+
+/* Paks riba, üle plaani korral tume märk limiidi kohal */
+.kategooria-riba {
+  position: relative;
+}
+
+.kategooria-riba .riba,
+.kategooria-riba .riba-taide {
+  height: var(--riba-paks);
+  border-radius: calc(var(--riba-paks) / 2);
+}
+
+.kategooria-riba-mark {
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: 18px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--ikoon);
+}
+
+/* Skaala riba all: 0 €, limiit märgi all, kulutatud paremal */
+.kategooria-skaala {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  color: var(--tekst-hall);
+  font-size: var(--silt);
+}
+
+.kategooria-skaala-limiit {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+/* "Tehingud" ja tehingute arv akende vahel */
+.kategooria-tehingud-pais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 4px 0;
+}
+
 /* Kategooria detail: päeva aken, päises kuupäev ja päeva summa */
 .paeva-pais {
   display: flex;

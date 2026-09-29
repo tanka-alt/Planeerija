@@ -12,7 +12,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## NimekirjaRida, lisad (kui jõuame nende ekraanideni)
 
-- Kategooria detail (2g): disainis on päise all veel „Tehingud · 8 tehingut“ (vajab i18n mitmust: 1 tehing / 8 tehingut, selgitada enne kasutamist), perioodi kokkuvõte (limiit, kulutatud, riba) ja „Näita varasemaid“. Praegu on lehel ainult päeviti tehingud.
+- Kategooria detail (2g): disainis on tehingute all link „Näita varasemaid“ (eelmiste perioodide tehingud) → praegu pole, näidatakse ainult selle perioodi tehinguid.
 - Tehingu ikoon: disainis on tehingutel erinevad ikoonid (nt kohv), andmetes tehingul ikooni pole → praegu kategooria ikoon.
 - Tuluallikate read (3a): 68px kõrged, all eraldusjoon `--eraldusjoon`, summa all roheline silt „Laekunud 10.09“ (`Silt` komponent, `--edu-silt` / `--edu-tekst`, linnukesega) → anda `children` kaudu.
 - Seadete read (Profiil): ikoon 40px (praegu 44px), ainult nimi, paremal `nool`.
@@ -49,6 +49,13 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Fookusaknas on disainis „Viis kategooriat kuuest“ sõnadega, praegu numbritega („5 kategooriat 6-st“), sest arvud tulevad andmetest.
 - Veebi paigutus (disain 8 Veeb Eelarve) pole veel tehtud, veebis on praegu mobiili paigutus laiemalt.
 
+## Kategooria detail (L3)
+
+- Kokkuvõtte pliiatsinupp („Muuda limiiti“) ei tee praegu midagi → limiidi muutmine (etapp 3).
+- Päises on disaini kolme punkti asemel „+“ (kasutaja otsus). Kui kolme punkti menüü tuleb (etapp 3), leida sellele koht.
+- Ühe päeva tehingud on järjekorras uuem id ees; disainis on 23.09 „Lõunasöök“ enne „Kohv kaasa“ (andmetes kellaaega pole).
+- Veebi paigutus (8 Veeb Eelarve, Kategooria detail) pole veel tehtud.
+
 ## Ülevaate leht (Banner)
 
 - Ülevaate bänneri pilt `ulevaade-banner.jpg` → asendada `kertu-banner.jpg`-ga (mõlemad on kaustas `public/pildid/`).
@@ -80,6 +87,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Eelarve kategooriate all on disainis (1c) vihjerida „Väljas söömine läks plaanist üle 40 € võrra. Assistendil on ettepanek →“ → lisada `VihjeRida` komponendiga.
 - Ülevaates on sama vihjerida Väljas söömise rea all (1a) → samuti `VihjeRida`.
+- Kategooria detailis (2g) on vihjerida hoiatuse all samas aknas → `VihjeRida`.
 - `const lugemata = true` failides `TabRiba.jsx` ja `VeebiPais.jsx` → tuleb assistendi soovitustest (lugemata soovitusi on või pole). Siis ka ühte kohta, mitte kahte.
 
 ## Planeerija voog

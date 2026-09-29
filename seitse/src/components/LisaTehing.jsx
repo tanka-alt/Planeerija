@@ -1,4 +1,5 @@
 // LisaTehing.jsx – alt avanev paneel uue kulu lisamiseks: summa, kategooria, konto, kuupäev, märge
+// algKategooria: kategooria, mis on paneeli avamisel juba valitud (näiteks kategooria detaili lehelt)
 import { useContext, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
@@ -9,7 +10,7 @@ import ValikKaart from "./ValikKaart";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 
-function LisaTehing({ avatud, sulge }) {
+function LisaTehing({ avatud, sulge, algKategooria = "" }) {
   const { t } = useTranslation();
   const { tana, kategooriad, kontod, lisaTehing, kustutaTehing } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
@@ -19,7 +20,7 @@ function LisaTehing({ avatud, sulge }) {
   const kontoRef = useRef();
   const kuupaevRef = useRef();
   const margeRef = useRef();
-  const [kategooria, setKategooria] = useState("");
+  const [kategooria, setKategooria] = useState(algKategooria);
   const [summaViga, setSummaViga] = useState("");
   const [kategooriaViga, setKategooriaViga] = useState("");
 
@@ -58,7 +59,7 @@ function LisaTehing({ avatud, sulge }) {
     // Tühjenda vorm, sulge paneel ja näita teadet; "Võta tagasi" kustutab just lisatud tehingu
     summaRef.current.value = "";
     margeRef.current.value = "";
-    setKategooria("");
+    setKategooria(algKategooria);
     sulge();
     naitaTeadet(t("teade.kulu_lisatud"), () => kustutaTehing(id));
   }
