@@ -9,10 +9,15 @@ import Ikoon from "../../components/Ikoon";
 import Edenemisriba from "../../components/Edenemisriba";
 import Lulitus from "../../components/Lulitus";
 import FookusAken from "../../components/FookusAken";
-import BanneriGraafika from "../../components/BanneriGraafika";
+import Banner from "../../components/Banner";
+import { vahepunkt } from "../../arvutused/eesmargid";
+import { raha } from "../../arvutused/yldine";
 
 function Ylevaade() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  // Ajutine: Lissaboni reisi vahepunkt (sihtsumma 2400, kogutud 960)
+  const lissabon = vahepunkt(2400, 960);
 
   // Ajutine: summavälja näide
   const summaRef = useRef();
@@ -47,16 +52,25 @@ function Ylevaade() {
 
       <h1>{t("ylevaade.pealkiri")}</h1>
 
-      {/* Ajutine näide: kolm pildita bännerit, igal oma seeme ja värv */}
-      <BanneriGraafika varv="roosa" ikoon="home" seeme={1} />
-      <BanneriGraafika varv="eukalypt" ikoon="fly" seeme={2} />
-      <BanneriGraafika varv="mauve" ikoon="cover" seeme={3} />
+      {/* Ajutine näide: bänner graafikaga (Uus diivan) */}
+      <Banner varv="roosa" seeme={1} />
 
-      {/* Ajutine näide: onboardingu kokkuvõte fookusaknas (silt ainult näitamiseks) */}
-      <FookusAken silt={t("soovitus.silt")}>
-        <p>{t("alustamine.vaba_raha_on")}</p>
-        <p className="summa-m">1 265 € {t("alustamine.perioodis")}</p>
-        <p>{t("alustamine.vaba_raha_selgitus")}</p>
+      {/* Ajutine näide: bänner pildiga (Lissaboni reis) */}
+      <Banner pilt="lissabon.jpg" />
+
+      {/* Ajutine näide: fookusaken "Koos kogutud" vahepunktidega */}
+      <FookusAken seeme={2}>
+        <div className="fookus-rida">
+          <div>
+            <p className="fookus-silt">{t("eesmark.koos_kogutud")}</p>
+            <p className="summa-l">{raha(960, i18n.language)}</p>
+          </div>
+          <p className="fookus-protsent">40%</p>
+        </div>
+        <Edenemisriba protsent={40} variant="valge" vahepunktid />
+        <p className="fookus-vaike">
+          {t("eesmark.vahepunkt_" + lissabon.veerandeid, { summa: raha(lissabon.jargmine, i18n.language) })}
+        </p>
       </FookusAken>
 
       {/* Ajutine näide: kaks lülitust, all valitud väärtus */}

@@ -20,10 +20,13 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 
 - VeebiPaise „Lisa kulu“ nupp ei tee praegu midagi → avab tehingu lisamise paneeli.
 
-## KaarBanner / Ülevaade
+## Ülevaate leht (Banner)
 
 - Ülevaate bänneri pilt `ulevaade-banner.jpg` → asendada `kertu-banner.jpg`-ga (mõlemad on kaustas `public/pildid/`).
-- Pildita bänner (eesmärk või konto, millel `pilt: null`) → KaarBanner kasutab pildi asemel `<BanneriGraafika varv={eesmark.varv} ikoon={eesmark.ikoon} seeme={eesmark.id} />`. Disaini `auto.png` pilti ei kasutata.
+
+## Valge riba fookusaknas, lisad
+
+- Ülevaate vaba raha: riba all on kuupäevade rida („10. sept“ vasakul, „täna graafikus“ graafiku märgi kohal, „9. okt“ paremal, 12px, `--tekst-link`) ja riba kohal ▼ graafiku märk. Teha koos `graafik` prop'iga (vt EesmargiKaart).
 
 ## EesmargiKaart (Edenemisriba lisavariandid)
 

@@ -1,23 +1,66 @@
-// RingiMuster.jsx – dekoratiivne kuue ringi muster bänneri ja fookusakna taustal, värvid .id-... klassist
+// RingiMuster.jsx – dekoratiivne ringide muster fookusakna nurgas või üle kogu bänneri, värvid .id-... klassist
 
-function RingiMuster({ seeme = 0, varv }) {
-  // Nihe -10…10 ringi numbri järgi. Sama seeme annab alati sama mustri
-  // Kontroll: seeme 1, ring 1 → (37 + 23) % 21 - 10 = 60 % 21 - 10 = 8
+// Ringid: klass, keskpunkt, raadius, läbipaistvus ja nihke number (sama number = ringid liiguvad koos)
+// nihe: kui palju seeme asukohta muudab, suurus: kas seeme muudab ka raadiust (1) või mitte (0)
+// Fookus: täpselt disaini 1d järgi, pool mustrist jääb aknast välja paremale; seeme nihutab ainult ±3
+// Banner: suured ringid õrnad, paar väikest tugevamad
+const mustrid = {
+  fookus: {
+    vaade: "0 0 280 260",
+    nihe: .3,
+    suurus: 0,
+    ringid: [
+      { klass: "muster-valge", x: 100, y: 120, r: 118, labi: .12, nr: 1 },
+      { klass: "muster-soovitame", x: 96, y: 176, r: 66, labi: .38, nr: 2 },
+      { klass: "muster-valge", x: 206, y: 196, r: 44, labi: .16, nr: 3 },
+      { klass: "muster-soovitame-joon", x: 100, y: 120, r: 96, labi: .8, nr: 1 }
+    ]
+  },
+  banner: {
+    vaade: "0 0 400 280",
+    nihe: 3,
+    suurus: 1,
+    ringid: [
+      { klass: "muster-valge", x: 70, y: 250, r: 170, labi: .16, nr: 1 },
+      { klass: "muster-joon", x: 70, y: 250, r: 205, labi: .4, nr: 1 },
+      { klass: "muster-valge", x: 360, y: 30, r: 120, labi: .14, nr: 2 },
+      { klass: "muster-joon", x: 360, y: 30, r: 150, labi: .35, nr: 2 },
+      { klass: "muster-hele", x: 250, y: 170, r: 70, labi: .3, nr: 3 },
+      { klass: "muster-hele", x: 150, y: 70, r: 42, labi: .28, nr: 4 },
+      { klass: "muster-valge", x: 300, y: 230, r: 22, labi: .35, nr: 5 },
+      { klass: "muster-toon", x: 200, y: 40, r: 12, labi: .38, nr: 6 },
+      { klass: "muster-toon", x: 340, y: 140, r: 7, labi: .5, nr: 7 },
+      { klass: "muster-valge", x: 110, y: 170, r: 9, labi: .55, nr: 8 }
+    ]
+  }
+};
+
+function RingiMuster({ variant = "fookus", seeme = 0, varv }) {
+  // Nihe -10…10 numbri järgi. Sama seeme annab alati sama mustri
+  // Kontroll: seeme 1, number 1 → (37 + 23) % 21 - 10 = 60 % 21 - 10 = 8
   const s = Number(seeme) || 0;
   const n = i => (s * 37 + i * 23) % 21 - 10;
-
-  // Suure ringi ja punktiirjoone ühine keskpunkt
-  const x = 70 + n(1) * 2;
-  const y = 200 + n(2) * 2;
+  const muster = mustrid[variant];
 
   return (
-    <svg className={varv ? "ringimuster id-" + varv : "ringimuster"} viewBox="0 0 280 260" aria-hidden="true">
-      <circle className="muster-valge" cx={x} cy={y} r={120 + n(3)} fillOpacity=".2" />
-      <circle className="muster-hele" cx={190 + n(4) * 2} cy={110 + n(5) * 2} r={54 + n(6) / 2} fillOpacity=".42" />
-      <circle className="muster-valge" cx={250 + n(7) * 2} cy={200 + n(8) * 2} r={30 + n(9) / 2} fillOpacity=".3" />
-      <circle className="muster-joon" cx={x} cy={y} r={150 + n(10)} strokeOpacity=".5" />
-      <circle className="muster-toon" cx={120 + n(11) * 3} cy={60 + n(12) * 2} r="16" fillOpacity=".32" />
-      <circle className="muster-valge" cx={228 + n(13) * 3} cy={52 + n(14) * 2} r="8" fillOpacity=".45" />
+    <svg
+      className={varv ? "ringimuster id-" + varv : "ringimuster"}
+      viewBox={muster.vaade}
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      {/* Asukoht nihkub kuni ±10 × nihe, raadius kuni ±25% (kui suurus on 1) */}
+      {muster.ringid.map((ring, i) =>
+        <circle
+          key={i}
+          className={ring.klass}
+          cx={ring.x + n(ring.nr) * muster.nihe}
+          cy={ring.y + n(ring.nr + 7) * muster.nihe}
+          r={ring.r * (1 + n(ring.nr + 14) / 40 * muster.suurus)}
+          fillOpacity={ring.labi}
+          strokeOpacity={ring.labi}
+        />
+      )}
     </svg>
   )
 }

@@ -15,12 +15,13 @@
 }
 
 /* Veeb: sisu max 1320px keskel, külgvahe 40px.
-   Akende vahe jääb 12px, et sakk ulatuks järgmise aknani */
+   Akende vahe jääb 12px, et sakk ulatuks järgmise aknani.
+   Ülal 80px nagu disainis, et päisest rippuv Planeeri mull sisu ei kataks */
 @media (min-width: 1024px) {
   .leht {
     max-width: var(--veeb-laius);
     margin: 0 auto;
-    padding: 32px var(--veeb-kylg);
+    padding: 80px var(--veeb-kylg) 32px;
   }
 }
 

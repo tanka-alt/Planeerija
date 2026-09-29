@@ -158,14 +158,14 @@ tana: "2026-09-23"                                                              
 - Kõik arvutused on kaustas `arvutused/` (näiteks `eelarve.js`, `eesmargid.js`, `planeerija.js`, `assistent.js`) tavaliste JS-funktsioonidena. Neis failides ei ole Reacti koodi.
 - Funktsioon saab sisendi parameetritena ja tagastab tulemuse. Ta ei loe ise localStorage'it ega muuda midagi väljaspool ennast.
 - Funktsioonid ei kasuta `new Date()`. Tänane kuupäev antakse parameetrina (`tana`, tuleb Providerist).
-- Samu faile impordib ka assistendi server, seega näitavad äpp ja assistent alati samu numbreid.
+- Samu faile impordib ka assistendi server, seega näitavad äpp ja assistent alati samu numbreid. Seetõttu kirjutatakse `arvutused/` failide omavahelised impordid `.js` laiendiga (`import { umarda } from "./yldine.js"`), sest Node nõuab seda.
 - Iga funktsiooni juures on valem ja üks kontrollnäide:
 ```js
 // Kui palju peab kuus kõrvale panema, et tähtajaks jõuda
 // Kontroll: sihtsumma 2400, kogutud 960, 8 kuud → (2400 - 960) / 8 = 180
 function vajalikSissemakse(sihtsumma, kogutud, kuid) { ... }
 ```
-- Raha ümardamine ainult funktsiooniga `umarda()` (`Math.round(summa * 100) / 100`). Kuvamisel `toLocaleString()` valitud keele järgi.
+- Raha ümardamine ainult funktsiooniga `umarda()` (`Math.round(summa * 100) / 100`, failis `arvutused/yldine.js`). Kuvamisel `toLocaleString()` valitud keele järgi. Summa tekstiks ainult funktsiooniga `raha(summa, keel)` (samas failis): see paneb tuhandete eraldaja ka 4-kohalisele arvule („1 200 €“), mida eesti keele vaikereegel ei tee.
 - Erijuhud: 0, tühi väli, negatiivne arv, jagamine nulliga. Tulemus ei tohi kunagi olla `NaN` ega `Infinity`.
 
 **Põhireeglid:**
@@ -278,7 +278,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | Komponent | Mida teeb | Kus kasutatakse | Etapp |
 |---|---|---|---|
 | `Aken` | valge sisuplokk: pealkiri, parem tegevus, valikuline kaarjas sakk | kõikjal | 1 |
-| `FookusAken` | esiletõstetud hall aken bänneri gradiendiga (max 1 ekraanil), valikuline silt | onboardingu kokkuvõte, planeerija tulemus | 1 |
+| `FookusAken` | esiletõstetud hall aken bänneri gradiendiga (max 1 ekraanil), valikuline silt, taustal RingiMuster (variant "fookus", disaini 1d järgi). **Eraldi komponent, Bannerit ei sisalda.** Summa rida disaini 1d järgi: `.fookus-rida` (`.fookus-silt` + `.summa-l`, paremal `.fookus-protsent` või `.fookus-parem`), `<Edenemisriba variant="valge" vahepunktid />`, all `.fookus-vaike` vahepunkti tekstiga (`vahepunkt()` failist `arvutused/eesmargid.js`) | onboardingu kokkuvõte, planeerija tulemus | 1 |
 | `Nupp` | variandid: põhi, teisene, tekst, ikoon, lisa (+) | kõikjal | 1 |
 | `Sisend` | väli koos label'i, € lõpuga ja veateatega | vormid, paneelid | 1 |
 | `Lulitus` | segmenteeritud valik (Kulud/Tulud, Kõik/Minu/Ühised, Isiklik/Ühine) | eelarve, eesmärgid, paneelid | 1 |
@@ -286,10 +286,9 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | `TabRiba` | mobiili alumine menüü | kõik sisselogitud lehed | 1 |
 | `VeebiPais` | veebi ülemine menüü | kõik sisselogitud lehed ≥ 1024px | 1 |
 | `Ikoon` | kahevärviline SVG identiteedivärviga | kõikjal | 1 |
-| `Edenemisriba` | rada ja täide, protsent, identiteedivärv | kategooriad, eesmärgid, bänner | 1 |
-| `KaarBanner` | kaarjas bänner pildiga (vaba raha, koos kogutud) | ülevaade, eesmärgi detail, kutse | 1 |
-| `BanneriGraafika` | pildita bänneri vaikegraafika: identiteedivärvi gradient, RingiMuster ja illustratsioon keskel | KaarBanner, kui `pilt: null` | 1 |
-| `RingiMuster` | dekoratiivne kuue ringi SVG muster, prop `seeme` (nt eesmärgi id) annab igale eesmärgile oma mustri | BanneriGraafika, FookusAken | 1 |
+| `Edenemisriba` | rada ja täide, protsent, identiteedivärv. Propsid: `protsent` (piiratakse 0–100), `hele`, `variant="valge"` (fookusaknas), `vahepunktid` (täpid 25/50/75%) | kategooriad, eesmärgid, bänner | 1 |
+| `Banner` | **ainult visuaal, bänneril ei ole teksti, summasid ega riba.** Taustal kasutaja pilt (prop `asetus` = pildi asukoht, nt "center 58%") või pildita eesmärgil identiteedivärvi gradient ja RingiMuster. Propsid: `pilt`, `asetus`, `varv`, `seeme`. 180px kõrge, veebis 320px. **Banner ja FookusAken on eraldi komponendid:** kumbki ei sisalda teist, lehel pannakse need lihtsalt järjest (Banner, selle all FookusAken summadega). Brändi motiiv on ring, kaart pole | ülevaade, eesmärgi detail, kutse | 1 |
+| `RingiMuster` | dekoratiivne ringide SVG muster, värvid `--id-...` muutujatest. `variant="fookus"`: täpselt disaini 1d järgi, SVG 280×260 (right: -120px, top: 10px, pool jääb aknast välja): 2 valget ringi, 1 ring ja punktiirjoon `--soovitame` värvis; seeme nihutab ainult ±3, sisu on mustri kohal (z-index 1). `variant="banner"`: 10 ringi ja 2 punktiirjoont üle kogu bänneri, `preserveAspectRatio="xMidYMid slice"`. Prop `seeme` (nt eesmärgi id) annab igale eesmärgile oma mustri, sama seeme alati sama mustri | Banner (pildita), FookusAken | 1 |
 | `Taepiring` | täpiring: logo, laadija, % täitmine, assistendi tunnus | laadijad, tähistused, assistent | 1 |
 | `KategooriaRuut` | kategooria, summa / limiit, pehme hoiatus | ülevaade, eelarve | 1 |
 | `NimekirjaRida` | ikoon, nimi, alltekst, summa, parem osa (nool, lüliti, silt) | tehingud, püsikulud, tulud, seaded | 1 |

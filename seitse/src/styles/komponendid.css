@@ -12,7 +12,7 @@
    9. Lulitus
    10. FookusAken
    11. RingiMuster
-   12. BanneriGraafika */
+   12. Banner */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -480,6 +480,7 @@
 /* ========== 8. EDENEMISRIBA ========== */
 /* Rada kerge sisevariga */
 .riba {
+  position: relative;
   height: var(--riba);
   border-radius: calc(var(--riba) / 2);
   background: var(--riba-rada);
@@ -497,6 +498,37 @@
   border-radius: calc(var(--riba) / 2);
   background: var(--riba-laige), var(--id-riba, var(--ikoon));
   box-shadow: var(--vari-taide);
+}
+
+/* Valge helendusega riba bänneril: paksem, tumedam rada ja valge täide */
+.riba-valge {
+  height: var(--riba-paks);
+  border-radius: calc(var(--riba-paks) / 2);
+  background: var(--valge-riba-rada);
+  box-shadow: var(--vari-valge-rada);
+}
+
+.riba-valge .riba-taide {
+  border-radius: calc(var(--riba-paks) / 2);
+  background: var(--valge-riba);
+  box-shadow: var(--vari-valge-taide);
+}
+
+/* Vahepunktid 25%, 50%, 75%: läbitud valged, ees ootavad tumedad */
+.riba-vahepunkt {
+  position: absolute;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--tekst-link);
+  opacity: .6;
+}
+
+.riba-vahepunkt.labitud {
+  background: var(--aken);
+  opacity: .9;
 }
 
 /* ========== 9. LULITUS ========== */
@@ -555,7 +587,35 @@
   font-weight: 600;
 }
 
-/* Muster fookusakna paremas servas, sisu mustri peal */
+/* Summa rida: vasakul silt ja summa, paremal protsent või lisatekst */
+.fookus-rida {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fookus-protsent {
+  color: var(--tekst-link);
+  font-family: var(--font-pealkiri);
+  font-size: var(--pealkiri-1);
+  line-height: 30px;
+  font-weight: 700;
+}
+
+.fookus-parem {
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+  text-align: right;
+}
+
+/* Väike tekst halli tausta peal: --tekst, sest --tekst-hall jääks alla 4.5:1 */
+.fookus-vaike {
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+}
+
+/* Muster disaini 1d järgi: 280×260, pool jääb aknast välja paremale */
 .aken-fookus .ringimuster {
   top: 10px;
   right: -120px;
@@ -565,11 +625,7 @@
 
 .aken-fookus > :not(.ringimuster) {
   position: relative;
-}
-
-/* Heledam ring, et silt jääks ka ringi peal WCAG AA piiresse (≥ 4.5:1) */
-.aken-fookus .muster-hele {
-  fill-opacity: .25;
+  z-index: 1;
 }
 
 /* ========== 11. RINGIMUSTER ========== */
@@ -597,29 +653,52 @@
   stroke: var(--id-joon);
   stroke-width: 1;
   stroke-dasharray: 2 6;
+  vector-effect: non-scaling-stroke;
 }
 
-/* ========== 12. BANNERIGRAAFIKA ========== */
-/* Pildita bänner: läige, identiteedivärvi gradient, muster ja ikoon keskel */
-.banner-graafika {
+/* Fookusakna muster: "Soovitame" roosa */
+.muster-soovitame {
+  fill: var(--soovitame);
+}
+
+.muster-soovitame-joon {
+  fill: none;
+  stroke: var(--soovitame);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+
+/* ========== 12. BANNER ========== */
+/* Ainult visuaal: pilt või muster, teksti pole. Summad on bänneri all FookusAknas */
+.banner {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   height: 180px;
   overflow: hidden;
   border: 1px solid var(--katkendjoon);
   border-radius: var(--akna-raadius);
+  background: var(--taust);
+}
+
+.banner-pilt,
+.banner .ringimuster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.banner-pilt {
+  object-fit: cover;
+}
+
+/* Pildita bänner: läige ja eesmärgi värvi gradient, muster peal */
+.banner-muster {
   background: var(--banneri-laige), var(--id-gradient);
 }
 
-.banner-graafika .ringimuster {
-  top: -60px;
-  left: -40px;
-  width: 300px;
-  height: 280px;
-}
-
-.banner-graafika .ikoon {
-  position: relative;
+/* Veebis on bänner kõrgem */
+@media (min-width: 1024px) {
+  .banner {
+    height: 320px;
+  }
 }

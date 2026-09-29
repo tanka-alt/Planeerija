@@ -35,6 +35,9 @@
   "ylevaade": {
     "pealkiri": "Ülevaade",
     "sel_perioodil": "Sel perioodil",
+    "vaba_raha": "Vaba raha",
+    "alles_summast": "alles {{summa}}-st",
+    "paevas": "~{{summa}} päevas",
     "eesmargid": "Eesmärgid",
     "alusta_kulust": "Lisa, mille eest täna maksid. Paari päevaga näed juba, kuhu raha läheb ja kui palju jääb vabaks.",
     "eesmargid_tyhi": "Mille jaoks tahaksid koguda?"
@@ -56,7 +59,14 @@
     "yhised": "Ühised"
   },
   "eesmark": {
-    "pealkiri": "Eesmärk"
+    "pealkiri": "Eesmärk",
+    "koos_kogutud": "Koos kogutud",
+    "kogutud": "Kogutud",
+    "vahepunkt_0": "Esimene vahepunkt {{summa}} juures.",
+    "vahepunkt_1": "Esimene veerand on käes. Järgmine vahepunkt {{summa}} juures.",
+    "vahepunkt_2": "Pool teed on käidud. Järgmine vahepunkt {{summa}} juures.",
+    "vahepunkt_3": "Kolm veerandit on käes. Sihtsumma {{summa}} on juba lähedal.",
+    "vahepunkt_4": "Sihtsumma on koos!"
   },
   "planeerija": {
     "pealkiri": "Planeeri",

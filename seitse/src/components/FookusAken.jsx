@@ -6,8 +6,8 @@ import RingiMuster from "./RingiMuster";
 function FookusAken({ silt, seeme, children }) {
   return (
     <Aken fookus>
-      {/* Hall ringide muster taustal */}
-      <RingiMuster varv="hall" seeme={seeme} />
+      {/* Ringide muster taustal, pool jääb aknast välja */}
+      <RingiMuster variant="fookus" seeme={seeme} />
 
       {/* Valikuline väike silt üleval, näiteks "Soovitus" */}
       {silt &&

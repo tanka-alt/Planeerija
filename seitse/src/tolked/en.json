@@ -35,6 +35,9 @@
   "ylevaade": {
     "pealkiri": "Overview",
     "sel_perioodil": "This period",
+    "vaba_raha": "Free money",
+    "alles_summast": "of {{summa}} left",
+    "paevas": "~{{summa}} a day",
     "eesmargid": "Goals",
     "alusta_kulust": "Add what you paid for today. In a couple of days you'll see where your money goes and how much stays free.",
     "eesmargid_tyhi": "What would you like to save for?"
@@ -56,7 +59,14 @@
     "yhised": "Shared"
   },
   "eesmark": {
-    "pealkiri": "Goal"
+    "pealkiri": "Goal",
+    "koos_kogutud": "Saved together",
+    "kogutud": "Saved",
+    "vahepunkt_0": "First milestone at {{summa}}.",
+    "vahepunkt_1": "The first quarter is done. Next milestone at {{summa}}.",
+    "vahepunkt_2": "You are halfway there. Next milestone at {{summa}}.",
+    "vahepunkt_3": "Three quarters done. The target of {{summa}} is close.",
+    "vahepunkt_4": "The target is reached!"
   },
   "planeerija": {
     "pealkiri": "Plan",
