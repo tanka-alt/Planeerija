@@ -14,7 +14,8 @@
    11. RingiMuster
    12. Banner
    13. Taepiring
-   14. KategooriaRuut */
+   14. KategooriaRuut
+   15. NimekirjaRida */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -938,4 +939,95 @@
   .silt-luhike {
     display: inline;
   }
+}
+
+/* ========== 15. NIMEKIRJARIDA ========== */
+/* Rida: ikoon, nimi ja alltekst, paremal summa või muu. Vähemalt 60px kõrge (puuteala ≥ 44px) */
+.nimekirja-rida {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--tekst);
+  text-align: left;
+  text-decoration: none;
+}
+
+/* Link või nupp: kogu rida vajutatav */
+.nimekirja-rida.vajutatav {
+  cursor: pointer;
+}
+
+.nimekirja-rida.vajutatav:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* Ümar hall ikoonimull, ikoon kategooria tooniga */
+.rida-ikoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ikoonnupu-laige), var(--taust);
+  box-shadow: var(--vari-ikoonnupp);
+  color: var(--ikoon-kategooria);
+}
+
+.rida-ikoon svg {
+  stroke-width: 1.8;
+}
+
+.rida-tekst {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rida-nimi {
+  font-size: var(--pohitekst);
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.rida-alltekst {
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+}
+
+/* Parem osa: summa ja selle all näiteks silt */
+.rida-parem {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.rida-summa {
+  font-size: var(--pohitekst);
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Tulu: "+" märk ja edu toon */
+.rida-summa.tulu {
+  color: var(--edu-tekst);
+}
+
+.rida-nool {
+  display: flex;
+  color: var(--ikoon-passiivne);
 }

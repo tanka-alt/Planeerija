@@ -1,7 +1,7 @@
 // KategooriaRuut.jsx – kategooria väike aken: ikoon, nimi, kulutatud / limiit ja riba; üle limiidi pehme hoiatus
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { raha } from "../arvutused/yldine";
+import { vormindaSumma } from "../arvutused/yldine";
 import Ikoon from "./Ikoon";
 import Edenemisriba from "./Edenemisriba";
 
@@ -28,12 +28,12 @@ function KategooriaRuut({ id, ikoon, nimi, kulutatud, limiit, protsent, ule }) {
 
         {/* Summa ja hoiatussilt kõrvuti; kui ruumi pole, läheb silt summa alla. Kitsas ruudus lühike tekst ("+40 €") */}
         <span className="kategooria-summa-rida">
-          <span className="kategooria-summa">{raha(kulutatud, i18n.language) + " / " + raha(limiit, i18n.language)}</span>
+          <span className="kategooria-summa">{vormindaSumma(kulutatud, i18n.language) + " / " + vormindaSumma(limiit, i18n.language)}</span>
           {ule > 0 &&
             <span className="kategooria-silt">
               <Ikoon nimi="hyyumark" suurus={12} />
-              <span className="silt-pikk">{t("eelarve.ule_plaani", { summa: raha(ule, i18n.language) })}</span>
-              <span className="silt-luhike">{t("eelarve.ule_plaani_luhike", { summa: raha(ule, i18n.language) })}</span>
+              <span className="silt-pikk">{t("eelarve.ule_plaani", { summa: vormindaSumma(ule, i18n.language) })}</span>
+              <span className="silt-luhike">{t("eelarve.ule_plaani_luhike", { summa: vormindaSumma(ule, i18n.language) })}</span>
             </span>
           }
         </span>

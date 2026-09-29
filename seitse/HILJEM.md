@@ -19,6 +19,13 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 
 - Disainis täituvad "protsent" ja "tais" ringid animatsiooniga (täpid täituvad järjest, "tais" puhul joonistub linnuke) ja tühja oleku täpid ilmuvad ükshaaval. Praegu on need olekud paigal.
 
+## NimekirjaRida, lisad (kui jõuame nende ekraanideni)
+
+- Kategooria detail (2g): disainis on päise all veel „Tehingud · 8 tehingut“ (vajab i18n mitmust: 1 tehing / 8 tehingut, selgitada enne kasutamist), perioodi kokkuvõte (limiit, kulutatud, riba) ja „Näita varasemaid“. Praegu on lehel ainult päeviti tehingud.
+- Tehingu ikoon: disainis on tehingutel erinevad ikoonid (nt kohv), andmetes tehingul ikooni pole → praegu kategooria ikoon.
+- Tuluallikate read (3a): 68px kõrged, all eraldusjoon `--eraldusjoon`, summa all roheline silt „Laekunud 10.09“ (`Silt` komponent, `--edu-silt` / `--edu-tekst`, linnukesega) → anda `children` kaudu.
+- Seadete read (Profiil): ikoon 40px (praegu 44px), ainult nimi, paremal `nool`.
+
 ## AlumineLeht
 
 - VeebiPaise „Lisa kulu“ nupp ei tee praegu midagi → avab tehingu lisamise paneeli.

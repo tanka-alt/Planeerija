@@ -12,7 +12,7 @@ import FookusAken from "../../components/FookusAken";
 import Banner from "../../components/Banner";
 import Taepiring from "../../components/Taepiring";
 import { vahepunkt } from "../../arvutused/eesmargid";
-import { raha } from "../../arvutused/yldine";
+import { vormindaSumma } from "../../arvutused/yldine";
 
 function Ylevaade() {
   const { t, i18n } = useTranslation();
@@ -64,13 +64,13 @@ function Ylevaade() {
         <div className="fookus-rida">
           <div>
             <p className="fookus-silt">{t("eesmark.koos_kogutud")}</p>
-            <p className="summa-l">{raha(960, i18n.language)}</p>
+            <p className="summa-l">{vormindaSumma(960, i18n.language)}</p>
           </div>
           <p className="fookus-protsent">40%</p>
         </div>
         <Edenemisriba protsent={40} variant="valge" vahepunktid />
         <p className="fookus-vaike">
-          {t("eesmark.vahepunkt_" + lissabon.veerandeid, { summa: raha(lissabon.jargmine, i18n.language) })}
+          {t("eesmark.vahepunkt_" + lissabon.veerandeid, { summa: vormindaSumma(lissabon.jargmine, i18n.language) })}
         </p>
       </FookusAken>
 
@@ -165,7 +165,7 @@ function Ylevaade() {
           <Edenemisriba protsent={40} />
         </div>
         <div>
-          <p className="vaike">{t("kategooriad.valjas_soomine")} · 190 € / 150 €</p>
+          <p className="vaike">{t("kategooriad.valjas_soomine")} · {vormindaSumma(190, i18n.language)} / {vormindaSumma(150, i18n.language)}</p>
           <Edenemisriba protsent={190 / 150 * 100} />
         </div>
       </Aken>

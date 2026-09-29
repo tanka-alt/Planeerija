@@ -34,6 +34,22 @@
   gap: 10px;
 }
 
+/* Kategooria detail: päeva aken, päises kuupäev ja päeva summa */
+.paeva-pais {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+  font-weight: 600;
+}
+
+/* "pühapäev, 21. september" → "Pühapäev, 21. september" */
+.paeva-nimi::first-letter {
+  text-transform: uppercase;
+}
+
 /* ========== 3. AJUTINE: KOMPONENTIDE NÄIDIS ========== */
 /* Kustutatakse, kui Ülevaade päriselt valmis saab */
 .naidis-rida {

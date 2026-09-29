@@ -6,10 +6,20 @@ export function umarda(summa) {
   return Math.round(summa * 100) / 100;
 }
 
-// Summa tekstina valitud keeles, tuhandete eraldaja alati (ka 4-kohalisel arvul)
-// Kontroll: raha(1200, "et") → "1 200 €", raha(1234.5, "et") → "1 234,5 €", raha(960, "en") → "960 €"
-export function raha(summa, keel) {
-  return umarda(summa || 0).toLocaleString(keel, { useGrouping: "always", maximumFractionDigits: 2 }) + " €";
+// Summa tekstina valitud keeles: eesti "1 265,50 €", inglise "€1,265.50"
+// Täisarv ilma sentideta ("725 €"), muidu 2 kohta; sentidega = true näitab alati 2 kohta (tehingud: "42,00 €")
+// Tuhandete eraldaja alati, ka 4-kohalisel arvul (eesti keele vaikereegel seda ei tee)
+// Kontroll: (1265.5, "et") → "1 265,50 €", (1265.5, "en") → "€1,265.50", (1200, "et") → "1 200 €", (42, "et", true) → "42,00 €"
+export function vormindaSumma(summa, keel, sentidega = false) {
+  const arv = umarda(summa || 0);
+  const kohti = sentidega || !Number.isInteger(arv) ? 2 : 0;
+  return arv.toLocaleString(keel, {
+    style: "currency",
+    currency: "EUR",
+    useGrouping: "always",
+    minimumFractionDigits: kohti,
+    maximumFractionDigits: kohti
+  });
 }
 
 // Mitu protsenti osa on tervikust

@@ -11,6 +11,7 @@
     "tagasi": "Back",
     "salvesta": "Save",
     "menyy": "Menu",
+    "tana": "Today",
     "lisa_kulu": "Add expense",
     "valitud": "Selected:"
   },
@@ -52,7 +53,10 @@
     "ule_plaani_luhike": "+{{summa}}"
   },
   "kategooria": {
-    "pealkiri": "Category"
+    "pealkiri": "Category",
+    "tehingud": "Transactions",
+    "tehinguid_pole": "No transactions in this category this period yet.",
+    "ei_leitud": "Category not found."
   },
   "eesmargid": {
     "pealkiri": "Goals",

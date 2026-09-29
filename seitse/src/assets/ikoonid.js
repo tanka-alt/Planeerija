@@ -10,6 +10,7 @@ export const jooned = {
   viga: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 8v5M12 16h.01",
   ymbrik: "M6 5h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM4 7l8 6 8-6",
   linnuke: "M6 12l4 4 8-8",
+  edasi: "M9 18l6-6-6-6",
   hyyumark: "M12 7v6M12 17h.01",
   toit: "M3 9h18l-2 11H5zM8 9l4-6 4 6",
   valjas_soomine: "M7 3v18M4 3v5a3 3 0 0 0 6 0V3M18 3c-2 2-3 5-3 8h3v10",

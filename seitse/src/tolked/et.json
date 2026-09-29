@@ -11,6 +11,7 @@
     "tagasi": "Tagasi",
     "salvesta": "Salvesta",
     "menyy": "Menüü",
+    "tana": "Täna",
     "lisa_kulu": "Lisa kulu",
     "valitud": "Valitud:"
   },
@@ -52,7 +53,10 @@
     "ule_plaani_luhike": "+{{summa}}"
   },
   "kategooria": {
-    "pealkiri": "Kategooria"
+    "pealkiri": "Kategooria",
+    "tehingud": "Tehingud",
+    "tehinguid_pole": "Selles kategoorias pole sel perioodil veel tehinguid.",
+    "ei_leitud": "Sellist kategooriat ei leitud."
   },
   "eesmargid": {
     "pealkiri": "Eesmärgid",
