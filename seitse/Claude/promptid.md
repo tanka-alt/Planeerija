@@ -31,6 +31,7 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] AlumineLeht (+ "Lisa kulu" avab selle)
 - [x] Sammunaidik (lõigud + riba)
 - [x] ValikKaart (ruudud + read, üks/mitu valikut, lukus)
+- [x] TuhiOlek
 
 ---
 
@@ -71,7 +72,7 @@ Järgmine komponent: ValikKaart. Vaata disainist onboardingu eesmärgi valikut (
 Pane Ülevaate lehele kaks näidet: eesmärgi valik (üks valik: Reis, Auto, Kodu, Puhvrifond, Muu) ja "Millest oleksid nõus vähem kulutama?" (mitu valikut, Toit lukus).
 ```
 
-### [ ] TuhiOlek
+### [x] TuhiOlek
 
 ```
 Järgmine komponent: TuhiOlek. Vaata disainist tühja ülevaadet (disain/7 Ulevaade.dc.html, ekraan 1b) ja eesmärkide tühja olekut (disain/7 Eesmargid.dc.html). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.

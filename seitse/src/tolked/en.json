@@ -68,7 +68,10 @@
     "koik": "All",
     "minu": "Mine",
     "yhised": "Shared",
-    "valikus_pole": "No goals in this view."
+    "valikus_pole": "No goals in this view.",
+    "tyhi_pealkiri": "Let’s save for something nice",
+    "tyhi_tekst": "A trip, a new sofa or simply a calm cushion. Once a goal has a name, putting money aside is much easier.",
+    "loo_esimene": "Create your first goal"
   },
   "eesmark": {
     "pealkiri": "Goal",

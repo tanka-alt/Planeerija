@@ -31,6 +31,13 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 - Onboardingu eesmärgi valikus (2e) on neljas ruut „Lisa“: valge, katkendjoonega, keskel „+“ ja tekst → oma eesmärgi lisamine, mitte valik. Teha Nupp `lisa` sarnasena ruudustiku sees.
 - Planeerija mitme valiku nupu tekstis on valitute arv („Edasi · 3 valitud“) → vajab i18n mitmust.
 
+## TuhiOlek, lisad
+
+- Eesmärkide tühjas olekus (2j) on teksti all kolm kiirvaliku ruutu (Puhvrifond, Reis, Auto; identiteedivärviga, ikoon kastis, 14px tekst) → anda `children` kaudu, kui ehitame Eesmärkide lehe tühja oleku.
+- Disainis vahetuvad tühja oleku täpiringis ikoonid ja täpid käivad ringiratast (nagu "motleb"). Praegu on ring paigal ("oota") ühe ikooniga, nagu kokku lepitud.
+- Nupp viib aadressile `/eesmargid/uus`, mida veel pole (etapp 2).
+- Ülevaate tühi olek (1b) ei kasuta TuhiOlekut: seal on hall FookusAken („Alustame ühest kulust“, tekst, valge nupp „+ Lisa esimene kulu“) ja tühjad aknad „Sel perioodil“ ning „Eesmärgid“ → teha Ülevaate lehe ehitamisel.
+
 ## Tehingu lisamine (AlumineLehe sisu)
 
 - VeebiPaise „Lisa kulu“ avab nüüd AlumineLehe, aga selles on ainult pealkiri → lisada tehingu vorm disaini 2h järgi (summa, kategooriad, konto, kuupäev, märge, „Kinnita“). Disaini pealkiri on „Uus tehing“.
@@ -60,7 +67,7 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 ## Ülevaate leht
 
 - Ülevaate kategooriad on disainis (1a) ridadena „Sel perioodil“ aknas (ikoon, nimi, summa paremal, riba all), mitte ruutudena → teha `NimekirjaRida` abil, KategooriaRuutu seal ei kasutata.
-- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, bännerid, fookusaken, täpiringid, sammunäidikud, valikkaardid, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`, `eesmargiValik`, `vahemValik`) ja `styles/lehed.css` jaotis „3. Ajutine: komponentide näidis“ (`.naidis-rida`).
+- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, bännerid, fookusaken, täpiringid, sammunäidikud, tühi olek, valikkaardid, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`, `eesmargiValik`, `vahemValik`) ja `styles/lehed.css` jaotis „3. Ajutine: komponentide näidis“ (`.naidis-rida`).
 
 ## Assistent (soovitused, etapp 2)
 

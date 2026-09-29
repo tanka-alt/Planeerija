@@ -68,7 +68,10 @@
     "koik": "Kõik",
     "minu": "Minu",
     "yhised": "Ühised",
-    "valikus_pole": "Selles valikus eesmärke pole."
+    "valikus_pole": "Selles valikus eesmärke pole.",
+    "tyhi_pealkiri": "Kogume millegi ilusa jaoks",
+    "tyhi_tekst": "Reis, uus diivan või lihtsalt rahulik tagavara. Kui eesmärgil on nimi, on kõrvale panna palju lihtsam.",
+    "loo_esimene": "Loo esimene eesmärk"
   },
   "eesmark": {
     "pealkiri": "Eesmärk",

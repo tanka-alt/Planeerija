@@ -20,7 +20,8 @@
    17. EesmargiKaart
    18. AlumineLeht
    19. Sammunaidik
-   20. ValikKaart */
+   20. ValikKaart
+   21. TuhiOlek */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -1543,4 +1544,29 @@
 
 .valik-kaart.lukus .valik-silt {
   font-weight: 400;
+}
+
+/* ========== 21. TUHIOLEK ========== */
+/* Valge aken, kõik keskel: täpiring, pealkiri, tekst */
+.tuhi-olek {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 20px 22px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+  text-align: center;
+}
+
+.tuhi-olek-pealkiri {
+  font-size: var(--pealkiri-1);
+  line-height: var(--pealkiri-1-rida);
+}
+
+.tuhi-olek-tekst {
+  color: var(--tekst-hall);
+  font-size: var(--pohitekst);
+  line-height: var(--pohitekst-rida);
 }

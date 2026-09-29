@@ -13,6 +13,7 @@ import Banner from "../../components/Banner";
 import Taepiring from "../../components/Taepiring";
 import Sammunaidik from "../../components/Sammunaidik";
 import ValikKaart from "../../components/ValikKaart";
+import TuhiOlek from "../../components/TuhiOlek";
 import { vahepunkt } from "../../arvutused/eesmargid";
 import { vormindaSumma } from "../../arvutused/yldine";
 
@@ -106,6 +107,15 @@ function Ylevaade() {
         <p className="vaike">{t("planeerija.kysimus", { samm: 3, kokku: 5 })}</p>
         <Sammunaidik samm={3} kokku={5} variant="riba" />
       </Aken>
+
+      {/* Ajutine näide: eesmärkide tühi olek */}
+      <TuhiOlek
+        ikoon="buy"
+        pealkiri={t("eesmargid.tyhi_pealkiri")}
+        tekst={t("eesmargid.tyhi_tekst")}
+        nupp={t("eesmargid.loo_esimene")}
+        to="/eesmargid/uus"
+      />
 
       {/* Ajutine näide: eesmärgi valik (üks valik, ruudud) */}
       <ValikKaart
