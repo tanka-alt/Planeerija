@@ -34,6 +34,7 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] TuhiOlek
 - [x] Teade
 - [x] L1 Näidiste leht (/naidised) ja päris Ülevaade
+- [x] L2 Eelarve leht ja tehingu lisamine (LisaTehing, HoiatusTeade)
 
 ---
 
@@ -118,7 +119,7 @@ Siis ehita päris Ülevaade disaini järgi (disain/7 Ulevaade.dc.html, ekraan 1a
 Kontrolli, et kõik numbrid klapivad disainiga.
 ```
 
-### [ ] L2 Eelarve ja tehingu lisamine
+### [x] L2 Eelarve ja tehingu lisamine
 
 ```
 Ehita Eelarve leht (disain/7 Eelarve.dc.html, ekraan 1c) ja tehingu lisamise paneel (ekraan 2h). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.

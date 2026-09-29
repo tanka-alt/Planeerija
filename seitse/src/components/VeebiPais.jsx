@@ -7,7 +7,7 @@ import { menyypunktid, ilmaMenyyta } from "./menyypunktid";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 import Taepiring from "./Taepiring";
-import AlumineLeht from "./AlumineLeht";
+import LisaTehing from "./LisaTehing";
 
 function VeebiPais() {
   const { t, i18n } = useTranslation();
@@ -68,8 +68,8 @@ function VeebiPais() {
         </div>
       </header>
 
-      {/* Tehingu lisamise paneel (sisu tuleb hiljem) */}
-      <AlumineLeht avatud={lisaKuluAvatud} sulge={() => setLisaKuluAvatud(false)} pealkiri={t("yldine.lisa_kulu")} />
+      {/* Tehingu lisamise paneel */}
+      <LisaTehing avatud={lisaKuluAvatud} sulge={() => setLisaKuluAvatud(false)} />
     </>
   )
 }

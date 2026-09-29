@@ -28,6 +28,110 @@
 }
 
 /* ========== 2. EELARVE ========== */
+/* Kokkuvõte: ülal periood ja päevi jäänud, paremal "Alles" */
+.eelarve-periood {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eelarve-alles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.eelarve-alles-summa {
+  font-size: var(--pealkiri-2);
+  line-height: var(--pealkiri-2-rida);
+  font-weight: 600;
+}
+
+/* Viimased 7 päeva: nimi | riba | summa */
+.paevad {
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paev {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.paev + .paev {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.paev-nimi {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.paev-nimi strong {
+  font-size: var(--pohitekst);
+  font-weight: 600;
+}
+
+/* "teisipäev" → "Teisipäev", ka "kolmapäev, 23.9" */
+.paev-nimi strong::first-letter,
+.paev-nimi span::first-letter {
+  text-transform: uppercase;
+}
+
+.paev-nimi span {
+  color: var(--tekst-hall);
+  font-size: var(--silt);
+}
+
+.paev.tana .paev-nimi strong {
+  font-weight: 700;
+}
+
+/* Riba: täna tume, teised päevad hallid */
+.paev-rada {
+  height: var(--riba);
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--taust);
+  box-shadow: var(--vari-rada);
+}
+
+.paev-taide {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--katkendjoon);
+  box-shadow: var(--vari-taide);
+}
+
+.paev.tana .paev-taide {
+  background: var(--ikoon);
+}
+
+.paev-summa {
+  font-size: var(--pohitekst);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* "Kategooriad" pealkiri akende vahel, paremal pliiats */
+.eelarve-kategooriad-pais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 6px 4px 0;
+}
+
 /* Kategooriate ruudustik: kaks veergu */
 .kategooriad-ruudustik {
   display: grid;

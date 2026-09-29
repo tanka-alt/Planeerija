@@ -1,5 +1,5 @@
 // Ylevaade.jsx – avaleht: tervitus, bänner, kiirtegevused, sel perioodil (vaba raha ja kategooriad), eesmärgid
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import { periood, paeviPalgapaevani, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis, allesPerioodis, paevarytm, kulutatudKategoorias, ulePlaani } from "../../arvutused/eelarve";
@@ -14,11 +14,15 @@ import Edenemisriba from "../../components/Edenemisriba";
 import Kiirtegevused from "../../components/Kiirtegevused";
 import KategooriaRuut from "../../components/KategooriaRuut";
 import EesmargiKaart from "../../components/EesmargiKaart";
+import LisaTehing from "../../components/LisaTehing";
 
 function Ylevaade() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const { tana, kasutaja, kategooriad, tehingud, tuluallikad, pysikulud, eesmargid } = useContext(EelarveContext);
+
+  // Tehingu lisamise paneel avatud või kinni
+  const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
 
   // Periood, vaba raha, kulutatud ja päevarütm (kõik arvutused failist arvutused/eelarve.js)
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
@@ -59,7 +63,7 @@ function Ylevaade() {
           <Kiirtegevused
             pealkiri={t("ylevaade.kiirtegevused")}
             tegevused={[
-              { silt: t("yldine.lisa_kulu"), ikoon: "miinus" },
+              { silt: t("yldine.lisa_kulu"), ikoon: "miinus", onClick: () => setLisaKuluAvatud(true) },
               { silt: t("yldine.lisa_tulu"), ikoon: "pluss" },
               { silt: t("ylevaade.kanna_eesmarki"), ikoon: "eesmargid" },
               { silt: t("menyy.planeeri"), ikoon: "planeeri", to: "/planeeri" }
@@ -73,7 +77,7 @@ function Ylevaade() {
             <FookusAken>
               <h2 className="fookus-pealkiri">{t("ylevaade.alustame")}</h2>
               <p>{t("ylevaade.alusta_kulust")}</p>
-              <Nupp variant="lisa">{t("ylevaade.lisa_esimene_kulu")}</Nupp>
+              <Nupp variant="lisa" onClick={() => setLisaKuluAvatud(true)}>{t("ylevaade.lisa_esimene_kulu")}</Nupp>
             </FookusAken>
           }
 
@@ -147,6 +151,9 @@ function Ylevaade() {
           </Aken>
         </div>
       </div>
+
+      {/* Tehingu lisamise paneel (avaneb "Lisa kulu" nupust) */}
+      <LisaTehing avatud={lisaKuluAvatud} sulge={() => setLisaKuluAvatud(false)} />
     </div>
   )
 }

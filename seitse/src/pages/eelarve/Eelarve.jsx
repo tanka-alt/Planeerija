@@ -1,41 +1,160 @@
-// Eelarve.jsx – perioodi kulud ja tulud, kategooriad
-import { useContext } from "react";
+// Eelarve.jsx – perioodi kulud: kokkuvõte, viimased 7 päeva, kategooriad, üle plaani hoiatus; Tulud tulevad hiljem
+import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
-import { periood, kulutatudKategoorias, ulePlaani } from "../../arvutused/eelarve";
-import { protsent } from "../../arvutused/yldine";
+import { periood, paeviPalgapaevani, kulutatudPerioodis, allesPerioodis, kulutatudKategoorias, ulePlaani, limiididKokku, kategooriadPiires, viimasedPaevad } from "../../arvutused/eelarve";
+import { protsent, vormindaSumma } from "../../arvutused/yldine";
+import Pais from "../../components/Pais";
+import Nupp from "../../components/Nupp";
+import Ikoon from "../../components/Ikoon";
+import Lulitus from "../../components/Lulitus";
+import Aken from "../../components/Aken";
+import FookusAken from "../../components/FookusAken";
+import Edenemisriba from "../../components/Edenemisriba";
 import KategooriaRuut from "../../components/KategooriaRuut";
+import HoiatusTeade from "../../components/HoiatusTeade";
+import TuhiOlek from "../../components/TuhiOlek";
 
 function Eelarve() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const keel = i18n.language;
   const { tana, kasutaja, kategooriad, tehingud } = useContext(EelarveContext);
 
-  // Praegune palgaperiood, näiteks 10.09–09.10
+  // Kulud või tulud
+  const [vaade, setVaade] = useState("kulud");
+
+  // Periood ja kokkuvõte: kulutatud, alles ja plaanis (plaanis = kategooriate limiidid kokku)
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
+  const paevi = paeviPalgapaevani(tana, kasutaja.palgapaev);
+  const plaanis = limiididKokku(kategooriad);
+  const kulutatud = kulutatudPerioodis(tehingud, algus, lopp);
+  const alles = allesPerioodis(plaanis, kulutatud);
+  const piires = kategooriadPiires(kategooriad, tehingud, algus, lopp);
+  const viimased = viimasedPaevad(tehingud, tana, 7);
+
+  // "10. sept – 9. okt"
+  const perioodTekst = new Date(algus).toLocaleDateString(keel, { day: "numeric", month: "short" })
+    + " – " + new Date(lopp).toLocaleDateString(keel, { day: "numeric", month: "short" });
+
+  // Iga kategooria kulutatud summa ja kui palju üle plaani (hoiatuse jaoks)
+  const read = kategooriad.map(kategooria => {
+    const kategooriasKulutatud = kulutatudKategoorias(tehingud, kategooria.id, algus, lopp);
+    return {
+      ...kategooria,
+      nimi: t("kategooriad." + kategooria.id, kategooria.nimi),
+      kulutatud: kategooriasKulutatud,
+      ule: ulePlaani(kategooriasKulutatud, kategooria.limiit)
+    };
+  });
+  const ulePlaanis = read.filter(rida => rida.ule > 0);
 
   return (
-    <div className="leht">
-      <h1>{t("eelarve.pealkiri")}</h1>
+    <div className="leht eelarve">
+      <Pais
+        pealkiri={t("eelarve.pealkiri")}
+        parem={<Nupp variant="ikoon" silt={t("yldine.menyy")}><Ikoon nimi="menyy" suurus={20} /></Nupp>}
+      />
 
-      {/* Kategooriad kahes veerus. Vaikekategooria nimi tõlgitakse, enda lisatud kategoorial on nimi andmetes */}
-      <h3>{t("eelarve.kategooriad")}</h3>
-      <div className="kategooriad-ruudustik">
-        {kategooriad.map(kategooria => {
-          const kulutatud = kulutatudKategoorias(tehingud, kategooria.id, algus, lopp);
-          return (
-            <KategooriaRuut
-              key={kategooria.id}
-              id={kategooria.id}
-              ikoon={kategooria.ikoon}
-              nimi={t("kategooriad." + kategooria.id, kategooria.nimi)}
-              kulutatud={kulutatud}
-              limiit={kategooria.limiit}
-              protsent={protsent(kulutatud, kategooria.limiit)}
-              ule={ulePlaani(kulutatud, kategooria.limiit)}
-            />
-          )
-        })}
-      </div>
+      <Lulitus
+        silt={t("eelarve.vaade")}
+        valikud={[
+          { vaartus: "kulud", silt: t("eelarve.kulud") },
+          { vaartus: "tulud", silt: t("eelarve.tulud") }
+        ]}
+        valitud={vaade}
+        muuda={setVaade}
+      />
+
+      {/* Tulud tulevad etapis 2 */}
+      {vaade === "tulud" &&
+        <TuhiOlek ikoon="pay" pealkiri={t("eelarve.tulud_peagi")} tekst={t("eelarve.tulud_peagi_tekst")} />
+      }
+
+      {vaade === "kulud" &&
+        <>
+          {/* Kokkuvõte: periood, kulutatud ja alles, riba, plaanis */}
+          <FookusAken seeme={2}>
+            <div className="eelarve-periood">
+              <span className="fookus-silt">{perioodTekst}</span>
+              <span className="fookus-vaike">{t("eelarve.paeva_jaanud", { count: paevi })}</span>
+            </div>
+            <div className="fookus-rida">
+              <div>
+                <p className="fookus-silt">{t("eelarve.kulutatud")}</p>
+                <p className="summa-l">{vormindaSumma(kulutatud, keel)}</p>
+              </div>
+              <div className="eelarve-alles">
+                <p className="fookus-vaike">{t("eelarve.alles")}</p>
+                <p className="eelarve-alles-summa">{vormindaSumma(alles, keel)}</p>
+              </div>
+            </div>
+            <Edenemisriba protsent={protsent(kulutatud, plaanis)} variant="valge" />
+            <p className="fookus-vaike">
+              {t("eelarve.plaanis", { summa: vormindaSumma(plaanis, keel) })}{" "}
+              {t("eelarve.piires", { count: piires, kokku: kategooriad.length })}
+            </p>
+          </FookusAken>
+
+          {/* Viimased 7 päeva: iga päeva kulu ribana, pikim riba on suurim päev */}
+          <Aken
+            pealkiri={t("eelarve.viimased_paevad", { count: viimased.paevad.length })}
+            alapealkiri={t("eelarve.kokku", { summa: vormindaSumma(Math.round(viimased.kokku), keel) })}
+            tegevus={<Nupp variant="ikoon" silt={t("eelarve.ava_paevad")}><Ikoon nimi="nool_yles" suurus={18} /></Nupp>}
+          >
+            <ul className="paevad">
+              {viimased.paevad.map((paev, i) => {
+                const kuupaev = new Date(paev.kuupaev);
+                const nadalapaev = kuupaev.toLocaleDateString(keel, { weekday: "long" });
+                // "23.9": päev ja kuu ilma nullideta
+                const paevKuu = Number(paev.kuupaev.slice(8)) + "." + Number(paev.kuupaev.slice(5, 7));
+                return (
+                  <li key={paev.kuupaev} className={i === 0 ? "paev tana" : "paev"}>
+                    <span className="paev-nimi">
+                      <strong>{i === 0 ? t("yldine.tana") : nadalapaev}</strong>
+                      <span>{i === 0 ? nadalapaev + ", " + paevKuu : paevKuu}</span>
+                    </span>
+                    <span className="paev-rada">
+                      <span className="paev-taide" style={{ width: protsent(paev.summa, viimased.suurim) + "%" }}></span>
+                    </span>
+                    <span className="paev-summa">{vormindaSumma(Math.round(paev.summa), keel)}</span>
+                  </li>
+                )
+              })}
+            </ul>
+          </Aken>
+
+          {/* Kategooriad kahes veerus. Pliiatsiga muutmine tuleb etapis 3 */}
+          <div className="eelarve-kategooriad-pais">
+            <h3>{t("eelarve.kategooriad")}</h3>
+            <Nupp variant="ikoon" silt={t("eelarve.muuda_kategooriaid")}><Ikoon nimi="pliiats" suurus={18} /></Nupp>
+          </div>
+          <div className="kategooriad-ruudustik">
+            {read.map(rida =>
+              <KategooriaRuut
+                key={rida.id}
+                id={rida.id}
+                ikoon={rida.ikoon}
+                nimi={rida.nimi}
+                kulutatud={rida.kulutatud}
+                limiit={rida.limiit}
+                protsent={protsent(rida.kulutatud, rida.limiit)}
+                ule={rida.ule}
+              />
+            )}
+          </div>
+
+          {/* Üle plaani: ainult fakt, ettepanek (VihjeRida) tuleb etapis 2 */}
+          {ulePlaanis.length > 0 &&
+            <Aken>
+              {ulePlaanis.map(rida =>
+                <HoiatusTeade key={rida.id}>
+                  {t("eelarve.ule_plaani_tekst", { kategooria: rida.nimi, summa: vormindaSumma(rida.ule, keel) })}
+                </HoiatusTeade>
+              )}
+            </Aken>
+          }
+        </>
+      }
     </div>
   )
 }

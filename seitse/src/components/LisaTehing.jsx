@@ -101,6 +101,7 @@ function LisaTehing({ avatud, sulge }) {
             <select ref={kontoRef} defaultValue={pohikonto ? pohikonto.id : ""}>
               {kontod.map(konto => <option key={konto.id} value={konto.id}>{konto.nimi}</option>)}
             </select>
+            <span className="tehingu-rida-nool"><Ikoon nimi="edasi" suurus={18} /></span>
           </label>
           <label className="tehingu-rida">
             <Ikoon nimi="kalender" suurus={20} />

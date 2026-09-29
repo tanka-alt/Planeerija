@@ -32,13 +32,22 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Teade, lisad
 
 - Teade kaob 5 sekundi pärast ka siis, kui kasutaja on sellel hiire või klaviatuuri fookusega („Võta tagasi“ poole teel). WCAG 2.2.1 järgi võiks taimer peatuda, kui teade on hiire all või fookuses → lisada, kui jääb aega.
-- Päris „Võta tagasi“ (tehingu kustutamine andmetest) tuleb koos tehingu lisamise vormiga.
 
 ## Tehingu lisamine (AlumineLehe sisu)
 
-- VeebiPaise „Lisa kulu“ avab nüüd AlumineLehe, aga selles on ainult pealkiri → lisada tehingu vorm disaini 2h järgi (summa, kategooriad, konto, kuupäev, märge, „Kinnita“). Disaini pealkiri on „Uus tehing“.
-- Ülevaate kiirtegevus „Lisa kulu“ ja tühja oleku nupp „Lisa esimene kulu“ ei tee praegu midagi → avavad tehingu lisamise paneeli (L2).
+- Kuupäeva rida: disainis on paremal tekst „Täna“ ja nool (avab kuupäeva valiku), praegu on seal brauseri kuupäevaväli (23/09/2026).
+- Konto rida: praegu brauseri `<select>` (paistab nagu disainis, aga avaneb brauseri nimekiri). Hiljem võib teha oma valiku paneeli.
+- Kategooriate rea paremas servas on disainis hajuv üleminek ja ümar noolenupp (näitab, et saab kerida) → praegu ainult keritav rida.
+- Paneelis on ainult kulu. Tulu lisamine (kiirtegevus „Lisa tulu“) tuleb etapis 2 koos Tuludega.
 - Paneel sulgub animatsioonita (avamisel libiseb üles). Kui vaja, lisada sulgemise animatsioon.
+
+## Eelarve leht (L2)
+
+- Tulude vaade: praegu TuhiOlek „Tulud tulevad peagi“ → Tulude leht (etapp 2).
+- „Viimased 7 päeva“ akna ↗ nupp ja päise kolme punktiga nupp ei tee praegu midagi.
+- „Kategooriad“ pliiatsinupp ei tee praegu midagi → kategooriate ja limiitide muutmine (etapp 3).
+- Fookusaknas on disainis „Viis kategooriat kuuest“ sõnadega, praegu numbritega („5 kategooriat 6-st“), sest arvud tulevad andmetest.
+- Veebi paigutus (disain 8 Veeb Eelarve) pole veel tehtud, veebis on praegu mobiili paigutus laiemalt.
 
 ## Ülevaate leht (Banner)
 
@@ -46,6 +55,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Valge riba fookusaknas, lisad
 
+- Sama on Eelarve fookusaknas (1c): ▼ märk ja „10. sept · täna · 9. okt“ rida riba all.
 - Ülevaate vaba raha: riba all on kuupäevade rida („10. sept“ vasakul, „täna graafikus“ graafiku märgi kohal, „9. okt“ paremal, 12px, `--tekst-link`) ja riba kohal ▼ graafiku märk. Teha koos `graafik` prop'iga (vt EesmargiKaart).
 
 ## EesmargiKaart (lisad)

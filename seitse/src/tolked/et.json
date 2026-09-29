@@ -26,7 +26,10 @@
   },
   "vead": {
     "summa_tyhi": "Sisesta summa, siis saame eelarve kokku panna.",
-    "kuupaev_vale": "Sellist kuupäeva pole. Proovi uuesti."
+    "kuupaev_vale": "Sellist kuupäeva pole. Proovi uuesti.",
+    "summa_puudub": "Sisesta summa.",
+    "summa_positiivne": "Summa peab olema suurem kui 0.",
+    "kategooria_puudub": "Vali kategooria."
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi"
@@ -65,7 +68,22 @@
     "tulud": "Tulud",
     "kategooriad": "Kategooriad",
     "ule_plaani": "{{summa}} üle plaani",
-    "ule_plaani_luhike": "+{{summa}}"
+    "ule_plaani_luhike": "+{{summa}}",
+    "tulud_peagi": "Tulud tulevad peagi",
+    "tulud_peagi_tekst": "Siin näed varsti, millal ja kui palju raha kontole jõuab.",
+    "paeva_jaanud_one": "{{count}} päev jäänud",
+    "paeva_jaanud_other": "{{count}} päeva jäänud",
+    "kulutatud": "Kulutatud",
+    "alles": "Alles",
+    "plaanis": "Plaanis {{summa}} kuus.",
+    "piires_one": "{{count}} kategooria {{kokku}}-st on limiidi piires.",
+    "piires_other": "{{count}} kategooriat {{kokku}}-st on limiidi piires.",
+    "viimased_paevad_one": "Viimane {{count}} päev",
+    "viimased_paevad_other": "Viimased {{count}} päeva",
+    "kokku": "Kokku {{summa}}",
+    "ava_paevad": "Ava päevade kaupa",
+    "muuda_kategooriaid": "Muuda kategooriaid",
+    "ule_plaani_tekst": "{{kategooria}} läks plaanist üle {{summa}} võrra."
   },
   "kategooria": {
     "pealkiri": "Kategooria",
@@ -143,5 +161,14 @@
     "pealkiri": "Näidised",
     "taasta": "Taasta näidisandmed",
     "taastatud": "Näidisandmed taastatud."
+  },
+  "tehing": {
+    "uus": "Uus tehing",
+    "kategooria": "Kategooria",
+    "kategooriaid_one": "{{count}} kategooria",
+    "kategooriaid_other": "{{count}} kategooriat",
+    "konto": "Konto",
+    "marge": "Märge (valikuline)",
+    "kinnita": "Kinnita"
   }
 }

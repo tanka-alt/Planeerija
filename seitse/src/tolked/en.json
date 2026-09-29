@@ -26,7 +26,10 @@
   },
   "vead": {
     "summa_tyhi": "Enter an amount so we can put your budget together.",
-    "kuupaev_vale": "That date doesn't exist. Please try again."
+    "kuupaev_vale": "That date doesn't exist. Please try again.",
+    "summa_puudub": "Enter an amount.",
+    "summa_positiivne": "The amount must be greater than 0.",
+    "kategooria_puudub": "Choose a category."
   },
   "sisselogimine": {
     "pealkiri": "Welcome back"
@@ -65,7 +68,22 @@
     "tulud": "Income",
     "kategooriad": "Categories",
     "ule_plaani": "{{summa}} over plan",
-    "ule_plaani_luhike": "+{{summa}}"
+    "ule_plaani_luhike": "+{{summa}}",
+    "tulud_peagi": "Income is coming soon",
+    "tulud_peagi_tekst": "Soon you'll see here when and how much money reaches your account.",
+    "paeva_jaanud_one": "{{count}} day left",
+    "paeva_jaanud_other": "{{count}} days left",
+    "kulutatud": "Spent",
+    "alles": "Left",
+    "plaanis": "Planned {{summa}} a month.",
+    "piires_one": "{{count}} of {{kokku}} categories is within its limit.",
+    "piires_other": "{{count}} of {{kokku}} categories are within their limit.",
+    "viimased_paevad_one": "Last {{count}} day",
+    "viimased_paevad_other": "Last {{count}} days",
+    "kokku": "Total {{summa}}",
+    "ava_paevad": "Open by day",
+    "muuda_kategooriaid": "Edit categories",
+    "ule_plaani_tekst": "{{kategooria}} went over plan by {{summa}}."
   },
   "kategooria": {
     "pealkiri": "Category",
@@ -143,5 +161,14 @@
     "pealkiri": "Samples",
     "taasta": "Restore sample data",
     "taastatud": "Sample data restored."
+  },
+  "tehing": {
+    "uus": "New transaction",
+    "kategooria": "Category",
+    "kategooriaid_one": "{{count}} category",
+    "kategooriaid_other": "{{count}} categories",
+    "konto": "Account",
+    "marge": "Note (optional)",
+    "kinnita": "Confirm"
   }
 }

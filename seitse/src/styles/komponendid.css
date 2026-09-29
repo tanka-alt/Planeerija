@@ -23,7 +23,9 @@
    20. ValikKaart
    21. TuhiOlek
    22. Teade
-   23. Kiirtegevused */
+   23. Kiirtegevused
+   24. LisaTehing
+   25. HoiatusTeade */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -1951,4 +1953,198 @@
     width: 56px;
     height: 56px;
   }
+}
+
+/* ========== 24. LISATEHING ========== */
+/* Vorm alumise lehe sees: summa, kategooriad, read ja nupp üksteise all */
+.tehingu-vorm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Summa: valge kaart, keskel suur number ja hall € */
+.summa-kaart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 16px 18px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.summa-kaart:focus-within {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.summa-kaart-silt {
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+}
+
+.summa-kaart-vali {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Väli on nii lai kui 7 märki, et summa püsiks keskel */
+.summa-kaart-vali input {
+  width: 7ch;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--tekst);
+  font-size: var(--summa-l);
+  line-height: 48px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.summa-kaart-vali input::placeholder {
+  color: var(--ikoon-passiivne);
+}
+
+.summa-kaart-euro {
+  color: var(--tekst-hall);
+  font-size: 24px;
+}
+
+/* Kategooria päis: vasakul silt, paremal kategooriate arv */
+.tehingu-kategooriad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tehingu-kategooriad-pais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  font-size: var(--vaike);
+  font-weight: 600;
+}
+
+.tehingu-kategooriad-pais .vaike {
+  color: var(--tekst-hall);
+  font-size: var(--silt);
+  font-weight: 400;
+}
+
+/* Konto, kuupäev, märge: valge aken, read 56px, vahel eraldusjoon */
+.tehingu-read {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 18px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.tehingu-rida {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  color: var(--ikoon);
+  font-size: var(--pohitekst);
+}
+
+.tehingu-rida + .tehingu-rida {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.tehingu-rida-silt {
+  flex: 1;
+  color: var(--tekst);
+}
+
+/* Valik ja kuupäev: paremal paks tekst, brauseri raam peidetud */
+.tehingu-rida select,
+.tehingu-rida input {
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--tekst);
+  font-size: var(--pohitekst);
+  font-weight: 600;
+  text-align: right;
+}
+
+.tehingu-rida select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.tehingu-rida-nool {
+  display: flex;
+  color: var(--ikoon-passiivne);
+}
+
+/* Märge võtab kogu rea, kohatäide hall */
+.tehingu-rida .tehingu-marge {
+  flex: 1;
+  font-weight: 400;
+  text-align: left;
+}
+
+.tehingu-marge::placeholder {
+  color: var(--tekst-hall);
+}
+
+.tehingu-rida:focus-within {
+  outline: 2px solid var(--ikoon);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+.tehingu-rida select:focus,
+.tehingu-rida input:focus {
+  outline: none;
+}
+
+/* Põhinupp veidi eemal ridadest */
+.tehingu-vorm > .nupp-pohi {
+  margin-top: 16px;
+}
+
+/* ========== 25. HOIATUSTEADE ========== */
+/* Oranž ring hüüumärgiga ja tekst kõrval (üle plaani fakt) */
+.hoiatus-teade {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: var(--pohitekst);
+  line-height: var(--pohitekst-rida);
+}
+
+.hoiatus-teade p {
+  align-self: center;
+  text-wrap: pretty;
+}
+
+.hoiatus-teade-ikoon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ikoonnupu-laige), var(--hoiatus);
+  box-shadow: var(--vari-ikoonnupp);
+  color: var(--ikoon);
+}
+
+.hoiatus-teade-ikoon svg {
+  stroke-width: 2.4;
 }
