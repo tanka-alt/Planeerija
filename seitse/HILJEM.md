@@ -23,7 +23,7 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 ## KaarBanner / Ülevaade
 
 - Ülevaate bänneri pilt `ulevaade-banner.jpg` → asendada `kertu-banner.jpg`-ga (mõlemad on kaustas `public/pildid/`).
-- Pildita bänner (eesmärk või konto, millel `pilt: null`) → hiljem tuleb süsteemisisene graafika, mis valitakse eesmärgi ikooni järgi. Seni jääb pildita bänner ilma pildita. Disaini `auto.png` pilti ei kasutata.
+- Pildita bänner (eesmärk või konto, millel `pilt: null`) → KaarBanner kasutab pildi asemel `<BanneriGraafika varv={eesmark.varv} ikoon={eesmark.ikoon} seeme={eesmark.id} />`. Disaini `auto.png` pilti ei kasutata.
 
 ## EesmargiKaart (Edenemisriba lisavariandid)
 
@@ -36,7 +36,7 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 
 ## Ülevaate leht
 
-- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, fookusaken, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
+- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, bännerid, fookusaken, lülitused, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`, `liik`, `filter`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
 
 ## Assistent (soovitused, etapp 2)
 

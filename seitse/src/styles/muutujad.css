@@ -49,6 +49,7 @@
   --valitud-segment: radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #DFE4E5, #D4DBDC);
   --logo-keskus: #DFE4E5;
   --riba-laige: linear-gradient(180deg, rgba(255, 255, 255, .18) 0, rgba(255, 255, 255, .18) 1px, rgba(255, 255, 255, 0) 3px);
+  --banneri-laige: radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 55%);
   --ikoonnupu-laige:linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 65%);
 
   /* ========== 4. RAJAD JA JOONED ========== */
@@ -121,7 +122,8 @@
 
 /* ========== 11. IDENTITEEDIVÄRVID ========== */
 /* Eesmärgid, inimesed ja kontod saavad värvi selles järjekorras.
-   Komponendid kasutavad ainult --id-... muutujaid. */
+   Komponendid kasutavad ainult --id-... muutujaid.
+   --id-joon on riba tumedam ots ühe toonina (SVG joonte ja mustri jaoks). */
 .id-eukalypt {
   --id-pind: #DDE9E5;
   --id-gradient: linear-gradient(180deg, #E7EFEC, #D1E1DB);
@@ -129,6 +131,7 @@
   --id-riba: linear-gradient(180deg, #89A69C, #729186);
   --id-tume: #4D6B61;
   --id-hele: #B1C7BF;
+  --id-joon: #729186;
 }
 
 .id-roosa {
@@ -138,6 +141,7 @@
   --id-riba: linear-gradient(180deg, #C18F97, #AE7881);
   --id-tume: #85535C;
   --id-hele: #D4B9BD;
+  --id-joon: #AE7881;
 }
 
 .id-mauve {
@@ -147,6 +151,7 @@
   --id-riba: linear-gradient(180deg, #AB97A8, #968294);
   --id-tume: #6F5C6D;
   --id-hele: #CBBBC9;
+  --id-joon: #968294;
 }
 
 .id-sinine {
@@ -156,6 +161,7 @@
   --id-riba: linear-gradient(180deg, #88A3B3, #718E9F);
   --id-tume: #4C6778;
   --id-hele: #AEC5D3;
+  --id-joon: #718E9F;
 }
 
 .id-lilla {
@@ -165,6 +171,7 @@
   --id-riba: linear-gradient(180deg, #A498B4, #8F83A0);
   --id-tume: #695D78;
   --id-hele: #C5BCD2;
+  --id-joon: #8F83A0;
 }
 
 .id-roheline {
@@ -174,6 +181,7 @@
   --id-riba: linear-gradient(180deg, #95A587, #7F9070);
   --id-tume: #5A694B;
   --id-hele: #BAC5B0;
+  --id-joon: #7F9070;
 }
 
 .id-kollane {
@@ -183,4 +191,17 @@
   --id-riba: linear-gradient(180deg, #A99E7E, #958867);
   --id-tume: #6E6242;
   --id-hele: #C9C0AA;
+  --id-joon: #958867;
+}
+
+/* Hall: ainult äpi enda elementidel (fookusakna muster),
+   mitte eesmärkidel, inimestel ega kontodel */
+.id-hall {
+  --id-pind: #DEE8EA;
+  --id-gradient: linear-gradient(180deg, #E8EEEF, #D2DFE1);
+  --id-rida: #EAF0F1;
+  --id-riba: linear-gradient(180deg, #8DA3A7, #768E93);
+  --id-tume: #51686C;
+  --id-hele: #B6C4C7;
+  --id-joon: #768E93;
 }

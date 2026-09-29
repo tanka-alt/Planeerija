@@ -10,7 +10,9 @@
    7. Ikoon
    8. Edenemisriba
    9. Lulitus
-   10. FookusAken */
+   10. FookusAken
+   11. RingiMuster
+   12. BanneriGraafika */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -535,6 +537,7 @@
 /* Sama aken, aga hall bänneri gradient ja suurem sisu */
 .aken-fookus {
   gap: 12px;
+  overflow: hidden;
   padding: 20px;
   background: var(--banner);
   box-shadow: var(--vari-fookusaken);
@@ -550,4 +553,73 @@
   font-size: var(--vaike);
   line-height: var(--vaike-rida);
   font-weight: 600;
+}
+
+/* Muster fookusakna paremas servas, sisu mustri peal */
+.aken-fookus .ringimuster {
+  top: 10px;
+  right: -120px;
+  width: 280px;
+  height: 260px;
+}
+
+.aken-fookus > :not(.ringimuster) {
+  position: relative;
+}
+
+/* Heledam ring, et silt jääks ka ringi peal WCAG AA piiresse (≥ 4.5:1) */
+.aken-fookus .muster-hele {
+  fill-opacity: .25;
+}
+
+/* ========== 11. RINGIMUSTER ========== */
+/* Asukoht ja suurus tulevad komponendist, kus mustrit kasutatakse */
+.ringimuster {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.muster-valge {
+  fill: var(--aken);
+}
+
+.muster-hele {
+  fill: var(--id-hele);
+}
+
+.muster-toon {
+  fill: var(--id-joon);
+}
+
+.muster-joon {
+  fill: none;
+  stroke: var(--id-joon);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+
+/* ========== 12. BANNERIGRAAFIKA ========== */
+/* Pildita bänner: läige, identiteedivärvi gradient, muster ja ikoon keskel */
+.banner-graafika {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  overflow: hidden;
+  border: 1px solid var(--katkendjoon);
+  border-radius: var(--akna-raadius);
+  background: var(--banneri-laige), var(--id-gradient);
+}
+
+.banner-graafika .ringimuster {
+  top: -60px;
+  left: -40px;
+  width: 300px;
+  height: 280px;
+}
+
+.banner-graafika .ikoon {
+  position: relative;
 }

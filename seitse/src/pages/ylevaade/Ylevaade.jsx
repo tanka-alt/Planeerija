@@ -9,6 +9,7 @@ import Ikoon from "../../components/Ikoon";
 import Edenemisriba from "../../components/Edenemisriba";
 import Lulitus from "../../components/Lulitus";
 import FookusAken from "../../components/FookusAken";
+import BanneriGraafika from "../../components/BanneriGraafika";
 
 function Ylevaade() {
   const { t } = useTranslation();
@@ -45,6 +46,11 @@ function Ylevaade() {
       />
 
       <h1>{t("ylevaade.pealkiri")}</h1>
+
+      {/* Ajutine näide: kolm pildita bännerit, igal oma seeme ja värv */}
+      <BanneriGraafika varv="roosa" ikoon="home" seeme={1} />
+      <BanneriGraafika varv="eukalypt" ikoon="fly" seeme={2} />
+      <BanneriGraafika varv="mauve" ikoon="cover" seeme={3} />
 
       {/* Ajutine näide: onboardingu kokkuvõte fookusaknas (silt ainult näitamiseks) */}
       <FookusAken silt={t("soovitus.silt")}>

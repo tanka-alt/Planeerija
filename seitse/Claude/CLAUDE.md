@@ -245,7 +245,8 @@ Allikas: Claude Designi fail "7 Disainisusteem". Musta värvi ei ole.
 | 6 Roheline | #E3E9DD | #EAEEE7 → #D8E0D0 | #ECF0E9 | #95A587 → #7F9070 | #5A694B | #BAC5B0 |
 | 7 Kollane | #EAE6DA | #F0EDE5 → #E2DCCC | #F1EEE7 | #A99E7E → #958867 | #6E6242 | #C9C0AA |
 
-- Koodis on iga värv klass (`.id-eukalypt` jne), mis määrab muutujad `--id-pind`, `--id-gradient`, `--id-rida`, `--id-riba`, `--id-tume`, `--id-hele`. Komponendid kasutavad ainult neid muutujaid.
+- Koodis on iga värv klass (`.id-eukalypt` jne), mis määrab muutujad `--id-pind`, `--id-gradient`, `--id-rida`, `--id-riba`, `--id-tume`, `--id-hele` ja `--id-joon` (riba tumedam ots ühe toonina SVG joonte jaoks). Komponendid kasutavad ainult neid muutujaid.
+- Klass `.id-hall` (pind #DEE8EA, riba #8DA3A7 → #768E93, tume #51686C, hele #B6C4C7) on ainult äpi enda elementidel, näiteks fookusakna mustris.
 
 **Mõõdud:**
 - Akna raadius 22px, akende vahe 12px
@@ -287,6 +288,8 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | `Ikoon` | kahevärviline SVG identiteedivärviga | kõikjal | 1 |
 | `Edenemisriba` | rada ja täide, protsent, identiteedivärv | kategooriad, eesmärgid, bänner | 1 |
 | `KaarBanner` | kaarjas bänner pildiga (vaba raha, koos kogutud) | ülevaade, eesmärgi detail, kutse | 1 |
+| `BanneriGraafika` | pildita bänneri vaikegraafika: identiteedivärvi gradient, RingiMuster ja illustratsioon keskel | KaarBanner, kui `pilt: null` | 1 |
+| `RingiMuster` | dekoratiivne kuue ringi SVG muster, prop `seeme` (nt eesmärgi id) annab igale eesmärgile oma mustri | BanneriGraafika, FookusAken | 1 |
 | `Taepiring` | täpiring: logo, laadija, % täitmine, assistendi tunnus | laadijad, tähistused, assistent | 1 |
 | `KategooriaRuut` | kategooria, summa / limiit, pehme hoiatus | ülevaade, eelarve | 1 |
 | `NimekirjaRida` | ikoon, nimi, alltekst, summa, parem osa (nool, lüliti, silt) | tehingud, püsikulud, tulud, seaded | 1 |
