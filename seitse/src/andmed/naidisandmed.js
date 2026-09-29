@@ -57,7 +57,7 @@ const eesmargid = [
   { id: 2, nimi: "Lissaboni reis", ikoon: "fly", varv: "eukalypt", pilt: "lissabon.jpg", sihtsumma: 2400, kogutud: 960,
     tahtaeg: "2027-05-01", plaanitudKuus: 60,
     liikmed: [{ nimi: "Kertu", varv: "roosa", panus: 420 }, { nimi: "Sandra", varv: "mauve", panus: 320 }, { nimi: "Jaan", varv: "eukalypt", panus: 220 }] },
-  { id: 3, nimi: "Puhvrifond", ikoon: "cover", varv: "roosa", pilt: null, sihtsumma: 2000, kogutud: 800,
+  { id: 3, nimi: "Puhvrifond", ikoon: "cover", varv: "mauve", pilt: null, sihtsumma: 2000, kogutud: 800,
     tahtaeg: null, plaanitudKuus: 0, liikmed: [] }
 ];
 

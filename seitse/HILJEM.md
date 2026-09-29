@@ -50,6 +50,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## EesmargiKaart (lisad)
 
+- Värvireegel (CLAUDE.md): uue eesmärgi vormis (`/eesmargid/uus`, etapp 2) on vaja funktsiooni `arvutused/eesmargid.js` failis, mis leiab järjekorras järgmise vaba värvi (`vabaVarv(eesmargid)`), ja värvivalikus näidatakse ainult vabu värve.
 - „Tee kanne“ nupp (disainis kokkuvõtte kõrval, 40px lisa-nupp) → avab kandmise paneeli (`AlumineLeht`). Nupp ei tohi olla lingi sees: siis ei ole enam kogu kaart link, vaid lingiks jääb jalus „Vaata eesmärki →“ (nagu disainis).
 - Liikme mull: disainis on kasutaja enda mullis tema foto (`"/pildid/" + kasutaja.pilt`), teistel esitäht. Praegu on kõigil esitäht.
 - Pildi asukoht: disainis on Lissaboni pilt kaardil `center 40%`. Eesmärgi andmetes asukoha välja pole; vajadusel lisada `asetus` (ja CLAUDE.md „Andmete kuju“ alla).

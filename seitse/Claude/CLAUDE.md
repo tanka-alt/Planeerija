@@ -249,6 +249,7 @@ Allikas: Claude Designi fail "7 Disainisusteem". Musta värvi ei ole.
 
 - Koodis on iga värv klass (`.id-eukalypt` jne), mis määrab muutujad `--id-pind`, `--id-gradient`, `--id-rida`, `--id-riba`, `--id-tume`, `--id-hele` ja `--id-joon` (riba tumedam ots ühe toonina SVG joonte jaoks). Komponendid kasutavad ainult neid muutujaid.
 - Klass `.id-hall` (pind #DDE3E4, tume #4A5F63, hele #C4CFD1) on ainult äpi enda elementidel, näiteks halli Taepiringi jaoks (logo, laadija, kinnitused).
+- **Eesmärkidel on alati erinevad värvid.** Uus eesmärk saab automaatselt järjekorras (eukalüpt, roosa, mauve, sinine, lilla, roheline, kollane) järgmise vaba värvi, mida ükski teine eesmärk ei kasuta. Kasutaja võib värvi ise muuta, aga valikus on ainult vabad värvid. Näidisandmetes: Lissaboni reis eukalüpt, Uus diivan roosa, Puhvrifond mauve.
 
 **Mõõdud:**
 - Akna raadius 22px, akende vahe 12px
