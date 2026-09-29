@@ -5,7 +5,8 @@
    2. Nupp
    3. Sisend
    4. Pais
-   5. TabRiba */
+   5. TabRiba
+   6. VeebiPais */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -317,4 +318,146 @@
   .tab-riba {
     display: none;
   }
+}
+
+/* ========== 6. VEEBIPAIS ========== */
+/* Mobiilis peidetud, veebis tabiriba asemel */
+.veebi-pais {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .veebi-pais {
+    display: block;
+    position: relative;
+    z-index: 2;
+    background: var(--aken);
+    box-shadow: var(--vari-veebi-pais);
+  }
+}
+
+/* Kolm osa: vasak ja parem sama laiad, menüü täpselt keskel */
+.veebi-pais-sisu {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: var(--veeb-laius);
+  height: var(--veeb-pais);
+  margin: 0 auto;
+  padding: 0 var(--veeb-kylg);
+}
+
+.veebi-pais-vasak {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.veebi-pais-parem {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Logo täpid */
+.logo circle {
+  fill: var(--katkendjoon);
+}
+
+.logo .logo-tume {
+  fill: var(--ikoon);
+}
+
+.logo .logo-keskus {
+  fill: var(--logo-keskus);
+}
+
+/* Kuupäeva esimene täht suurena: "Kolmapäev, 23. september" */
+.veebi-kuupaev {
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  font-weight: 500;
+}
+
+.veebi-kuupaev::first-letter {
+  text-transform: uppercase;
+}
+
+/* Menüüpunktid */
+.veebi-menyy {
+  display: flex;
+  align-items: center;
+}
+
+.veebi-punkt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--veeb-pais);
+  padding: 0 14px;
+  color: var(--tekst-hall);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.veebi-punkt svg {
+  stroke: var(--ikoon-passiivne);
+  stroke-width: 1.8;
+}
+
+.veebi-punkt:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: -8px;
+  border-radius: 12px;
+}
+
+.veebi-punkt.aktiivne {
+  color: var(--tekst-tumedaim);
+  font-weight: 700;
+}
+
+.veebi-punkt.aktiivne svg {
+  stroke: var(--ikoon);
+  stroke-width: 2.1;
+}
+
+/* Planeeri: silt keskjoonel, mull ripub päisest allapoole */
+.veebi-punkt-planeeri {
+  position: relative;
+  justify-content: center;
+  width: 128px;
+  padding: 0;
+}
+
+.veebi-mull {
+  position: absolute;
+  top: 62px;
+  left: calc(50% - var(--veebi-mull) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--veebi-mull);
+  height: var(--veebi-mull);
+  border-radius: 50%;
+  background: var(--hall-nupp);
+  box-shadow: var(--vari-veebi-mull);
+}
+
+.veebi-punkt .veebi-mull svg {
+  stroke: var(--ikoon);
+  stroke-width: 1.9;
+}
+
+.veebi-mull .tab-tapp {
+  top: 4px;
+  right: 4px;
+}
+
+/* "Lisa kulu" on päises madalam kui tavaline lisa-nupp */
+.veebi-pais .nupp-lisa {
+  height: var(--ikoonnupp);
+  padding: 0 20px;
+  border-radius: calc(var(--ikoonnupp) / 2);
 }

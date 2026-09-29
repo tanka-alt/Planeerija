@@ -1,6 +1,7 @@
 // App.jsx – kõik lehed ja nende aadressid (Route'id) ning menüü
 import { Routes, Route } from "react-router-dom";
 import TabRiba from "./components/TabRiba";
+import VeebiPais from "./components/VeebiPais";
 import Sisselogimine from "./pages/sisenemine/Sisselogimine";
 import Alustamine from "./pages/sisenemine/Alustamine";
 import Ylevaade from "./pages/ylevaade/Ylevaade";
@@ -13,6 +14,9 @@ import PlaneerijaVoog from "./pages/planeeri/PlaneerijaVoog";
 function App() {
   return (
     <>
+      {/* Veebi ülemine päis */}
+      <VeebiPais />
+
       <Routes>
         {/* Sisenemine */}
         <Route path="/sisselogimine" element={<Sisselogimine />} />

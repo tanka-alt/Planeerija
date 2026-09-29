@@ -22,6 +22,7 @@ Loe see fail enne iga ülesannet läbi ja järgi seda. Assistendi reeglid on era
 8. Kui disain ja see fail lähevad lahku: visuaali, tekstide, ikoonide ja numbrite puhul on õige disain, koodi stiili puhul see fail.
 9. Kui lisad andmetele uue välja, kirjuta see kohe jaotisesse "Andmete kuju".
 10. Kui disainis endas on vastuolu (näiteks kuupäev ja päeva summa ei klapi), otsusta ise loogika järgi ja ütle mulle, mida muutsid.
+11. Iga ajutine lahendus kirjuta faili `HILJEM.md` (projekti juurkaustas) selle komponendi alla, mille valmimisel see vahetatakse. Kui komponent valmib, vaata `HILJEM.md` läbi, tee vahetused ja kustuta tehtud read.
 
 ## Tehnoloogia
 
@@ -47,9 +48,12 @@ src/
   context/               EelarveContext.jsx + EelarveContextProvider.jsx
   arvutused/             kõik arvutused puhaste JS-funktsioonidena
   andmed/naidisandmed.js Kertu näidisandmed
-  assets/                pildid ja ikoonid
+  assets/                ikoonid
+public/pildid/           pildid, millele andmed viitavad nime järgi (kertu.jpg, lissabon.jpg)
 server/                  assistendi server (Node + Express), vt allpool
+HILJEM.md                ajutised lahendused, mis vahetatakse hiljem
 ```
+- Pilt loetakse andmetest nime järgi: `src={"/pildid/" + eesmark.pilt}`.
 
 - Faili- ja komponendinimed on eesti keeles, PascalCase, täpitähtede asemel õ/ö → o, ä → a, ü → y: `Ylevaade.jsx`, `LisaTehing.jsx`, `Edenemisriba.jsx`.
 
@@ -252,7 +256,17 @@ Allikas: Claude Designi fail "7 Disainisusteem". Musta värvi ei ole.
 - Mobiil: ujuv tabiriba all (Ülevaade, Eelarve, Planeeri, Eesmärgid, Konto), ikoonid 24px, tekst 12.5px, aktiivne punkt töötoonis ja bold. Planeeri on keskmine mull, lugemata soovituste korral väike täpp.
 - Veeb (≥ 1024px): tabiriba asemel ülemine päis 96px (vasakul logo, keskel menüü, paremal "Lisa kulu"), sisu max-laius 1320px, külgvahe 40px, ruudustik 2fr / 1fr, vahe 24px. **Samad komponendid, ainult teine paigutus.**
 
-**Ikoonid:** kahevärvilised SVG-d (svgrepo.com, litsents README-sse). Metaandmed eemaldatakse, SVG teed pannakse faili `assets/ikoonid.js` ja neid joonistab üks komponent `Ikoon`, mis värvib tumeda osa `--id-tume` ja heleda osa `--id-hele` muutujaga.
+**Ikoonid:** äpis on kahte tüüpi ikoone. Mõlemaid joonistab üks komponent `Ikoon` ja tüüp valitakse propsiga `tyyp`.
+
+| Tüüp | Mille jaoks | Kuidas värvitakse |
+|---|---|---|
+| `tyyp="joon"` | kasutajaliides: menüü, tagasi, pluss, viga, seaded, nooled | ühevärviline, `stroke="currentColor"`; värv tuleb CSS-ist `color` kaudu |
+| `tyyp="illustratsioon"` | sisu: eesmärgid, kategooriad, kontod | kahevärviline: tume osa `--id-tume`, hele osa `--id-hele` |
+
+- Joonikoonid võetakse disaini ekraanidelt (näiteks tabiriba, päis), 24×24 viewBox.
+- Illustratsioonid on kaustas `disain/ikoonid/` (svgrepo.com, litsents README-sse). Metaandmed eemaldatakse.
+- Mõlema tüübi SVG teed on failis `assets/ikoonid.js`, ikooni nimi on võti (`"tagasi"`, `"fly"` jne).
+- Kuni `Ikoon` komponenti pole, on joonikoonid otse JSX-is (TabRiba, Pais, Nupp, Sisendi veateade). Kui `Ikoon` valmib, vahetatakse need selle vastu.
 
 ## Komponendid
 

@@ -47,7 +47,8 @@
   --banner: radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #DAE0E1, #CFD7D8);
   --kiirtegevus: linear-gradient(180deg, #EEF1F1, #E1E6E7);
   --valitud-segment: radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #DFE4E5, #D4DBDC);
-  --ikoonnupu-laige: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 65%);
+  --logo-keskus: #DFE4E5;
+  --ikoonnupu-laige:linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 65%);
 
   /* ========== 4. RAJAD JA JOONED ========== */
   --katkendjoon: #D4DBDC;
@@ -87,6 +88,8 @@
   --vari-segment: inset 0 1px 0 rgba(255, 255, 255, .5), 0 1px 2px rgba(28, 47, 51, .12), 0 4px 10px -4px rgba(28, 47, 51, .18);
   --vari-sisend: inset 0 1px 3px rgba(28, 47, 51, .10);
   --vari-tabiriba: 0 6px 20px rgba(28, 47, 51, .10);
+  --vari-veebi-pais: 0 1px 0 #EDEDED, 0 6px 20px -12px rgba(28, 47, 51, .14);
+  --vari-veebi-mull: inset 0 1px 0 rgba(255, 255, 255, .55), 0 0 0 6px #FFFFFF, 0 2px 3px rgba(28, 47, 51, .10), 0 10px 22px -8px rgba(28, 47, 51, .30);
 
   /* ========== 9. MÕÕDUD ========== */
   --akna-raadius: 22px;
@@ -101,6 +104,7 @@
   --riba: 6px;
   --tabiriba: 78px;
   --planeeri-mull: 62px;
+  --veebi-mull: 68px;
   --menyy-ikoon: 24px;
   --menyy-tekst: 12.5px;
 
