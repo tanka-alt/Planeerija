@@ -7,7 +7,8 @@
    4. Pais
    5. TabRiba
    6. VeebiPais
-   7. Ikoon */
+   7. Ikoon
+   8. Edenemisriba */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -470,4 +471,26 @@
 
 .ikoon-hele {
   fill: var(--id-hele, var(--ikoon-passiivne));
+}
+
+/* ========== 8. EDENEMISRIBA ========== */
+/* Rada kerge sisevariga */
+.riba {
+  height: var(--riba);
+  border-radius: calc(var(--riba) / 2);
+  background: var(--riba-rada);
+  box-shadow: var(--vari-rada);
+}
+
+/* Heledam rada värvilise pinna peal */
+.riba-hele {
+  background: var(--hele-rada);
+}
+
+/* Täide identiteedivärvis, kerge ülaläige ja vari */
+.riba-taide {
+  height: 100%;
+  border-radius: calc(var(--riba) / 2);
+  background: var(--riba-laige), var(--id-riba, var(--ikoon));
+  box-shadow: var(--vari-taide);
 }

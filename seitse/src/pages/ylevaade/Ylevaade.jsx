@@ -6,6 +6,7 @@ import Nupp from "../../components/Nupp";
 import Sisend from "../../components/Sisend";
 import Pais from "../../components/Pais";
 import Ikoon from "../../components/Ikoon";
+import Edenemisriba from "../../components/Edenemisriba";
 
 function Ylevaade() {
   const { t } = useTranslation();
@@ -73,6 +74,22 @@ function Ylevaade() {
           <Ikoon nimi="viga" />
           <span className="id-eukalypt"><Ikoon tyyp="illustratsioon" nimi="fly" suurus={48} /></span>
           <span className="id-roosa"><Ikoon tyyp="illustratsioon" nimi="home" suurus={48} /></span>
+        </div>
+      </Aken>
+
+      {/* Ajutine näide: kaks eesmärgiriba ja üle limiidi kategooria (127% → täis riba) */}
+      <Aken>
+        <div className="id-roosa">
+          <p className="vaike">Uus diivan · 52%</p>
+          <Edenemisriba protsent={52} />
+        </div>
+        <div className="id-eukalypt">
+          <p className="vaike">Lissaboni reis · 40%</p>
+          <Edenemisriba protsent={40} />
+        </div>
+        <div>
+          <p className="vaike">{t("kategooriad.valjas_soomine")} · 190 € / 150 €</p>
+          <Edenemisriba protsent={190 / 150 * 100} />
         </div>
       </Aken>
 

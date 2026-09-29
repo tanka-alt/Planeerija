@@ -24,9 +24,18 @@ Ikoon on valmis. Need on veel vahetamata: lisa `assets/ikoonid.js` failis `joone
 - Ülevaate bänneri pilt `ulevaade-banner.jpg` → asendada `kertu-banner.jpg`-ga (mõlemad on kaustas `public/pildid/`).
 - Pildita bänner (eesmärk või konto, millel `pilt: null`) → hiljem tuleb süsteemisisene graafika, mis valitakse eesmärgi ikooni järgi. Seni jääb pildita bänner ilma pildita. Disaini `auto.png` pilti ei kasutata.
 
+## EesmargiKaart (Edenemisriba lisavariandid)
+
+- `variant="tume"`: Ülevaate eesmärgiribad, kus rada on `--id-rida` ja täide ühtlane `--id-tume` (koos `--riba-laige`-ga), mitte `--id-riba` gradient.
+- `graafik={60}`: väike ▼ kolmnurk raja kohal (10px lai, 6px kõrge, `--ikoon`, läbipaistvus umbes 0.6) kohas, kus eesmärk peaks tähtaja järgi praegu olema. Tähtajata eesmärgil märki pole.
+
+## KategooriaRuut (Edenemisriba lisavariant)
+
+- `hoiatus`: üle limiidi läinud kategooria riba on täis ja `--hoiatus` värvi.
+
 ## Ülevaate leht
 
-- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, aknad, nupud, ikoonid, sisendid, `summaRef`, `kontrolli`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
+- Ajutised näidised kustutada: `pages/ylevaade/Ylevaade.jsx` (Pais, aknad, nupud, ikoonid, ribad, sisendid, `summaRef`, `kontrolli`) ja `styles/lehed.css` jaotis „2. Ajutine: komponentide näidis“ (`.naidis-rida`).
 
 ## Assistent (soovitused, etapp 2)
 
