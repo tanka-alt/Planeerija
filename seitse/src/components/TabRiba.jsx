@@ -1,7 +1,7 @@
 // TabRiba.jsx – mobiili ujuv alumine menüü (peidetud alates 1024px)
 import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { menyypunktid, ilmaMenyyta } from "./menyypunktid";
+import { menyypunktid, tabRibaPeidus } from "./menyypunktid";
 import Ikoon from "./Ikoon";
 
 function TabRiba() {
@@ -11,8 +11,8 @@ function TabRiba() {
   // Ajutine: lugemata soovituste täpp, hiljem tuleb assistendist
   const lugemata = true;
 
-  // Sisselogimisel ja alustamisel menüüd pole
-  if (ilmaMenyyta.some(aadress => pathname.startsWith(aadress))) {
+  // Sisselogimisel, alustamisel ja planeerija voos (va tulemus) menüüd pole
+  if (tabRibaPeidus(pathname)) {
     return null;
   }
 

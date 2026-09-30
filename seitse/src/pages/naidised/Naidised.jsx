@@ -41,7 +41,12 @@ const demoLingid = [
   { nimi: "Eesmärk · Uus diivan (isiklik, veidi maas)", aadress: "/eesmargid/1", ikoon: "eesmargid" },
   { nimi: "Eesmärk · Puhvrifond (tähtajata)", aadress: "/eesmargid/3", ikoon: "eesmargid" },
   { nimi: "Eesmärk · vale aadress", aadress: "/eesmargid/99", ikoon: "viga" },
-  { nimi: "Planeerija · Auto", aadress: "/planeeri/auto", ikoon: "planeeri" }
+  { nimi: "Planeeri · algus", aadress: "/planeeri", ikoon: "planeeri" },
+  { nimi: "Planeerija · Auto, küsimus 1", aadress: "/planeeri/auto/1", ikoon: "planeeri" },
+  { nimi: "Planeerija · mõtleb", aadress: "/planeeri/auto/motleb", ikoon: "planeeri" },
+  { nimi: "Planeerija · tulemus (3 varianti)", aadress: "/planeeri/auto/tulemus", ikoon: "planeeri" },
+  { nimi: "Planeerija · variandi detail", aadress: "/planeeri/auto/variant", ikoon: "planeeri" },
+  { nimi: "Planeerija · kinnitatud", aadress: "/planeeri/auto/kinnitatud", ikoon: "planeeri" }
 ];
 
 function Naidised() {

@@ -20,7 +20,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## ValikKaart, lisad (kui jõuame onboardingu ja planeerijani)
 
 - Onboardingu eesmärgi valikus (2e) on neljas ruut „Lisa“ keelatud sildiga „Tulekul“ → oma eesmärgi lisamine koos uue eesmärgi vormiga (etapp 2).
-- Planeerija mitme valiku nupu tekstis on valitute arv („Edasi · 3 valitud“) → vajab i18n mitmust.
 
 ## TuhiOlek, lisad
 
@@ -136,13 +135,22 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Eesmärgi detailis (4p, Uus diivan „veidi maas“) on „Soovituslik sissemakse“ aknas teksti all vihjerida „Assistendil on ettepanek →“ (R3) → `VihjeRida`.
 - `const lugemata = true` failides `TabRiba.jsx` ja `VeebiPais.jsx` → tuleb assistendi soovitustest (lugemata soovitusi on või pole). Siis ka ühte kohta, mitte kahte.
 
-## Planeerija voog
+## Planeerija voog (L8)
 
-- TabRiba peab voo küsimuste, mõtlemise, variandi ja kinnituse sammudel olema peidus (disainis on näha ainult tulemuse sammul). Praegu on see voos alati näha.
+- Kategooriate kärbete jaotus erineb disaini numbritest (kasutaja otsus: reegel B, piir 60%, vt ASSISTENT.md). Kogusummad klapivad, välja arvatud Tasakaalus 334 € (disainis 333 €, ümardus üles). Kiire on vaikevastustega (3 kategooriat) keelatud; disainis on see lubatud.
+- Küsimust 1/5 (sissemakse summa) ja 5/5 (säästud) disainis pole; tehtud samas stiilis nagu teised küsimused.
+- Säästud: võetakse alati 500 € suurima jäägiga mittepõhikontolt; summat valida ei saa.
+- Variantide kirjeldused on valmistekstid variandi järgi (disainis on need käsitsi kirjutatud konkreetsete kärbete jaoks). AI kiht võiks need hiljem sõnastada.
+- Tulemuse ja variandi päises on disainis kolme punktiga menüünupp → praegu pole (menüüd pole veel).
+- „Võta tagasi“ töötab ainult samas seansis (endine seis on lehe olekus). Kui leht vahepeal uuesti laadida, ei saa tagasi võtta → Planeeri „Minu plaanid“ (etapp 2) peab plaani ajaloo salvestama.
+- Kinnitamisel ei looda tehingut ega igakuist ülekannet; eesmärk „Auto“ saab plaanitud kuusumma. Päris ülekanded → backend.
+- Otse avatud `/planeeri/auto/kinnitatud` (demo) näitab praegu arvutatud varianti; „Vaata eesmärki“ viib siis eesmärkide lehele.
+- Veebi paigutus (8 Veeb Planeeri) pole tehtud; veebis on voog 640px veerus keskel.
 
-## Planeeri ja Konto lehed (etapp 2 ja 3)
+## Planeeri (etapp 2 ja 3)
 
-- Menüü lingid `/planeeri` ja `/konto` viivad praegu tühjale lehele, sest route'e pole.
+- `/planeeri` algusvaates (2n) on etapis 1 ainult teemad (Auto töötab, Reis/Kodu/Muu „Tulekul“). Puudu: „Assistent soovitab“ (R1–R6 kaardid), vaba teksti väli (vestlus, etapp 3), „Minu plaanid“ (Vaata / Võta tagasi), päise assistendi seadete nupp.
+- Menüü link `/konto` viib praegu tühjale lehele, sest route'i pole.
 
 ## VeebiPais
 

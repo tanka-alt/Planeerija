@@ -191,3 +191,11 @@ export function jaotaLimiidid(kategooriad, vabaRaha) {
 export function jaabEesmarkidele(vabaRaha, kategooriad) {
   return umarda(Math.max((vabaRaha || 0) - limiididKokku(kategooriad), 0));
 }
+
+// Järgmise palgapäeva kuupäev (perioodi lõpupäevale järgnev päev)
+// Kontroll: tana "2026-09-23", palgapaev 10 → "2026-10-10"
+export function jargminePalgapaev(tana, palgapaev) {
+  const lopp = periood(tana, palgapaev).lopp;
+  const jargmine = new Date(Date.parse(lopp + "T00:00:00Z") + 24 * 60 * 60 * 1000);
+  return jargmine.toISOString().slice(0, 10);
+}

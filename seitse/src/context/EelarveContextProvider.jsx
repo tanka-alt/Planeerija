@@ -97,6 +97,16 @@ function EelarveContextProvider({ children }) {
     });
   }
 
+  // Salvestab planeerija plaani (uued limiidid, eesmärk, konto jääk) või taastab endise seisu ("Võta tagasi")
+  function salvestaPlaan(andmed) {
+    setKategooriad(andmed.kategooriad);
+    setEesmargid(andmed.eesmargid);
+    setKontod(andmed.kontod);
+    localStorage.setItem("kategooriad", JSON.stringify(andmed.kategooriad));
+    localStorage.setItem("eesmargid", JSON.stringify(andmed.eesmargid));
+    localStorage.setItem("kontod", JSON.stringify(andmed.kontod));
+  }
+
   // Salvestab alustamise (onboarding) tulemuse: kasutaja (palgapäev, alustatud), tulud, püsikulud, limiidid, eesmärgid
   function alusta(andmed) {
     setKasutaja(andmed.kasutaja);
@@ -138,6 +148,7 @@ function EelarveContextProvider({ children }) {
       kustutaTehing,
       kanna,
       alusta,
+      salvestaPlaan,
       kasutaja, setKasutaja,
       kategooriad, setKategooriad,
       pysikulud, setPysikulud,

@@ -8,7 +8,9 @@
    5. Eesmärk
    6. Sisselogimine
    7. Alustamine
-   8. Registreerimine */
+   8. Registreerimine
+   9. Planeerija voog
+   10. Planeeri */
 
 /* ========== 1. LEHE RAAM ========== */
 /* Mobiil: sisu 16px servast, akende vahe 12px.
@@ -1174,4 +1176,552 @@
   .registreerimine .alustamine-pais {
     display: none;
   }
+}
+
+/* ========== 9. PLANEERIJA VOOG ========== */
+/* Küsimused, mõtleb, variant, kinnitatud: menüüd pole, nupud all. Tulemuse juures on menüü (120px ruumi all) */
+.planeerija {
+  min-height: 100vh;
+  padding-top: 20px;
+  padding-bottom: 32px;
+}
+
+.planeerija.tulemus {
+  padding-bottom: 120px;
+}
+
+.planeerija-vahe {
+  flex: 1;
+}
+
+/* Päis: tagasi, pealkiri ("Küsimus 2/5" või "Planeerija"), paremal sulge; all pidev riba */
+.planeerija-pais-plokk {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.planeerija-pais-plokk .sammunaidik {
+  margin: 0 4px;
+}
+
+.planeerija-pais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.planeerija-pais.parem {
+  justify-content: flex-end;
+  height: 44px;
+}
+
+.planeerija-pais .nupp-ikoon {
+  background: var(--aken);
+  box-shadow: none;
+}
+
+.planeerija-pais-pealkiri {
+  font-size: var(--pohitekst);
+  font-weight: 600;
+}
+
+.planeerija-pais-pealkiri.suur {
+  font-size: 17px;
+}
+
+.planeerija-pais-tyhi {
+  width: var(--ikoonnupp);
+}
+
+.planeerija-pealkiri {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 4px 4px;
+}
+
+.planeerija-pealkiri h1 {
+  font-size: 27px;
+  line-height: 33px;
+}
+
+.planeerija-pealkiri p {
+  color: var(--tekst-hall);
+}
+
+/* 1. Summa: suurem väli nagu alustamisel */
+.planeerija-summa .sisend-vali {
+  height: 60px;
+}
+
+.planeerija-summa .sisend-vali input,
+.planeerija-summa .sisend-lopp {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* 4. Nutikas küsimus: väike silt roosa ringiga, suurem tekst; auto kulude read 56px */
+.planeerija .aken:has(.planeerija-nutikas) {
+  gap: 14px;
+}
+
+.planeerija-nutikas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--vaike);
+  font-weight: 600;
+}
+
+.planeerija-nutikas-ikoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--soovitame);
+  color: var(--ikoon);
+}
+
+.planeerija-kysimus-tekst {
+  font-size: 17px;
+  line-height: 25px;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.planeerija-kulud .pysikulu-rida {
+  min-height: 56px;
+}
+
+.planeerija-kulud .pysikulu-nimi {
+  font-weight: 400;
+}
+
+.planeerija-kulud-kokku,
+.planeerija-kulud .planeerija-kulud-kokku .pysikulu-nimi {
+  font-weight: 600;
+}
+
+.planeerija-kulud-kokku span + span {
+  font-size: 18px;
+}
+
+.planeerija-markus {
+  padding: 0 6px;
+}
+
+/* Nupud all: põhinupp, valge teine nupp või tekstinupp, selgitus keskel */
+.planeerija-nupud {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.planeerija-nupud .nupp-teisene {
+  background: var(--aken);
+}
+
+.planeerija-nupud .nupp-tekst {
+  text-decoration: none;
+}
+
+.planeerija-keskel {
+  padding: 0 12px;
+  text-align: center;
+}
+
+/* Mõtleb (2r) ja kinnitatud (2t): täpiring ja tekst keskel */
+.planeerija-motleb,
+.planeerija-kinnitatud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.planeerija-motleb {
+  flex: 1;
+  justify-content: center;
+}
+
+.planeerija-kinnitatud {
+  gap: 20px;
+  padding: 8px 0 4px;
+}
+
+.planeerija-keskel-tekst {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.planeerija-motleb h1 {
+  font-size: 26px;
+  line-height: 32px;
+}
+
+.planeerija-keskel-tekst p {
+  padding: 0 12px;
+  color: var(--tekst-hall);
+  text-wrap: pretty;
+}
+
+/* Sammude nimekiri: roheline linnuke tehtud, hall ring käimas */
+.planeerija-sammud {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  padding: 8px var(--akna-sisu);
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+  text-align: left;
+}
+
+.planeerija-sammud p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.planeerija-sammud.tehtud p {
+  min-height: 60px;
+}
+
+.planeerija-sammud.tehtud p + p {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.planeerija-sammud .kaib {
+  font-weight: 600;
+}
+
+.planeerija-linnuke {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--edu);
+  color: var(--aken);
+}
+
+.planeerija-linnuke.suur {
+  width: 32px;
+  height: 32px;
+}
+
+.planeerija-ootel {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--katkendjoon);
+  border-radius: 50%;
+}
+
+/* Tulemus (1e): kasutaja soov mullina paremal */
+.planeerija-soov {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.planeerija-soov-mull {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 260px;
+  padding: 12px 16px;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--soovitame);
+}
+
+.planeerija-soov-mull b {
+  font-weight: 600;
+}
+
+.planeerija-soov-mull span {
+  font-size: var(--vaike);
+}
+
+/* Variandi kaart: vajutatav; valitud hall ääris, keelatud hall tekst */
+.variant-kaart {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 16.5px;
+  border: 1.5px solid transparent;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+  color: var(--tekst);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.variant-kaart.valitud {
+  border-color: var(--katkendjoon);
+}
+
+.variant-kaart:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.variant-kaart:disabled {
+  cursor: default;
+}
+
+.variant-kaart:disabled .variant-nimi,
+.variant-kaart:disabled .variant-summa {
+  color: var(--tekst-hall);
+}
+
+.variant-pais {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.variant-nimi-plokk {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.variant-nimi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.silt-soovitame {
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: var(--soovitame);
+  color: var(--tekst-tumedaim);
+  font-size: var(--silt);
+  line-height: var(--silt-rida);
+  font-weight: 700;
+}
+
+.variant-summa {
+  flex: none;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.variant-summa span {
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  font-weight: 500;
+}
+
+.variant-tekst {
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+.variant-karped {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.variant-karbe {
+  padding: 5px 9px;
+  border-radius: 10px;
+  background: var(--taust);
+  font-size: var(--silt);
+  font-weight: 600;
+}
+
+/* Kontroll "Pärast ostu jääb …": roheline linnukesega ring */
+.planeerija-kontroll {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.planeerija-kontroll-ikoon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ikoonnupu-laige), var(--edu);
+  box-shadow: var(--vari-ikoonnupp);
+  color: var(--aken);
+}
+
+.planeerija-kontroll-pealkiri {
+  font-weight: 600;
+}
+
+/* Variandi detail (2s): kokkuvõte, muudatuste tabel, miks */
+.planeerija-variandi-silt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--vaike);
+}
+
+.planeerija-variandi-numbrid {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.planeerija-variandi-numbrid .summa-m {
+  font-family: var(--font-tekst);
+  font-weight: 600;
+}
+
+.muutused-tabel {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Neli veergu: kategooria, praegu, uus, vahe; numbrid paremal */
+.muutused-rida {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) 1fr 1fr 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--eraldusjoon);
+  font-size: 14px;
+}
+
+.muutused-rida span {
+  text-align: right;
+  font-weight: 600;
+}
+
+.muutused-rida span:first-child {
+  text-align: left;
+}
+
+.muutused-rida span:nth-child(2) {
+  color: var(--tekst-hall);
+  font-weight: 400;
+}
+
+.muutused-rida.pais {
+  min-height: 0;
+  padding: 6px 0;
+  color: var(--tekst-hall);
+  font-size: var(--silt);
+}
+
+.muutused-rida.pais span {
+  color: var(--tekst-hall);
+  font-weight: 600;
+}
+
+.muutused-rida.kaks {
+  grid-template-columns: minmax(0, 1.6fr) 1fr;
+}
+
+.muutused-rida.kaks span:nth-child(2) {
+  color: var(--tekst);
+  font-weight: 600;
+}
+
+.muutused-kokku {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: var(--pohitekst);
+  font-weight: 700;
+}
+
+.planeerija-miks {
+  font-size: 14px;
+  line-height: 21px;
+  text-wrap: pretty;
+}
+
+/* Veeb: voog kitsas veerus keskel, et read ei veniks liiga pikaks */
+@media (min-width: 1024px) {
+  .planeerija {
+    max-width: 640px;
+  }
+}
+
+/* ========== 10. PLANEERI ========== */
+/* Algusvaade (2n): pealkiri keskel, teemade nupud; Auto töötab, teised "Tulekul" */
+.planeeri-pealkiri {
+  color: var(--tekst);
+  font-family: var(--font-tekst);
+  font-size: 17px;
+  line-height: 56px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.planeeri .aken {
+  gap: 12px;
+}
+
+.planeeri-teemad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.planeeri-teema {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--taust);
+  color: var(--tekst-tumedaim);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.planeeri-teema:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.planeeri-teema.keelatud {
+  color: var(--ikoon-passiivne);
+}
+
+.planeeri-teema .silt-tulekul {
+  background: var(--aken);
+}
+
+.planeeri-privaatsus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+}
+
+.planeeri-privaatsus svg {
+  color: var(--ikoon-passiivne);
 }

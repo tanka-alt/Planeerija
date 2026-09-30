@@ -14,6 +14,7 @@ import Eelarve from "./pages/eelarve/Eelarve";
 import Kategooria from "./pages/eelarve/Kategooria";
 import Eesmargid from "./pages/eesmargid/Eesmargid";
 import Eesmark from "./pages/eesmargid/Eesmark";
+import Planeeri from "./pages/planeeri/Planeeri";
 import PlaneerijaVoog from "./pages/planeeri/PlaneerijaVoog";
 import Naidised from "./pages/naidised/Naidised";
 
@@ -55,7 +56,9 @@ function App() {
         <Route path="/eelarve/:kategooria" element={<Kategooria />} />
         <Route path="/eesmargid" element={<Eesmargid />} />
         <Route path="/eesmargid/:id" element={<Eesmark />} />
+        <Route path="/planeeri" element={<Planeeri />} />
         <Route path="/planeeri/:teema" element={<PlaneerijaVoog />} />
+        <Route path="/planeeri/:teema/:samm" element={<PlaneerijaVoog />} />
 
         {/* Komponentide näidised (menüüs linki pole) */}
         <Route path="/naidised" element={<Naidised />} />

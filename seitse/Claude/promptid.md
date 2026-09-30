@@ -42,6 +42,7 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] L6 Sisselogimine
 - [x] L7 Alustamine (onboarding)
 - [x] L7b Demorežiim, onboardingu aadressid, registreerimine
+- [x] L8 Planeerija Auto voog
 
 ---
 
@@ -238,7 +239,7 @@ Tee äppi demorežiim, et esitluse ajal saaks iga lehte otse vaadata.
 Uuenda HILJEM.md ja promptid.md.
 ```
 
-### [ ] L8 Planeerija Auto voog
+### [x] L8 Planeerija Auto voog
 
 ```
 Ehita planeerija Auto voog /planeeri/auto (disain/7 Planeeri.dc.html, ekraanid 2n–2t ja 1e). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
@@ -249,6 +250,16 @@ Ehita planeerija Auto voog /planeeri/auto (disain/7 Planeeri.dc.html, ekraanid 2
 - Variandi detail (2s): muudatuste tabel (kategooria, praegu, uus, vahe), "Kinnita plaan".
 - Kinnitatud (2t): Taepiring täis, eelarve limiidid uuenevad, luuakse eesmärk "Auto" (sihtsumma 3000, plaanitud kuus variandi järgi), "Võta tagasi" taastab kõik.
 - Arvutused faili arvutused/planeerija.js. Enne koodi kirjutamist loe disainist variantide kärped välja, leia reegel, mille järgi need on arvutatud (kasutamata raha 165 € + kärped valitud kategooriatest), ja näita mulle reeglit koos kontrollnäidetega. Alles pärast minu kinnitust kirjuta kood.
+```
+
+Otsused L8 kohta (pärast reegli ettepanekut):
+```
+1. Kärbete reegel B, aga piiriga 60%: ükski kategooria ei lange alla 40% algsest limiidist. Kui variant ei mahu piiri sisse, näidatakse seda keelatuna tekstiga "Selleks vali rohkem kategooriaid või pikem aeg". Kontrollnäited: 3 valitud (370 €) → Kiire keelatud; kõik 5 valitud (590 €) → Kiire lubatud, kärbe 57%, uued limiidid 65/52/52/43/43 (summa 335 täpselt).
+2. Kuine summa ümardatakse üles täiseuroni, et eesmärk kindlasti täituks: Tasakaalus 334 € (334 × 9 = 3 006 ≥ 3 000). Kiire 500 ja Mugav 250 jäävad.
+3. Küsimus 3/5: kõik mittekaitstud kategooriad.
+4. Küsimuste järjekord disaini järgi.
+5. Säästude küsimus mõjutab tulemust: "Jah, kasuta 500 € säästudest" vähendab vajalikku summat 3 000 → 2 500 €; "Ei" on vaikimisi ja annab disaini numbrid. Kontrollnäide: 2 500 / 9 = 277,8 → 278 € kuus.
+Pane kõik reeglid ja kontrollnäited arvutused/planeerija.js kommentaaridesse ja ASSISTENT.md-sse. Seejärel kirjuta kood.
 ```
 
 ---
