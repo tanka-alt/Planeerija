@@ -1190,8 +1190,11 @@
   padding-bottom: 120px;
 }
 
+/* Nupud tulevad kohe kastide alla (mitte lehe lõppu). Tühi vahetükk lisab ühe akende vahe juurde:
+   kastide vahel 12px, viimase kasti ja nuppude vahel 24px */
 .planeerija-vahe {
-  flex: 1;
+  flex: none;
+  height: 0;
 }
 
 /* Päis: tagasi, pealkiri ("Küsimus 2/5" või "Planeerija"), paremal sulge; all pidev riba */

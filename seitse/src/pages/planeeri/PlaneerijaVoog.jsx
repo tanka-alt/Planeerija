@@ -430,6 +430,7 @@ function PlaneerijaVoog() {
             </div>
           </Aken>
 
+          <div className="planeerija-vahe"></div>
           <div className="planeerija-nupud">
             <Nupp variant="pohi" keelatud={!variant || !variant.lubatud} onClick={() => mine("variant")}>{t("planeerija.vali_plaan")}</Nupp>
             <p className="vaike planeerija-keskel">{t("planeerija.midagi_ei_muutu")}</p>
