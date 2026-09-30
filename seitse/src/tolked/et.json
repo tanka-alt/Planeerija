@@ -35,7 +35,9 @@
     "jaak_vaike": "Kontol {{konto}} on ainult {{summa}}.",
     "epost_tyhi": "Sisesta e-post.",
     "epost_vale": "E-post pole õige kujuga. Näiteks nimi@naide.ee",
-    "parool_tyhi": "Sisesta parool."
+    "parool_tyhi": "Sisesta parool.",
+    "pysikulu_summa": "Sisesta summa igale sisse lülitatud püsikulule.",
+    "nimi_tyhi": "Sisesta nimi."
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi",
@@ -53,7 +55,34 @@
     "vaba_raha_on": "Sinu vaba raha on",
     "perioodis": "perioodis",
     "vaba_raha_selgitus": "See on sissetulek miinus püsikulud. Sellest jagame raha kategooriatele ja eesmärkidele.",
-    "eesmargi_kysimus": "Mille jaoks tahaksid koguda?"
+    "eesmargi_kysimus": "Mille jaoks tahaksid koguda?",
+    "sissetulek_tekst": "Kui palju jõuab kuus sinu kontole pärast makse?",
+    "sissetulek": "Netosissetulek kuus",
+    "palgapaev": "Palgapäev",
+    "kuupaev": "kuupäev",
+    "miks_pealkiri": "Miks palgapäev loeb?",
+    "miks_tekst": "Eelarve järgib sinu palgarütmi, mitte kalendrikuud. Sinu periood on {{algus}}. kuupäevast järgmise kuu {{lopp}}. kuupäevani.",
+    "miks_tekst_1": "Eelarve järgib sinu palgarütmi. Sinu periood on kuu 1. kuupäevast kuu viimase päevani.",
+    "edasi": "Edasi",
+    "pysikulud_pealkiri": "Mida maksad iga kuu?",
+    "pysikulud_tekst": "Panime kirja levinumad. Lülita välja, mis sinu kohta ei käi.",
+    "summa_silt": "{{nimi}}, summa kuus",
+    "lisa_oma": "Lisa oma püsikulu",
+    "pysikulud_kokku": "Püsikulud kokku",
+    "eesmargi_tekst": "Ühest eesmärgist piisab. Teisi saad lisada hiljem.",
+    "lisa": "Lisa",
+    "sihtsumma": "Kui palju soovid koguda?",
+    "jatan_vahele": "Jätan vahele",
+    "valmis_pealkiri": "Sinu plaan on valmis",
+    "valmis_tekst": "Kõiki summasid saad hiljem muuta.",
+    "sissetulek_rida": "Sissetulek",
+    "pysikulud_rida": "Püsikulud",
+    "jaotus": "Soovitatud jaotus",
+    "kuludeks": "{{summa}} kuludeks",
+    "eesmarkidele": "Eesmärkidele jääb {{summa}}",
+    "esimene_eesmark": "Esimene eesmärk: {{nimi}}",
+    "eesmark_hiljem": "Eesmärgi saad lisada hiljem.",
+    "alustame": "Alustame"
   },
   "ylevaade": {
     "pealkiri": "Ülevaade",
@@ -184,7 +213,9 @@
   },
   "pysikulud": {
     "lisa": "Lisa püsikulu",
-    "nimi_naide": "nt Lasteaed"
+    "nimi_naide": "nt Lasteaed",
+    "maksepaev": "Maksepäev",
+    "maksepaev_valik": "{{paev}}. kuupäev"
   },
   "kategooriad": {
     "toit": "Toit",

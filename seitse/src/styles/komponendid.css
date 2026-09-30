@@ -26,7 +26,8 @@
    23. Kiirtegevused
    24. LisaTehing
    25. HoiatusTeade
-   26. EesmargiPopup */
+   26. EesmargiPopup
+   27. Luliti */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -1879,6 +1880,37 @@
   font-weight: 400;
 }
 
+/* Ruutude lõpus "Lisa" ruut (children kaudu): valge, katkendjoonega, keskel "+" ja tekst */
+.valik-lisa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 150px;
+  border: 1.5px dashed var(--katkendjoon);
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  color: var(--tekst-tumedaim);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.valik-lisa svg {
+  color: var(--ikoon);
+  stroke-width: 2.2;
+}
+
+.valik-lisa:disabled {
+  color: var(--ikoon-passiivne);
+  cursor: default;
+}
+
+.valik-lisa:disabled svg {
+  color: var(--ikoon-passiivne);
+}
+
 /* ========== 21. TUHIOLEK ========== */
 /* Valge aken, kõik keskel: täpiring, pealkiri, tekst */
 .tuhi-olek {
@@ -2483,4 +2515,43 @@
 
 .kanne-eelvaade .riba {
   background: var(--klaas);
+}
+
+/* ========== 27. LULITI ========== */
+/* Sees/väljas lüliti 50×30: sees hall gradient ja nupp paremal, väljas hele ja nupp vasakul */
+.luliti {
+  display: flex;
+  flex: none;
+  justify-content: flex-start;
+  width: 50px;
+  height: 30px;
+  padding: 3px;
+  border: none;
+  border-radius: 15px;
+  background: var(--luliti-valjas);
+  cursor: pointer;
+}
+
+.luliti.sees {
+  justify-content: flex-end;
+  background: var(--luliti-sees);
+  box-shadow: var(--vari-luliti);
+}
+
+.luliti-nupp {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--aken);
+  box-shadow: 0 0 0 1px var(--eraldusjoon);
+}
+
+.luliti.sees .luliti-nupp {
+  background: linear-gradient(180deg, var(--aken), var(--taust));
+  box-shadow: var(--vari-luliti-nupp);
+}
+
+.luliti:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
 }

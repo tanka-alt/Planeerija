@@ -35,7 +35,9 @@
     "jaak_vaike": "{{konto}} only has {{summa}}.",
     "epost_tyhi": "Enter your email.",
     "epost_vale": "This email doesn’t look right. For example name@example.com",
-    "parool_tyhi": "Enter your password."
+    "parool_tyhi": "Enter your password.",
+    "pysikulu_summa": "Enter an amount for every fixed cost that is on.",
+    "nimi_tyhi": "Enter a name."
   },
   "sisselogimine": {
     "pealkiri": "Welcome back",
@@ -53,7 +55,34 @@
     "vaba_raha_on": "Your free money is",
     "perioodis": "per period",
     "vaba_raha_selgitus": "That's your income minus fixed costs. We split it between categories and goals.",
-    "eesmargi_kysimus": "What would you like to save for?"
+    "eesmargi_kysimus": "What would you like to save for?",
+    "sissetulek_tekst": "How much reaches your account each month after taxes?",
+    "sissetulek": "Net income per month",
+    "palgapaev": "Payday",
+    "kuupaev": "day of month",
+    "miks_pealkiri": "Why does payday matter?",
+    "miks_tekst": "Your budget follows your pay rhythm, not the calendar month. Your period runs from day {{algus}} to day {{lopp}} of the next month.",
+    "miks_tekst_1": "Your budget follows your pay rhythm. Your period runs from the 1st to the last day of the month.",
+    "edasi": "Continue",
+    "pysikulud_pealkiri": "What do you pay every month?",
+    "pysikulud_tekst": "We listed the most common ones. Switch off what doesn’t apply to you.",
+    "summa_silt": "{{nimi}}, monthly amount",
+    "lisa_oma": "Add your own fixed cost",
+    "pysikulud_kokku": "Fixed costs total",
+    "eesmargi_tekst": "One goal is enough. You can add more later.",
+    "lisa": "Add",
+    "sihtsumma": "How much would you like to save?",
+    "jatan_vahele": "Skip for now",
+    "valmis_pealkiri": "Your plan is ready",
+    "valmis_tekst": "You can change every amount later.",
+    "sissetulek_rida": "Income",
+    "pysikulud_rida": "Fixed costs",
+    "jaotus": "Suggested split",
+    "kuludeks": "{{summa}} for spending",
+    "eesmarkidele": "{{summa}} left for goals",
+    "esimene_eesmark": "First goal: {{nimi}}",
+    "eesmark_hiljem": "You can add a goal later.",
+    "alustame": "Let’s start"
   },
   "ylevaade": {
     "pealkiri": "Overview",
@@ -184,7 +213,9 @@
   },
   "pysikulud": {
     "lisa": "Add fixed cost",
-    "nimi_naide": "e.g. Kindergarten"
+    "nimi_naide": "e.g. Kindergarten",
+    "maksepaev": "Payment day",
+    "maksepaev_valik": "Day {{paev}}"
   },
   "kategooriad": {
     "toit": "Groceries",

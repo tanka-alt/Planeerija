@@ -19,7 +19,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## ValikKaart, lisad (kui jõuame onboardingu ja planeerijani)
 
-- Onboardingu eesmärgi valikus (2e) on neljas ruut „Lisa“: valge, katkendjoonega, keskel „+“ ja tekst → oma eesmärgi lisamine, mitte valik. Teha Nupp `lisa` sarnasena ruudustiku sees.
+- Onboardingu eesmärgi valikus (2e) on neljas ruut „Lisa“ keelatud sildiga „Tulekul“ → oma eesmärgi lisamine koos uue eesmärgi vormiga (etapp 2).
 - Planeerija mitme valiku nupu tekstis on valitute arv („Edasi · 3 valitud“) → vajab i18n mitmust.
 
 ## TuhiOlek, lisad
@@ -82,6 +82,15 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Näidisandmetes on `kasutaja.alustatud: true`, seega sisselogimine viib alati Ülevaatele ja `/alustamine` avaneb ainult aadressi kaudu. Kui registreerimine tuleb (etapp 3), saab uus kasutaja `alustatud: false`.
 - Sisse logitud kasutaja näeb `/sisselogimine` aadressil ikka vormi (ei suunata Ülevaatele).
 
+## Alustamine (L7)
+
+- Palgapäeva saab valida 1–28. 29–31 pole igas kuus olemas ja `periood()` ei oska neid veel („kuu viimane päev“) → kui vaja, lisada see valik ja arvutus.
+- Samm 1: „Miks palgapäev loeb?“ aken on disainis ainult veaolekus (2c), aga näidatakse alati (sama samm, kasulik info).
+- Samm 3: esimese eesmärgi sihtsumma väli on lisatud (kasutaja otsus: vaikesumma, mida saab kohe muuta). Disainis seda pole. Tähtaega ei küsita (tahtaeg null) → eesmärgi muutmise vorm (etapp 2).
+- Samm 4: fookusaknas on RingiMuster (FookusAken), disainis 2f mustrit pole.
+- Onboarding kirjutab üle palga (esimene püsiv tuluallikas), püsikulud ja kategooriate limiidid; tehingud ja olemasolevad eesmärgid jäävad alles. Püsikulude nimed on eesti keeles (nagu näidisandmetes).
+- Liising ja Kindlustus saavad sisse lülitades `maksepaev: null` → maksepäeva saab määrata püsikulude lehel (etapp 2).
+
 ## Ülevaate leht (Banner)
 
 - Ülevaate bänneri pilt `ulevaade-banner.jpg` → asendada `kertu-banner.jpg`-ga (mõlemad on kaustas `public/pildid/`).
@@ -93,7 +102,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## EesmargiKaart (lisad)
 
-- Värvireegel (CLAUDE.md): uue eesmärgi vormis (`/eesmargid/uus`, etapp 2) on vaja funktsiooni `arvutused/eesmargid.js` failis, mis leiab järjekorras järgmise vaba värvi (`vabaVarv(eesmargid)`), ja värvivalikus näidatakse ainult vabu värve.
+- Värvireegel (CLAUDE.md): `vabaVarv(eesmargid)` on olemas (onboarding kasutab). Uue eesmärgi vormis (`/eesmargid/uus`, etapp 2) näidata värvivalikus ainult vabu värve.
 - Kaardi alumine osa erineb disainist 4d (kasutaja otsus L5b): disainis on „+ Tee kanne“ lisa-nupp ja jalus „Vaata eesmärki →“, praegu kaks ümarat ikoonnuppu (+ ja nool) kokkuvõtte real.
 - Liikme mull: disainis on kasutaja enda mullis tema foto (`"/pildid/" + kasutaja.pilt`), teistel esitäht. Praegu on kõigil esitäht.
 - Pildi asukoht: disainis on Lissaboni pilt kaardil ja eesmärgi detailis `center 40%`. Eesmärgi andmetes asukoha välja pole; vajadusel lisada `asetus` (ja CLAUDE.md „Andmete kuju“ alla).

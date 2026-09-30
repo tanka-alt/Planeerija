@@ -6,7 +6,8 @@
    3. Ülevaade
    4. Näidiste leht
    5. Eesmärk
-   6. Sisselogimine */
+   6. Sisselogimine
+   7. Alustamine */
 
 /* ========== 1. LEHE RAAM ========== */
 /* Mobiil: sisu 16px servast, akende vahe 12px.
@@ -675,5 +676,420 @@
   .sisselogimine-pealkiri h1 {
     font-size: 40px;
     line-height: 48px;
+  }
+}
+
+/* ========== 7. ALUSTAMINE ========== */
+/* Onboarding (2b-2f): mobiilis üks veerg, nupp alati all (vahe täidab ülejäänud ruumi) */
+.alustamine {
+  min-height: 100vh;
+  padding: 20px var(--mobiil-kylg) 32px;
+}
+
+.alustamine-pilt {
+  display: none;
+}
+
+.alustamine-sisu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--akende-vahe);
+}
+
+.alustamine-vahe {
+  flex: 1;
+}
+
+/* Päis: tagasi, lõigud ja "1/4" */
+.alustamine-pais {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+}
+
+.alustamine-pais .nupp-ikoon {
+  background: var(--aken);
+  box-shadow: none;
+}
+
+.alustamine-pais .sammunaidik {
+  flex: 1;
+}
+
+.alustamine-samm {
+  min-width: 28px;
+  font-size: var(--vaike);
+  font-weight: 600;
+  text-align: right;
+}
+
+.alustamine-pealkiri {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 4px 4px;
+}
+
+.alustamine-pealkiri h1 {
+  font-size: 27px;
+  line-height: 33px;
+}
+
+.alustamine-pealkiri p {
+  color: var(--tekst-hall);
+}
+
+/* 1. Sissetulek: suurem väli (60px, 24px tekst) */
+.alustamine-sissetulek .sisend-vali {
+  height: 60px;
+}
+
+.alustamine-sissetulek .sisend-vali input,
+.alustamine-sissetulek .sisend-lopp {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.alustamine .aken:has(.palgapaevad) {
+  gap: 12px;
+}
+
+.alustamine-silt-rida {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+/* Palgapäevad: kõrvale keritav rida, valitud päev roosal */
+.palgapaevad {
+  display: flex;
+  gap: 8px;
+  margin-right: calc(-1 * var(--akna-sisu));
+  padding: 4px var(--akna-sisu) 8px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.palgapaev {
+  flex: none;
+  width: 48px;
+  height: 56px;
+  border: none;
+  border-radius: 12px;
+  background: var(--taust);
+  color: var(--tekst);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.palgapaev.valitud {
+  background: var(--soovitame);
+  box-shadow: var(--vari-teisene-nupp);
+  color: var(--tekst-tumedaim);
+  font-weight: 700;
+}
+
+.palgapaev:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* "Miks palgapäev loeb?": ikoon roosas ringis, tekst kõrval */
+.alustamine-miks {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.alustamine-miks-ikoon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ikoonnupu-laige), var(--soovitame);
+  box-shadow: var(--vari-ikoonnupp);
+  color: var(--ikoon-kategooria);
+}
+
+.alustamine-miks-ikoon svg {
+  stroke-width: 1.8;
+}
+
+.alustamine-miks-pealkiri {
+  font-weight: 600;
+}
+
+.alustamine-miks-tekst {
+  margin-top: 4px;
+  color: var(--tekst-hall);
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+/* 2. Püsikulud: valge aken, read 64px, vahel eraldusjoon */
+.pysikulu-read {
+  display: flex;
+  flex-direction: column;
+  padding: 6px var(--akna-sisu);
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.pysikulu-rida {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+}
+
+.pysikulu-rida + .pysikulu-rida {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.pysikulu-rida .rida-ikoon {
+  width: 40px;
+  height: 40px;
+}
+
+.pysikulu-nimi {
+  flex: 1;
+  min-width: 0;
+  line-height: 19px;
+  font-weight: 600;
+}
+
+/* Summa: hall pill, sees muudetav number, €, pliiats */
+.pysikulu-summa {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--taust);
+  font-weight: 600;
+}
+
+.pysikulu-summa input {
+  width: 4ch;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+}
+
+.pysikulu-summa input::placeholder {
+  color: var(--tekst-hall);
+}
+
+.pysikulu-summa:focus-within {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.pysikulu-summa svg {
+  color: var(--ikoon);
+  stroke-width: 1.8;
+}
+
+/* Väljas: hall nimi ja ikoon, summa katkendjoonega */
+.pysikulu-rida.valjas .rida-ikoon {
+  color: var(--ikoon-passiivne);
+}
+
+.pysikulu-rida.valjas .pysikulu-nimi {
+  color: var(--tekst-hall);
+  font-weight: 500;
+}
+
+.pysikulu-rida.valjas .pysikulu-summa {
+  border: 1.5px dashed var(--katkendjoon);
+  background: none;
+  color: var(--tekst-hall);
+  font-weight: 400;
+}
+
+/* "Lisa oma püsikulu" ja "Jätan vahele": tekstinupud ilma allajoonimiseta */
+.alustamine-lisa .nupp-tekst,
+.alustamine-nupud .nupp-tekst {
+  gap: 6px;
+  text-decoration: none;
+}
+
+.alustamine-lisa .nupp-tekst svg {
+  color: var(--tekst-link);
+}
+
+.alustamine-nupud {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.alustamine .aken:has(.alustamine-kokku) {
+  gap: 14px;
+}
+
+.alustamine-kokku {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.alustamine-kokku-summa {
+  font-size: 24px;
+  line-height: 30px;
+}
+
+/* Oma püsikulu paneel (3i): nimi, all summa ja maksepäev kõrvuti */
+.alustamine-lisa-vorm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alustamine-lisa-vorm .aken {
+  gap: 16px;
+}
+
+.alustamine-lisa-read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.alustamine-lisa-vorm select {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--tekst);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 4. Kokkuvõte: vaba raha fookusaknas, all arvutus joone all */
+.alustamine-vaba {
+  font-size: var(--summa-m);
+  line-height: var(--summa-m-rida);
+  font-weight: 600;
+}
+
+.alustamine-arvutus {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--valge-riba-rada);
+  font-size: 14px;
+}
+
+.alustamine-arvutus p {
+  display: flex;
+  justify-content: space-between;
+}
+
+.alustamine-arvutus span + span {
+  color: var(--tekst-tumedaim);
+  font-weight: 600;
+}
+
+.alustamine-jaotus-pais {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 8px 4px 0;
+}
+
+/* Kategooriate jaotus: valged ruudud kahes veerus */
+.alustamine-jaotus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.alustamine-kategooria {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--ruudu-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.alustamine-kategooria .rida-ikoon {
+  width: 40px;
+  height: 40px;
+}
+
+.alustamine-kategooria-summa {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Eesmärkidele jääv raha: ikoon eesmärgi värvis */
+.alustamine-eesmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px var(--akna-sisu);
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.alustamine-eesmark-ikoon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  background: var(--banneri-laige), var(--id-gradient);
+  box-shadow: var(--vari-eesmargi-ikoon);
+}
+
+/* Veeb: nagu sisselogimine, vasakul pilt, paremal kuni 480px veerg keskel */
+@media (min-width: 1024px) {
+  .alustamine {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: none;
+    padding: 0;
+    gap: 0;
+  }
+
+  .alustamine-pilt {
+    display: block;
+  }
+
+  .alustamine-sisu {
+    justify-content: center;
+    width: 100%;
+    max-width: 576px;
+    margin: 0 auto;
+    padding: 48px;
+  }
+
+  .alustamine-vahe {
+    flex: none;
+    height: 4px;
   }
 }

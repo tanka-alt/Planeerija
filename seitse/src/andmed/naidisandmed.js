@@ -25,10 +25,10 @@ const kategooriad = [
 
 // Püsikulud (kokku 835 €)
 const pysikulud = [
-  { id: 1, nimi: "Üür", summa: 650, maksepaev: 1 },
-  { id: 2, nimi: "Kommunaalid", summa: 120, maksepaev: 15 },
-  { id: 3, nimi: "Telefon ja internet", summa: 35, maksepaev: 20 },
-  { id: 4, nimi: "Tellimused", summa: 30, maksepaev: 5 }
+  { id: 1, nimi: "Üür", ikoon: "yyr", summa: 650, maksepaev: 1 },
+  { id: 2, nimi: "Kommunaalid", ikoon: "kommunaalid", summa: 120, maksepaev: 15 },
+  { id: 3, nimi: "Telefon ja internet", ikoon: "telefon", summa: 35, maksepaev: 20 },
+  { id: 4, nimi: "Tellimused", ikoon: "tellimused", summa: 30, maksepaev: 5 }
 ];
 
 // Tuluallikad

@@ -172,3 +172,22 @@ export function viimasedPaevad(tehingud, tana, paevi) {
   }
   return { paevad, kokku: umarda(kokku), suurim };
 }
+
+// Kategooriate limiidid vaba raha järgi: kui vaba raha on väiksem kui limiidid kokku, vähendatakse kõiki limiite
+// samas proportsioonis (limiit × vaba raha / limiidid kokku, allapoole täiseuroni, et kokku ei ületaks vaba raha)
+// Kontroll: vaba 1265, limiidid 940 → muutusi pole (350, 150, 120, 120, 100, 100)
+// Kontroll: vaba 800, limiidid 940 → 297, 127, 102, 102, 85, 85 (kokku 798 ≤ 800); vaba 0 või vähem → kõik 0
+export function jaotaLimiidid(kategooriad, vabaRaha) {
+  const kokku = limiididKokku(kategooriad);
+  if (vabaRaha >= kokku) {
+    return kategooriad.map(kategooria => ({ ...kategooria }));
+  }
+  const osa = vabaRaha > 0 ? vabaRaha / kokku : 0;
+  return kategooriad.map(kategooria => ({ ...kategooria, limiit: Math.floor(kategooria.limiit * osa) }));
+}
+
+// Kui palju jääb vabast rahast pärast kategooriate limiite eesmärkidele (mitte alla 0)
+// Kontroll: vaba 1265, limiidid 940 → 325; vaba 800, limiidid 798 → 2; vaba 500, limiidid 940 → 0
+export function jaabEesmarkidele(vabaRaha, kategooriad) {
+  return umarda(Math.max((vabaRaha || 0) - limiididKokku(kategooriad), 0));
+}

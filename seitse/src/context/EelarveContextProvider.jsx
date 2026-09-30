@@ -68,6 +68,20 @@ function EelarveContextProvider({ children }) {
     });
   }
 
+  // Salvestab alustamise (onboarding) tulemuse: kasutaja (palgapäev, alustatud), tulud, püsikulud, limiidid, eesmärgid
+  function alusta(andmed) {
+    setKasutaja(andmed.kasutaja);
+    setTuluallikad(andmed.tuluallikad);
+    setPysikulud(andmed.pysikulud);
+    setKategooriad(andmed.kategooriad);
+    setEesmargid(andmed.eesmargid);
+    localStorage.setItem("kasutaja", JSON.stringify(andmed.kasutaja));
+    localStorage.setItem("tuluallikad", JSON.stringify(andmed.tuluallikad));
+    localStorage.setItem("pysikulud", JSON.stringify(andmed.pysikulud));
+    localStorage.setItem("kategooriad", JSON.stringify(andmed.kategooriad));
+    localStorage.setItem("eesmargid", JSON.stringify(andmed.eesmargid));
+  }
+
   // Kustutab salvestatud andmed ja laadib Kertu näidisandmed uuesti (keele valik jääb alles)
   function taastaNaidisandmed() {
     ["kasutaja", "kategooriad", "pysikulud", "tuluallikad", "kontod", "kaardid", "eesmargid", "tehingud"].forEach(voti => {
@@ -93,6 +107,7 @@ function EelarveContextProvider({ children }) {
       lisaTehing,
       kustutaTehing,
       kanna,
+      alusta,
       kasutaja, setKasutaja,
       kategooriad, setKategooriad,
       pysikulud, setPysikulud,

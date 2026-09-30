@@ -5,7 +5,8 @@ import Ikoon from "./Ikoon";
 
 // valikud: [{ vaartus, silt, alltekst, ikoon, varv, lukus }]
 // valitud: ühe valiku korral väärtus, mitme valiku korral massiiv
-function ValikKaart({ nimi, silt, valikud, valitud, muuda, mitu, variant = "ruut" }) {
+// children: lisasisu valikute ruudustiku lõpus (näiteks onboardingu "Lisa" ruut)
+function ValikKaart({ nimi, silt, valikud, valitud, muuda, mitu, variant = "ruut", children }) {
   const { t } = useTranslation();
 
   // Kas valik on valitud
@@ -63,6 +64,7 @@ function ValikKaart({ nimi, silt, valikud, valitud, muuda, mitu, variant = "ruut
             {valik.alltekst && <span className="valik-alltekst">{valik.alltekst}</span>}
           </label>
         )}
+        {children}
       </div>
 
       {/* Lukus valikud eraldi hallis plokis: neid ei saa valida */}

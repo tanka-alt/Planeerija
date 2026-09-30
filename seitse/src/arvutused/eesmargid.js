@@ -106,3 +106,11 @@ export function parastKannet(eesmark, summa, kandja) {
     liikmed: eesmark.liikmed.map(liige => liige.nimi === kandja ? { ...liige, panus: umarda(liige.panus + summa) } : liige)
   };
 }
+
+// Uue eesmärgi värv: järjekorras esimene identiteedivärv, mida ükski eesmärk veel ei kasuta (kõik kasutusel → esimene)
+// Kontroll: näidisandmed (eukalypt, roosa, mauve) → "sinine", eesmärke pole → "eukalypt"
+export function vabaVarv(eesmargid) {
+  const varvid = ["eukalypt", "roosa", "mauve", "sinine", "lilla", "roheline", "kollane"];
+  const vaba = varvid.find(varv => !eesmargid.some(eesmark => eesmark.varv === varv));
+  return vaba || varvid[0];
+}

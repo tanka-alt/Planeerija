@@ -40,6 +40,7 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] L5 Eesmärgi detail ja kandmine
 - [x] L5b EesmargiPopup, EesmargiKaardi nupud, Ülevaate kandmine
 - [x] L6 Sisselogimine
+- [x] L7 Alustamine (onboarding)
 
 ---
 
@@ -210,7 +211,7 @@ Ehita sisselogimise leht (disain/7 Sisenemine.dc.html, ekraan 2a). Järgi disain
 - Konto lehel (ajutiselt ka /naidised lehel) nupp "Logi välja".
 ```
 
-### [ ] L7 Alustamine (onboarding)
+### [x] L7 Alustamine (onboarding)
 
 ```
 Ehita onboarding /alustamine (disain/7 Sisenemine.dc.html, ekraanid 2b–2f). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
