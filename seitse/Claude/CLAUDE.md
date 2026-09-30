@@ -35,6 +35,7 @@ Loe see fail enne iga ülesannet läbi ja järgi seda. Assistendi reeglid on era
 
 - React + Vite, `react-router-dom`, `react-i18next` (õppisime koolitusel), `react-icons` ainult vajadusel.
 - Andmed hoitakse alguses localStorage'is. Kogu andmete lugemine ja salvestamine käib ühest kohast (Context Provider), et hiljem saaks backendi külge panna ühes kohas.
+- **Demorežiim** (`src/seaded.js`, `export const DEMOREZIIM = true`) on esitluse jaoks. Sees olles ükski leht ei suuna sisselogimisele ega alustamisele, iga aadress avaneb otse (ka sisse logimata) ja töötavad demoaadressid `/?olek=tyhi` ning `/eesmargid?olek=tyhi` (tühi olek, andmeid ei muudeta). `/naidised` lehel on „Demo navigatsioon“ (lingid kõigile lehtedele ja olekutele). **Välja lülitamiseks** pane `seaded.js` failis `DEMOREZIIM = false`: siis kehtib päris voog (sisse logimata → `/sisselogimine`, sisse logitud ja `alustatud: false` → `/alustamine/1`). Päris voo kood on App.jsx-is alles.
 - **AI API-võti ei ole kunagi front-endi koodis.** AI päringud käivad läbi serveri (`server/` kaust, vt "Assistendi server").
 
 ## Kaustastruktuur
@@ -42,6 +43,7 @@ Loe see fail enne iga ülesannet läbi ja järgi seda. Assistendi reeglid on era
 ```
 src/
   main.jsx               käivitus: BrowserRouter + Provider + i18n
+  seaded.js              äpi seaded (DEMOREZIIM)
   App.jsx                kõik Route'id + TabRiba/VeebiPais
   i18n.js                i18n seadistus
   tolked/et.json         eesti tekstid (põhi- ja varukeel)
@@ -159,7 +161,8 @@ tana: "2026-09-23"                                                              
 - Püsikulu `ikoon` on joonikooni nimi (`yyr`, `kommunaalid`, `telefon`, `tellimused`, `liising`, `kindlustus`, oma lisatud `muu`). Onboardingu Liising ja Kindlustus saavad `maksepaev: null` (maksepäeva pole veel küsitud).
 - Onboardingus loodud eesmärk: `kogutud: 0`, `tahtaeg: null`, `plaanitudKuus: 0`, `liikmed: []`, `pilt: null`, värv `vabaVarv()`, sihtsumma vaikimisi Reis 1 000 / Kodu 3 000 / Auto 3 000 (kasutaja saab kohe muuta).
 - Kasutaja `alustatud: true` = onboarding on tehtud (sisselogimine suunab siis Ülevaatele, muidu `/alustamine`).
-- Sisselogimine (näidis, backendita): localStorage võti `"sisselogitud"` (`true` või puudub). Provider jagab `sisselogitud`, `logiSisse()`, `logiValja()`. App.jsx suunab sisse logimata kasutaja `<Navigate>` abil `/sisselogimine` lehele (va `/sisselogimine` ja `/naidised`).
+- Sisselogimine (näidis, backendita): localStorage võti `"sisselogitud"` (`true` või puudub). Provider jagab `sisselogitud`, `logiSisse()` (laeb Kertu näidisandmed), `logiValja()` (andmed jäävad), `looKonto(nimi, epost)` (uus tühi kasutaja: `alustatud: false`, palgapäev 10, üks Palgakonto jäägiga 0, muud massiivid tühjad; sisse logitud). App.jsx suunab `<Navigate>` abil ainult siis, kui `DEMOREZIIM` on `false` (vt Tehnoloogia): sisse logimata → `/sisselogimine` (va `/sisselogimine`, `/registreerimine`, `/naidised`), alustamata → `/alustamine/1`.
+- E-posti kuju kontroll: `epostOnOige()` failis `arvutused/yldine.js` (sisselogimine ja registreerimine).
 - `tana` on näidisandmetes ja Provider jagab seda kogu äpile. Päris kuupäevale üleminek on üks rida Provideris.
 - Tulu tehingul on `kategooria: null` ja `tuluallikas` (tuluallika id). `suunatud: false` tähendab, et ebaregulaarne tulu on laekunud, aga pole veel suunatud (R4). Suunatud või ette arvestatud tulul seda välja pole.
 - Tuluallika `sagedus`: `"kuu"`, `"kaks_nadalat"`, `"aasta"`, `"yhekordne"`. Kord aastas laekuval tulul on `kuu` (1–12).
@@ -217,6 +220,12 @@ function vajalikSissemakse(sihtsumma, kogutud, kuid) { ... }
 - Komponentides ei ole ühtegi otse kirjutatud värvikoodi, ainult `var(--...)`.
 - Klassinimed on eesti keeles, kebab-case: `.aken`, `.pohinupp`, `.tab-riba`.
 - Kontrast vähemalt WCAG AA, puutealad vähemalt 44px, igal väljal `<label>`.
+- **Fookus (aktiivne olek):** alati `outline: 2px solid var(--ikoon)`, aga asukoht sõltub elemendist, et rõngas ei läheks kunagi naabri, sildi ega teksti peale:
+  - **sisestusväljad ja valikuväljad** (`.sisend-vali`, `.summa-kaart`, `.tehingu-rida`, `.kanne-summa`, `.kanne-konto`, `.pysikulu-summa`), **kõrvuti segmendid** (`.lulitus-valik`), **üksteise all olevad read** (`.valikud-rida`) ja **keritavas reas olevad nupud** (`.palgapaev`): rõngas elemendi sees, `outline-offset: -2px` (samas kohas kui veaoleku ääris);
+  - veaolekus väli fookuses: rõngas `var(--viga)` (`.sisend-vali-viga:focus-within`), et vea ääris jääks punaseks;
+  - eraldi seisvad nupud, lülitid, kaardid ja linnukesed: rõngas väljas, `outline-offset: 2px`. Siis peab elemendi ja järgmise teksti vahel olema vähemalt 12px (nt nõustumise ruut ja tekst 16px, reavahe 24px).
+  - Disainisüsteemis on välja fookusolek sama hall väli tumeda tekstiga; rõngas on lisatud ligipääsetavuse (klaviatuur) jaoks.
+  - Uue välja või valiku lisamisel kontrolli fookust klaviatuuriga (Tab), ka veaolekus.
 
 ## Disainisüsteem
 
@@ -328,10 +337,11 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 
 | Leht | Route | Sisaldab (olekud) | Etapp |
 |---|---|---|---|
-| Sisselogimine | `/sisselogimine` | disain 2a: mobiilis üleval pilt (`sisselogimine-taust.png`, hajub alt), valges aknas pealkiri, Sisend E-post (eeltäidetud `kasutaja.epost`) ja Parool (silma nupp näitab/peidab), „Unustasid parooli?“, põhinupp „Logi sisse“, all „Pole veel kontot? Loo konto“; veebis kaks poolt (vasakul pilt, paremal vorm ilma aknata). Kontroll: e-post pole tühi ja on õige kujuga, parool pole tühi (vead Sisendi all). „Unustasid parooli?“ ja „Loo konto“ keelatud + „Tulekul“ (etapp 3). Menüüd pole | 1 |
-| Alustamine | `/alustamine` | disain 2b–2f, 3i: päises tagasi + Sammunaidik + „1/4“; 1) netosissetulek (suur Sisend, tühi/0 → viga 2c) ja palgapäev (kõrvale keritavad päevad 1–28), „Miks palgapäev loeb?“; 2) püsikulud (Luliti, muudetav summa pliiatsiga, väljas = katkendjoon „— €“), „Lisa oma püsikulu“ (AlumineLeht 3i: Nimi, Summa, Maksepäev), all „Püsikulud kokku“ + Edasi; 3) ValikKaart Reis/Kodu/Auto + keelatud „Lisa“ ruut („Tulekul“), valitud eesmärgi sihtsumma (vaikesumma, muudetav), „Jätan vahele“; 4) FookusAken vaba raha (sissetulek, −püsikulud), „Soovitatud jaotus“ (`jaotaLimiidid()`), „Eesmärkidele jääb 325 €“ + esimene eesmärk, „Alustame“ → Provideri `alusta()` ja Ülevaade. Veebis vasakul pilt nagu sisselogimisel | 1 |
+| Sisselogimine | `/sisselogimine` | disain 2a: mobiilis üleval pilt (`sisselogimine-taust.png`, hajub alt), valges aknas pealkiri, Sisend E-post (eeltäidetud `kasutaja.epost`) ja Parool (silma nupp näitab/peidab), „Unustasid parooli?“, põhinupp „Logi sisse“, all „Pole veel kontot? Loo konto“; veebis kaks poolt (vasakul pilt, paremal vorm ilma aknata). Kontroll: e-post pole tühi ja on õige kujuga, parool pole tühi (vead Sisendi all). „Unustasid parooli?“ keelatud + „Tulekul“ (etapp 3), „Loo konto“ viib `/registreerimine`. Edukalt: `logiSisse()` (Kertu andmed) → Ülevaade. Menüüd pole | 1 |
+| Registreerimine | `/registreerimine` | disain 3f: mobiilis tagasi-nupp, „Loo konto“ + tekst, valges aknas Nimi, E-post, Parool (silm, nõuded „Vähemalt 8 tähemärki“ / „Vähemalt üks number“), nõustumise linnuke, „Loo konto“ ja „Mul on juba konto“ (→ sisselogimine); veebis vasakul pilt. Kontroll: nimi, e-post (tühi/kuju), parool (tühi, ≥ 8 märki ja number), nõustumine. Edukalt: `looKonto()` → `/alustamine/1` | 1 |
+| Alustamine | `/alustamine/1`–`/alustamine/4` (`/alustamine` → `/1`) | iga samm on oma aadress ja otse avatav (Edasi/tagasi vahetavad aadressi, olek säilib); puuduvate andmete korral näidisväärtused (sissetulek 2100, palgapäev 10, Kertu püsikulud). Disain 2b–2f, 3i: päises tagasi + Sammunaidik + „1/4“; 1) netosissetulek (suur Sisend, tühi/0 → viga 2c) ja palgapäev (kõrvale keritavad päevad 1–28), „Miks palgapäev loeb?“; 2) püsikulud (Luliti, muudetav summa pliiatsiga, väljas = katkendjoon „— €“), „Lisa oma püsikulu“ (AlumineLeht 3i: Nimi, Summa, Maksepäev), all „Püsikulud kokku“ + Edasi; 3) ValikKaart Reis/Kodu/Auto + keelatud „Lisa“ ruut („Tulekul“), valitud eesmärgi sihtsumma (vaikesumma, muudetav), „Jätan vahele“; 4) FookusAken vaba raha (sissetulek, −püsikulud), „Soovitatud jaotus“ (`jaotaLimiidid()`), „Eesmärkidele jääb 325 €“ + esimene eesmärk, „Alustame“ → Provideri `alusta()` ja Ülevaade. Veebis vasakul pilt nagu sisselogimisel | 1 |
 | Ülevaade | `/` | tühi olek, privaatsusrežiim | 1 |
-| Näidised | `/naidised` | kõikide komponentide näited, nupp „Taasta näidisandmed“ (menüüs linki pole) | 1 |
+| Näidised | `/naidised` | kõikide komponentide näited, nupp „Taasta näidisandmed“, sisse logituna „Logi välja“, „Demo navigatsioon“ (lingid kõigile lehtedele ja olekutele, sh `?olek=tyhi`) (menüüs linki pole) | 1 |
 | Eelarve | `/eelarve` | Kulud; tehingu lisamise paneel | 1 |
 | Kategooria | `/eelarve/:kategooria` | disain 2g: päises „+“ (avab LisaTehingu eelvalitud kategooriaga, disainis on seal kolm punkti), kokkuvõte (periood, limiit, kulutatud, paks riba, üle plaani: oranž riba + märk limiidi kohal + skaala), HoiatusTeade, „Tehingud · 8 tehingut“, päevade aknad. Vale aadress: TuhiOlek + „Tagasi eelarvesse“ | 1 |
 | Eesmärgid | `/eesmargid` | disain 2i: Pais, Lulitus Kõik/Minu/Ühised (Minu = liikmeteta, Ühised = liikmetega), EesmargiKaardid (link detailile), tühja filtri korral TuhiOlek (`buy`, ring "oota"), all keelatud „Uus eesmärk“ + „Tulekul“ | 1 |
@@ -346,7 +356,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | Konto alamlehed | `/konto/profiil`, `/turvalisus`, `/sissetulek`, `/kontod`, `/kategooriad`, `/keel`, `/teavitused`, `/privaatsus` | lisa konto/kaart, kategooria muutmine, kustuta konto | 3 |
 | Vestlus | `/planeeri/vestlus` | mõtleb, viga, internetita, soovituskaart | 3 |
 | Assistendi seaded | `/planeeri/seaded` | | 3 |
-| Registreerimine, parooli taastamine | `/registreerimine`, `/parool` | link saadetud | 3 |
+| Parooli taastamine | `/parool` | link saadetud | 3 |
 
 - **Etapp 1** peab 07.10 kindlasti töötama. Etapp 3 tehakse, kui aega jääb. Ehitamata vaated on disainis olemas.
 - Planeerija voog ehitatakse Auto teema jaoks. Reis, Kodu ja Muu on sildiga "Tulekul".

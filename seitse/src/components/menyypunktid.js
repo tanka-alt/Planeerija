@@ -9,5 +9,5 @@ export const menyypunktid = [
   { aadress: "/konto", nimi: "menyy.konto", ikoon: "konto" }
 ];
 
-// Lehed, kus menüüd ei näidata
-export const ilmaMenyyta = ["/sisselogimine", "/alustamine"];
+// Lehed, kus menüüd ei näidata (aadress algab nendega, nt /alustamine/2)
+export const ilmaMenyyta = ["/sisselogimine", "/registreerimine", "/alustamine"];

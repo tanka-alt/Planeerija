@@ -12,7 +12,7 @@ function TabRiba() {
   const lugemata = true;
 
   // Sisselogimisel ja alustamisel menüüd pole
-  if (ilmaMenyyta.includes(pathname)) {
+  if (ilmaMenyyta.some(aadress => pathname.startsWith(aadress))) {
     return null;
   }
 

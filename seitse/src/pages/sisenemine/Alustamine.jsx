@@ -1,6 +1,7 @@
-// Alustamine.jsx – onboarding 4 sammus: sissetulek ja palgapäev, püsikulud, esimene eesmärk, kokkuvõte
+// Alustamine.jsx – onboarding 4 sammus (/alustamine/1–4): sissetulek ja palgapäev, püsikulud, esimene eesmärk, kokkuvõte
+// Iga samm on otse avatav: kui eelmiste sammude andmeid pole, kasutatakse näidisväärtusi (sissetulek 2100, palgapäev 10)
 import { useContext, useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import { sissetulek, pysikuludKokku, vabaRaha, limiididKokku, jaotaLimiidid, jaabEesmarkidele } from "../../arvutused/eelarve";
@@ -46,14 +47,14 @@ function Alustamine() {
   const navigate = useNavigate();
   const { kasutaja, tuluallikad, eesmargid, alusta } = useContext(EelarveContext);
 
-  // Mitmes samm (1–4)
-  const [samm, setSamm] = useState(1);
+  // Mitmes samm (1–4) tuleb aadressist; sammude vahel olek säilib, sest leht jääb samaks
+  const samm = Number(useParams().samm);
 
-  // 1. Sissetulek (loetakse "Edasi" vajutamisel olekusse) ja palgapäev; alguses olemasolevad andmed
+  // 1. Sissetulek (loetakse "Edasi" vajutamisel olekusse) ja palgapäev; alguses olemasolevad andmed (uuel kasutajal tühi)
   const sissetulekRef = useRef();
   const paevadRef = useRef();
   const [sissetulekSumma, setSissetulekSumma] = useState(sissetulek(tuluallikad));
-  const [palgapaev, setPalgapaev] = useState(kasutaja.palgapaev || 10);
+  const [palgapaev, setPalgapaev] = useState(kasutaja.palgapaev || naidisandmed.kasutaja.palgapaev);
   const [sissetulekViga, setSissetulekViga] = useState("");
 
   // 2. Püsikulud (sees/väljas ja summad) ning oma püsikulu lisamise paneel
@@ -72,9 +73,11 @@ function Alustamine() {
   const [sihtsumma, setSihtsumma] = useState(1000);
   const [sihtsummaViga, setSihtsummaViga] = useState("");
 
-  // Kokkuvõtte numbrid (kõik arvutused failist arvutused/eelarve.js)
+  // Kokkuvõtte numbrid (kõik arvutused failist arvutused/eelarve.js). Kui samm 4 avati otse ja sissetulekut pole
+  // sisestatud, kasutatakse näidisandmete sissetulekut (2100), et leht näeks õige välja
+  const sissetulekKokku = sissetulekSumma > 0 ? sissetulekSumma : sissetulek(naidisandmed.tuluallikad);
   const sees = pysikulud.filter(pysikulu => pysikulu.sees);
-  const vaba = vabaRaha(sissetulekSumma, pysikuludKokku(sees));
+  const vaba = vabaRaha(sissetulekKokku, pysikuludKokku(sees));
   const limiidid = jaotaLimiidid(naidisandmed.kategooriad, vaba);
   const valitudEesmark = eesmargiValikud.find(valik => valik.vaartus === eesmarkValik);
 
@@ -85,9 +88,9 @@ function Alustamine() {
     }
   }, [samm]);
 
-  // Järgmisele või eelmisele sammule, leht üles
+  // Järgmisele või eelmisele sammule (uus aadress), leht üles
   function mineSammule(uus) {
-    setSamm(uus);
+    navigate("/alustamine/" + uus);
     window.scrollTo(0, 0);
   }
 
@@ -185,8 +188,8 @@ function Alustamine() {
     // Püsiv tulu (palk) saab uue summa ja palgapäeva; kui seda pole, lisatakse
     const palk = tuluallikad.find(allikas => allikas.tyyp === "pysiv");
     const uuedTulud = palk
-      ? tuluallikad.map(allikas => allikas.id === palk.id ? { ...allikas, summa: sissetulekSumma, paev: palgapaev } : allikas)
-      : tuluallikad.concat({ id: Math.max(0, ...tuluallikad.map(allikas => allikas.id)) + 1, nimi: "Palk", tyyp: "pysiv", summa: sissetulekSumma,
+      ? tuluallikad.map(allikas => allikas.id === palk.id ? { ...allikas, summa: sissetulekKokku, paev: palgapaev } : allikas)
+      : tuluallikad.concat({ id: Math.max(0, ...tuluallikad.map(allikas => allikas.id)) + 1, nimi: "Palk", tyyp: "pysiv", summa: sissetulekKokku,
           sagedus: "kuu", paev: palgapaev, konto: "palgakonto", arvestaEtte: true });
 
     // Esimene eesmärk vaikesumma või kasutaja summaga, järgmine vaba värv
@@ -214,6 +217,11 @@ function Alustamine() {
       eesmargid: uuedEesmargid
     });
     navigate("/");
+  }
+
+  // Vale samm aadressis (nt /alustamine/9) → esimene samm
+  if (!(samm >= 1 && samm <= 4)) {
+    return <Navigate to="/alustamine/1" replace />
   }
 
   return (
@@ -410,7 +418,7 @@ function Alustamine() {
                 <p className="alustamine-vaba">{vormindaSumma(vaba, keel) + " " + t("alustamine.perioodis")}</p>
               </div>
               <div className="alustamine-arvutus">
-                <p><span>{t("alustamine.sissetulek_rida")}</span><span>{vormindaSumma(sissetulekSumma, keel)}</span></p>
+                <p><span>{t("alustamine.sissetulek_rida")}</span><span>{vormindaSumma(sissetulekKokku, keel)}</span></p>
                 <p><span>{t("alustamine.pysikulud_rida")}</span><span>{"−" + vormindaSumma(pysikuludKokku(sees), keel)}</span></p>
               </div>
             </FookusAken>

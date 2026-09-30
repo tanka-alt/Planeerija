@@ -1,8 +1,9 @@
-// Sisselogimine.jsx – e-posti ja parooliga sisselogimine (näidis: backendi veel pole, kontrollitakse ainult välju)
+// Sisselogimine.jsx – e-posti ja parooliga sisselogimine (näidis: backendi pole, kontrollitakse ainult välju, laetakse Kertu andmed)
 import { useContext, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
+import { epostOnOige } from "../../arvutused/yldine";
 import Sisend from "../../components/Sisend";
 import Nupp from "../../components/Nupp";
 import Ikoon from "../../components/Ikoon";
@@ -19,20 +20,18 @@ function Sisselogimine() {
   const [paroolViga, setParoolViga] = useState("");
   const [paroolNaha, setParoolNaha] = useState(false);
 
-  // Kontrollib välju; õnnestumisel logib sisse ja suunab Ülevaatele või alustamisele
+  // Kontrollib välju; õnnestumisel logib sisse (Kertu andmed) ja suunab Ülevaatele
   function logi(e) {
     e.preventDefault();
     setEpostViga("");
     setParoolViga("");
 
-    // E-post on õige kujuga, kui @ on täpselt üks, selle ees on tekst ja järel punktiga domeen (nimi@naide.ee)
     const epost = epostRef.current.value.trim();
-    const osad = epost.split("@");
     if (epost === "") {
       setEpostViga(t("vead.epost_tyhi"));
       return;
     }
-    if (osad.length !== 2 || osad[0] === "" || !osad[1].includes(".") || osad[1].endsWith(".") || epost.includes(" ")) {
+    if (!epostOnOige(epost)) {
       setEpostViga(t("vead.epost_vale"));
       return;
     }
@@ -42,7 +41,7 @@ function Sisselogimine() {
     }
 
     logiSisse();
-    navigate(kasutaja.alustatud ? "/" : "/alustamine");
+    navigate("/");
   }
 
   return (
@@ -83,13 +82,10 @@ function Sisselogimine() {
           <Nupp variant="pohi" type="submit">{t("sisselogimine.logi_sisse")}</Nupp>
         </form>
 
-        {/* Konto loomine tuleb etapis 3 */}
+        {/* Konto loomine: registreerimise leht */}
         <div className="sisselogimine-loo">
           {t("sisselogimine.pole_kontot")}
-          <Nupp variant="tekst" keelatud>
-            {t("sisselogimine.loo_konto")}
-            <span className="silt-tulekul">{t("yldine.tulekul")}</span>
-          </Nupp>
+          <Nupp variant="tekst" to="/registreerimine">{t("sisselogimine.loo_konto")}</Nupp>
         </div>
       </div>
     </div>

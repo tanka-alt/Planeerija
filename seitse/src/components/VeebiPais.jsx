@@ -24,7 +24,7 @@ function VeebiPais() {
   const kuupaev = new Date(tana).toLocaleDateString(i18n.language, { weekday: "long", day: "numeric", month: "long" });
 
   // Sisselogimisel ja alustamisel päist pole
-  if (ilmaMenyyta.includes(pathname)) {
+  if (ilmaMenyyta.some(aadress => pathname.startsWith(aadress))) {
     return null;
   }
 

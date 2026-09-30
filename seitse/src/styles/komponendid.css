@@ -211,10 +211,10 @@
   box-shadow: var(--vari-sisend);
 }
 
-/* Fookus on näha kogu välja ümber */
+/* Fookus: tume rõngas välja sees (nagu veaoleku ääris), et see ei ulatuks sildi, veateate ega naabervälja peale */
 .sisend-vali:focus-within {
   outline: 2px solid var(--ikoon);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .sisend-vali input {
@@ -245,6 +245,11 @@
   border: 2px solid var(--viga);
   background: var(--aken);
   box-shadow: none;
+}
+
+/* Veaolekus fookuses: rõngas jääb punaseks (tume rõngas kataks vea äärise) */
+.sisend-vali-viga:focus-within {
+  outline-color: var(--viga);
 }
 
 .sisend-viga {
@@ -619,9 +624,10 @@
   color: var(--tekst-tumedaim);
 }
 
+/* Fookus segmendi sees: segmendid on kõrvuti, väljapoole jääv rõngas läheks naabri peale */
 .lulitus-valik:focus-visible {
   outline: 2px solid var(--ikoon);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 /* ========== 10. FOOKUSAKEN ========== */
@@ -1629,6 +1635,11 @@
   outline-offset: 2px;
 }
 
+/* Read on üksteise all (mitu valikut ühes aknas): rõngas rea sees, et see ei läheks naaberrea peale */
+.valikud-rida .valik-kaart:has(input:focus-visible) {
+  outline-offset: -2px;
+}
+
 .valik-silt {
   flex: 1;
   font-weight: 600;
@@ -2115,7 +2126,7 @@
 
 .summa-kaart:focus-within {
   outline: 2px solid var(--ikoon);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .summa-kaart-silt {
@@ -2328,7 +2339,7 @@
 .kanne-konto:focus-within,
 .kanne-summa:focus-within {
   outline: 2px solid var(--ikoon);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 /* Summa ja konto ühes valges aknas */

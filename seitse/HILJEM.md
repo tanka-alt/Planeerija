@@ -77,10 +77,19 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Sisselogimine (L6)
 
 - Backendi pole: parooli ei kontrollita, sobib iga täidetud parool. E-post on eeltäidetud näidiskasutaja e-postiga. Backendiga: päris kontroll ja vale parooli veateade.
-- „Unustasid parooli?“ ja „Loo konto“ on keelatud sildiga „Tulekul“ → parooli taastamine (3g, 3h) ja registreerimine (3f), etapp 3.
+- „Unustasid parooli?“ on keelatud sildiga „Tulekul“ → parooli taastamine (3g, 3h), etapp 3.
 - „Logi välja“ nupp on ajutiselt ainult `/naidised` lehel → Konto lehele (etapp 3) koos väljalogimise kinnitusega (`KinnitusDialoog`).
-- Näidisandmetes on `kasutaja.alustatud: true`, seega sisselogimine viib alati Ülevaatele ja `/alustamine` avaneb ainult aadressi kaudu. Kui registreerimine tuleb (etapp 3), saab uus kasutaja `alustatud: false`.
+- Sisselogimine laeb alati Kertu näidisandmed (ka pärast registreerimist): backendi pole, kasutajaid ei eristata. Backendiga: iga kasutaja oma andmed.
 - Sisse logitud kasutaja näeb `/sisselogimine` aadressil ikka vormi (ei suunata Ülevaatele).
+
+## Demorežiim ja registreerimine (L7b)
+
+- `DEMOREZIIM = true` (`src/seaded.js`) → pärast esitlust / päris kasutuseks panna `false`. Siis on sisselogimise ja alustamise suunamine sees ning `?olek=tyhi` ei tööta.
+- Registreerimine ei loo päris kontot: parooli ei salvestata ja kasutustingimused/privaatsuspoliitika pole lingid (lehti pole). Backendiga: konto loomine serveris, tingimuste lehed.
+- Parooli nõuded (8 märki, number) on välja all alati hallid linnukesed ja neid kontrollitakse alles „Loo konto“ vajutamisel. Võiks muutuda roheliseks, kui nõue on täidetud.
+- Uue kasutaja vaikimisi palgapäev on 10 ja konto „Palgakonto“ jäägiga 0 (et lehed töötaksid ka enne alustamist) → kontode lisamine (etapp 3).
+- Onboardingu sammu 1 tagasi-nupp viib brauseri eelmisele lehele (otse avatud sammu korral võib see viia äpist välja).
+- Demo navigatsiooni nimed `/naidised` lehel on tõlkimata (arendaja leht, nagu komponentide nimed).
 
 ## Alustamine (L7)
 

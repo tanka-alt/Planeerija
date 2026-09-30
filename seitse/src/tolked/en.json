@@ -37,7 +37,9 @@
     "epost_vale": "This email doesn’t look right. For example name@example.com",
     "parool_tyhi": "Enter your password.",
     "pysikulu_summa": "Enter an amount for every fixed cost that is on.",
-    "nimi_tyhi": "Enter a name."
+    "nimi_tyhi": "Enter a name.",
+    "parool_nork": "Password must be at least 8 characters and include a number.",
+    "tingimused": "Please accept the terms to continue."
   },
   "sisselogimine": {
     "pealkiri": "Welcome back",
@@ -245,7 +247,10 @@
   "naidised": {
     "pealkiri": "Samples",
     "taasta": "Restore sample data",
-    "taastatud": "Sample data restored."
+    "taastatud": "Sample data restored.",
+    "demo": "Demo navigation",
+    "demo_sees": "Demo mode is on: every address opens directly, no login needed.",
+    "demo_valjas": "Demo mode is off: logged-out users are sent to login, empty states (?olek=tyhi) don’t work."
   },
   "tehing": {
     "uus": "New transaction",
@@ -279,5 +284,16 @@
     "10": "October",
     "11": "November",
     "12": "December"
+  },
+  "registreerimine": {
+    "pealkiri": "Create account",
+    "tekst": "A few lines and you’re ready.",
+    "noue_pikkus": "At least 8 characters",
+    "noue_number": "At least one number",
+    "noustun": "I agree to the",
+    "tingimused": "terms of use",
+    "ja": "and",
+    "privaatsus": "privacy policy",
+    "on_konto": "I already have an account"
   }
 }

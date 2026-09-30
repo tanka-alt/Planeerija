@@ -41,6 +41,7 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] L5b EesmargiPopup, EesmargiKaardi nupud, Ülevaate kandmine
 - [x] L6 Sisselogimine
 - [x] L7 Alustamine (onboarding)
+- [x] L7b Demorežiim, onboardingu aadressid, registreerimine
 
 ---
 
@@ -224,6 +225,17 @@ Ehita onboarding /alustamine (disain/7 Sisenemine.dc.html, ekraanid 2b–2f). J�
 - "Alustame" salvestab andmed Contexti ja suunab Ülevaatele. Märgi onboarding tehtuks.
 - Vormi vead nagu disainis (tühi summa jne).
 Test: sissetulek 2100, palgapäev 10, püsikulud 650+120+35+30 → vaba raha 1265.
+```
+
+### [x] L7b Demorežiim, onboardingu aadressid, registreerimine
+
+```
+Tee äppi demorežiim, et esitluse ajal saaks iga lehte otse vaadata.
+1. Demorežiimi lüliti: src/seaded.js, const DEMOREZIIM = true. True: ükski leht ei suuna sisselogimisele ega onboardingusse, kõik route'id avatavad otse (ka ilma sisselogimiseta). False: praegune õige voog (koodi ei kustutata). Lisa CLAUDE.md-sse, mis on demorežiim ja kuidas seda välja lülitada.
+2. Onboardingu sammud eraldi aadressidel /alustamine/1–4 (/alustamine → /alustamine/1). Iga samm otse avatav; kui eelmiste sammude andmeid pole, kasuta näidisväärtusi (sissetulek 2100, palgapäev 10, Kertu püsikulud). Edasi/tagasi liiguvad aadresside vahel, Sammunaidik näitab õiget sammu.
+3. "Loo konto" avab /registreerimine (disain 3f): nimi, e-post, parool, põhinupp "Loo konto". Kontrollid nagu sisselogimisel, päris kontot ei looda. Pärast: uus tühi kasutaja (Kertu andmeid ei laadita), sisse logitud → /alustamine/1. "Alustame" viib Ülevaatele, kus on ainult onboardingus sisestatud andmed. "Mul on juba konto" → sisselogimine. Sisselogimine laeb Kertu andmed ja viib Ülevaatele.
+4. /naidised lehele "Demo navigatsioon": lingid kõigile lehtedele (sh /sisselogimine, /registreerimine, /alustamine/1–4, Ülevaade, Eelarve, kategooria detail, Eesmärgid, eesmärgi detail, planeerija) ja raskesti nähtavatele olekutele (nt /?olek=tyhi, töötab ainult demorežiimis). "Taasta näidisandmed" jääb.
+Uuenda HILJEM.md ja promptid.md.
 ```
 
 ### [ ] L8 Planeerija Auto voog

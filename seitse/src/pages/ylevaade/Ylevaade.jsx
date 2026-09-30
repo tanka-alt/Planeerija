@@ -1,6 +1,8 @@
 // Ylevaade.jsx – avaleht: tervitus, bänner, kiirtegevused, sel perioodil (vaba raha ja kategooriad), eesmärgid
 import { useContext, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
 import { periood, paeviPalgapaevani, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis, allesPerioodis, paevarytm, kulutatudKategoorias, ulePlaani } from "../../arvutused/eelarve";
 import { eesmargiStaatus } from "../../arvutused/eesmargid";
@@ -21,7 +23,15 @@ import EesmargiPopup from "../../components/EesmargiPopup";
 function Ylevaade() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
-  const { tana, kasutaja, kategooriad, tehingud, tuluallikad, pysikulud, eesmargid } = useContext(EelarveContext);
+  const andmed = useContext(EelarveContext);
+  const { tana, kasutaja, kategooriad, tuluallikad, pysikulud } = andmed;
+
+  // Demorežiimis näitab aadress /?olek=tyhi tühja olekut (tehinguid ja eesmärke pole), andmeid ei muudeta.
+  // useSearchParams loeb aadressi ?-järgse osa (otsing.get("olek") → "tyhi")
+  const [otsing] = useSearchParams();
+  const tyhi = DEMOREZIIM && otsing.get("olek") === "tyhi";
+  const tehingud = tyhi ? [] : andmed.tehingud;
+  const eesmargid = tyhi ? [] : andmed.eesmargid;
 
   // Tehingu lisamise ja kandmise paneel avatud või kinni
   const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);

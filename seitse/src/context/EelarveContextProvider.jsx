@@ -22,8 +22,9 @@ function EelarveContextProvider({ children }) {
   // Kas kasutaja on sisse logitud (näidis: backendi veel pole, hoitakse localStorage'is)
   const [sisselogitud, setSisselogitud] = useState(JSON.parse(localStorage.getItem("sisselogitud")) || false);
 
-  // Sisselogimine ja väljalogimine; andmed jäävad alles
+  // Sisselogimine (näidis): laeb Kertu andmed. Väljalogimisel andmed jäävad alles
   function logiSisse() {
+    taastaNaidisandmed();
     setSisselogitud(true);
     localStorage.setItem("sisselogitud", JSON.stringify(true));
   }
@@ -31,6 +32,34 @@ function EelarveContextProvider({ children }) {
   function logiValja() {
     setSisselogitud(false);
     localStorage.removeItem("sisselogitud");
+  }
+
+  // Registreerimine (näidis, päris kontot ei looda): uus tühi kasutaja ilma Kertu andmeteta, sisse logitud.
+  // Palgapäev 10 ja Palgakonto on vaikimisi, et lehed töötaksid; alustamine määrab palgapäeva, tulud, püsikulud ja limiidid
+  function looKonto(nimi, epost) {
+    const andmed = {
+      kasutaja: { nimi, epost, palgapaev: 10, varv: "roosa", pilt: null, alustatud: false },
+      kategooriad: [],
+      pysikulud: [],
+      tuluallikad: [],
+      kontod: [{ id: "palgakonto", nimi: "Palgakonto", pank: null, numbrid: null, pohikonto: true, jaak: 0, varv: "eukalypt" }],
+      kaardid: [],
+      eesmargid: [],
+      tehingud: []
+    };
+    setKasutaja(andmed.kasutaja);
+    setKategooriad(andmed.kategooriad);
+    setPysikulud(andmed.pysikulud);
+    setTuluallikad(andmed.tuluallikad);
+    setKontod(andmed.kontod);
+    setKaardid(andmed.kaardid);
+    setEesmargid(andmed.eesmargid);
+    setTehingud(andmed.tehingud);
+    ["kasutaja", "kategooriad", "pysikulud", "tuluallikad", "kontod", "kaardid", "eesmargid", "tehingud"].forEach(voti => {
+      localStorage.setItem(voti, JSON.stringify(andmed[voti]));
+    });
+    setSisselogitud(true);
+    localStorage.setItem("sisselogitud", JSON.stringify(true));
   }
 
   // Lisab tehingu ja salvestab; tagastab uue tehingu id (näiteks "Võta tagasi" jaoks)
@@ -104,6 +133,7 @@ function EelarveContextProvider({ children }) {
       sisselogitud,
       logiSisse,
       logiValja,
+      looKonto,
       lisaTehing,
       kustutaTehing,
       kanna,

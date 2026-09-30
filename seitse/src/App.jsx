@@ -2,10 +2,12 @@
 import { useContext } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { EelarveContext } from "./context/EelarveContext";
+import { DEMOREZIIM } from "./seaded";
 import TabRiba from "./components/TabRiba";
 import VeebiPais from "./components/VeebiPais";
 import Teade from "./components/Teade";
 import Sisselogimine from "./pages/sisenemine/Sisselogimine";
+import Registreerimine from "./pages/sisenemine/Registreerimine";
 import Alustamine from "./pages/sisenemine/Alustamine";
 import Ylevaade from "./pages/ylevaade/Ylevaade";
 import Eelarve from "./pages/eelarve/Eelarve";
@@ -16,13 +18,23 @@ import PlaneerijaVoog from "./pages/planeeri/PlaneerijaVoog";
 import Naidised from "./pages/naidised/Naidised";
 
 function App() {
-  const { sisselogitud } = useContext(EelarveContext);
+  const { sisselogitud, kasutaja } = useContext(EelarveContext);
   const { pathname } = useLocation();
 
-  // Sisse logimata kasutaja suunatakse sisselogimisele (va sisselogimise ja näidiste leht).
+  // Lehed, mis on avatud ka sisse logimata
+  const avalik = ["/sisselogimine", "/registreerimine", "/naidised"].includes(pathname);
+
+  // Päris voog (DEMOREZIIM = false, vt seaded.js); demorežiimis ei suunata kuhugi, iga aadress avaneb otse.
   // <Navigate> on react-router-dom komponent, mis vahetab aadressi kohe; replace = vale lehte ei jää ajalukku
-  if (!sisselogitud && pathname !== "/sisselogimine" && pathname !== "/naidised") {
-    return <Navigate to="/sisselogimine" replace />
+  if (!DEMOREZIIM) {
+    // Sisse logimata kasutaja → sisselogimine
+    if (!sisselogitud && !avalik) {
+      return <Navigate to="/sisselogimine" replace />
+    }
+    // Sisse logitud, aga alustamine (onboarding) tegemata → alustamine
+    if (sisselogitud && !kasutaja.alustatud && !avalik && !pathname.startsWith("/alustamine")) {
+      return <Navigate to="/alustamine/1" replace />
+    }
   }
 
   return (
@@ -33,7 +45,9 @@ function App() {
       <Routes>
         {/* Sisenemine */}
         <Route path="/sisselogimine" element={<Sisselogimine />} />
-        <Route path="/alustamine" element={<Alustamine />} />
+        <Route path="/registreerimine" element={<Registreerimine />} />
+        <Route path="/alustamine" element={<Navigate to="/alustamine/1" replace />} />
+        <Route path="/alustamine/:samm" element={<Alustamine />} />
 
         {/* Sisselogitud lehed */}
         <Route path="/" element={<Ylevaade />} />

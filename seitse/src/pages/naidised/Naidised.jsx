@@ -19,6 +19,30 @@ import Taepiring from "../../components/Taepiring";
 import Sammunaidik from "../../components/Sammunaidik";
 import ValikKaart from "../../components/ValikKaart";
 import TuhiOlek from "../../components/TuhiOlek";
+import NimekirjaRida from "../../components/NimekirjaRida";
+import { DEMOREZIIM } from "../../seaded";
+
+// Demo navigatsioon: kõik lehed ja rasked olekud otse aadressiga (arendaja leht, nimed tõlkimata nagu komponentide nimed)
+const demoLingid = [
+  { nimi: "Sisselogimine", aadress: "/sisselogimine", ikoon: "konto" },
+  { nimi: "Registreerimine", aadress: "/registreerimine", ikoon: "konto" },
+  { nimi: "Alustamine 1 · sissetulek", aadress: "/alustamine/1", ikoon: "kalender" },
+  { nimi: "Alustamine 2 · püsikulud", aadress: "/alustamine/2", ikoon: "kalender" },
+  { nimi: "Alustamine 3 · esimene eesmärk", aadress: "/alustamine/3", ikoon: "kalender" },
+  { nimi: "Alustamine 4 · kokkuvõte", aadress: "/alustamine/4", ikoon: "kalender" },
+  { nimi: "Ülevaade", aadress: "/", ikoon: "ylevaade" },
+  { nimi: "Ülevaade · tühi olek", aadress: "/?olek=tyhi", ikoon: "ylevaade", demo: true },
+  { nimi: "Eelarve", aadress: "/eelarve", ikoon: "eelarve" },
+  { nimi: "Kategooria · Väljas söömine (üle plaani)", aadress: "/eelarve/valjas_soomine", ikoon: "valjas_soomine" },
+  { nimi: "Kategooria · vale aadress", aadress: "/eelarve/puudub", ikoon: "viga" },
+  { nimi: "Eesmärgid", aadress: "/eesmargid", ikoon: "eesmargid" },
+  { nimi: "Eesmärgid · tühi olek", aadress: "/eesmargid?olek=tyhi", ikoon: "eesmargid", demo: true },
+  { nimi: "Eesmärk · Lissaboni reis (ühine)", aadress: "/eesmargid/2", ikoon: "eesmargid" },
+  { nimi: "Eesmärk · Uus diivan (isiklik, veidi maas)", aadress: "/eesmargid/1", ikoon: "eesmargid" },
+  { nimi: "Eesmärk · Puhvrifond (tähtajata)", aadress: "/eesmargid/3", ikoon: "eesmargid" },
+  { nimi: "Eesmärk · vale aadress", aadress: "/eesmargid/99", ikoon: "viga" },
+  { nimi: "Planeerija · Auto", aadress: "/planeeri/auto", ikoon: "planeeri" }
+];
 
 function Naidised() {
   const { t, i18n } = useTranslation();
@@ -65,6 +89,15 @@ function Naidised() {
       <h1>{t("naidised.pealkiri")}</h1>
       <Nupp variant="teisene" onClick={taasta}>{t("naidised.taasta")}</Nupp>
       {sisselogitud && <Nupp variant="pohi" onClick={logiValjaJaSuuna}>{t("yldine.logi_valja")}</Nupp>}
+
+      {/* Demo navigatsioon: iga leht ja olek ühe klõpsuga (tühjad olekud töötavad ainult demorežiimis, vt seaded.js) */}
+      <h2 className="naidis-pealkiri">{t("naidised.demo")}</h2>
+      <p className="vaike">{DEMOREZIIM ? t("naidised.demo_sees") : t("naidised.demo_valjas")}</p>
+      <Aken>
+        {demoLingid.map(link =>
+          <NimekirjaRida key={link.aadress} ikoon={link.ikoon} nimi={link.nimi} alltekst={link.aadress + (link.demo ? " · demo" : "")} to={link.aadress} nool />
+        )}
+      </Aken>
 
       <h2 className="naidis-pealkiri">Pais</h2>
       <Pais

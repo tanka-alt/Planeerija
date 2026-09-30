@@ -42,3 +42,10 @@ export function loeSumma(tekst) {
   const arv = Number(puhas);
   return Number.isFinite(arv) ? umarda(arv) : null;
 }
+
+// Kas e-post on õige kujuga: @ on täpselt üks, selle ees on tekst ja järel punktiga domeen (nimi@naide.ee)
+// Kontroll: "kertu@naide.ee" → true, "kertu@naide" → false, "@naide.ee" → false, "kertu @naide.ee" → false
+export function epostOnOige(epost) {
+  const osad = epost.split("@");
+  return osad.length === 2 && osad[0] !== "" && osad[1].includes(".") && !osad[1].endsWith(".") && !epost.includes(" ");
+}

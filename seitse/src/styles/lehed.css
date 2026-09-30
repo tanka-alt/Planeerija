@@ -7,7 +7,8 @@
    4. Näidiste leht
    5. Eesmärk
    6. Sisselogimine
-   7. Alustamine */
+   7. Alustamine
+   8. Registreerimine */
 
 /* ========== 1. LEHE RAAM ========== */
 /* Mobiil: sisu 16px servast, akende vahe 12px.
@@ -792,9 +793,10 @@
   font-weight: 700;
 }
 
+/* Fookus päeva sees: keritav rida lõikaks väljapoole jääva rõnga ära */
 .palgapaev:focus-visible {
   outline: 2px solid var(--ikoon);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 /* "Miks palgapäev loeb?": ikoon roosas ringis, tekst kõrval */
@@ -896,7 +898,7 @@
 
 .pysikulu-summa:focus-within {
   outline: 2px solid var(--ikoon);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .pysikulu-summa svg {
@@ -1091,5 +1093,85 @@
   .alustamine-vahe {
     flex: none;
     height: 4px;
+  }
+}
+
+/* ========== 8. REGISTREERIMINE ========== */
+/* Paigutus nagu alustamisel (3f); vorm valges aknas ka veebis */
+.registreerimine-vorm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: var(--akna-sisu);
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.registreerimine-parool {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Parooli nõuded: linnuke ja hall tekst */
+.registreerimine-noue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+}
+
+.registreerimine-noue svg {
+  color: var(--ikoon);
+  stroke-width: 1.8;
+}
+
+/* Nõustumine: 24px ruut (valitud tume, valge linnuke) ja tekst. Ruudu ja teksti vahe 16px ning reavahe 24px,
+   et fookusrõngas (4px ruudust väljas) ja allajoonimine ei puudutaks teksti */
+.registreerimine-noustun {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  padding: 8px 6px;
+  font-size: 14px;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.registreerimine-noustun b {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.registreerimine-ruut {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--ikoon);
+  border-radius: 7px;
+  background: var(--aken);
+  color: var(--aken);
+}
+
+.registreerimine-noustun input:checked + .registreerimine-ruut {
+  background: var(--ikoon);
+}
+
+.registreerimine-noustun input:focus-visible + .registreerimine-ruut {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* Veeb: tagasi-nuppu pole (disain 3f veebis) */
+@media (min-width: 1024px) {
+  .registreerimine .alustamine-pais {
+    display: none;
   }
 }

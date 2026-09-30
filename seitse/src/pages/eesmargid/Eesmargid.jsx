@@ -1,6 +1,8 @@
 // Eesmargid.jsx – kõikide eesmärkide nimekiri (Kõik / Minu / Ühised), all "Uus eesmärk"
 import { useContext, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
 import { eesmargiStaatus } from "../../arvutused/eesmargid";
 import { protsent } from "../../arvutused/yldine";
@@ -13,7 +15,12 @@ import TuhiOlek from "../../components/TuhiOlek";
 
 function Eesmargid() {
   const { t } = useTranslation();
-  const { tana, eesmargid } = useContext(EelarveContext);
+  const andmed = useContext(EelarveContext);
+  const tana = andmed.tana;
+
+  // Demorežiimis näitab aadress /eesmargid?olek=tyhi tühja olekut (eesmärke pole), andmeid ei muudeta
+  const [otsing] = useSearchParams();
+  const eesmargid = DEMOREZIIM && otsing.get("olek") === "tyhi" ? [] : andmed.eesmargid;
 
   // Lülituse valik: "koik", "minu" (isiklikud, liikmeteta) või "yhised" (liikmetega)
   const [filter, setFilter] = useState("koik");

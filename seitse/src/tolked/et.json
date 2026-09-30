@@ -37,7 +37,9 @@
     "epost_vale": "E-post pole õige kujuga. Näiteks nimi@naide.ee",
     "parool_tyhi": "Sisesta parool.",
     "pysikulu_summa": "Sisesta summa igale sisse lülitatud püsikulule.",
-    "nimi_tyhi": "Sisesta nimi."
+    "nimi_tyhi": "Sisesta nimi.",
+    "parool_nork": "Parool peab olema vähemalt 8 tähemärki ja sisaldama numbrit.",
+    "tingimused": "Nõustu tingimustega, et jätkata."
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi",
@@ -245,7 +247,10 @@
   "naidised": {
     "pealkiri": "Näidised",
     "taasta": "Taasta näidisandmed",
-    "taastatud": "Näidisandmed taastatud."
+    "taastatud": "Näidisandmed taastatud.",
+    "demo": "Demo navigatsioon",
+    "demo_sees": "Demorežiim on sees: iga aadress avaneb otse, sisselogimist pole vaja.",
+    "demo_valjas": "Demorežiim on väljas: sisse logimata suunatakse sisselogimisele, tühjad olekud (?olek=tyhi) ei tööta."
   },
   "tehing": {
     "uus": "Uus tehing",
@@ -279,5 +284,16 @@
     "10": "oktoobriks",
     "11": "novembriks",
     "12": "detsembriks"
+  },
+  "registreerimine": {
+    "pealkiri": "Loo konto",
+    "tekst": "Paar rida ja saad alustada.",
+    "noue_pikkus": "Vähemalt 8 tähemärki",
+    "noue_number": "Vähemalt üks number",
+    "noustun": "Nõustun",
+    "tingimused": "kasutustingimuste",
+    "ja": "ja",
+    "privaatsus": "privaatsuspoliitikaga",
+    "on_konto": "Mul on juba konto"
   }
 }
