@@ -1471,8 +1471,9 @@
   cursor: pointer;
 }
 
+/* Valitud variant: tume ääris (disaini #D4DBDC oli valgel taustal peaaegu nähtamatu) */
 .variant-kaart.valitud {
-  border-color: var(--katkendjoon);
+  border-color: var(--ikoon);
 }
 
 .variant-kaart:focus-visible {
