@@ -1,5 +1,6 @@
 // Naidised.jsx – kõikide komponentide näited ühel lehel (avatakse aadressilt /naidised, menüüs linki pole)
 import { useContext, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
@@ -21,7 +22,8 @@ import TuhiOlek from "../../components/TuhiOlek";
 
 function Naidised() {
   const { t, i18n } = useTranslation();
-  const { taastaNaidisandmed } = useContext(EelarveContext);
+  const navigate = useNavigate();
+  const { taastaNaidisandmed, sisselogitud, logiValja } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Lissaboni reisi vahepunkt (sihtsumma 2400, kogutud 960)
@@ -52,10 +54,17 @@ function Naidised() {
     naitaTeadet(t("naidised.taastatud"));
   }
 
+  // Ajutine: logib välja ja viib sisselogimisele (päris nupp tuleb Konto lehele)
+  function logiValjaJaSuuna() {
+    logiValja();
+    navigate("/sisselogimine");
+  }
+
   return (
     <div className="leht">
       <h1>{t("naidised.pealkiri")}</h1>
       <Nupp variant="teisene" onClick={taasta}>{t("naidised.taasta")}</Nupp>
+      {sisselogitud && <Nupp variant="pohi" onClick={logiValjaJaSuuna}>{t("yldine.logi_valja")}</Nupp>}
 
       <h2 className="naidis-pealkiri">Pais</h2>
       <Pais

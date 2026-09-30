@@ -39,6 +39,7 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] L4 Eesmärkide leht
 - [x] L5 Eesmärgi detail ja kandmine
 - [x] L5b EesmargiPopup, EesmargiKaardi nupud, Ülevaate kandmine
+- [x] L6 Sisselogimine
 
 ---
 
@@ -198,7 +199,7 @@ Kandmine (AlumineLeht, disaini järgi):
 Lisa EesmargiPopup CLAUDE.md komponentide tabelisse. Kontrolli ka veebivaates.
 ```
 
-### [ ] L6 Sisselogimine
+### [x] L6 Sisselogimine
 
 ```
 Ehita sisselogimise leht (disain/7 Sisenemine.dc.html, ekraan 2a). Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.

@@ -19,6 +19,20 @@ function EelarveContextProvider({ children }) {
   const [eesmargid, setEesmargid] = useState(JSON.parse(localStorage.getItem("eesmargid")) || naidisandmed.eesmargid);
   const [tehingud, setTehingud] = useState(JSON.parse(localStorage.getItem("tehingud")) || naidisandmed.tehingud);
 
+  // Kas kasutaja on sisse logitud (näidis: backendi veel pole, hoitakse localStorage'is)
+  const [sisselogitud, setSisselogitud] = useState(JSON.parse(localStorage.getItem("sisselogitud")) || false);
+
+  // Sisselogimine ja väljalogimine; andmed jäävad alles
+  function logiSisse() {
+    setSisselogitud(true);
+    localStorage.setItem("sisselogitud", JSON.stringify(true));
+  }
+
+  function logiValja() {
+    setSisselogitud(false);
+    localStorage.removeItem("sisselogitud");
+  }
+
   // Lisab tehingu ja salvestab; tagastab uue tehingu id (näiteks "Võta tagasi" jaoks)
   function lisaTehing(tehing) {
     const id = Math.max(0, ...tehingud.map(olemasolev => olemasolev.id)) + 1;
@@ -73,6 +87,9 @@ function EelarveContextProvider({ children }) {
     <EelarveContext.Provider value={{
       tana,
       taastaNaidisandmed,
+      sisselogitud,
+      logiSisse,
+      logiValja,
       lisaTehing,
       kustutaTehing,
       kanna,

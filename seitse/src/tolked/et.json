@@ -18,7 +18,8 @@
     "lisa_kulu": "Lisa kulu",
     "valitud": "Valitud:",
     "lisa_tulu": "Lisa tulu",
-    "tulekul": "Tulekul"
+    "tulekul": "Tulekul",
+    "logi_valja": "Logi välja"
   },
   "vorm": {
     "nimi": "Nimi",
@@ -31,10 +32,21 @@
     "summa_puudub": "Sisesta summa.",
     "summa_positiivne": "Summa peab olema suurem kui 0.",
     "kategooria_puudub": "Vali kategooria.",
-    "jaak_vaike": "Kontol {{konto}} on ainult {{summa}}."
+    "jaak_vaike": "Kontol {{konto}} on ainult {{summa}}.",
+    "epost_tyhi": "Sisesta e-post.",
+    "epost_vale": "E-post pole õige kujuga. Näiteks nimi@naide.ee",
+    "parool_tyhi": "Sisesta parool."
   },
   "sisselogimine": {
-    "pealkiri": "Tere tulemast tagasi"
+    "pealkiri": "Tere tulemast tagasi",
+    "tekst": "Sinu raha, sinu rütmis.",
+    "epost": "E-post",
+    "parool": "Parool",
+    "naita_parooli": "Näita parooli",
+    "unustasid": "Unustasid parooli?",
+    "logi_sisse": "Logi sisse",
+    "pole_kontot": "Pole veel kontot?",
+    "loo_konto": "Loo konto"
   },
   "alustamine": {
     "pealkiri": "Alustame sinu sissetulekust",

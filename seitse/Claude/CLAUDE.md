@@ -138,7 +138,7 @@ Erand: `arvutused/` failides on iga funktsiooni juures ka üks kontrollnäide (v
 
 ```js
 tana: "2026-09-23"                                                                                                                  // tänane kuupäev (Provideris)
-{ nimi: "Kertu Tammepuu", epost: "kertutammepuu@naide.ee", palgapaev: 10, varv: "roosa", pilt: "kertu.jpg" }                       // kasutaja
+{ nimi: "Kertu Tammepuu", epost: "kertutammepuu@naide.ee", palgapaev: 10, varv: "roosa", pilt: "kertu.jpg", alustatud: true }    // kasutaja
 { id: 1, summa: 12.5, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-23", marge: "Selver" }                  // tehing (kulu)
 { id: 15, summa: 180, tyyp: "tulu", kategooria: null, tuluallikas: 2, konto: "palgakonto", kuupaev: "2026-09-18", marge: "Lisatöö",
   suunatud: false }                                                                                                                 // tehing (tulu)
@@ -156,6 +156,8 @@ tana: "2026-09-23"                                                              
 - Kategooria `ikoon` on joonikooni nimi failist `assets/ikoonid.js` (vaikekategooriatel sama mis `id`). Vaikekategooria nimi tõlgitakse (`t("kategooriad." + id, nimi)`), enda lisatud kategoorial on nimi andmetes.
 - Kasutaja lisatud tehingu `id` = suurim olemasolev id + 1 (`lisaTehing()` Provideris). Märketa tehingul on `marge: ""`. Kirjutatud summa loetakse numbriks `loeSumma()` abil (`arvutused/yldine.js`: „24,50“ → 24.5, tühi või vale → `null`).
 - Tähtajata eesmärgil on `tahtaeg: null`. Isiklikul eesmärgil on `liikmed: []`. Pildita eesmärgil on `pilt: null`.
+- Kasutaja `alustatud: true` = onboarding on tehtud (sisselogimine suunab siis Ülevaatele, muidu `/alustamine`).
+- Sisselogimine (näidis, backendita): localStorage võti `"sisselogitud"` (`true` või puudub). Provider jagab `sisselogitud`, `logiSisse()`, `logiValja()`. App.jsx suunab sisse logimata kasutaja `<Navigate>` abil `/sisselogimine` lehele (va `/sisselogimine` ja `/naidised`).
 - `tana` on näidisandmetes ja Provider jagab seda kogu äpile. Päris kuupäevale üleminek on üks rida Provideris.
 - Tulu tehingul on `kategooria: null` ja `tuluallikas` (tuluallika id). `suunatud: false` tähendab, et ebaregulaarne tulu on laekunud, aga pole veel suunatud (R4). Suunatud või ette arvestatud tulul seda välja pole.
 - Tuluallika `sagedus`: `"kuu"`, `"kaks_nadalat"`, `"aasta"`, `"yhekordne"`. Kord aastas laekuval tulul on `kuu` (1–12).
@@ -324,7 +326,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 
 | Leht | Route | Sisaldab (olekud) | Etapp |
 |---|---|---|---|
-| Sisselogimine | `/sisselogimine` | | 1 |
+| Sisselogimine | `/sisselogimine` | disain 2a: mobiilis üleval pilt (`sisselogimine-taust.png`, hajub alt), valges aknas pealkiri, Sisend E-post (eeltäidetud `kasutaja.epost`) ja Parool (silma nupp näitab/peidab), „Unustasid parooli?“, põhinupp „Logi sisse“, all „Pole veel kontot? Loo konto“; veebis kaks poolt (vasakul pilt, paremal vorm ilma aknata). Kontroll: e-post pole tühi ja on õige kujuga, parool pole tühi (vead Sisendi all). „Unustasid parooli?“ ja „Loo konto“ keelatud + „Tulekul“ (etapp 3). Menüüd pole | 1 |
 | Alustamine | `/alustamine` | onboarding 4 sammu, vormi viga, lisa püsikulu | 1 |
 | Ülevaade | `/` | tühi olek, privaatsusrežiim | 1 |
 | Näidised | `/naidised` | kõikide komponentide näited, nupp „Taasta näidisandmed“ (menüüs linki pole) | 1 |

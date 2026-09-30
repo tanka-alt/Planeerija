@@ -3,13 +3,14 @@
 // Tänane kuupäev, et kõik numbrid klapiksid disainiga
 const tana = "2026-09-23";
 
-// Kasutaja
+// Kasutaja (alustatud: onboarding on tehtud)
 const kasutaja = {
   nimi: "Kertu Tammepuu",
   epost: "kertutammepuu@naide.ee",
   palgapaev: 10,
   varv: "roosa",
-  pilt: "kertu.jpg"
+  pilt: "kertu.jpg",
+  alustatud: true
 };
 
 // Kategooriad ja limiidid (kokku 940 €), Toit on kaitstud

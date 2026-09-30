@@ -139,6 +139,11 @@
   color: var(--aktsent);
 }
 
+/* "Tulekul" sildiga tekstinupp: allajoonimine läheks ka sildi alla, seega see ära */
+.nupp-tekst:has(.silt-tulekul) {
+  text-decoration: none;
+}
+
 /* Ümar ikoonnupp */
 .nupp-ikoon {
   flex: none;

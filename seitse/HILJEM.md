@@ -74,6 +74,14 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Ülevaate kandmise paneelis: kui nimekirjas vajutada „+“, kaob vajutatud nupp ja fookus ei liigu kuhugi kindlasse kohta (Tab viib paneeli esimese nupuni). Võiks viia fookuse pealkirjale või summa väljale.
 - Veebi paigutus (8 Veeb Eesmargid, eesmärgi detail) pole veel tehtud.
 
+## Sisselogimine (L6)
+
+- Backendi pole: parooli ei kontrollita, sobib iga täidetud parool. E-post on eeltäidetud näidiskasutaja e-postiga. Backendiga: päris kontroll ja vale parooli veateade.
+- „Unustasid parooli?“ ja „Loo konto“ on keelatud sildiga „Tulekul“ → parooli taastamine (3g, 3h) ja registreerimine (3f), etapp 3.
+- „Logi välja“ nupp on ajutiselt ainult `/naidised` lehel → Konto lehele (etapp 3) koos väljalogimise kinnitusega (`KinnitusDialoog`).
+- Näidisandmetes on `kasutaja.alustatud: true`, seega sisselogimine viib alati Ülevaatele ja `/alustamine` avaneb ainult aadressi kaudu. Kui registreerimine tuleb (etapp 3), saab uus kasutaja `alustatud: false`.
+- Sisse logitud kasutaja näeb `/sisselogimine` aadressil ikka vormi (ei suunata Ülevaatele).
+
 ## Ülevaate leht (Banner)
 
 - Ülevaate bänneri pilt `ulevaade-banner.jpg` → asendada `kertu-banner.jpg`-ga (mõlemad on kaustas `public/pildid/`).

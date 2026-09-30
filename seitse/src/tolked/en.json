@@ -18,7 +18,8 @@
     "lisa_kulu": "Add expense",
     "valitud": "Selected:",
     "lisa_tulu": "Add income",
-    "tulekul": "Coming soon"
+    "tulekul": "Coming soon",
+    "logi_valja": "Log out"
   },
   "vorm": {
     "nimi": "Name",
@@ -31,10 +32,21 @@
     "summa_puudub": "Enter an amount.",
     "summa_positiivne": "The amount must be greater than 0.",
     "kategooria_puudub": "Choose a category.",
-    "jaak_vaike": "{{konto}} only has {{summa}}."
+    "jaak_vaike": "{{konto}} only has {{summa}}.",
+    "epost_tyhi": "Enter your email.",
+    "epost_vale": "This email doesn’t look right. For example name@example.com",
+    "parool_tyhi": "Enter your password."
   },
   "sisselogimine": {
-    "pealkiri": "Welcome back"
+    "pealkiri": "Welcome back",
+    "tekst": "Your money, your rhythm.",
+    "epost": "Email",
+    "parool": "Password",
+    "naita_parooli": "Show password",
+    "unustasid": "Forgot password?",
+    "logi_sisse": "Log in",
+    "pole_kontot": "No account yet?",
+    "loo_konto": "Create account"
   },
   "alustamine": {
     "pealkiri": "Let's start with your income",
