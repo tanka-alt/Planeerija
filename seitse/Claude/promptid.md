@@ -37,6 +37,8 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 - [x] L2 Eelarve leht ja tehingu lisamine (LisaTehing, HoiatusTeade)
 - [x] L3 Kategooria detail
 - [x] L4 Eesmärkide leht
+- [x] L5 Eesmärgi detail ja kandmine
+- [x] L5b EesmargiPopup, EesmargiKaardi nupud, Ülevaate kandmine
 
 ---
 
@@ -158,7 +160,7 @@ Viimistle Eesmärkide leht (disain/7 Eesmargid.dc.html, ekraan 2i). Järgi disai
 - Nupp "Uus eesmärk" on etapp 2: seni on see keelatud olekus sildiga "Tulekul" – lisa HILJEM.md-sse.
 ```
 
-### [ ] L5 Eesmärgi detail ja kandmine
+### [x] L5 Eesmärgi detail ja kandmine
 
 ```
 Ehita eesmärgi detaili leht /eesmargid/:id (disain/7 Eesmargid.dc.html, ekraanid 1d ja 4p) ja kandmise paneel. Järgi disaini täpselt; kui minu kirjeldus erineb, on disain õige.
@@ -170,6 +172,30 @@ Kandmine (AlumineLeht, disaini järgi):
 - Salvestamisel: eesmärgi kogutud suureneb, ühisel eesmärgil suureneb ka Kertu panus, konto jääk väheneb. Teade + "Võta tagasi".
 - Kontroll: summa ei tohi ületada konto jääki ega olla 0.
 - Arvutused arvutused/eesmargid.js failis, kontrollnäide: Lissabon 960 + 60 = 1020 → 43%.
+```
+
+### [x] L5b Eesmärgi detail ja kandmine
+
+```
+1. Kandmise sisu eraldi komponendiks "EesmargiPopup" (Eesmärk pop-up aken):
+- Võta L5 kandmise paneeli sisu välja eraldi komponendiks, et seda saaks kasutada mitmest kohast.
+- Sisu: üleval eesmärgi nimi koos väikese ikooniga eesmärgi värvis, summa kiirvalikutega, konto valik, ühise eesmärgi märkus, eelvaade "Pärast kannet X € / Y € · Z%", põhinupp. Kogutud bännerit/fookusakent pop-up'is ei ole.
+- Eesmärgi detaili lehe "Kanna eesmärki" kasutab edaspidi seda sama komponenti.
+
+2. EesmargiKaart:
+- Eemalda "Vaata eesmärki" tekst ja nool kaardi allosast.
+- Numbrite rea (kogutud / sihtsumma) paremale samale reale kaks väikest ümarat ikoonnuppu: vasakul "+" (Kanna eesmärki), paremal nool (Vaata eesmärki). Puuteala vähemalt 44px, isegi kui nupp paistab väiksem.
+- "+" avab EesmargiPopup'i selle eesmärgiga AlumineLehes. Nool viib detaili lehele.
+- Kaart ise ei ole enam link: link on ainult nooles, et nupud ei oleks lingi sees (see on ligipääsetavuse viga).
+- Ekraanilugejale nimed koos eesmärgiga: "Kanna eesmärki Lissaboni reis", "Vaata eesmärki Lissaboni reis".
+- Muudatus kehtib kõikjal, kus EesmargiKaart on (Eesmärkide leht, Ülevaade).
+
+3. Ülevaate kiirtegevus "Kanna eesmärki":
+- Avab AlumineLehe, kus on eesmärkide nimekiri (sama välimus nagu Ülevaate eesmärkide aknas).
+- Eesmärgile vajutades vahetub sama paneeli sisu EesmargiPopup'iks (mitte ei avane teine paneel peale). Üleval tagasi-nupp viib nimekirja juurde.
+
+4. Pärast kannet: paneel sulgub, Teade "X € kanti eesmärgile Y" koos "Võta tagasi" nupuga, kõik numbrid uuenevad.
+Lisa EesmargiPopup CLAUDE.md komponentide tabelisse. Kontrolli ka veebivaates.
 ```
 
 ### [ ] L6 Sisselogimine

@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { EelarveContext } from "./EelarveContext";
 import naidisandmed from "../andmed/naidisandmed";
+import { parastKannet } from "../arvutused/eesmargid";
+import { umarda } from "../arvutused/yldine";
 
 function EelarveContextProvider({ children }) {
   // Tänane kuupäev kogu äpile. Päris kuupäevale üleminekuks: new Date().toISOString().slice(0, 10)
@@ -36,6 +38,22 @@ function EelarveContextProvider({ children }) {
     });
   }
 
+  // Kannab summa kontolt eesmärgile: eesmärgi kogutud (ühisel eesmärgil ka kasutaja panus) suureneb, konto jääk väheneb.
+  // Negatiivne summa võtab kande tagasi ("Võta tagasi"), setX(vanad => ...) nagu kustutaTehing juures
+  function kanna(eesmarkId, kontoId, summa) {
+    const kandja = kasutaja.nimi.split(" ")[0];
+    setEesmargid(vanad => {
+      const uued = vanad.map(eesmark => eesmark.id === eesmarkId ? parastKannet(eesmark, summa, kandja) : eesmark);
+      localStorage.setItem("eesmargid", JSON.stringify(uued));
+      return uued;
+    });
+    setKontod(vanad => {
+      const uued = vanad.map(konto => konto.id === kontoId ? { ...konto, jaak: umarda(konto.jaak - summa) } : konto);
+      localStorage.setItem("kontod", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
   // Kustutab salvestatud andmed ja laadib Kertu näidisandmed uuesti (keele valik jääb alles)
   function taastaNaidisandmed() {
     ["kasutaja", "kategooriad", "pysikulud", "tuluallikad", "kontod", "kaardid", "eesmargid", "tehingud"].forEach(voti => {
@@ -57,6 +75,7 @@ function EelarveContextProvider({ children }) {
       taastaNaidisandmed,
       lisaTehing,
       kustutaTehing,
+      kanna,
       kasutaja, setKasutaja,
       kategooriad, setKategooriad,
       pysikulud, setPysikulud,

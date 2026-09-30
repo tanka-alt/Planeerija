@@ -30,7 +30,8 @@
     "kuupaev_vale": "Sellist kuupäeva pole. Proovi uuesti.",
     "summa_puudub": "Sisesta summa.",
     "summa_positiivne": "Summa peab olema suurem kui 0.",
-    "kategooria_puudub": "Vali kategooria."
+    "kategooria_puudub": "Vali kategooria.",
+    "jaak_vaike": "Kontol {{konto}} on ainult {{summa}}."
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi"
@@ -126,7 +127,38 @@
     "vahepunkt_1": "Esimene veerand on käes. Järgmine vahepunkt {{summa}} juures.",
     "vahepunkt_2": "Pool teed on käidud. Järgmine vahepunkt {{summa}} juures.",
     "vahepunkt_3": "Kolm veerandit on käes. Sihtsumma {{summa}} on juba lähedal.",
-    "vahepunkt_4": "Sihtsumma on koos!"
+    "vahepunkt_4": "Sihtsumma on koos!",
+    "ei_leitud": "Sellist eesmärki ei leitud.",
+    "ei_leitud_tekst": "Võib-olla on aadressis viga. Kõik eesmärgid on eesmärkide lehel.",
+    "tagasi_eesmarkidesse": "Tagasi eesmärkidesse",
+    "isiklik": "Isiklik eesmärk",
+    "yhine_liikmeid_one": "Ühine eesmärk · {{count}} liige",
+    "yhine_liikmeid_other": "Ühine eesmärk · {{count}} liiget",
+    "staatus_tekst_veidi_maas_one": "Veidi maas graafikust. Tähtajani on jäänud {{count}} kuu.",
+    "staatus_tekst_veidi_maas_other": "Veidi maas graafikust. Tähtajani on jäänud {{count}} kuud.",
+    "staatus_tekst_maas_one": "Graafikust maas. Tähtajani on jäänud {{count}} kuu.",
+    "staatus_tekst_maas_other": "Graafikust maas. Tähtajani on jäänud {{count}} kuud.",
+    "kes_pani": "Kes kui palju pani",
+    "kutsu": "Kutsu",
+    "sina": "{{nimi}} (sina)",
+    "riba_selgitus": "Riba näitab osa ühisest {{summa}}-st.",
+    "soovituslik": "Soovituslik sissemakse",
+    "kokku_kuus": "Kokku kuus",
+    "igayhelt": "Igaühelt",
+    "vaja_kuus": "Vaja kuus",
+    "plaanis": "Plaanis",
+    "puudu": "Puudu",
+    "yhine_tekst": "Puudu on {{puudu}}. Nii jõuate {{kuid}} kuuga ehk {{paev}}. {{kuuks}} kohale.",
+    "isiklik_tekst": "Puudu on {{puudu}}. {{kuuks}} jõudmiseks on vaja {{summa}} kuus.",
+    "tahtajata_tekst": "Puudu on {{puudu}}. Tähtaega pole, kanna siis, kui saad.",
+    "kanna": "Kanna eesmärki",
+    "kanna_tekst": "Tee sissemakse",
+    "muuda": "Muuda eesmärki",
+    "muuda_tekst": "Nimi, pilt, summa ja tähtaeg",
+    "kutsu_liikmeid": "Kutsu liikmeid",
+    "kutsu_tekst": "Jaga linki või saada e-postiga",
+    "kustuta": "Kustuta eesmärk",
+    "kustuta_tekst": "Kogutud raha jääb kontole"
   },
   "planeerija": {
     "pealkiri": "Planeeri",
@@ -164,7 +196,8 @@
     "kulu_lisatud": "Kulu lisatud.",
     "kulu_eemaldatud": "Kulu eemaldatud.",
     "vota_tagasi": "Võta tagasi",
-    "naita": "Näita teadet"
+    "naita": "Näita teadet",
+    "kanne_tehtud": "{{summa}} kanti eesmärgile {{eesmark}}."
   },
   "naidised": {
     "pealkiri": "Näidised",
@@ -179,5 +212,29 @@
     "konto": "Konto",
     "marge": "Märge (valikuline)",
     "kinnita": "Kinnita"
+  },
+  "kanne": {
+    "eesmark": "Eesmärk",
+    "yhine": "Ühine",
+    "isiklik": "Isiklik",
+    "soovitus": "soovitus",
+    "kust": "Kust",
+    "sinu_panus": "Kanne läheb sinu panuseks.",
+    "parast": "Pärast kannet",
+    "kanna_summa": "Kanna {{summa}}"
+  },
+  "kuuks": {
+    "1": "jaanuariks",
+    "2": "veebruariks",
+    "3": "märtsiks",
+    "4": "apriliks",
+    "5": "maiks",
+    "6": "juuniks",
+    "7": "juuliks",
+    "8": "augustiks",
+    "9": "septembriks",
+    "10": "oktoobriks",
+    "11": "novembriks",
+    "12": "detsembriks"
   }
 }

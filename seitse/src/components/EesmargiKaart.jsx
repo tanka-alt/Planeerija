@@ -1,5 +1,8 @@
 // EesmargiKaart.jsx – eesmärgi kaart nimekirjas (bänner, ikoon, nimi, tähtaeg või liikmed, protsent, riba, kokkuvõte)
-// või kompaktne rida Ülevaates
+// või kompaktne rida. Kaardil on kokkuvõtte kõrval "+" (kandmise paneel) ja nool (detaili leht), kogu kaart viib detailile.
+// Rida: ilma "kanna" propsita on kogu rida link detailile (Ülevaade); "kanna" funktsiooniga on real "+" ja nool
+// (kandmise paneeli nimekiri: "+" ja kogu rida vahetavad sama paneeli sisu, nool viib detailile)
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { vormindaSumma } from "../arvutused/yldine";
@@ -7,10 +10,15 @@ import Banner from "./Banner";
 import Ikoon from "./Ikoon";
 import Edenemisriba from "./Edenemisriba";
 import LiikmeMull from "./LiikmeMull";
+import AlumineLeht from "./AlumineLeht";
+import EesmargiPopup from "./EesmargiPopup";
 
-function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma, protsent, tahtaeg, staatus, liikmed, variant = "kaart" }) {
+function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma, protsent, tahtaeg, staatus, liikmed, variant = "kaart", kanna }) {
   const { t, i18n } = useTranslation();
   const yhine = liikmed.length > 0;
+
+  // Kaardi enda kandmise paneel avatud või kinni
+  const [kanneAvatud, setKanneAvatud] = useState(false);
 
   // Tähtaeg: isiklikul "Tähtaeg juuni 2027", ühisel liikmete kõrval "1. mai 2027", tähtajata "Ilma tähtajata"
   let tahtaegTekst = t("eesmark.ilma_tahtajata");
@@ -30,10 +38,25 @@ function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma
     osad.push(t("eesmark.staatus_" + staatus));
   }
 
-  // Rida (Ülevaade 1a): ikoon värvilises ruudus, nimi ja protsendi pill, tume riba, kokkuvõte
+  // Kokkuvõte ja paremal kaks väikest ümarat nuppu: "+" kandmiseks, nool viib detailile
+  const kokkuvote = (
+    <span className="eesmargi-kokkuvote-rida">
+      <span className="eesmargi-kokkuvote">{osad.join(" · ")}</span>
+      <span className="eesmargi-nupud">
+        <button type="button" className="eesmargi-nupp eesmargi-kanna" aria-label={t("eesmark.kanna") + " " + nimi} onClick={kanna || (() => setKanneAvatud(true))}>
+          <span className="eesmargi-nupp-ring"><Ikoon nimi="pluss" suurus={16} /></span>
+        </button>
+        <Link to={"/eesmargid/" + id} className="eesmargi-nupp eesmargi-link" aria-label={t("eesmark.vaata") + " " + nimi}>
+          <span className="eesmargi-nupp-ring"><Ikoon nimi="nool" suurus={16} /></span>
+        </Link>
+      </span>
+    </span>
+  );
+
+  // Rida: ikoon värvilises ruudus, nimi ja protsendi pill, tume riba, kokkuvõte
   if (variant === "rida") {
-    return (
-      <Link to={"/eesmargid/" + id} className={"eesmargi-rida id-" + varv}>
+    const sisu = (
+      <>
         <span className="eesmargi-rida-ikoon">
           <Ikoon tyyp="illustratsioon" nimi={ikoon} suurus={24} />
         </span>
@@ -43,14 +66,23 @@ function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma
             <span className="eesmargi-pill">{Math.round(protsent)}%</span>
           </span>
           <Edenemisriba protsent={protsent} variant="tume" />
-          <span className="eesmargi-kokkuvote">{osad.join(" · ")}</span>
+          {kanna ? kokkuvote : <span className="eesmargi-kokkuvote">{osad.join(" · ")}</span>}
         </span>
-      </Link>
-    )
+      </>
+    );
+
+    // Kandmise paneeli nimekirjas: nupud "+" ja nool; "+" katab CSS-iga (::after) kogu rea, nii on kogu rida klikitav
+    if (kanna) {
+      return <div className={"eesmargi-rida valik id-" + varv}>{sisu}</div>
+    }
+
+    // Ülevaates: kogu rida on link detailile
+    return <Link to={"/eesmargid/" + id} className={"eesmargi-rida id-" + varv}>{sisu}</Link>
   }
 
+  // Kaart: noolelink katab CSS-iga (::after) kogu kaardi, nii on kogu kaart klikitav ja "+" nupp pole lingi sees
   return (
-    <Link to={"/eesmargid/" + id} className={"eesmargi-kaart id-" + varv}>
+    <article className={"eesmargi-kaart id-" + varv}>
       <Banner pilt={pilt} asetus={asetus} varv={varv} seeme={id} />
 
       <span className="eesmargi-sisu">
@@ -75,15 +107,14 @@ function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma
 
         <Edenemisriba protsent={protsent} hele />
 
-        <span className="eesmargi-kokkuvote">{osad.join(" · ")}</span>
-
-        {/* Jalus: link detailile (kogu kaart on link) */}
-        <span className="eesmargi-jalus">
-          {t("eesmark.vaata")}
-          <Ikoon nimi="nool" suurus={16} />
-        </span>
+        {kokkuvote}
       </span>
-    </Link>
+
+      {/* Kandmise paneel: sisu on olemas ainult avatud ajal, et väljad oleksid igal avamisel algseisus */}
+      <AlumineLeht avatud={kanneAvatud} sulge={() => setKanneAvatud(false)} pealkiri={t("eesmark.kanna")}>
+        {kanneAvatud && <EesmargiPopup eesmarkId={id} sulge={() => setKanneAvatud(false)} />}
+      </AlumineLeht>
+    </article>
   )
 }
 

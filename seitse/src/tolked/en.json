@@ -30,7 +30,8 @@
     "kuupaev_vale": "That date doesn't exist. Please try again.",
     "summa_puudub": "Enter an amount.",
     "summa_positiivne": "The amount must be greater than 0.",
-    "kategooria_puudub": "Choose a category."
+    "kategooria_puudub": "Choose a category.",
+    "jaak_vaike": "{{konto}} only has {{summa}}."
   },
   "sisselogimine": {
     "pealkiri": "Welcome back"
@@ -126,7 +127,38 @@
     "vahepunkt_1": "The first quarter is done. Next milestone at {{summa}}.",
     "vahepunkt_2": "You are halfway there. Next milestone at {{summa}}.",
     "vahepunkt_3": "Three quarters done. The target of {{summa}} is close.",
-    "vahepunkt_4": "The target is reached!"
+    "vahepunkt_4": "The target is reached!",
+    "ei_leitud": "Goal not found.",
+    "ei_leitud_tekst": "The address may be wrong. All goals are on the Goals page.",
+    "tagasi_eesmarkidesse": "Back to goals",
+    "isiklik": "Personal goal",
+    "yhine_liikmeid_one": "Shared goal · {{count}} member",
+    "yhine_liikmeid_other": "Shared goal · {{count}} members",
+    "staatus_tekst_veidi_maas_one": "A little behind schedule. {{count}} month left until the deadline.",
+    "staatus_tekst_veidi_maas_other": "A little behind schedule. {{count}} months left until the deadline.",
+    "staatus_tekst_maas_one": "Behind schedule. {{count}} month left until the deadline.",
+    "staatus_tekst_maas_other": "Behind schedule. {{count}} months left until the deadline.",
+    "kes_pani": "Who put in how much",
+    "kutsu": "Invite",
+    "sina": "{{nimi}} (you)",
+    "riba_selgitus": "The bar shows each share of the {{summa}} saved together.",
+    "soovituslik": "Suggested contribution",
+    "kokku_kuus": "Total per month",
+    "igayhelt": "From each",
+    "vaja_kuus": "Needed per month",
+    "plaanis": "Planned",
+    "puudu": "To go",
+    "yhine_tekst": "{{puudu}} to go. At this pace you'll get there in {{kuid}} months, by {{paev}} {{kuuks}}.",
+    "isiklik_tekst": "{{puudu}} to go. To get there by {{kuuks}}, you need {{summa}} a month.",
+    "tahtajata_tekst": "{{puudu}} to go. There's no deadline, so add money whenever you can.",
+    "kanna": "Add to goal",
+    "kanna_tekst": "Make a contribution",
+    "muuda": "Edit goal",
+    "muuda_tekst": "Name, photo, amount and deadline",
+    "kutsu_liikmeid": "Invite members",
+    "kutsu_tekst": "Share a link or send by email",
+    "kustuta": "Delete goal",
+    "kustuta_tekst": "Saved money stays in your account"
   },
   "planeerija": {
     "pealkiri": "Plan",
@@ -164,7 +196,8 @@
     "kulu_lisatud": "Expense added.",
     "kulu_eemaldatud": "Expense removed.",
     "vota_tagasi": "Undo",
-    "naita": "Show message"
+    "naita": "Show message",
+    "kanne_tehtud": "{{summa}} added to {{eesmark}}."
   },
   "naidised": {
     "pealkiri": "Samples",
@@ -179,5 +212,29 @@
     "konto": "Account",
     "marge": "Note (optional)",
     "kinnita": "Confirm"
+  },
+  "kanne": {
+    "eesmark": "Goal",
+    "yhine": "Shared",
+    "isiklik": "Personal",
+    "soovitus": "suggested",
+    "kust": "From",
+    "sinu_panus": "The transfer counts as your contribution.",
+    "parast": "After the transfer",
+    "kanna_summa": "Transfer {{summa}}"
+  },
+  "kuuks": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
   }
 }

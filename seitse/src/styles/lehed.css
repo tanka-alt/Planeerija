@@ -4,7 +4,8 @@
    1. Lehe raam
    2. Eelarve
    3. Ülevaade
-   4. Näidiste leht */
+   4. Näidiste leht
+   5. Eesmärk */
 
 /* ========== 1. LEHE RAAM ========== */
 /* Mobiil: sisu 16px servast, akende vahe 12px.
@@ -380,4 +381,160 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+}
+
+/* ========== 5. EESMÄRK ========== */
+/* Eesmärgi detail (1d, 4p): nimi ja sildid bänneri all */
+.eesmark-pealkiri {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+}
+
+.eesmark-nimi {
+  font-size: 27px;
+  line-height: 33px;
+}
+
+.eesmark-sildid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Silt: valge; isiklik/ühine eesmärgi värvi pinnal */
+.eesmark-silt {
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: var(--aken);
+  font-size: var(--silt);
+  line-height: var(--silt-rida);
+  font-weight: 600;
+}
+
+.eesmark-silt.varviline {
+  background: var(--id-pind);
+}
+
+/* Aknad: liikmete aknas väiksem, sissemakse aknas suurem vahe nagu disainis */
+.eesmark .aken:has(.liikme-rida) {
+  gap: 10px;
+}
+
+.eesmark .aken:has(.eesmark-ruudud) {
+  gap: 14px;
+}
+
+/* "+ Kutsu" päises: tekstinupp ilma allajoonimiseta */
+.eesmark .aken-pais .nupp-tekst {
+  gap: 6px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* Liikme rida: 48px pilt või esitäht, nimi ja panus, riba liikme värvis */
+.liikme-rida {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+}
+
+/* Rõngas liikme riba värvis (ääris), sees valge joon ja pind või pilt */
+.liikme-pilt {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background:
+    var(--ikoonnupu-laige) padding-box,
+    linear-gradient(var(--id-pind), var(--id-pind)) padding-box,
+    var(--id-riba) border-box;
+  box-shadow: inset 0 0 0 2px var(--aken), var(--vari-taide);
+  color: var(--tekst-tumedaim);
+  font-size: var(--pohitekst);
+  font-weight: 700;
+}
+
+.liikme-pilt img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.liikme-rida-sisu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.liikme-rida-ylal {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.liikme-rida .riba {
+  background: var(--id-rida);
+  box-shadow: none;
+}
+
+/* Soovituslik sissemakse: kaks halli ruutu kõrvuti */
+.eesmark-ruudud {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.eesmark-ruut {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--taust);
+}
+
+.eesmark-ruut-summa {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.eesmark-selgitus {
+  color: var(--tekst-hall);
+  text-wrap: pretty;
+}
+
+/* Menüü (2y): valged aknad ridadega, vahel eraldusjoon; kustutamise ikoon hoiatuse toonis */
+.eesmargi-menyy {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 18px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.eesmargi-menyy .nimekirja-rida {
+  min-height: 64px;
+}
+
+.eesmargi-menyy .nimekirja-rida + .nimekirja-rida {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.eesmargi-menyy.kustuta .rida-ikoon {
+  background: var(--ikoonnupu-laige), var(--hoiatus-silt);
+  color: var(--hoiatus-tekst);
 }

@@ -71,3 +71,38 @@ export function staatus(plaanitud, vajalik) {
   }
   return "maas";
 }
+
+// Kui palju on sihtsummast veel puudu (mitte kunagi alla 0)
+// Kontroll: diivan 3000 − 1560 = 1440, Lissabon 2400 − 960 = 1440, täis eesmärk (3000 / 3000) → 0
+export function puudu(sihtsumma, kogutud) {
+  return umarda(Math.max((sihtsumma || 0) - (kogutud || 0), 0));
+}
+
+// Ühe liikme osa kuisest sissemaksest: vajalik / liikmete arv; isiklikul eesmärgil (0 liiget) kogu vajalik
+// Kontroll: Lissabon 180 / 3 = 60, diivan 160 / 0 liiget → 160
+export function liikmeOsa(vajalik, liikmeid) {
+  if (!(liikmeid > 0)) {
+    return umarda(vajalik || 0);
+  }
+  return umarda((vajalik || 0) / liikmeid);
+}
+
+// Soovitatud kanne: ühisel eesmärgil kasutaja osa, isiklikul vajalik sissemakse, tähtajata eesmärgil plaanitud summa
+// Kontroll (tana 2026-09-23): Lissabon (2400 − 960) / 8 / 3 = 60, diivan (3000 − 1560) / 9 = 160, Puhvrifond 0
+export function soovitatudKanne(eesmark, tana) {
+  if (!eesmark.tahtaeg) {
+    return umarda(eesmark.plaanitudKuus || 0);
+  }
+  const vajalik = vajalikSissemakse(eesmark.sihtsumma, eesmark.kogutud, kuidTahtajani(tana, eesmark.tahtaeg));
+  return liikmeOsa(vajalik, eesmark.liikmed.length);
+}
+
+// Eesmärk pärast kannet: kogutud suureneb, ühisel eesmärgil suureneb ka kandja panus. Negatiivne summa võtab kande tagasi
+// Kontroll: Lissabon 960 + 60 = 1020 → protsent(1020, 2400) = 42,5 ≈ 43%, Kertu panus 420 + 60 = 480
+export function parastKannet(eesmark, summa, kandja) {
+  return {
+    ...eesmark,
+    kogutud: umarda((eesmark.kogutud || 0) + summa),
+    liikmed: eesmark.liikmed.map(liige => liige.nimi === kandja ? { ...liige, panus: umarda(liige.panus + summa) } : liige)
+  };
+}

@@ -15,14 +15,26 @@ import Kiirtegevused from "../../components/Kiirtegevused";
 import KategooriaRuut from "../../components/KategooriaRuut";
 import EesmargiKaart from "../../components/EesmargiKaart";
 import LisaTehing from "../../components/LisaTehing";
+import AlumineLeht from "../../components/AlumineLeht";
+import EesmargiPopup from "../../components/EesmargiPopup";
 
 function Ylevaade() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const { tana, kasutaja, kategooriad, tehingud, tuluallikad, pysikulud, eesmargid } = useContext(EelarveContext);
 
-  // Tehingu lisamise paneel avatud või kinni
+  // Tehingu lisamise ja kandmise paneel avatud või kinni
   const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
+  const [kanneAvatud, setKanneAvatud] = useState(false);
+
+  // Kandmise paneelis valitud eesmärgi id; null = paneelis on eesmärkide nimekiri
+  const [kanneEesmark, setKanneEesmark] = useState(null);
+
+  // Sulgeb kandmise paneeli, järgmine kord algab see jälle nimekirjast
+  function sulgeKanne() {
+    setKanneAvatud(false);
+    setKanneEesmark(null);
+  }
 
   // Periood, vaba raha, kulutatud ja päevarütm (kõik arvutused failist arvutused/eelarve.js)
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
@@ -65,7 +77,7 @@ function Ylevaade() {
             tegevused={[
               { silt: t("yldine.lisa_kulu"), ikoon: "miinus", onClick: () => setLisaKuluAvatud(true) },
               { silt: t("yldine.lisa_tulu"), ikoon: "pluss" },
-              { silt: t("ylevaade.kanna_eesmarki"), ikoon: "eesmargid" },
+              { silt: t("ylevaade.kanna_eesmarki"), ikoon: "eesmargid", onClick: () => setKanneAvatud(true) },
               { silt: t("menyy.planeeri"), ikoon: "planeeri", to: "/planeeri" }
             ]}
           />
@@ -154,6 +166,38 @@ function Ylevaade() {
 
       {/* Tehingu lisamise paneel (avaneb "Lisa kulu" nupust) */}
       <LisaTehing avatud={lisaKuluAvatud} sulge={() => setLisaKuluAvatud(false)} />
+
+      {/* Kandmise paneel ("Kanna eesmärki" nupust): alguses eesmärkide nimekiri (igal real "+" ja nool detailile), "+" järel samas paneelis
+          kandmise sisu ja pealkirja ees tagasi-nupp nimekirja */}
+      <AlumineLeht
+        avatud={kanneAvatud}
+        sulge={sulgeKanne}
+        pealkiri={t("eesmark.kanna")}
+        tagasi={kanneEesmark === null ? null : () => setKanneEesmark(null)}
+      >
+        {kanneAvatud && kanneEesmark === null &&
+          <Aken>
+            {eesmargid.length === 0 && <p className="vaike">{t("ylevaade.eesmargid_tyhi")}</p>}
+            {eesmargid.map(eesmark =>
+              <EesmargiKaart
+                key={eesmark.id}
+                variant="rida"
+                id={eesmark.id}
+                nimi={eesmark.nimi}
+                ikoon={eesmark.ikoon}
+                varv={eesmark.varv}
+                kogutud={eesmark.kogutud}
+                sihtsumma={eesmark.sihtsumma}
+                protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)}
+                staatus={eesmargiStaatus(eesmark, tana)}
+                liikmed={eesmark.liikmed}
+                kanna={() => setKanneEesmark(eesmark.id)}
+              />
+            )}
+          </Aken>
+        }
+        {kanneAvatud && kanneEesmark !== null && <EesmargiPopup eesmarkId={kanneEesmark} sulge={sulgeKanne} />}
+      </AlumineLeht>
     </div>
   )
 }

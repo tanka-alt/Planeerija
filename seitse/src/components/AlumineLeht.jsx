@@ -1,10 +1,11 @@
 // AlumineLeht.jsx – alt avanev paneel (veebis dialoog keskel): tõmbesang, pealkiri, sulgemisnupp, sisu children kaudu
+// tagasi: valikuline funktsioon, siis on pealkirja ees tagasi-nupp (näiteks nimekirjast valitud eesmärgilt nimekirja)
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 
-function AlumineLeht({ avatud, sulge, pealkiri, children }) {
+function AlumineLeht({ avatud, sulge, pealkiri, tagasi, children }) {
   const { t } = useTranslation();
   const dialogRef = useRef();
 
@@ -43,8 +44,13 @@ function AlumineLeht({ avatud, sulge, pealkiri, children }) {
       <div className="alumine-leht-sisu">
         <span className="alumine-leht-sang" aria-hidden="true"></span>
 
-        {/* Päis: pealkiri ja sulgemisnupp */}
+        {/* Päis: valikuline tagasi-nupp (sisu eelmine samm), pealkiri ja sulgemisnupp */}
         <div className="alumine-leht-pais">
+          {tagasi &&
+            <Nupp variant="ikoon" silt={t("yldine.tagasi")} onClick={tagasi}>
+              <Ikoon nimi="tagasi" suurus={18} />
+            </Nupp>
+          }
           <h2 className="alumine-leht-pealkiri">{pealkiri}</h2>
           <Nupp variant="ikoon" silt={t("yldine.sulge")} onClick={sulge}>
             <Ikoon nimi="sulge" suurus={18} />

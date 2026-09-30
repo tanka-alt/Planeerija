@@ -25,7 +25,8 @@
    22. Teade
    23. Kiirtegevused
    24. LisaTehing
-   25. HoiatusTeade */
+   25. HoiatusTeade
+   26. EesmargiPopup */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -1197,8 +1198,9 @@
 }
 
 /* ========== 17. EESMARGIKAART ========== */
-/* Valge kaart, üleval väike bänner; kogu kaart on link detailile */
+/* Valge kaart, üleval väike bänner. Kogu kaart on klikitav: noolelink laiendatakse ::after abil üle kaardi */
 .eesmargi-kaart {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1207,12 +1209,6 @@
   background: var(--aken);
   box-shadow: var(--vari-aken);
   color: var(--tekst);
-  text-decoration: none;
-}
-
-.eesmargi-kaart:focus-visible {
-  outline: 2px solid var(--ikoon);
-  outline-offset: 2px;
 }
 
 /* Kaardi bänner on madalam ja ilma äärisega, ka veebis */
@@ -1287,20 +1283,103 @@
   line-height: var(--vaike-rida);
 }
 
-/* Jalus: "Vaata eesmärki →", eraldusjoon üleval */
-.eesmargi-jalus {
+/* Kokkuvõte vasakul, paremal "+" (kanna) ja nool (vaata eesmärki) */
+.eesmargi-kokkuvote-rida {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 44px;
-  border-top: 1px solid var(--eraldusjoon);
-  color: var(--tekst-link);
-  font-size: 14px;
-  font-weight: 600;
+  gap: 8px;
 }
 
-.eesmargi-jalus svg {
+/* Nupud on 44px (puuteala), aga paistavad 32px ringina; negatiivne ääris, et rida ei läheks kõrgemaks */
+.eesmargi-nupud {
+  display: flex;
+  flex: none;
+  margin: -6px -6px -6px 0;
+}
+
+.eesmargi-nupp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
   color: var(--ikoon);
+  cursor: pointer;
+}
+
+.eesmargi-nupp-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ikoonnupu-laige), var(--taust);
+  box-shadow: var(--vari-ikoonnupp);
+}
+
+.eesmargi-nupp:hover .eesmargi-nupp-ring {
+  color: var(--aktsent);
+}
+
+.eesmargi-nupp:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: -2px;
+}
+
+/* Kaardil: nähtamatu kiht noolelingist üle kogu kaardi; "+" nupp jääb selle kohale eraldi vajutatavaks */
+.eesmargi-kaart .eesmargi-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--akna-raadius);
+}
+
+.eesmargi-kaart button.eesmargi-nupp {
+  position: relative;
+  z-index: 1;
+}
+
+/* Klaviatuuriga noolelingil on fookusrõngas ümber kogu kaardi */
+.eesmargi-kaart:has(.eesmargi-link:focus-visible) {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.eesmargi-kaart .eesmargi-link:focus-visible {
+  outline: none;
+}
+
+/* Kandmise paneeli nimekirjas sama võte, aga üle rea laieneb "+" nupp (kogu rida = kanna), nool jääb peale */
+.eesmargi-rida.valik {
+  position: relative;
+}
+
+.eesmargi-rida.valik .eesmargi-kanna::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.eesmargi-rida.valik .eesmargi-link {
+  position: relative;
+  z-index: 1;
+}
+
+.eesmargi-rida.valik:has(.eesmargi-kanna:focus-visible) {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.eesmargi-rida.valik .eesmargi-kanna:focus-visible {
+  outline: none;
 }
 
 /* --- EesmargiKaart variant "rida" (Ülevaade): ikoon värvilises ruudus, nimi, protsendi pill, tume riba --- */
@@ -1413,6 +1492,7 @@
 }
 
 .alumine-leht-pealkiri {
+  flex: 1;
   color: var(--tekst);
   font-family: var(--font-tekst);
   font-size: 17px;
@@ -2168,4 +2248,234 @@
 
 .hoiatus-teade-ikoon svg {
   stroke-width: 2.4;
+}
+
+/* ========== 26. EESMARGIPOPUP ========== */
+/* Vorm alumise lehe sees: eesmärk, summa ja konto, eelvaade, nupp */
+.kanne-vorm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Eesmärgi rida: ikoon eesmärgi värvis, nimi ja seis */
+.kanne-eesmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.kanne-eesmark .eesmargi-ikoon {
+  background: var(--id-gradient);
+}
+
+/* Konto valik paistab nagu tavaline tekst, brauseri raam peidetud */
+.kanne-konto select {
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--tekst);
+  font-size: var(--pohitekst);
+  line-height: 20px;
+  font-weight: 600;
+  appearance: none;
+  cursor: pointer;
+}
+
+.kanne-konto:focus-within,
+.kanne-summa:focus-within {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* Summa ja konto ühes valges aknas */
+.kanne-aken {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--akna-sisu);
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.kanne-plokk {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kanne-silt {
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+  font-weight: 600;
+}
+
+/* Summa väli: hall, suur number vasakul, € paremal */
+.kanne-summa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  padding: 0 18px;
+  border-radius: var(--sisendi-raadius);
+  background: var(--taust);
+  box-shadow: var(--vari-sisend);
+  font-family: var(--font-pealkiri);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.kanne-summa input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--tekst);
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.kanne-summa input::placeholder {
+  color: var(--ikoon-passiivne);
+}
+
+.kanne-euro {
+  color: var(--tekst-hall);
+}
+
+/* Kiirvalikud: kolm võrdset halli nuppu, valitu valge ja tumeda rõngaga */
+.kanne-kiirvalikud {
+  display: flex;
+  gap: 8px;
+}
+
+.kanne-kiirvalik {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  height: 52px;
+  border: none;
+  border-radius: var(--sisendi-raadius);
+  background: var(--taust);
+  color: var(--tekst);
+  cursor: pointer;
+}
+
+.kanne-kiirvalik.valitud {
+  background: var(--aken);
+  box-shadow: 0 0 0 1.5px var(--ikoon);
+}
+
+.kanne-kiirvalik:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.kanne-kiirvalik-summa {
+  font-size: var(--pohitekst);
+  font-weight: 600;
+}
+
+.kanne-kiirvalik.valitud .kanne-kiirvalik-summa {
+  font-weight: 700;
+}
+
+.kanne-kiirvalik-silt {
+  color: var(--tekst-hall);
+  font-size: 11px;
+  line-height: 13px;
+}
+
+/* Konto: hall rida, värvitäpp konto värvis, nimi, jääk ja nool */
+.kanne-konto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 14px;
+  border-radius: var(--sisendi-raadius);
+  background: var(--taust);
+}
+
+.kanne-konto select {
+  flex: 1;
+}
+
+.kanne-konto-tapp {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--id-joon);
+  box-shadow: 0 0 0 3px var(--id-pind);
+}
+
+.kanne-konto-jaak {
+  color: var(--tekst-hall);
+  font-size: 14px;
+}
+
+/* Märkus ühise eesmärgi korral: hall tekst ja ikoon */
+.kanne-markus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+}
+
+.kanne-markus svg {
+  flex: none;
+  color: var(--ikoon-passiivne);
+  stroke-width: 1.8;
+}
+
+/* Eelvaade eesmärgi värvi gradiendil: protsent tumedas toonis, riba hele rada */
+.kanne-eelvaade {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: var(--akna-raadius);
+  background: var(--id-gradient);
+  box-shadow: var(--vari-fookusaken);
+}
+
+.kanne-eelvaade-rida {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.kanne-eelvaade .kanne-silt {
+  color: var(--tekst-tumedaim);
+}
+
+.kanne-eelvaade-protsent {
+  color: var(--id-tume);
+  font-size: var(--pohitekst);
+  font-weight: 700;
+}
+
+.kanne-eelvaade-summa {
+  font-size: var(--pohitekst);
+  font-weight: 600;
+}
+
+.kanne-eelvaade .riba {
+  background: var(--klaas);
 }

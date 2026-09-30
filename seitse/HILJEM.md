@@ -63,6 +63,17 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kui eesmärke pole üldse, näidatakse praegu filtri tühja olekut („Selles valikus eesmärke pole.“). Disainis on selleks 2j: „Kogume millegi ilusa jaoks“ + kiirvalikud + „Loo esimene eesmärk“ (tõlked on juba olemas: `eesmargid.tyhi_pealkiri`, `tyhi_tekst`, `loo_esimene`) → teha koos uue eesmärgi vormiga.
 - Veebi paigutus (8 Veeb Eesmargid) pole veel tehtud.
 
+## Eesmärgi detail ja kandmine (L5)
+
+- Menüüs (2y) on „Muuda eesmärki“, „Kutsu liikmeid“ ja „Kustuta eesmärk“ sildiga „Tulekul“ ja neid ei saa vajutada → uue/muuda eesmärgi vorm, kutsumise paneel ja `KinnitusDialoog` (etapp 2), siis `onClick` + `nool` ja silt ära.
+- Liikmete akna päises on „+ Kutsu“ keelatud → kutsumise paneel (etapp 2).
+- Tähtajata eesmärgi (Puhvrifond) detaili disainis pole: praegu ruudud „Plaanis“ / „Puudu“ ja tekst „Tähtaega pole, kanna siis, kui saad.“ Soovitatud kanne on siis plaanitud summa (Puhvrifondil 0 → soovituse nuppu pole).
+- Kasutaja leitakse ühise eesmärgi liikmete seast eesnime järgi (`kasutaja.nimi` esimene sõna = `liige.nimi`) → backendiga saab liige kasutaja id.
+- Kanne muudab ainult eesmärgi kogutud summat (ja kasutaja panust) ning konto jääki. Tehingute nimekirja kannet ei lisata ja eelarve numbrid ei muutu.
+- Kandmise paneelis (`EesmargiPopup`) on konto valik brauseri `<select>` (nagu tehingu lisamisel). Hiljem võib teha oma valiku paneeli.
+- Ülevaate kandmise paneelis: kui nimekirjas vajutada „+“, kaob vajutatud nupp ja fookus ei liigu kuhugi kindlasse kohta (Tab viib paneeli esimese nupuni). Võiks viia fookuse pealkirjale või summa väljale.
+- Veebi paigutus (8 Veeb Eesmargid, eesmärgi detail) pole veel tehtud.
+
 ## Ülevaate leht (Banner)
 
 - Ülevaate bänneri pilt `ulevaade-banner.jpg` → asendada `kertu-banner.jpg`-ga (mõlemad on kaustas `public/pildid/`).
@@ -75,9 +86,9 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## EesmargiKaart (lisad)
 
 - Värvireegel (CLAUDE.md): uue eesmärgi vormis (`/eesmargid/uus`, etapp 2) on vaja funktsiooni `arvutused/eesmargid.js` failis, mis leiab järjekorras järgmise vaba värvi (`vabaVarv(eesmargid)`), ja värvivalikus näidatakse ainult vabu värve.
-- „Tee kanne“ nupp (disainis kokkuvõtte kõrval, 40px lisa-nupp) → avab kandmise paneeli (`AlumineLeht`). Nupp ei tohi olla lingi sees: siis ei ole enam kogu kaart link, vaid lingiks jääb jalus „Vaata eesmärki →“ (nagu disainis).
+- Kaardi alumine osa erineb disainist 4d (kasutaja otsus L5b): disainis on „+ Tee kanne“ lisa-nupp ja jalus „Vaata eesmärki →“, praegu kaks ümarat ikoonnuppu (+ ja nool) kokkuvõtte real.
 - Liikme mull: disainis on kasutaja enda mullis tema foto (`"/pildid/" + kasutaja.pilt`), teistel esitäht. Praegu on kõigil esitäht.
-- Pildi asukoht: disainis on Lissaboni pilt kaardil `center 40%`. Eesmärgi andmetes asukoha välja pole; vajadusel lisada `asetus` (ja CLAUDE.md „Andmete kuju“ alla).
+- Pildi asukoht: disainis on Lissaboni pilt kaardil ja eesmärgi detailis `center 40%`. Eesmärgi andmetes asukoha välja pole; vajadusel lisada `asetus` (ja CLAUDE.md „Andmete kuju“ alla).
 
 ## EesmargiKaart, Edenemisriba lisavariandid
 
@@ -85,7 +96,8 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Ülevaate leht, lisad
 
-- Kiirtegevused „Lisa tulu“ ja „Kanna eesmärki“ ei tee praegu midagi → tulu lisamise ja kandmise paneel (etapp 2 / L5).
+- Kiirtegevus „Lisa tulu“ ei tee praegu midagi → tulu lisamise paneel (etapp 2).
+- Kiirtegevus „Kanna eesmärki“ avab paneeli eesmärkide nimekirjaga. Kui eesmärke pole, on paneelis ainult tekst „Mille jaoks tahaksid koguda?“ → koos eesmärkide tühja olekuga (2j) suunata uue eesmärgi loomisele.
 - Päise kolme punktiga menüünupp (mobiil) ei tee praegu midagi → disainis avab see menüü (nt privaatsusrežiim, ekraan 4e).
 - Privaatsusrežiim (4e): summad peidetud („•••“) → etapp 3.
 - Veebis on „Sel perioodil“ akna paremal disainis tekstilink „Ava eelarve ↗“, praegu on seal (nagu mobiilis) ümar noolenupp.
@@ -95,6 +107,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Eelarve kategooriate all on disainis (1c) vihjerida „Väljas söömine läks plaanist üle 40 € võrra. Assistendil on ettepanek →“ → lisada `VihjeRida` komponendiga.
 - Ülevaates on sama vihjerida Väljas söömise rea all (1a) → samuti `VihjeRida`.
 - Kategooria detailis (2g) on vihjerida hoiatuse all samas aknas → `VihjeRida`.
+- Eesmärgi detailis (4p, Uus diivan „veidi maas“) on „Soovituslik sissemakse“ aknas teksti all vihjerida „Assistendil on ettepanek →“ (R3) → `VihjeRida`.
 - `const lugemata = true` failides `TabRiba.jsx` ja `VeebiPais.jsx` → tuleb assistendi soovitustest (lugemata soovitusi on või pole). Siis ka ühte kohta, mitte kahte.
 
 ## Planeerija voog
