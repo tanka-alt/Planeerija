@@ -1736,8 +1736,9 @@
   background: var(--aken);
 }
 
+/* Valitud rida: tume ääris (disaini #D4DBDC oli valgel taustal peaaegu nähtamatu), sama mis valitud variandil */
 .valikud-rida:not(.mitu) .valikud-vabad .valik-kaart.valitud {
-  border-color: var(--katkendjoon);
+  border-color: var(--ikoon);
 }
 
 .valikud-rida:not(.mitu) .valik-silt {

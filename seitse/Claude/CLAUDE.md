@@ -227,6 +227,7 @@ function vajalikSissemakse(sihtsumma, kogutud, kuid) { ... }
   - eraldi seisvad nupud, lülitid, kaardid ja linnukesed: rõngas väljas, `outline-offset: 2px`. Siis peab elemendi ja järgmise teksti vahel olema vähemalt 12px (nt nõustumise ruut ja tekst 16px, reavahe 24px).
   - Disainisüsteemis on välja fookusolek sama hall väli tumeda tekstiga; rõngas on lisatud ligipääsetavuse (klaviatuur) jaoks.
   - Uue välja või valiku lisamisel kontrolli fookust klaviatuuriga (Tab), ka veaolekus.
+- **Valitud olek (valikud ja variandid):** valitud rea või kaardi ääris on `var(--ikoon)` (`.valikud-rida` valitud rida, planeerija `.variant-kaart.valitud`, `.kanne-kiirvalik.valitud`). Disaini hele `#D4DBDC` (`--katkendjoon`) oli valgel taustal peaaegu nähtamatu; katkendjoone tooni kasutatakse ainult katkendjoonte ja passiivsete elementide jaoks.
 
 ## Disainisüsteem
 
