@@ -559,7 +559,17 @@
     "kustuta": "Kustuta püsikulu",
     "lisatud": "Püsikulu lisatud.",
     "salvestatud": "Muudatused salvestatud.",
-    "kustutatud": "Püsikulu {{nimi}} kustutatud."
+    "kustutatud": "Püsikulu {{nimi}} kustutatud.",
+    "ikoon": "Ikoon",
+    "ikoonid": {
+      "kviitung": "Arve",
+      "yyr": "Kodu",
+      "kommunaalid": "Elekter",
+      "telefon": "Telefon",
+      "tellimused": "Tellimus",
+      "liising": "Auto",
+      "kindlustus": "Kindlustus"
+    }
   },
   "kategooriad": {
     "toit": "Toit",

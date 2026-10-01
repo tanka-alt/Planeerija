@@ -1,6 +1,7 @@
 // PysikuluVorm.jsx – püsikulu lisamise ja muutmise vorm (disain 3k, 3i), pannakse AlumineLehe sisse ainult avatud ajal (väljad algseisus).
-// Valges aknas Nimi, Summa ja Maksepäev (1.–28. kuupäev), all "Lisa püsikulu" või "Salvesta"; muutmisel ka "Kustuta püsikulu".
-// pysikulu = muudetav püsikulu (puudub = uus); salvesta({ nimi, summa, maksepaev }); kustuta = valikuline funktsioon
+// Valges aknas Nimi, Ikoon (üldine arve või püsikulude ikoonid disainist 2d), Summa ja Maksepäev (1.–28. kuupäev),
+// all "Lisa püsikulu" või "Salvesta"; muutmisel ka "Kustuta püsikulu".
+// pysikulu = muudetav püsikulu (puudub = uus); salvesta({ nimi, ikoon, summa, maksepaev }); kustuta = valikuline funktsioon
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { loeSumma } from "../arvutused/yldine";
@@ -9,6 +10,9 @@ import Aken from "./Aken";
 import Sisend from "./Sisend";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
+
+// Valitavad ikoonid: esimene on üldine (arve, vaikimisi uuel), teised vaikimisi püsikulude ikoonid (joonikoonid failis assets/ikoonid.js)
+const IKOONID = ["kviitung", "yyr", "kommunaalid", "telefon", "tellimused", "liising", "kindlustus"];
 
 // Maksepäeva valik 1–28 (hilisemad päevad pole igas kuus olemas, nagu palgapäeval)
 const paevad = [];
@@ -27,6 +31,9 @@ function PysikuluVorm({ pysikulu, salvesta, kustuta }) {
   const [nimiViga, setNimiViga] = useState("");
   const [summaViga, setSummaViga] = useState("");
   const [paevViga, setPaevViga] = useState("");
+
+  // Ikoon olekus (valitud ruut muutub kohe); vanal püsikulul, mille ikooni nimekirjas pole (näiteks "muu"), alguses arve
+  const [ikoon, setIkoon] = useState(pysikulu && IKOONID.includes(pysikulu.ikoon) ? pysikulu.ikoon : IKOONID[0]);
 
   // Muutmisel väljad eeltäidetud (vaikimisi püsikulu nimi valitud keeles); maksepäevata (Liising, Kindlustus) tuleb päev valida
   const nimi = pysikulu ? pysikuluNimi(pysikulu, t) : "";
@@ -66,6 +73,7 @@ function PysikuluVorm({ pysikulu, salvesta, kustuta }) {
     // Nimi jääb endiseks, kui seda ei muudetud (siis tõlgitakse vaikimisi nimi ka edaspidi)
     salvesta({
       nimi: pysikulu && uusNimi === nimi ? pysikulu.nimi : uusNimi,
+      ikoon,
       summa: uusSumma,
       maksepaev: Number(paevRef.current.value)
     });
@@ -75,6 +83,19 @@ function PysikuluVorm({ pysikulu, salvesta, kustuta }) {
     <form className="pysikulu-vorm" onSubmit={kinnita} noValidate>
       <Aken>
         <Sisend ref={nimiRef} silt={t("vorm.nimi")} vaartus={nimi} kohatait={t("pysikulud.nimi_naide")} viga={nimiViga} />
+
+        {/* Ikoon: ümarad nupud nagu nimekirja ridadel, valitul õhuke tume rõngas sees */}
+        <div className="sisend">
+          <span className="sisend-silt">{t("pysikulud.ikoon")}</span>
+          <div className="pysikulu-ikoonid" role="group" aria-label={t("pysikulud.ikoon")}>
+            {IKOONID.map(nimi =>
+              <button key={nimi} type="button" className={nimi === ikoon ? "pysikulu-ikoon valitud" : "pysikulu-ikoon"} aria-pressed={nimi === ikoon}
+                aria-label={t("pysikulud.ikoonid." + nimi)} onClick={() => setIkoon(nimi)}>
+                <Ikoon nimi={nimi} suurus={20} />
+              </button>
+            )}
+          </div>
+        </div>
         <div className="pysikulu-vorm-read">
           <Sisend ref={summaRef} silt={t("vorm.summa")} klaviatuur="decimal" lopp="€" vaartus={summa} viga={summaViga} />
 

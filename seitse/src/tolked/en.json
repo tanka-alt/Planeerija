@@ -559,7 +559,17 @@
     "kustuta": "Delete fixed cost",
     "lisatud": "Fixed cost added.",
     "salvestatud": "Changes saved.",
-    "kustutatud": "Fixed cost {{nimi}} deleted."
+    "kustutatud": "Fixed cost {{nimi}} deleted.",
+    "ikoon": "Icon",
+    "ikoonid": {
+      "kviitung": "Bill",
+      "yyr": "Home",
+      "kommunaalid": "Electricity",
+      "telefon": "Phone",
+      "tellimused": "Subscription",
+      "liising": "Car",
+      "kindlustus": "Insurance"
+    }
   },
   "kategooriad": {
     "toit": "Groceries",

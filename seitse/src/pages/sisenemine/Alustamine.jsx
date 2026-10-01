@@ -129,10 +129,10 @@ function Alustamine() {
   }
 
   // 2. Oma püsikulu lisamine paneelist: nimi ja summa kohustuslikud
-  // 2. Oma püsikulu (sama vorm mis püsikulude lehel): ikoon "muu", kohe sees
+  // 2. Oma püsikulu (sama vorm mis püsikulude lehel, ikoon valitakse vormis), kohe sees
   function lisaPysikulu(andmed) {
     const id = Math.max(0, ...pysikulud.map(pysikulu => pysikulu.id)) + 1;
-    setPysikulud(pysikulud.concat({ ...andmed, id, ikoon: "muu", sees: true }));
+    setPysikulud(pysikulud.concat({ ...andmed, id, sees: true }));
     setPysikuluViga("");
     setLisaAvatud(false);
   }

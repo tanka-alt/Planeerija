@@ -208,7 +208,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Püsikulud (E9)
 
 - Prompt nimetas Ülevaate „lähenevate püsikulude akent“, aga seda pole disainis ega äpis → jäeti ära (kasutaja otsus, disain on õige). Püsikulude lehele viivad Ülevaate 1b „Lisa püsikulud“ ja Konto rida „Püsikulud“.
-- Lisatud püsikulu saab ikooni „muu“ (nagu onboardingus); disainis 3k ikooni valikut pole.
+- Lisamise paneelis on ikooni valik (arve + 6 püsikulude ikooni disainist 2d); disainis 3k ikooni valikut pole, välimus on nimekirja rea ikooni järgi. Varem lisatud „muu“ ikooniga püsikulud näitavad kolme täppi, kuni neid muudetakse (siis vaikimisi arve).
 - Veebi paigutus (8 Veeb Ülevaade, Püsikulud: „< Ülevaade“ ja suur pealkiri vasakul) pole tehtud; veebis on leht 640px veerus keskel tavalise päisega.
 - Püsikulu kustutamine on kohe (Teade + „Võta tagasi“), kinnitusdialoogi pole (disainis kustutamist pole).
 - Ülevaate 1b („Lisa püsikulud“) näidatakse, kui püsikulusid pole; siis pole ka kategooriate ridu (nagu disainis).

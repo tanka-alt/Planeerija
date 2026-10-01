@@ -32,14 +32,14 @@ function Pysikulud() {
     setMuudetavId(null);
   }
 
-  // Salvestamine: uus püsikulu (ikoon "muu", nagu onboardingus) või muudatused; Teade + "Võta tagasi"
+  // Salvestamine: uus püsikulu (ikoon valitakse vormis) või muudatused; Teade + "Võta tagasi"
   function salvesta(andmed) {
     if (muudetav) {
       const vana = muudetav;
       muudaPysikulu(vana.id, andmed);
       naitaTeadet(t("pysikulud.salvestatud"), () => muudaPysikulu(vana.id, vana));
     } else {
-      const id = lisaPysikulu({ ...andmed, ikoon: "muu" });
+      const id = lisaPysikulu(andmed);
       naitaTeadet(t("pysikulud.lisatud"), () => kustutaPysikulu({ id }));
     }
     sulge();
