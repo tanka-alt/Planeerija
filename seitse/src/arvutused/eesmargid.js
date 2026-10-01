@@ -153,3 +153,24 @@ export function vajabNousolekut(eesmark) {
 export function parastValjakannet(eesmark, summa, kandja) {
   return parastKannet(eesmark, -summa, kandja);
 }
+
+// Kutse (disain 2m): kutsutu osa puuduolevast summast ja kuine panus. Liikmed pärast liitumist = praegused liikmed ilma kutsututa + kutsutu.
+// Tähtajaga eesmärgil kuus = osa / kuid tähtajani (üles täiseuroni), tähtajata eesmärgil plaanitud summa liikme kohta
+// Kontroll (tana 2026-09-23): Lissabon, kutsutu "Sandra" → teised Kertu, Jaan; 3 liiget, puudu 1440 / 3 = 480, mai 2027 → 8 kuud, 480 / 8 = 60 € kuus
+// Kontroll: Lissabon, kutsutu null (uus inimene) → teised Kertu, Sandra, Jaan; 4 liiget, 1440 / 4 = 360, 360 / 8 = 45 € kuus
+export function kutseOsa(eesmark, tana, kutsutu) {
+  const teised = eesmark.liikmed.filter(liige => liige.nimi !== kutsutu).map(liige => liige.nimi);
+  const osa = umarda(puudu(eesmark.sihtsumma, eesmark.kogutud) / (teised.length + 1));
+  const kuid = kuidTahtajani(tana, eesmark.tahtaeg);
+  let kuus = umarda(eesmark.plaanitudKuus || 0);
+  if (kuid !== null) {
+    kuus = kuid > 0 ? Math.ceil(umarda(osa / kuid)) : osa;
+  }
+  return { teised, osa, kuus };
+}
+
+// Kutse panuse muutmine nuppudega − ja +: samm 10 €, vähemalt 10 €, kõige rohkem kogu osa
+// Kontroll: 60 + 10 = 70, 60 − 10 = 50, 10 − 10 → 10, osa 480: 475 + 10 → 480
+export function muudetudPanus(panus, muutus, osa) {
+  return Math.min(Math.max(panus + muutus, 10), Math.max(osa, 10));
+}

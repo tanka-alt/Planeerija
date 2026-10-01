@@ -20,7 +20,8 @@
     "lisa_tulu": "Add income",
     "tulekul": "Coming soon",
     "logi_valja": "Log out",
-    "tyhista": "Cancel"
+    "tyhista": "Cancel",
+    "ja": "and"
   },
   "vorm": {
     "nimi": "Name",
@@ -44,7 +45,8 @@
     "kategooria_vali": "Choose at least one category.",
     "tahtaeg_minevikus": "The deadline must be next month or later.",
     "valja_isiklik": "The goal only has {{summa}}.",
-    "valja_panus": "Your contribution is {{summa}}."
+    "valja_panus": "Your contribution is {{summa}}.",
+    "juba_kutsutud": "This address has already been invited."
   },
   "sisselogimine": {
     "pealkiri": "Welcome back",
@@ -332,7 +334,7 @@
     "kutsu_kaasa": "Invite others",
     "kutsu": "Invite",
     "kutsu_veel": "Invite more",
-    "kutsu_tekst": "You can invite others after creating the goal.",
+    "kutsu_tekst": "Choose who to invite. Invites go out once the goal is created.",
     "loo": "Create goal",
     "salvesta": "Save changes",
     "loodud": "Goal {{nimi}} created.",
@@ -367,7 +369,13 @@
       "win": "Trophy"
     },
     "isiklik": "Personal",
-    "yhine": "Shared"
+    "yhine": "Shared",
+    "kutsutud_one": "{{count}} invited",
+    "kutsutud_other": "{{count}} invited",
+    "saavad_kutse_one": "{{nimed}} will get an invite once the goal is created.",
+    "saavad_kutse_other": "{{nimed}} will get an invite once the goal is created.",
+    "loodud_kutse_one": "Goal {{nimi}} created. Invite sent to {{nimed}}.",
+    "loodud_kutse_other": "Goal {{nimi}} created. Invites sent to {{nimed}}."
   },
   "planeerija": {
     "pealkiri": "Plan",
@@ -672,5 +680,48 @@
     "10": "October",
     "11": "November",
     "12": "December"
+  },
+  "kutse": {
+    "kutsu_koguma": "Invite to save",
+    "jaga_linki": "Share link",
+    "kopeeri": "Copy link",
+    "kopeeritud": "Link copied.",
+    "kopeerimine_viga": "Couldn't copy the link. Select it and copy it manually.",
+    "apist": "Invite from the app",
+    "epostiga": "Or send by email",
+    "epost_naide": "sandra@example.com",
+    "info": "Each member only sees this goal, not your personal budget.",
+    "saada": "Send invite",
+    "saada_arv_one": "Send invite ({{count}})",
+    "saada_arv_other": "Send invites ({{count}})",
+    "vali_one": "Choose ({{count}})",
+    "vali_other": "Choose ({{count}})",
+    "valmis": "Done",
+    "saadetud": "Invite sent: {{nimed}}.",
+    "otsi": "Search by name or phone number",
+    "eemalda": "Remove {{nimi}}",
+    "kontaktid_apis": "Your contacts in the app",
+    "kontakti_pole": "No contacts found.",
+    "sms": "Not in the app? Enter a phone number and we'll send the invite by text.",
+    "liige": "Member",
+    "kutsutud": "Invited",
+    "kutsus": "{{nimi}} invited you to save",
+    "tahtaeg": "Deadline",
+    "liikmed": "Members",
+    "sina": "you",
+    "sinu_osa": "Your share",
+    "ehk": "or {{summa}} a month",
+    "saad_muuta": "you can change it",
+    "vahem": "Less (−€10)",
+    "rohkem": "More (+€10)",
+    "info_eelarve": "Your contribution is added to your personal budget automatically. {{nimi}} can't see your budget.",
+    "liitu": "Join",
+    "mitte_praegu": "Not now",
+    "liitusid": "You joined {{nimi}}",
+    "lisati": "{{summa}} a month was added to your budget.",
+    "vaata": "View goal",
+    "ei_leitud": "Invite not found",
+    "ei_leitud_tekst": "The link may be wrong or expired. Ask for a new link.",
+    "avalehele": "Go to overview"
   }
 }

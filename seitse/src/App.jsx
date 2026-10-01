@@ -16,6 +16,7 @@ import Suunatud from "./pages/eelarve/Suunatud";
 import Eesmargid from "./pages/eesmargid/Eesmargid";
 import Eesmark from "./pages/eesmargid/Eesmark";
 import EesmargiVorm from "./pages/eesmargid/EesmargiVorm";
+import Kutse from "./pages/eesmargid/Kutse";
 import Planeeri from "./pages/planeeri/Planeeri";
 import PlaneerijaVoog from "./pages/planeeri/PlaneerijaVoog";
 import Naidised from "./pages/naidised/Naidised";
@@ -62,6 +63,7 @@ function App() {
         <Route path="/eesmargid/uus" element={<EesmargiVorm />} />
         <Route path="/eesmargid/:id" element={<Eesmark />} />
         <Route path="/eesmargid/:id/muuda" element={<EesmargiVorm key="muuda" />} />
+        <Route path="/kutse/:kood" element={<Kutse />} />
         <Route path="/planeeri" element={<Planeeri />} />
         <Route path="/planeeri/:teema" element={<PlaneerijaVoog />} />
         <Route path="/planeeri/:teema/:samm" element={<PlaneerijaVoog />} />

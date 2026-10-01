@@ -20,6 +20,7 @@ import TuhiOlek from "../../components/TuhiOlek";
 import EesmargiPopup from "../../components/EesmargiPopup";
 import KinnitusDialoog from "../../components/KinnitusDialoog";
 import PildiNupp from "../../components/PildiNupp";
+import KutsuPaneel from "../../components/KutsuPaneel";
 import { TeadeContext } from "../../context/TeadeContext";
 import { DEMOREZIIM } from "../../seaded";
 
@@ -35,6 +36,7 @@ function Eesmark() {
   const [menyyAvatud, setMenyyAvatud] = useState(false);
   const [kanneAvatud, setKanneAvatud] = useState(false);
   const [valjaAvatud, setValjaAvatud] = useState(false);
+  const [kutsuAvatud, setKutsuAvatud] = useState(false);
   const [kustutaAvatud, setKustutaAvatud] = useState(false);
 
   // Eesmärk aadressist (id on aadressis tekst, andmetes number)
@@ -109,6 +111,12 @@ function Eesmark() {
   function avaKanne() {
     setMenyyAvatud(false);
     setKanneAvatud(true);
+  }
+
+  // Menüüst kutsumisele
+  function avaKutsu() {
+    setMenyyAvatud(false);
+    setKutsuAvatud(true);
   }
 
   // Menüüst väljakandele
@@ -207,11 +215,11 @@ function Eesmark() {
         <p className="fookus-vaike">{fookusTekst}</p>
       </FookusAken>
 
-      {/* Ühisel eesmärgil: kes kui palju pani (riba = osa kogutud summast). Kutsumine tuleb etapis 2 */}
+      {/* Ühisel eesmärgil: kes kui palju pani (riba = osa kogutud summast), kutsutud ja "+ Kutsu" */}
       {yhine &&
         <Aken
           pealkiri={t("eesmark.kes_pani")}
-          tegevus={<Nupp variant="tekst" keelatud><Ikoon nimi="pluss" suurus={16} />{t("eesmark.kutsu")}</Nupp>}
+          tegevus={<Nupp variant="tekst" onClick={() => setKutsuAvatud(true)}><Ikoon nimi="pluss" suurus={16} />{t("eesmark.kutsu")}</Nupp>}
           sakk
         >
           {eesmark.liikmed.map(liige =>
@@ -225,6 +233,18 @@ function Eesmark() {
                   <span>{vormindaSumma(liige.panus, keel)}</span>
                 </div>
                 <Edenemisriba protsent={protsent(liige.panus, eesmark.kogutud)} />
+              </div>
+            </div>
+          )}
+          {/* Kutsutud, kes pole veel liitunud: esitäht, nimi või e-post, silt "Kutsutud" */}
+          {(eesmark.kutsutud || []).map(kutsutu =>
+            <div key={kutsutu.nimi} className={"liikme-rida kutsutu id-" + kutsutu.varv}>
+              <span className="liikme-pilt">{kutsutu.nimi.charAt(0).toUpperCase()}</span>
+              <div className="liikme-rida-sisu">
+                <div className="liikme-rida-ylal">
+                  <span className="kutsutu-nimi">{kutsutu.nimi}</span>
+                  <Silt variant="hall">{t("kutse.kutsutud")}</Silt>
+                </div>
               </div>
             </div>
           )}
@@ -259,7 +279,7 @@ function Eesmark() {
         <Nupp variant="pohi" onClick={() => setKanneAvatud(true)}>{t("eesmark.kanna")}</Nupp>
       </Aken>
 
-      {/* Menüü (2y): muuda, kanna, võta raha välja, kutsu (E8); eraldi aknas kustuta */}
+      {/* Menüü (2y): muuda, kanna, võta raha välja, ühisel kutsu; eraldi aknas kustuta */}
       <AlumineLeht avatud={menyyAvatud} sulge={() => setMenyyAvatud(false)} pealkiri={t("eesmark.pealkiri")}>
         <div className="eesmargi-menyy">
           <NimekirjaRida ikoon="pliiats" nimi={t("eesmark.muuda")} alltekst={t("eesmark.muuda_tekst")} nool to={"/eesmargid/" + eesmark.id + "/muuda"} />
@@ -269,9 +289,7 @@ function Eesmark() {
             ? <NimekirjaRida ikoon="valja" nimi={t("eesmark.valja")} alltekst={valjaTekst} nool onClick={avaValjakanne} />
             : <NimekirjaRida ikoon="valja" nimi={t("eesmark.valja")} alltekst={valjaTekst} />
           }
-          <NimekirjaRida ikoon="kutsu" nimi={t("eesmark.kutsu_liikmeid")} alltekst={t("eesmark.kutsu_tekst")}>
-            <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
-          </NimekirjaRida>
+          {yhine && <NimekirjaRida ikoon="kutsu" nimi={t("eesmark.kutsu_liikmeid")} alltekst={t("eesmark.kutsu_tekst")} nool onClick={avaKutsu} />}
         </div>
         <div className="eesmargi-menyy kustuta">
           {/* Isiklikku saab kustutada kohe; ühist alles siis, kui kasutaja panus on välja kantud (0) */}
@@ -292,6 +310,9 @@ function Eesmark() {
       <AlumineLeht avatud={valjaAvatud} sulge={() => setValjaAvatud(false)} pealkiri={t("eesmark.valja")}>
         {valjaAvatud && <EesmargiPopup eesmarkId={eesmark.id} sulge={() => setValjaAvatud(false)} valja />}
       </AlumineLeht>
+
+      {/* Kutsumine (2l, 2w) */}
+      {yhine && <KutsuPaneel avatud={kutsuAvatud} sulge={() => setKutsuAvatud(false)} eesmark={eesmark} />}
 
       {/* Kustutamise kinnitus (4b), pöördumatu tegevus: hoiatusikoon */}
       <KinnitusDialoog

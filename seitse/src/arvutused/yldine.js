@@ -49,3 +49,12 @@ export function epostOnOige(epost) {
   const osad = epost.split("@");
   return osad.length === 2 && osad[0] !== "" && osad[1].includes(".") && !osad[1].endsWith(".") && !epost.includes(" ");
 }
+
+// Nimed üheks tekstiks: "Sandra", "Sandra ja Jaan", "Sandra, Jaan ja Liis" (sidesõna tuleb tõlkest: "ja" / "and")
+// Kontroll: ["Sandra"] → "Sandra", ["Sandra", "Jaan"] → "Sandra ja Jaan", ["Sandra", "Jaan", "Liis"] → "Sandra, Jaan ja Liis", [] → ""
+export function nimekiri(nimed, ja) {
+  if (nimed.length < 2) {
+    return nimed.join("");
+  }
+  return nimed.slice(0, -1).join(", ") + " " + ja + " " + nimed[nimed.length - 1];
+}

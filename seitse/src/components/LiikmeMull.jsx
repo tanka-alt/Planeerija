@@ -3,7 +3,7 @@
 function LiikmeMull({ nimi, varv }) {
   return (
     <span className={"liikme-mull id-" + varv} role="img" aria-label={nimi}>
-      {nimi.charAt(0)}
+      {nimi.charAt(0).toUpperCase()}
     </span>
   )
 }

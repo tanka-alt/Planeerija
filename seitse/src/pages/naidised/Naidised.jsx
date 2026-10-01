@@ -47,6 +47,8 @@ const demoLingid = [
   { nimi: "Eesmärk · Uus diivan (isiklik, veidi maas)", aadress: "/eesmargid/1", ikoon: "eesmargid" },
   { nimi: "Eesmärk · Puhvrifond (tähtajata)", aadress: "/eesmargid/3", ikoon: "eesmargid" },
   { nimi: "Eesmärk · vale aadress", aadress: "/eesmargid/99", ikoon: "viga" },
+  { nimi: "Kutse · Lissaboni reis (Sandra vaade)", aadress: "/kutse/lissabon", ikoon: "kutsu" },
+  { nimi: "Kutse · vale kood", aadress: "/kutse/puudub", ikoon: "viga" },
   { nimi: "Planeeri · assistent soovitab (R1, R3, R4)", aadress: "/planeeri", ikoon: "planeeri" },
   { nimi: "Planeeri · kõik korras (R5)", aadress: "/planeeri?olek=korras", ikoon: "planeeri", demo: true },
   { nimi: "Planeeri · uus kasutaja (R6)", aadress: "/planeeri?olek=uus", ikoon: "planeeri", demo: true },

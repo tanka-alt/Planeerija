@@ -32,7 +32,9 @@
    29. Silt
    30. KinnitusDialoog
    31. VihjeRida
-   32. SoovitusKaart */
+   32. SoovitusKaart
+   33. KontaktiValik
+   34. KutsuPaneel */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -246,6 +248,13 @@
 .sisend-lopp {
   color: var(--tekst-hall);
   font-size: 16px;
+}
+
+/* Ikoon välja ees (nt ümbrik) */
+.sisend-ikoon {
+  display: flex;
+  flex: none;
+  color: var(--tekst-hall);
 }
 
 /* Veaolek: valge taust ja punane ääris */
@@ -3024,4 +3033,263 @@
   color: var(--tekst-link);
   font-size: var(--vaike);
   font-weight: 600;
+}
+
+/* ========== 33. KONTAKTIVALIK ========== */
+/* Kontaktide valik (disain 2w): valge otsinguväli, valitud kiibid, valges aknas kontaktid, SMS info */
+.kontaktid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kontaktid-otsing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--sisend);
+  padding: 0 16px;
+  border-radius: var(--sisendi-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-sisend);
+  color: var(--tekst-hall);
+}
+
+.kontaktid-otsing:focus-within {
+  outline: 2px solid var(--ikoon);
+  outline-offset: -2px;
+}
+
+.kontaktid-otsing input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--tekst);
+  font: inherit;
+  font-size: 15px;
+}
+
+.kontaktid-otsing input::placeholder {
+  color: var(--tekst-hall);
+}
+
+/* Valitud: valge pill, esitäht kontakti värvi pinnal, × */
+.kontaktid-kiibid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kontakti-kiip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 4px 0 4px;
+  border-radius: 18px;
+  background: var(--aken);
+  box-shadow: 0 1px 2px rgba(28, 47, 51, .08);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kontakti-kiip-taht {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--id-pind);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kontakti-kiip button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--tekst-hall);
+  cursor: pointer;
+}
+
+.kontaktid-silt {
+  padding: 4px 6px 0;
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  font-weight: 600;
+}
+
+.kontaktid-nimekiri {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 4px 18px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+  list-style: none;
+}
+
+.kontaktid-nimekiri li + li {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+/* Kontakti rida on nupp: kogu rida valib; lukus (liige, kutsutud) ei saa vajutada */
+.kontakt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--tekst);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kontakt:disabled {
+  cursor: default;
+}
+
+.kontakt .liikme-pilt {
+  width: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+
+/* Valikuring: tühi hall ring, valitul tume ring linnukesega */
+.kontakt-ring {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--katkendjoon);
+  border-radius: 50%;
+  color: var(--aken);
+}
+
+.kontakt-ring.valitud {
+  border-color: var(--ikoon);
+  background: var(--ikoon);
+}
+
+/* SMS info: katkendjoonega ring telefoni ikooniga */
+.kontaktid-sms {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+.kontaktid-sms-ikoon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px dashed var(--id-hele);
+  border-radius: 50%;
+  color: var(--ikoon);
+}
+
+/* ========== 34. KUTSUPANEEL ========== */
+/* "Kutsu koguma" (disain 2l): lingi väli, kaks 52px ümmargust nuppu (kopeeri roosa, kontaktid hall), e-post, silmaga selgitus */
+.kutsu-vorm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kutsu-vorm .aken {
+  gap: 10px;
+}
+
+.kutsu-link-rida {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kutsu-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: var(--sisend);
+  padding: 0 14px;
+  border-radius: var(--sisendi-raadius);
+  background: var(--taust);
+  box-shadow: var(--vari-sisend);
+  color: var(--tekst-hall);
+  font-size: 15px;
+}
+
+.kutsu-link span {
+  overflow: hidden;
+  color: var(--tekst);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kutsu-nupp {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--hall-nupp);
+  box-shadow: var(--vari-pohinupp);
+  color: var(--tekst-tumedaim);
+  cursor: pointer;
+}
+
+.kutsu-nupp.kopeeri {
+  background: var(--teisene-nupp);
+  box-shadow: var(--vari-teisene-nupp);
+}
+
+.kutsu-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 4px 6px;
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+.kutsu-info-ikoon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ikoonnupu-laige), var(--id-pind);
+  box-shadow: var(--vari-ikoonnupp);
 }

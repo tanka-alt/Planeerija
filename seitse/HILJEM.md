@@ -59,8 +59,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Eesmärgi detail ja kandmine (L5)
 
-- Menüüs (2y) on „Kutsu liikmeid“ sildiga „Tulekul“ → kutsumine (E8).
-- Liikmete akna päises on „+ Kutsu“ keelatud → kutsumise paneel (etapp 2).
 - Tähtajata eesmärgi (Puhvrifond) detaili disainis pole: praegu ruudud „Plaanis“ / „Puudu“ ja tekst „Tähtaega pole, kanna siis, kui saad.“ Soovitatud kanne on siis plaanitud summa (Puhvrifondil 0 → soovituse nuppu pole).
 - Kasutaja leitakse ühise eesmärgi liikmete seast eesnime järgi (`kasutaja.nimi` esimene sõna = `liige.nimi`) → backendiga saab liige kasutaja id.
 - Kanne muudab ainult eesmärgi kogutud summat (ja kasutaja panust) ning konto jääki. Tehingute nimekirja kannet ei lisata ja eelarve numbrid ei muutu.
@@ -179,8 +177,8 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Uus ja muuda eesmärki (E7)
 
 - Muutmisel jääb plaanitud kuine sissemakse (`plaanitudKuus`) samaks; „Uus soovituslik sissemakse“ on ainult info. Uuel eesmärgil pannakse plaanitud sissemakseks soovitus (ühisel kasutaja osa).
-- Muutmise vormis liikmeid eemaldada ei saa (disainis „−“ nupud) ja „Kutsu veel“ / uue ühise eesmärgi „Kutsu“ on „Tulekul“ → E8.
-- Uus ühine eesmärk luuakse ainult kasutajaga liikmena (kasutaja otsus) → kutsumine E8.
+- Muutmise vormis liikmeid ega kutsutuid eemaldada ei saa (disainis „−“ nupud).
+- Uus ühine eesmärk luuakse ainult kasutajaga liikmena (kasutaja otsus); valitud kontaktid lähevad `kutsutud` nimekirja.
 - Disainis 2k pole värvivalikut; vormis on see nagu 2z (ka uuel eesmärgil), et saaks valida vaba värvi.
 - Värvimullid on `--id-riba` toonis, vasakule joondatud (kasutaja otsus).
 - Disainis on pildita bänneri asemel katkendjoonega kast „Lisa bänneri pilt“; praegu on kohe muster eesmärgi värvis ja ikooni järgi (kasutaja otsus) ning „Lisa pilt“ nupp.
@@ -196,6 +194,17 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Ühise eesmärgi kustutamine eemaldab eesmärgi ainult kasutaja nimekirjast; teised liikmed teadet ei saa („Teised liikmed saavad teate“ on disainist) → backend.
 - Ühine eesmärk, kus kasutaja on ainuke liige: väljakanne läheb kohe kontole, nõusolekut pole vaja (kasutaja otsus).
 - Väljakanne (nagu kanne) ei lisa tehingut ega muuda eelarve numbreid, ainult eesmärgi kogutud summat, kasutaja panust ja konto jääki.
+
+## Kutsumine ja kutse vastuvõtmine (E8)
+
+- Backendi pole: kutse (link, e-post, kontaktid) lisab inimese ainult eesmärgi `kutsutud` nimekirja (silt „Kutsutud“); keegi kutset tegelikult ei saa ega liitu → backend (kutse saatmine, liitumine, kutsutu muutub liikmeks).
+- Kontaktid (`kontaktid` näidisandmetes) on näidised; „Pole äpis? … SMS-iga“ on ainult info (kasutaja otsus) → telefoninumbri väli ja SMS backendiga.
+- Kutse vaade `/kutse/:kood` on demo kutsutu vaatest (kasutaja otsus): `/kutse/lissabon` = Sandra vaade (disain 2m), teiste ühiste eesmärkide kood on eesmärgi id. „Liitu“ näitab kinnitust (4c), andmed ei muutu. Isikliku eesmärgi id-ga link → „Kutset ei leitud“.
+- Kutse link on päris aadress (`localhost:5180/kutse/lissabon`), disainis `7.app/k/lissabon-4F2K` → lühike link backendiga.
+- Kutsuda saab ainult ühisele eesmärgile; isikliku eesmärgi menüüs „Kutsu liikmeid“ rida pole (isikliku muutmine ühiseks puudub).
+- Uue ühise eesmärgi plaanitud sissemakse on osa kõigi (kasutaja + kutsutud) peale (2k „Kolmekesi …“), aga kuni kutsutud pole liitunud, arvestab eesmärgi leht ainult liikmeid → staatus võib olla „Graafikust maas“. Lahendub, kui kutsutud liituvad (backend).
+- Kontaktide valiku päises on pealkiri vasakul tagasi-nupu kõrval (AlumineLeht), disainis 2w keskel.
+- Kutse panuse samm on 10 € (vähemalt 10 €, kõige rohkem kogu osa); disainis sammu pole kirjas.
 
 ## Planeeri (etapp 2 ja 3)
 

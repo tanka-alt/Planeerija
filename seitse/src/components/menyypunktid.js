@@ -9,8 +9,8 @@ export const menyypunktid = [
   { aadress: "/konto", nimi: "menyy.konto", ikoon: "konto" }
 ];
 
-// Lehed, kus menüüd ei näidata (aadress algab nendega, nt /alustamine/2)
-export const ilmaMenyyta = ["/sisselogimine", "/registreerimine", "/alustamine"];
+// Lehed, kus menüüd ei näidata (aadress algab nendega, nt /alustamine/2); kutse vaade on kutsutu vaade (disain 2m)
+export const ilmaMenyyta = ["/sisselogimine", "/registreerimine", "/alustamine", "/kutse"];
 
 // Mobiili menüü (TabRiba) on peidus ka planeerija voos (küsimused, mõtleb, variant, kinnitatud; näha ainult tulemuse juures)
 // ja lisatulu suunamise kinnitusel (/eelarve/suunatud/15)

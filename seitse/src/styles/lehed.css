@@ -14,7 +14,8 @@
    11. Tulud
    12. Suunamise kinnitus
    13. Konto
-   14. Eesmärgi vorm ja eesmärkide tühi olek */
+   14. Eesmärgi vorm ja eesmärkide tühi olek
+   15. Kutse */
 
 /* ========== 1. LEHE RAAM ========== */
 /* Mobiil: sisu 16px servast, akende vahe 12px.
@@ -491,6 +492,14 @@
   justify-content: space-between;
   gap: 12px;
   font-weight: 600;
+}
+
+/* Kutsutu (pole veel liitunud): pikk e-post lõigatakse "…" */
+.kutsutu-nimi {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .liikme-rida .riba {
@@ -2530,9 +2539,33 @@
   gap: 12px;
 }
 
+.vorm-kutsu-mullid {
+  display: flex;
+  flex: none;
+  gap: 12px;
+}
+
+.vorm-kutsu-lisa {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px dashed var(--katkendjoon);
+  border-radius: 50%;
+  background: none;
+  color: var(--tekst);
+  cursor: pointer;
+}
+
+.vorm-kutsu .vaike {
+  text-wrap: pretty;
+}
+
 /* Liikme mull vormis suurem (disain 2z: 40px) */
-.vorm-liikmed .liikme-mull,
-.vorm-kutsu .liikme-mull {
+.vorm-liikmed .liikme-mull {
   width: 40px;
   height: 40px;
   font-size: var(--pohitekst);
@@ -2593,5 +2626,227 @@
 
   .vorm-ikoonid {
     grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  }
+}
+
+/* ========== 15. KUTSE ========== */
+/* Kutse vastuvõtmine (disain 2m, kutsutu vaade) ja liitumise kinnitus (4c): menüüta leht, üleval X */
+.kutse {
+  min-height: 100vh;
+  padding-top: 20px;
+  padding-bottom: 32px;
+}
+
+.kutse-pais {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.kutse-pais .nupp-ikoon {
+  background: var(--aken);
+}
+
+/* Bänner ja kutsuja silt all vasakul (valge pill pildiga) */
+.kutse-banner {
+  position: relative;
+}
+
+.kutse-kutsuja {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 22px;
+  background: var(--aken);
+  box-shadow: 0 1px 2px rgba(28, 47, 51, .10), 0 4px 10px -4px rgba(28, 47, 51, .18);
+  font-size: var(--vaike);
+  font-weight: 600;
+}
+
+.kutse-kutsuja img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.kutse-nimi {
+  padding: 4px 4px 0;
+  text-wrap: pretty;
+}
+
+/* Seis: summad ja protsent, tume riba, kaks halli ruutu */
+.kutse .aken:has(.kutse-seis) {
+  gap: 12px;
+}
+
+.kutse-seis {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+/* Riba nagu disainis: hall rada, täide ikooni toonis (eesmärgi värvi pole) */
+.kutse-seis + .riba-tume {
+  background: var(--riba-rada);
+}
+
+.kutse-seis + .riba-tume .riba-taide {
+  background: var(--riba-laige), var(--ikoon);
+}
+
+.kutse-ruudud {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.kutse-ruut {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--taust);
+  font-weight: 600;
+}
+
+.kutse-ruut-silt {
+  color: var(--tekst-hall);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Sinu osa: suur summa keskel, all − / + rida poolläbipaistval pinnal */
+.kutse .aken-fookus:has(.kutse-osa) {
+  gap: 14px;
+}
+
+.kutse-osa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.kutse-osa .fookus-silt {
+  justify-content: center;
+}
+
+.kutse-osa-summa {
+  font-family: var(--font-pealkiri);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: var(--tekst-tumedaim);
+}
+
+.kutse-samm {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, .35);
+  box-shadow: var(--vari-sisend);
+}
+
+.kutse-samm-nupp {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--aken);
+  box-shadow: var(--vari-valge-taide);
+  color: var(--id-joon);
+  cursor: pointer;
+}
+
+.kutse-samm-keskel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.kutse-samm-summa {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.kutse-samm-silt {
+  font-size: 12px;
+}
+
+.kutse-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 2px 6px;
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+}
+
+.kutse-info svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* Nupud all: "Liitu" ja allajoonimata "Mitte praegu" */
+.kutse-nupud {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.kutse-nupud .nupp-tekst {
+  height: 44px;
+  text-decoration: none;
+}
+
+/* Liitumise kinnitus (4c): kera, pealkiri ja tekst keskel */
+.kutse-kinnitus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 12px 0;
+  text-align: center;
+}
+
+.kutse-kinnitus .taepiring {
+  margin-bottom: 8px;
+}
+
+.kutse-kinnitus h1 {
+  font-size: 27px;
+  line-height: 33px;
+  text-wrap: balance;
+}
+
+.kutse-kinnitus p {
+  color: var(--tekst-hall);
+  line-height: 22px;
+}
+
+@media (min-width: 1024px) {
+  .kutse {
+    max-width: 640px;
   }
 }

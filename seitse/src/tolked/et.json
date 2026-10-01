@@ -20,7 +20,8 @@
     "lisa_tulu": "Lisa tulu",
     "tulekul": "Tulekul",
     "logi_valja": "Logi välja",
-    "tyhista": "Tühista"
+    "tyhista": "Tühista",
+    "ja": "ja"
   },
   "vorm": {
     "nimi": "Nimi",
@@ -44,7 +45,8 @@
     "kategooria_vali": "Vali vähemalt üks kategooria.",
     "tahtaeg_minevikus": "Tähtaeg peab olema vähemalt järgmises kuus.",
     "valja_isiklik": "Eesmärgil on ainult {{summa}}.",
-    "valja_panus": "Sinu panus on {{summa}}."
+    "valja_panus": "Sinu panus on {{summa}}.",
+    "juba_kutsutud": "See aadress on juba kutsutud."
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi",
@@ -332,7 +334,7 @@
     "kutsu_kaasa": "Kutsu kaasa",
     "kutsu": "Kutsu",
     "kutsu_veel": "Kutsu veel",
-    "kutsu_tekst": "Teisi saad kutsuda pärast eesmärgi loomist.",
+    "kutsu_tekst": "Vali, keda kutsuda. Kutse läheb teele, kui eesmärk on loodud.",
     "loo": "Loo eesmärk",
     "salvesta": "Salvesta muudatused",
     "loodud": "Eesmärk {{nimi}} loodud.",
@@ -367,7 +369,13 @@
       "win": "Karikas"
     },
     "isiklik": "Isiklik",
-    "yhine": "Ühine"
+    "yhine": "Ühine",
+    "kutsutud_one": "{{count}} kutsutud",
+    "kutsutud_other": "{{count}} kutsutud",
+    "saavad_kutse_one": "{{nimed}} saab kutse, kui eesmärk on loodud.",
+    "saavad_kutse_other": "{{nimed}} saavad kutse, kui eesmärk on loodud.",
+    "loodud_kutse_one": "Eesmärk {{nimi}} loodud. {{nimed}} sai kutse.",
+    "loodud_kutse_other": "Eesmärk {{nimi}} loodud. {{nimed}} said kutse."
   },
   "planeerija": {
     "pealkiri": "Planeeri",
@@ -672,5 +680,48 @@
     "10": "oktoobril",
     "11": "novembril",
     "12": "detsembril"
+  },
+  "kutse": {
+    "kutsu_koguma": "Kutsu koguma",
+    "jaga_linki": "Jaga linki",
+    "kopeeri": "Kopeeri link",
+    "kopeeritud": "Link kopeeritud.",
+    "kopeerimine_viga": "Linki ei õnnestunud kopeerida. Vali see ja kopeeri käsitsi.",
+    "apist": "Kutsu äpist",
+    "epostiga": "Või saada e-postiga",
+    "epost_naide": "sandra@naide.ee",
+    "info": "Iga liige näeb ainult seda eesmärki, mitte sinu isiklikku eelarvet.",
+    "saada": "Saada kutse",
+    "saada_arv_one": "Saada kutse ({{count}})",
+    "saada_arv_other": "Saada kutse ({{count}})",
+    "vali_one": "Vali ({{count}})",
+    "vali_other": "Vali ({{count}})",
+    "valmis": "Valmis",
+    "saadetud": "Kutse saadetud: {{nimed}}.",
+    "otsi": "Otsi nime või telefoninumbri järgi",
+    "eemalda": "Eemalda {{nimi}}",
+    "kontaktid_apis": "Sinu kontaktid äpis",
+    "kontakti_pole": "Sellist kontakti ei leitud.",
+    "sms": "Pole äpis? Sisesta telefoninumber ja saadame kutse SMS-iga.",
+    "liige": "Liige",
+    "kutsutud": "Kutsutud",
+    "kutsus": "{{nimi}} kutsus koguma",
+    "tahtaeg": "Tähtaeg",
+    "liikmed": "Liikmed",
+    "sina": "sina",
+    "sinu_osa": "Sinu osa",
+    "ehk": "ehk {{summa}} kuus",
+    "saad_muuta": "saad muuta",
+    "vahem": "Vähem (−10 €)",
+    "rohkem": "Rohkem (+10 €)",
+    "info_eelarve": "Panus lisandub automaatselt sinu isiklikku eelarvesse. {{nimi}} ei näe sinu eelarvet.",
+    "liitu": "Liitu",
+    "mitte_praegu": "Mitte praegu",
+    "liitusid": "Liitusid eesmärgiga {{nimi}}",
+    "lisati": "{{summa}} kuus lisati sinu eelarvesse.",
+    "vaata": "Vaata eesmärki",
+    "ei_leitud": "Kutset ei leitud",
+    "ei_leitud_tekst": "Link võib olla vale või aegunud. Küsi kutsujalt uus link.",
+    "avalehele": "Avalehele"
   }
 }

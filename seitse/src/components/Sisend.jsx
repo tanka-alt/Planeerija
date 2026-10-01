@@ -1,14 +1,16 @@
 // Sisend.jsx – sisestusväli koos sildi, valikulise lõpu (€) ja veateatega
 // muuda: valikuline funktsioon, mida kutsutakse iga muutuse korral uue tekstiga (kui leht peab väärtust kohe kasutama)
+// ikoon: valikuline joonikoon välja ees (näiteks ümbrik e-posti väljal)
 import Ikoon from "./Ikoon";
 
-function Sisend({ silt, ref, tyyp = "text", klaviatuur, vaartus, kohatait, lopp, viga, muuda }) {
+function Sisend({ silt, ref, tyyp = "text", klaviatuur, vaartus, kohatait, lopp, viga, muuda, ikoon }) {
   return (
     <label className="sisend">
       <span className="sisend-silt">{silt}</span>
 
-      {/* Väli ja lõpp (näiteks €) */}
+      {/* Valikuline ikoon, väli ja lõpp (näiteks €) */}
       <span className={viga ? "sisend-vali sisend-vali-viga" : "sisend-vali"}>
+        {ikoon && <span className="sisend-ikoon"><Ikoon nimi={ikoon} suurus={18} /></span>}
         <input
           ref={ref}
           type={tyyp}

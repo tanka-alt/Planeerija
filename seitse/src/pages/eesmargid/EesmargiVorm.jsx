@@ -1,13 +1,14 @@
 // EesmargiVorm.jsx – uue eesmärgi loomine (/eesmargid/uus, disain 2k) ja muutmine (/eesmargid/:id/muuda, disain 2z), sama vorm.
 // Nimi, ikoon, värv (vaba valik, vaikimisi järgmine vaba), bänner (pildita muster eesmärgi värvis ja ikooni järgi või üleslaaditud pilt),
-// sihtsumma, tähtaeg (valikuline), uuel eesmärgil Isiklik / Ühine. Soovituslik sissemakse uueneb kirjutamise ajal
+// sihtsumma, tähtaeg (valikuline), uuel eesmärgil Isiklik / Ühine. Soovituslik sissemakse uueneb kirjutamise ajal.
+// Ühisele eesmärgile saab kontakte kutsuda (2k "Kutsu kaasa", muutmisel "Kutsu veel"); kutse läheb salvestamisel
 import { useContext, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
 import { soovituslikSissemakse, vabaVarv } from "../../arvutused/eesmargid";
-import { loeSumma, vormindaSumma } from "../../arvutused/yldine";
+import { loeSumma, nimekiri, vormindaSumma } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Aken from "../../components/Aken";
 import FookusAken from "../../components/FookusAken";
@@ -21,6 +22,7 @@ import PildiNupp from "../../components/PildiNupp";
 import LiikmeMull from "../../components/LiikmeMull";
 import AlumineLeht from "../../components/AlumineLeht";
 import TuhiOlek from "../../components/TuhiOlek";
+import KontaktiValik from "../../components/KontaktiValik";
 
 // Eesmärgi ikoonid (illustratsioonid failist assets/ikoonid.js, vestlusmull "chat" ei sobi eesmärgiks).
 // Vormis on korraga näha esimesed 9, "+" avab paneeli kõigi ikoonidega
@@ -52,6 +54,8 @@ function EesmargiVorm() {
   const [tahtaeg, setTahtaeg] = useState(vana && vana.tahtaeg ? vana.tahtaeg : "");
   const [yhine, setYhine] = useState(false);
   const [ikoonidAvatud, setIkoonidAvatud] = useState(false);
+  const [kontaktidAvatud, setKontaktidAvatud] = useState(false);
+  const [uuedKutsutud, setUuedKutsutud] = useState([]);
   const [nimiViga, setNimiViga] = useState("");
   const [summaViga, setSummaViga] = useState("");
   const [tahtaegViga, setTahtaegViga] = useState("");
@@ -67,8 +71,8 @@ function EesmargiVorm() {
     )
   }
 
-  // Soovituslik sissemakse (arvutused/eesmargid.js): muutmisel kogutud ja liikmed eesmärgist, uuel 0 ja ühisel ainult kasutaja
-  const liikmeid = vana ? vana.liikmed.length : (yhine ? 1 : 0);
+  // Soovituslik sissemakse (arvutused/eesmargid.js): muutmisel kogutud ja liikmed eesmärgist, uuel 0; ühisel kasutaja ja kutsutud ("Kolmekesi …")
+  const liikmeid = vana ? vana.liikmed.length : (yhine ? 1 + uuedKutsutud.length : 0);
   const summa = loeSumma(sihtsumma);
   const soovitus = soovituslikSissemakse(summa || 0, vana ? vana.kogutud : 0, tahtaeg || null, tana, liikmeid);
 
@@ -76,6 +80,16 @@ function EesmargiVorm() {
   const nahtavad = IKOONID.slice(0, NAHTAVAID);
   if (!nahtavad.includes(ikoon)) {
     nahtavad[NAHTAVAID - 1] = ikoon;
+  }
+
+  // Kutsutud: muutmisel juba kutsutud (lukus) ja vormis valitud kontaktid
+  const vanadKutsutud = vana ? vana.kutsutud || [] : [];
+  const kutsutudNimed = nimekiri(uuedKutsutud.map(kontakt => kontakt.nimi.split(" ")[0]), t("yldine.ja"));
+
+  // Kontaktid valitud: vormi olekusse (saadetakse salvestamisel), paneel sulgub
+  function valiKontaktid(kontaktid) {
+    setUuedKutsutud(kontaktid.map(kontakt => ({ nimi: kontakt.nimi, varv: kontakt.varv })));
+    setKontaktidAvatud(false);
   }
 
   // Ikoon valitakse: paneel sulgub
@@ -110,20 +124,28 @@ function EesmargiVorm() {
     }
 
     const andmed = { nimi, ikoon, varv, pilt, sihtsumma: summa, tahtaeg: tahtaeg || null };
+    if (vana && vana.liikmed.length > 0) {
+      andmed.kutsutud = vanadKutsutud.concat(uuedKutsutud);
+    }
     if (vana) {
       // Muutmisel jääb plaanitud sissemakse samaks (soovitus on ainult info, vt HILJEM.md)
       muudaEesmarki(vana.id, andmed);
       naitaTeadet(t("eesmargivorm.salvestatud"), () => muudaEesmarki(vana.id, vana));
       navigate("/eesmargid/" + vana.id);
     } else {
-      // Uus eesmärk: plaanitud sissemakse = soovitus (ühisel kasutaja osa); ühisel on liikmeks esialgu ainult kasutaja (kutsumine E8)
+      // Uus eesmärk: plaanitud sissemakse = soovitus (ühisel kasutaja osa); ühisel on liikmeks kasutaja, valitud kontaktid saavad kutse
       const uusId = lisaEesmark({
         ...andmed,
         kogutud: 0,
         plaanitudKuus: yhine ? soovitus.inimeseKohta : soovitus.kuus,
-        liikmed: yhine ? [{ nimi: kasutaja.nimi.split(" ")[0], varv: kasutaja.varv, panus: 0 }] : []
+        liikmed: yhine ? [{ nimi: kasutaja.nimi.split(" ")[0], varv: kasutaja.varv, panus: 0 }] : [],
+        kutsutud: yhine ? uuedKutsutud : []
       });
-      naitaTeadet(t("eesmargivorm.loodud", { nimi }));
+      if (yhine && uuedKutsutud.length > 0) {
+        naitaTeadet(t("eesmargivorm.loodud_kutse", { nimi, nimed: kutsutudNimed, count: uuedKutsutud.length }));
+      } else {
+        naitaTeadet(t("eesmargivorm.loodud", { nimi }));
+      }
       navigate("/eesmargid/" + uusId);
     }
     window.scrollTo(0, 0);
@@ -241,7 +263,7 @@ function EesmargiVorm() {
         </FookusAken>
       </div>
 
-      {/* Muutmisel ühise eesmärgi liikmed; kutsumine ja eemaldamine tulevad E8-s */}
+      {/* Muutmisel ühise eesmärgi liikmed ja kutsutud; "Kutsu veel" avab kontaktid (kutse läheb salvestamisel) */}
       {vana && vana.liikmed.length > 0 &&
         <Aken pealkiri={t("eesmargivorm.liikmed")} tegevus={<span className="vaike">{t("eesmargivorm.liikmeid", { count: vana.liikmed.length })}</span>}>
           <ul className="vorm-liikmed">
@@ -254,23 +276,60 @@ function EesmargiVorm() {
                 </span>
               </li>
             )}
+            {vanadKutsutud.concat(uuedKutsutud).map(kutsutu =>
+              <li key={kutsutu.nimi}>
+                <LiikmeMull nimi={kutsutu.nimi} varv={kutsutu.varv} />
+                <span className="rida-tekst">
+                  <span className="rida-nimi">{kutsutu.nimi}</span>
+                </span>
+                <Silt variant="hall">{t("kutse.kutsutud")}</Silt>
+              </li>
+            )}
           </ul>
-          <Nupp variant="lisa" keelatud>{t("eesmargivorm.kutsu_veel")}<Silt variant="tulekul">{t("yldine.tulekul")}</Silt></Nupp>
+          <Nupp variant="lisa" onClick={() => setKontaktidAvatud(true)}>{t("eesmargivorm.kutsu_veel")}</Nupp>
         </Aken>
       }
 
-      {/* Uuel ühisel eesmärgil kutsumine (E8): seni ainult kasutaja ja keelatud "Kutsu" */}
+      {/* Uuel ühisel eesmärgil "Kutsu kaasa" (2k): valitud kontaktide mullid, "+" avab kontaktid; kutse läheb, kui eesmärk on loodud */}
       {!vana && yhine &&
-        <Aken pealkiri={t("eesmargivorm.kutsu_kaasa")}>
+        <Aken
+          pealkiri={t("eesmargivorm.kutsu_kaasa")}
+          tegevus={uuedKutsutud.length > 0 && <span className="vaike">{t("eesmargivorm.kutsutud", { count: uuedKutsutud.length })}</span>}
+        >
           <div className="vorm-kutsu">
-            <LiikmeMull nimi={kasutaja.nimi} varv={kasutaja.varv} />
-            <p className="vaike">{t("eesmargivorm.kutsu_tekst")}</p>
+            {uuedKutsutud.length > 0 &&
+              <span className="vorm-kutsu-mullid">
+                {uuedKutsutud.map(kontakt =>
+                  <span key={kontakt.nimi} className={"liikme-pilt id-" + kontakt.varv} role="img" aria-label={kontakt.nimi}>{kontakt.nimi.charAt(0)}</span>
+                )}
+              </span>
+            }
+            <button type="button" className="vorm-kutsu-lisa" aria-label={t("eesmargivorm.kutsu")} onClick={() => setKontaktidAvatud(true)}>
+              <Ikoon nimi="pluss" suurus={20} />
+            </button>
+            <p className="vaike">
+              {uuedKutsutud.length > 0
+                ? t("eesmargivorm.saavad_kutse", { nimed: kutsutudNimed, count: uuedKutsutud.length })
+                : t("eesmargivorm.kutsu_tekst")}
+            </p>
           </div>
-          <Nupp variant="lisa" keelatud>{t("eesmargivorm.kutsu")}<Silt variant="tulekul">{t("yldine.tulekul")}</Silt></Nupp>
         </Aken>
       }
 
       <Nupp variant="pohi" type="submit">{vana ? t("eesmargivorm.salvesta") : t("eesmargivorm.loo")}</Nupp>
+
+      {/* Kontaktide valik (2w): liikmed ja juba kutsutud lukus, vormis valitud on alguses märgitud */}
+      <AlumineLeht avatud={kontaktidAvatud} sulge={() => setKontaktidAvatud(false)} pealkiri={t("kutse.apist")}>
+        {kontaktidAvatud &&
+          <KontaktiValik
+            liikmed={vana ? vana.liikmed.map(liige => liige.nimi) : []}
+            kutsutud={vanadKutsutud.map(kutsutu => kutsutu.nimi)}
+            algus={uuedKutsutud.map(kontakt => kontakt.nimi)}
+            vorm
+            kinnita={valiKontaktid}
+          />
+        }
+      </AlumineLeht>
 
       {/* Kõik ikoonid */}
       <AlumineLeht avatud={ikoonidAvatud} sulge={() => setIkoonidAvatud(false)} pealkiri={t("eesmargivorm.koik_ikoonid")}>

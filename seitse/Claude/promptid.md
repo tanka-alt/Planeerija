@@ -76,6 +76,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] E6 Vihjeread teistel lehtedel (Eelarve, kategooria, Ülevaade, Tulud, eesmärgi detail; Planeeri kerib kaardini)
 - [x] E7 Uus ja muuda eesmärki, isikliku eesmärgi kustutamine (ikoonid, bänner ja pildi üleslaadimine, eesmärkide tühi olek)
 - [x] E7b Väljakanne ja ühise eesmärgi kustutamine (taotlus „Ootel“, demo nõusolek)
+- [x] E8 Kutsumine ja kutse vastuvõtmine (link, e-post, kontaktid äpist, kutsutud vormis ja eesmärgil, Sandra vaade ja liitumise kinnitus)
 
 ---
 
@@ -84,15 +85,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2
 
 Iga prompti juurde käib: vaata disainist (ekraanide numbrid leiad disain/0 Sisukord.dc.html failist) ja järgi täpselt; kui minu kirjeldus erineb, on disain õige. Kasuta olemasolevaid komponente. Kõik numbrid tulevad arvutused/ funktsioonidest koos kontrollnäidetega. Tekstid tõlkevõtmetega, ka inglise keeles.
-
-#### [ ] E8 Kutsumine ja kutse vastuvõtmine
-
-```
-- Eesmärgi menüüs "Kutsu liikmeid" (disaini 2l): AlumineLeht jagatava lingiga (kopeerimise nupp, Teade "Link kopeeritud") ja e-posti väljaga. Selgitus: "Iga liige näeb ainult seda eesmärki."
-- Kutse vaade /kutse/:kood (disaini 2m, Sandra vaade): Banner, "Kertu kutsus sind koguma: Lissaboni reis", osa puuduolevast summast (480 €, 60 € kuus), muudetav panus, "Liitu" / "Mitte praegu".
-- Liitumise kinnitus Taepiringiga (eukalüpt, lennuk, linnuke): "Liitusid Lissaboni reisiga. 60 € kuus lisati sinu eelarvesse." ja nupp "Vaata eesmärki".
-Backendi pole: kutse kood on näidis (näiteks /kutse/lissabon). Lisa see /naidised demo navigatsiooni.
-```
 
 #### [ ] E9 Püsikulud
 

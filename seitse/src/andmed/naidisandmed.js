@@ -101,6 +101,20 @@ const tehingud = [
   { id: 34, summa: 60, tyyp: "tulu", kategooria: null, tuluallikas: 2, konto: "palgakonto", kuupaev: "2026-08-26", marge: "Lisatöö" }
 ];
 
-const naidisandmed = { tana, kasutaja, kategooriad, pysikulud, tuluallikad, kontod, kaardid, eesmargid, tehingud };
+// Kontaktid äpis (kutsumine, disain 2w); backendiga tulevad päris kontaktid
+const kontaktid = [
+  { nimi: "Sandra Kask", telefon: "+372 5123 4567", varv: "mauve" },
+  { nimi: "Jaan Tamm", telefon: "+372 5234 5678", varv: "eukalypt" },
+  { nimi: "Liis Mets", telefon: "+372 5345 6789", varv: "roosa" },
+  { nimi: "Marko Saar", telefon: "+372 5456 7890", varv: "sinine" }
+];
+
+// Näidiskutse (disain 2m, Sandra vaade): Kertu kutsub Sandrat Lissaboni reisile, aadress /kutse/lissabon.
+// Teiste ühiste eesmärkide kutse kood on eesmärgi id (/kutse/4), siis on kutsutu uus inimene
+const kutsed = [
+  { kood: "lissabon", eesmark: 2, kutsutu: "Sandra" }
+];
+
+const naidisandmed = { tana, kasutaja, kategooriad, pysikulud, tuluallikad, kontod, kaardid, eesmargid, tehingud, kontaktid, kutsed };
 
 export default naidisandmed

@@ -402,7 +402,9 @@ function EelarveContextProvider({ children }) {
       plaanid,
       lisaPlaan,
       rakendaSoovitus,
-      votaPlaanTagasi
+      votaPlaanTagasi,
+      kontaktid: naidisandmed.kontaktid,
+      kutsed: naidisandmed.kutsed
     }}>
       {children}
     </EelarveContext.Provider>
