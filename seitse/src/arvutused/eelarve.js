@@ -1,4 +1,4 @@
-// eelarve.js – eelarve arvutused: periood, vaba raha, kulutatud summa, päevarütm, limiidi ületus (Reacti koodi pole)
+// eelarve.js – eelarve arvutused: periood, vaba raha, kulutatud summa, päevarütm, limiidi ületus, tulud (Reacti koodi pole)
 import { umarda } from "./yldine.js";
 
 // Palgaperiood, kuhu tänane päev kuulub: palgapäevast järgmise palgapäeva eelse päevani
@@ -198,4 +198,114 @@ export function jargminePalgapaev(tana, palgapaev) {
   const lopp = periood(tana, palgapaev).lopp;
   const jargmine = new Date(Date.parse(lopp + "T00:00:00Z") + 24 * 60 * 60 * 1000);
   return jargmine.toISOString().slice(0, 10);
+}
+
+// Mitmes päev perioodis täna on ja mitu päeva periood kokku kestab ("päev 14/30")
+// Kontroll: tana "2026-09-23", palgapaev 10 → periood 10.09–09.10 → { paev: 14, kokku: 30 }
+export function paevPerioodis(tana, palgapaev) {
+  const { algus, lopp } = periood(tana, palgapaev);
+  const paevMs = 24 * 60 * 60 * 1000;
+  const algusMs = Date.parse(algus + "T00:00:00Z");
+  return {
+    paev: Math.round((Date.parse(tana + "T00:00:00Z") - algusMs) / paevMs) + 1,
+    kokku: Math.round((Date.parse(lopp + "T00:00:00Z") - algusMs) / paevMs) + 1
+  };
+}
+
+// Perioodis laekunud tulud: kokku, püsivad (palk) ja lisatulu (ebaregulaarsed või tundmatu allikaga)
+// Kontroll näidisandmetest (10.09–09.10): palk 2100 + lisatöö 180 → { kokku: 2280, pysiv: 2100, lisatulu: 180 }
+export function laekunudTulud(tehingud, tuluallikad, perioodiAlgus, perioodiLopp) {
+  let pysiv = 0;
+  let lisatulu = 0;
+  (tehingud || []).forEach(tehing => {
+    if (tehing.tyyp === "tulu" && tehing.kuupaev >= perioodiAlgus && tehing.kuupaev <= perioodiLopp) {
+      const allikas = (tuluallikad || []).find(a => a.id === tehing.tuluallikas);
+      if (allikas && allikas.tyyp === "pysiv") {
+        pysiv = pysiv + (tehing.summa || 0);
+      } else {
+        lisatulu = lisatulu + (tehing.summa || 0);
+      }
+    }
+  });
+  return { kokku: umarda(pysiv + lisatulu), pysiv: umarda(pysiv), lisatulu: umarda(lisatulu) };
+}
+
+// Laekunud, aga veel suunamata lisatulud (suunatud: false), vanem ees
+// Kontroll näidisandmetest: [Lisatöö 180 € (id 15)]
+export function suunamataTulud(tehingud) {
+  return (tehingud || [])
+    .filter(tehing => tehing.tyyp === "tulu" && tehing.suunatud === false)
+    .sort((a, b) => a.kuupaev < b.kuupaev ? -1 : 1);
+}
+
+// Perioodis vaba raha alla suunatud lisatulu (suunatud: true, eesmärgita). See lisandub selle perioodi vabale rahale
+// Kontroll: näidisandmetes 0; kui Lisatöö 180 suunata vaba raha alla → 180 (vaba raha 1265 + 180 = 1445, alles 725 → 905)
+export function suunatudVabaRahasse(tehingud, perioodiAlgus, perioodiLopp) {
+  let kokku = 0;
+  (tehingud || []).forEach(tehing => {
+    if (tehing.tyyp === "tulu" && tehing.suunatud === true && !tehing.eesmark && tehing.kuupaev >= perioodiAlgus && tehing.kuupaev <= perioodiLopp) {
+      kokku = kokku + (tehing.summa || 0);
+    }
+  });
+  return umarda(kokku);
+}
+
+// Tuluallika olek perioodis:
+// "laekunud" – selle allika tulu on perioodis laekunud (ühekordsel: üldse laekunud), viimase laekumise kuupäev ja summa;
+// "kord_aastas" – kord aastas laekuv tulu, mis pole perioodis laekunud;
+// "oodatud" – muidu; kuupäev on perioodi päev tuluallika päeva järgi (ühekordsel laekumise kuupäev), puudumisel null
+// Kontroll näidisandmetest (10.09–09.10): Palk → laekunud "2026-09-10" 2100, Lisatöö → laekunud "2026-09-18" 180, Tulumaksu tagastus → kord_aastas
+// Kontroll: uus ühekordne allikas 200 €, kuupaev "2026-09-30", tulu pole → { olek: "oodatud", kuupaev: "2026-09-30", summa: 200 }
+// Kontroll: igakuine allikas paev 5, tulu pole → oodatud "2026-10-05" (5 < 10, seega perioodi teine kuu)
+export function tuluallikaOlek(allikas, tehingud, perioodiAlgus, perioodiLopp) {
+  const laekumised = (tehingud || [])
+    .filter(tehing => tehing.tyyp === "tulu" && tehing.tuluallikas === allikas.id
+      && (allikas.sagedus === "yhekordne" || (tehing.kuupaev >= perioodiAlgus && tehing.kuupaev <= perioodiLopp)))
+    .sort((a, b) => a.kuupaev < b.kuupaev ? 1 : -1);
+  if (laekumised.length > 0) {
+    return { olek: "laekunud", kuupaev: laekumised[0].kuupaev, summa: laekumised[0].summa };
+  }
+  if (allikas.sagedus === "aasta") {
+    return { olek: "kord_aastas", kuupaev: null, summa: allikas.summa };
+  }
+  if (allikas.sagedus === "yhekordne") {
+    return { olek: "oodatud", kuupaev: allikas.kuupaev || null, summa: allikas.summa };
+  }
+  if (!allikas.paev) {
+    return { olek: "oodatud", kuupaev: null, summa: allikas.summa };
+  }
+  // Päev perioodi esimeses kuus (kui see pole enne perioodi algust), muidu teises kuus
+  const kuu = allikas.paev >= Number(perioodiAlgus.slice(8)) ? perioodiAlgus.slice(0, 7) : perioodiLopp.slice(0, 7);
+  return { olek: "oodatud", kuupaev: kuu + "-" + (allikas.paev < 10 ? "0" : "") + allikas.paev, summa: allikas.summa };
+}
+
+// Tulud kalendrikuude kaupa (praegune kuu ees): kokku ja püsivad tulud (palk)
+// Kontroll näidisandmetest (tana 2026-09-23, 6 kuud): sept 2280, aug 2160, juuli 2100, juuni 2250, mai 2100, apr 2410; püsiv igal kuul 2100
+export function tuludKuudeKaupa(tehingud, tuluallikad, tana, kuid) {
+  const [aasta, kuu] = tana.split("-").map(Number);
+  const kuud = [];
+  for (let i = 0; i < kuid; i++) {
+    // Date.UTC oskab ka negatiivse kuuga: 2026, kuu -1 → detsember 2025
+    const voti = new Date(Date.UTC(aasta, kuu - 1 - i, 1)).toISOString().slice(0, 7);
+    let summa = 0;
+    let pysiv = 0;
+    (tehingud || []).forEach(tehing => {
+      if (tehing.tyyp === "tulu" && tehing.kuupaev.slice(0, 7) === voti) {
+        summa = summa + (tehing.summa || 0);
+        const allikas = (tuluallikad || []).find(a => a.id === tehing.tuluallikas);
+        if (allikas && allikas.tyyp === "pysiv") {
+          pysiv = pysiv + (tehing.summa || 0);
+        }
+      }
+    });
+    kuud.push({ kuu: voti, summa: umarda(summa), pysiv: umarda(pysiv) });
+  }
+  return kuud;
+}
+
+// Põhitulu on stabiilne: vähemalt 3 kuul on püsiv tulu laekunud ja see on igal kuul sama suur
+// Kontroll: näidisandmed (6 × 2100) → true; püsivad 2100, 2300, 2100 → false; ainult 2 kuud → false
+export function pohituluStabiilne(kuud) {
+  const summad = kuud.map(kuu => kuu.pysiv).filter(summa => summa > 0);
+  return summad.length >= 3 && Math.max(...summad) === Math.min(...summad);
 }

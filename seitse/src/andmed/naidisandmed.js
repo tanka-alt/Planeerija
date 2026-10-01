@@ -34,7 +34,7 @@ const pysikulud = [
 // Tuluallikad
 const tuluallikad = [
   { id: 1, nimi: "Palk", tyyp: "pysiv", summa: 2100, sagedus: "kuu", paev: 10, konto: "palgakonto", arvestaEtte: true },
-  { id: 2, nimi: "Lisatöö", tyyp: "ebaregulaarne", summa: 180, sagedus: "yhekordne", paev: null, konto: "palgakonto", arvestaEtte: false },
+  { id: 2, nimi: "Lisatöö", tyyp: "ebaregulaarne", summa: 180, sagedus: "yhekordne", paev: null, kuupaev: "2026-09-18", konto: "palgakonto", arvestaEtte: false },
   { id: 3, nimi: "Tulumaksu tagastus", tyyp: "ebaregulaarne", summa: null, sagedus: "aasta", paev: null, kuu: 4, konto: "palgakonto", arvestaEtte: false }
 ];
 
@@ -89,7 +89,16 @@ const tehingud = [
   { id: 23, summa: 22, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-22", marge: "Rimi" },
   { id: 24, summa: 14.5, tyyp: "kulu", kategooria: "valjas_soomine", konto: "palgakonto", kuupaev: "2026-09-23", marge: "Lõunasöök" },
   { id: 25, summa: 4.2, tyyp: "kulu", kategooria: "valjas_soomine", konto: "sularaha", kuupaev: "2026-09-23", marge: "Kohv kaasa" },
-  { id: 26, summa: 8.3, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-23", marge: "Selver" }
+  { id: 26, summa: 8.3, tyyp: "kulu", kategooria: "toit", konto: "palgakonto", kuupaev: "2026-09-23", marge: "Selver" },
+  // Varasemate kuude tulud ("Viimased 6 kuud"): apr 2410, mai 2100, juuni 2250, juuli 2100, aug 2160
+  { id: 27, summa: 2100, tyyp: "tulu", kategooria: null, tuluallikas: 1, konto: "palgakonto", kuupaev: "2026-04-10", marge: "Palk" },
+  { id: 28, summa: 310, tyyp: "tulu", kategooria: null, tuluallikas: 3, konto: "palgakonto", kuupaev: "2026-04-22", marge: "Tulumaksu tagastus" },
+  { id: 29, summa: 2100, tyyp: "tulu", kategooria: null, tuluallikas: 1, konto: "palgakonto", kuupaev: "2026-05-10", marge: "Palk" },
+  { id: 30, summa: 2100, tyyp: "tulu", kategooria: null, tuluallikas: 1, konto: "palgakonto", kuupaev: "2026-06-10", marge: "Palk" },
+  { id: 31, summa: 150, tyyp: "tulu", kategooria: null, tuluallikas: 2, konto: "palgakonto", kuupaev: "2026-06-17", marge: "Lisatöö" },
+  { id: 32, summa: 2100, tyyp: "tulu", kategooria: null, tuluallikas: 1, konto: "palgakonto", kuupaev: "2026-07-10", marge: "Palk" },
+  { id: 33, summa: 2100, tyyp: "tulu", kategooria: null, tuluallikas: 1, konto: "palgakonto", kuupaev: "2026-08-10", marge: "Palk" },
+  { id: 34, summa: 60, tyyp: "tulu", kategooria: null, tuluallikas: 2, konto: "palgakonto", kuupaev: "2026-08-26", marge: "Lisatöö" }
 ];
 
 const naidisandmed = { tana, kasutaja, kategooriad, pysikulud, tuluallikad, kontod, kaardid, eesmargid, tehingud };

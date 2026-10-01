@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
-import { periood, paeviPalgapaevani, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis, allesPerioodis, paevarytm, kulutatudKategoorias, ulePlaani } from "../../arvutused/eelarve";
+import { periood, paeviPalgapaevani, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis, allesPerioodis, paevarytm, kulutatudKategoorias, ulePlaani, suunatudVabaRahasse } from "../../arvutused/eelarve";
 import { eesmargiStaatus } from "../../arvutused/eesmargid";
 import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
@@ -33,8 +33,9 @@ function Ylevaade() {
   const tehingud = tyhi ? [] : andmed.tehingud;
   const eesmargid = tyhi ? [] : andmed.eesmargid;
 
-  // Tehingu lisamise ja kandmise paneel avatud või kinni
+  // Tehingu lisamise (kulu või tulu) ja kandmise paneel avatud või kinni
   const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
+  const [lisaTuluAvatud, setLisaTuluAvatud] = useState(false);
   const [kanneAvatud, setKanneAvatud] = useState(false);
 
   // Kandmise paneelis valitud eesmärgi id; null = paneelis on eesmärkide nimekiri
@@ -46,9 +47,10 @@ function Ylevaade() {
     setKanneEesmark(null);
   }
 
-  // Periood, vaba raha, kulutatud ja päevarütm (kõik arvutused failist arvutused/eelarve.js)
+  // Periood, vaba raha, kulutatud ja päevarütm (kõik arvutused failist arvutused/eelarve.js).
+  // Vaba raha alla suunatud lisatulu lisandub selle perioodi sissetulekule
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
-  const vaba = vabaRaha(sissetulek(tuluallikad), pysikuludKokku(pysikulud));
+  const vaba = vabaRaha(sissetulek(tuluallikad) + suunatudVabaRahasse(tehingud, algus, lopp), pysikuludKokku(pysikulud));
   const alles = allesPerioodis(vaba, kulutatudPerioodis(tehingud, algus, lopp));
   const paevi = paeviPalgapaevani(tana, kasutaja.palgapaev);
 
@@ -86,7 +88,7 @@ function Ylevaade() {
             pealkiri={t("ylevaade.kiirtegevused")}
             tegevused={[
               { silt: t("yldine.lisa_kulu"), ikoon: "miinus", onClick: () => setLisaKuluAvatud(true) },
-              { silt: t("yldine.lisa_tulu"), ikoon: "pluss" },
+              { silt: t("yldine.lisa_tulu"), ikoon: "pluss", onClick: () => setLisaTuluAvatud(true) },
               { silt: t("ylevaade.kanna_eesmarki"), ikoon: "eesmargid", onClick: () => setKanneAvatud(true) },
               { silt: t("menyy.planeeri"), ikoon: "planeeri", to: "/planeeri" }
             ]}
@@ -176,6 +178,7 @@ function Ylevaade() {
 
       {/* Tehingu lisamise paneel (avaneb "Lisa kulu" nupust) */}
       <LisaTehing avatud={lisaKuluAvatud} sulge={() => setLisaKuluAvatud(false)} />
+      <LisaTehing algTyyp="tulu" avatud={lisaTuluAvatud} sulge={() => setLisaTuluAvatud(false)} />
 
       {/* Kandmise paneel ("Kanna eesmärki" nupust): alguses eesmärkide nimekiri (igal real "+" ja nool detailile), "+" järel samas paneelis
           kandmise sisu ja pealkirja ees tagasi-nupp nimekirja */}

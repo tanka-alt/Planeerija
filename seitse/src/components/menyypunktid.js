@@ -12,9 +12,10 @@ export const menyypunktid = [
 // Lehed, kus menüüd ei näidata (aadress algab nendega, nt /alustamine/2)
 export const ilmaMenyyta = ["/sisselogimine", "/registreerimine", "/alustamine"];
 
-// Mobiili menüü (TabRiba) on peidus ka planeerija voos (küsimused, mõtleb, variant, kinnitatud); näha ainult tulemuse juures
+// Mobiili menüü (TabRiba) on peidus ka planeerija voos (küsimused, mõtleb, variant, kinnitatud; näha ainult tulemuse juures)
+// ja lisatulu suunamise kinnitusel (/eelarve/suunatud/15)
 export function tabRibaPeidus(pathname) {
-  if (ilmaMenyyta.some(aadress => pathname.startsWith(aadress))) {
+  if (ilmaMenyyta.some(aadress => pathname.startsWith(aadress)) || pathname.startsWith("/eelarve/suunatud/")) {
     return true;
   }
   return pathname.startsWith("/planeeri/") && !pathname.endsWith("/tulemus");

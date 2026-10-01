@@ -10,7 +10,9 @@
    7. Alustamine
    8. Registreerimine
    9. Planeerija voog
-   10. Planeeri */
+   10. Planeeri
+   11. Tulud
+   12. Suunamise kinnitus */
 
 /* ========== 1. LEHE RAAM ========== */
 /* Mobiil: sisu 16px servast, akende vahe 12px.
@@ -1454,14 +1456,14 @@
   font-size: var(--vaike);
 }
 
-/* Variandi kaart: vajutatav; valitud hall ääris, keelatud hall tekst */
+/* Variandi kaart: vajutatav; valitud tume rõngas, keelatud hall tekst */
 .variant-kaart {
   display: flex;
   flex-direction: column;
   gap: 12px;
   width: 100%;
-  padding: 16.5px;
-  border: 1.5px solid transparent;
+  padding: 18px;
+  border: none;
   border-radius: var(--akna-raadius);
   background: var(--aken);
   box-shadow: var(--vari-aken);
@@ -1471,9 +1473,9 @@
   cursor: pointer;
 }
 
-/* Valitud variant: tume ääris (disaini #D4DBDC oli valgel taustal peaaegu nähtamatu) */
+/* Valitud variant: tume rõngas sees (box-shadow, suurus ei muutu; disaini #D4DBDC oli valgel taustal peaaegu nähtamatu) */
 .variant-kaart.valitud {
-  border-color: var(--ikoon);
+  box-shadow: inset 0 0 0 1.5px var(--ikoon), var(--vari-aken);
 }
 
 .variant-kaart:focus-visible {
@@ -1728,4 +1730,316 @@
 
 .planeeri-privaatsus svg {
   color: var(--ikoon-passiivne);
+}
+
+/* ========== 11. TULUD ========== */
+/* Laekunud kokku (3a): üleval kuu ja aasta, all paremal summa ja jaotus */
+.tulud-kuu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tulud-kuu-nimi {
+  font-size: var(--akna-pealkiri);
+  line-height: var(--akna-pealkiri-rida);
+  font-weight: 600;
+}
+
+/* "september" → "September" */
+.tulud-kuu-nimi::first-letter {
+  text-transform: uppercase;
+}
+
+.tulud-kuu .fookus-vaike {
+  color: var(--tekst-link);
+}
+
+.tulud-laekunud {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.tulud-jaotus {
+  padding-top: 4px;
+  font-size: 14px;
+}
+
+/* Tuluallikad: read 68px, vahel eraldusjoon */
+.tuluallikad {
+  display: flex;
+  flex-direction: column;
+}
+
+.tuluallikad .nimekirja-rida {
+  min-height: 68px;
+}
+
+.tuluallikad .nimekirja-rida + .nimekirja-rida {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.tuluallikad + .nupp-lisa {
+  height: 48px;
+  margin-top: 8px;
+}
+
+/* Oleku silt: laekunud roheline linnukesega, oodatud ja kord aastas hallid */
+.tulu-olek {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: var(--taust);
+  color: var(--tekst-hall);
+  font-size: var(--silt);
+  line-height: var(--silt-rida);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tulu-olek.laekunud {
+  background: var(--edu-silt);
+  color: var(--edu-tekst);
+}
+
+.tulu-olek svg {
+  stroke-width: 2.8;
+}
+
+/* Suunamata lisatulu: pealkiri ja valikud kahes veerus */
+.aken:has(.tulud-suuna-valikud) {
+  gap: 14px;
+  padding: 20px;
+}
+
+.tulud-suuna-pealkiri {
+  color: var(--tekst);
+  font-size: 21px;
+  line-height: 26px;
+  text-wrap: pretty;
+}
+
+.tulud-suuna-valikud {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.tulud-suuna-valik {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px 0 8px;
+  border: none;
+  border-radius: 24px;
+  background: var(--taust);
+  color: var(--tekst);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tulud-suuna-valik:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* Pikk eesmärgi nimi lõpeb kolme punktiga */
+.tulud-suuna-nimi {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tulud-suuna-ikoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--aken);
+  color: var(--ikoon-kategooria);
+}
+
+/* Järgmine palk: suur kuupäev ja päevade arv, all perioodi päevad lõikudena */
+.tulud-suur {
+  color: var(--tekst-tumedaim);
+  font-family: var(--font-pealkiri);
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tulud-paevi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.tulud-paevi-tekst {
+  font-size: var(--silt);
+  line-height: var(--silt-rida);
+}
+
+.tulud-paevad {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Lõigud: läbitud tumedad, täna kõrgem ja varjuga, ees ootavad poolläbipaistvad valged */
+.tulud-paevariba {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+
+.tulud-paevariba span {
+  flex: 1;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--klaas);
+}
+
+.tulud-paevariba .labitud {
+  background: var(--tekst-link);
+}
+
+.tulud-paevariba .tana {
+  height: 22px;
+  background: var(--ikoon);
+  box-shadow: var(--vari-paev);
+}
+
+.tulud-paevariba-sildid {
+  display: flex;
+  justify-content: space-between;
+  color: var(--tekst-link);
+  font-size: var(--silt);
+  line-height: var(--silt-rida);
+  font-weight: 500;
+}
+
+.tulud-paevariba-sildid strong {
+  color: var(--tekst-tumedaim);
+  font-weight: 600;
+}
+
+/* Viimased 6 kuud: sama rida nagu "Viimased 7 päeva", kuu nimi kitsam ja summa laiem */
+.tulud-kuud .paev {
+  grid-template-columns: 96px minmax(0, 1fr) 64px;
+}
+
+/* Oodatud tulu kinnitamine (3c) */
+.tulu-kinnitus {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tulu-kinnitus-pais {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tulu-kinnitus-pais h2 {
+  font-size: 21px;
+  line-height: 26px;
+}
+
+.tulu-kinnitus .sisend-vali input {
+  font-size: 20px;
+}
+
+.tulu-kinnitus .sisend-lopp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tulu-kinnitus .sisend-lopp svg {
+  color: var(--ikoon-passiivne);
+}
+
+.tulu-kinnitus .nupp-tekst {
+  color: var(--tekst-link);
+  text-decoration: none;
+}
+
+/* ========== 12. SUUNAMISE KINNITUS ========== */
+/* 3d: sulgemisnupp paremal, täpiring ja tekst keskel, uus seis aknas, nupud kohe akna all (vahe 24px) */
+.suunatud {
+  min-height: 100vh;
+  padding-top: 20px;
+  padding-bottom: 32px;
+}
+
+.suunatud-pais {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.suunatud-pais .nupp-ikoon {
+  background: var(--aken);
+}
+
+.suunatud-keskel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0 8px;
+  text-align: center;
+}
+
+.suunatud-keskel h1 {
+  padding: 0 8px;
+  font-size: 27px;
+  line-height: 33px;
+  text-wrap: balance;
+}
+
+.suunatud-seis {
+  gap: 10px;
+}
+
+.suunatud-seis-rida {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+/* Riba: hall rada, täide eesmärgi tumedas toonis */
+.suunatud-seis .riba-tume {
+  background: var(--taepiring-hele);
+}
+
+.suunatud-nupud {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.suunatud-nupud .nupp-teisene {
+  background: var(--aken);
+}
+
+@media (min-width: 1024px) {
+  .suunatud {
+    max-width: 640px;
+  }
 }

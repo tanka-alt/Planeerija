@@ -12,6 +12,7 @@ import Alustamine from "./pages/sisenemine/Alustamine";
 import Ylevaade from "./pages/ylevaade/Ylevaade";
 import Eelarve from "./pages/eelarve/Eelarve";
 import Kategooria from "./pages/eelarve/Kategooria";
+import Suunatud from "./pages/eelarve/Suunatud";
 import Eesmargid from "./pages/eesmargid/Eesmargid";
 import Eesmark from "./pages/eesmargid/Eesmark";
 import Planeeri from "./pages/planeeri/Planeeri";
@@ -54,6 +55,7 @@ function App() {
         <Route path="/" element={<Ylevaade />} />
         <Route path="/eelarve" element={<Eelarve />} />
         <Route path="/eelarve/:kategooria" element={<Kategooria />} />
+        <Route path="/eelarve/suunatud/:id" element={<Suunatud />} />
         <Route path="/eesmargid" element={<Eesmargid />} />
         <Route path="/eesmargid/:id" element={<Eesmark />} />
         <Route path="/planeeri" element={<Planeeri />} />

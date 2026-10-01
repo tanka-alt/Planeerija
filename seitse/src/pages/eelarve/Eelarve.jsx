@@ -1,5 +1,6 @@
-// Eelarve.jsx – perioodi kulud: kokkuvõte, viimased 7 päeva, kategooriad, üle plaani hoiatus; Tulud tulevad hiljem
-import { useContext, useState } from "react";
+// Eelarve.jsx – perioodi kulud: kokkuvõte, viimased 7 päeva, kategooriad, üle plaani hoiatus; Tulude vaade failis Tulud.jsx
+import { useContext } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import { periood, paeviPalgapaevani, kulutatudPerioodis, allesPerioodis, kulutatudKategoorias, ulePlaani, limiididKokku, kategooriadPiires, viimasedPaevad } from "../../arvutused/eelarve";
@@ -13,15 +14,19 @@ import FookusAken from "../../components/FookusAken";
 import Edenemisriba from "../../components/Edenemisriba";
 import KategooriaRuut from "../../components/KategooriaRuut";
 import HoiatusTeade from "../../components/HoiatusTeade";
-import TuhiOlek from "../../components/TuhiOlek";
+import Tulud from "./Tulud";
 
 function Eelarve() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const { tana, kasutaja, kategooriad, tehingud } = useContext(EelarveContext);
 
-  // Kulud või tulud
-  const [vaade, setVaade] = useState("kulud");
+  // Kulud või tulud: vaade on aadressis (/eelarve?vaade=tulud), et "Tagasi tuludesse" saaks otse Tulude vaatesse viia
+  const [otsing, setOtsing] = useSearchParams();
+  const vaade = otsing.get("vaade") === "tulud" ? "tulud" : "kulud";
+  function muudaVaadet(uus) {
+    setOtsing(uus === "tulud" ? { vaade: "tulud" } : {}, { replace: true });
+  }
 
   // Periood ja kokkuvõte: kulutatud, alles ja plaanis (plaanis = kategooriate limiidid kokku)
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
@@ -62,13 +67,10 @@ function Eelarve() {
           { vaartus: "tulud", silt: t("eelarve.tulud") }
         ]}
         valitud={vaade}
-        muuda={setVaade}
+        muuda={muudaVaadet}
       />
 
-      {/* Tulud tulevad etapis 2 */}
-      {vaade === "tulud" &&
-        <TuhiOlek ikoon="pay" pealkiri={t("eelarve.tulud_peagi")} tekst={t("eelarve.tulud_peagi_tekst")} />
-      }
+      {vaade === "tulud" && <Tulud />}
 
       {vaade === "kulud" &&
         <>

@@ -1,0 +1,155 @@
+// LisaTuluallikas.jsx – uue tuluallika vorm (disain 3b), pannakse AlumineLehe sisse ainult avatud ajal:
+// nimi, tüüp (püsiv / ebaregulaarne), summa, sagedus, laekumise kuupäev, konto, "Arvesta eelarves ette"
+import { useContext, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { EelarveContext } from "../context/EelarveContext";
+import { TeadeContext } from "../context/TeadeContext";
+import { loeSumma } from "../arvutused/yldine";
+import Sisend from "./Sisend";
+import Lulitus from "./Lulitus";
+import ValikKaart from "./ValikKaart";
+import Luliti from "./Luliti";
+import Nupp from "./Nupp";
+import Aken from "./Aken";
+
+function LisaTuluallikas({ sulge }) {
+  const { t } = useTranslation();
+  const { tana, kontod, lisaTuluallikas, lisaTehing } = useContext(EelarveContext);
+  const { naitaTeadet } = useContext(TeadeContext);
+
+  // Väljad loetakse useRef abil, valikud on olekus
+  const nimiRef = useRef();
+  const summaRef = useRef();
+  const kuupaevRef = useRef();
+  const kontoRef = useRef();
+  const [tyyp, setTyyp] = useState("pysiv");
+  const [sagedus, setSagedus] = useState("kuu");
+  const [arvestaEtte, setArvestaEtte] = useState(true);
+  const [nimiViga, setNimiViga] = useState("");
+  const [summaViga, setSummaViga] = useState("");
+
+  const pohikonto = kontod.find(konto => konto.pohikonto);
+
+  // Tüübi vahetus: püsiv on vaikimisi igakuine ja ette arvestatud, ebaregulaarne ühekordne ja mitte
+  function muudaTyypi(uus) {
+    setTyyp(uus);
+    setSagedus(uus === "pysiv" ? "kuu" : "yhekordne");
+    setArvestaEtte(uus === "pysiv");
+  }
+
+  // Kontrollib välju ja salvestab tuluallika
+  function salvesta(e) {
+    e.preventDefault();
+    setNimiViga("");
+    setSummaViga("");
+
+    const nimi = nimiRef.current.value.trim();
+    const summa = loeSumma(summaRef.current.value);
+    if (nimi === "") {
+      setNimiViga(t("vead.nimi_tyhi"));
+      return;
+    }
+    if (summa === null) {
+      setSummaViga(t("vead.summa_puudub"));
+      return;
+    }
+    if (summa <= 0) {
+      setSummaViga(t("vead.summa_positiivne"));
+      return;
+    }
+
+    // Kuupäevast: igakuisel ja kahenädalasel päev, kord aastas kuu, ühekordsel kogu kuupäev
+    const kuupaev = kuupaevRef.current.value || tana;
+    const konto = kontoRef.current.value;
+    const allikas = { nimi, tyyp, summa, sagedus, paev: null, konto, arvestaEtte };
+    if (sagedus === "kuu" || sagedus === "kaks_nadalat") {
+      allikas.paev = Number(kuupaev.slice(8, 10));
+    }
+    if (sagedus === "aasta") {
+      allikas.kuu = Number(kuupaev.slice(5, 7));
+    }
+    if (sagedus === "yhekordne") {
+      allikas.kuupaev = kuupaev;
+    }
+    const id = lisaTuluallikas(allikas);
+
+    // Kui laekumise kuupäev on täna või varem, on raha juba käes: lisatakse ka tulu tehing.
+    // Ette arvestamata tulu on suunamata (suunatud: false), kuni kasutaja otsustab, kuhu see läheb
+    if (kuupaev <= tana) {
+      const tehing = { summa, tyyp: "tulu", kategooria: null, tuluallikas: id, konto, kuupaev, marge: nimi };
+      if (!arvestaEtte) {
+        tehing.suunatud = false;
+      }
+      lisaTehing(tehing);
+    }
+
+    sulge();
+    naitaTeadet(t("teade.tuluallikas_lisatud"));
+  }
+
+  return (
+    <form className="tulu-vorm" onSubmit={salvesta} noValidate>
+      <Aken>
+        <Sisend ref={nimiRef} silt={t("vorm.nimi")} kohatait={t("tulud.nimi_naide")} viga={nimiViga} />
+
+        {/* Tüüp: püsiv või ebaregulaarne */}
+        <div className="sisend">
+          <span className="sisend-silt">{t("tulud.tyyp")}</span>
+          <Lulitus
+            silt={t("tulud.tyyp")}
+            valikud={[
+              { vaartus: "pysiv", silt: t("tulud.pysiv") },
+              { vaartus: "ebaregulaarne", silt: t("tulud.ebaregulaarne") }
+            ]}
+            valitud={tyyp}
+            muuda={muudaTyypi}
+          />
+        </div>
+
+        <div className="sisend">
+          <Sisend ref={summaRef} silt={t("tulud.summa_neto")} klaviatuur="decimal" lopp="€" viga={summaViga} />
+          <p className="vaike">{t("tulud.summa_selgitus")}</p>
+        </div>
+
+        {/* Sagedus: üks valik kiipidena */}
+        <div className="sisend">
+          <span className="sisend-silt" aria-hidden="true">{t("tulud.sagedus")}</span>
+          <ValikKaart
+            nimi="tulu-sagedus"
+            silt={t("tulud.sagedus")}
+            variant="kiip"
+            valikud={["kuu", "kaks_nadalat", "aasta", "yhekordne"].map(vaartus => ({ vaartus, silt: t("tulud.sagedus_" + vaartus) }))}
+            valitud={sagedus}
+            muuda={setSagedus}
+          />
+        </div>
+
+        {/* Laekumise kuupäev ja konto kõrvuti */}
+        <div className="tulu-vorm-read">
+          <Sisend ref={kuupaevRef} silt={t("tulud.laekumise_kuupaev")} tyyp="date" vaartus={tana} />
+          <label className="sisend">
+            <span className="sisend-silt">{t("tehing.konto")}</span>
+            <span className="sisend-vali">
+              <select ref={kontoRef} defaultValue={pohikonto ? pohikonto.id : ""}>
+                {kontod.map(konto => <option key={konto.id} value={konto.id}>{konto.nimi}</option>)}
+              </select>
+            </span>
+          </label>
+        </div>
+
+        {/* Arvesta eelarves ette: sees = summa on igakuise vaba raha sees, väljas = alles siis, kui raha laekub */}
+        <div className="tulu-ette">
+          <span className="rida-tekst">
+            <span className="rida-nimi">{t("tulud.arvesta_ette")}</span>
+            <span className="rida-alltekst">{arvestaEtte ? t("tulud.arvesta_ette_sees") : t("tulud.arvesta_ette_valjas")}</span>
+          </span>
+          <Luliti sees={arvestaEtte} muuda={setArvestaEtte} silt={t("tulud.arvesta_ette")} />
+        </div>
+      </Aken>
+
+      <Nupp variant="pohi" type="submit">{t("tulud.salvesta")}</Nupp>
+    </form>
+  )
+}
+
+export default LisaTuluallikas

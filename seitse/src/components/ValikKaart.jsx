@@ -1,4 +1,4 @@
-// ValikKaart.jsx – valitavad kaardid: ruudud (onboarding), read (planeerija) või mullid (tehingu kategooria), üks või mitu valikut, lukus valikud
+// ValikKaart.jsx – valitavad kaardid: ruudud (onboarding), read (planeerija), mullid (tehingu kategooria) või kiibid (tulu sagedus), üks või mitu valikut, lukus valikud
 import { useTranslation } from "react-i18next";
 import { illustratsioonid } from "../assets/ikoonid";
 import Ikoon from "./Ikoon";
@@ -47,14 +47,16 @@ function ValikKaart({ nimi, silt, valikud, valitud, muuda, mitu, variant = "ruut
               className="peidetud"
             />
 
-            {/* Ruudul ja mullil ikoon (ruudul kastis, mullil ümaras nupus), real ring või ruut vasakul */}
-            {variant !== "rida"
-              ? <span className="valik-ikoon">
-                  <Ikoon tyyp={illustratsioonid[valik.ikoon] ? "illustratsioon" : "joon"} nimi={valik.ikoon} suurus={variant === "mull" ? 20 : 28} />
-                </span>
-              : <span className="valik-margis" aria-hidden="true">
-                  {mitu && onValitud(valik.vaartus) && <Ikoon nimi="linnuke" suurus={16} />}
-                </span>
+            {/* Ruudul ja mullil ikoon (ruudul kastis, mullil ümaras nupus), real ring või ruut vasakul, kiibil ainult tekst */}
+            {(variant === "ruut" || variant === "mull") &&
+              <span className="valik-ikoon">
+                <Ikoon tyyp={illustratsioonid[valik.ikoon] ? "illustratsioon" : "joon"} nimi={valik.ikoon} suurus={variant === "mull" ? 20 : 28} />
+              </span>
+            }
+            {variant === "rida" &&
+              <span className="valik-margis" aria-hidden="true">
+                {mitu && onValitud(valik.vaartus) && <Ikoon nimi="linnuke" suurus={16} />}
+              </span>
             }
             {variant === "ruut" && onValitud(valik.vaartus) &&
               <span className="valik-mark" aria-hidden="true"><Ikoon nimi="linnuke" suurus={16} /></span>

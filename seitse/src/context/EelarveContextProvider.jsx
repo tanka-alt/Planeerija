@@ -97,6 +97,28 @@ function EelarveContextProvider({ children }) {
     });
   }
 
+  // Lisab tuluallika ja salvestab; tagastab uue tuluallika id (laekunud tulu tehingu jaoks)
+  function lisaTuluallikas(allikas) {
+    const id = Math.max(0, ...tuluallikad.map(olemasolev => olemasolev.id)) + 1;
+    const uued = tuluallikad.concat({ ...allikas, id });
+    setTuluallikad(uued);
+    localStorage.setItem("tuluallikad", JSON.stringify(uued));
+    return id;
+  }
+
+  // Suunab laekunud lisatulu: eesmarkId = eesmärk (summa kantakse tulu kontolt eesmärgile) või null (vaba raha).
+  // tagasi = true võtab suunamise tagasi: tulu on jälle suunamata ja kanne eesmärgilt läheb tagasi kontole
+  function suunaTulu(tehing, eesmarkId, tagasi) {
+    setTehingud(vanad => {
+      const uued = vanad.map(vana => vana.id === tehing.id ? { ...vana, suunatud: !tagasi, eesmark: tagasi ? null : eesmarkId } : vana);
+      localStorage.setItem("tehingud", JSON.stringify(uued));
+      return uued;
+    });
+    if (eesmarkId) {
+      kanna(eesmarkId, tehing.konto, tagasi ? -tehing.summa : tehing.summa);
+    }
+  }
+
   // Salvestab planeerija plaani (uued limiidid, eesmärk, konto jääk) või taastab endise seisu ("Võta tagasi")
   function salvestaPlaan(andmed) {
     setKategooriad(andmed.kategooriad);
@@ -147,6 +169,8 @@ function EelarveContextProvider({ children }) {
       lisaTehing,
       kustutaTehing,
       kanna,
+      lisaTuluallikas,
+      suunaTulu,
       alusta,
       salvestaPlaan,
       kasutaja, setKasutaja,

@@ -1,5 +1,6 @@
-// LisaTehing.jsx – alt avanev paneel uue kulu lisamiseks: summa, kategooria, konto, kuupäev, märge
+// LisaTehing.jsx – alt avanev paneel uue kulu või tulu lisamiseks: summa, kulu/tulu, kategooria või tuluallikas, konto, kuupäev, märge
 // algKategooria: kategooria, mis on paneeli avamisel juba valitud (näiteks kategooria detaili lehelt)
+// algTyyp: "kulu" (vaikimisi) või "tulu" (Ülevaate kiirtegevus "Lisa tulu")
 import { useContext, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
@@ -7,25 +8,38 @@ import { TeadeContext } from "../context/TeadeContext";
 import { loeSumma } from "../arvutused/yldine";
 import AlumineLeht from "./AlumineLeht";
 import ValikKaart from "./ValikKaart";
+import Lulitus from "./Lulitus";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 
-function LisaTehing({ avatud, sulge, algKategooria = "" }) {
+function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
   const { t } = useTranslation();
-  const { tana, kategooriad, kontod, lisaTehing, kustutaTehing } = useContext(EelarveContext);
+  const { tana, kategooriad, tuluallikad, kontod, lisaTehing, kustutaTehing } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
-  // Väljad loetakse useRef abil, kategooria on valik (olek)
+  // Väljad loetakse useRef abil; kulu/tulu, kategooria ja tuluallikas on valikud (olek). "muu" = muu tulu ilma tuluallikata
   const summaRef = useRef();
   const kontoRef = useRef();
   const kuupaevRef = useRef();
   const margeRef = useRef();
+  const [tyyp, setTyyp] = useState(algTyyp);
   const [kategooria, setKategooria] = useState(algKategooria);
+  const [tuluallikas, setTuluallikas] = useState("muu");
   const [summaViga, setSummaViga] = useState("");
   const [kategooriaViga, setKategooriaViga] = useState("");
 
   // Vaikimisi konto on põhikonto
   const pohikonto = kontod.find(konto => konto.pohikonto);
+
+  // Sulgemisel valikud algseisu, et järgmine kord avaneks paneel jälle õige tüübiga
+  function sulgeJaTaasta() {
+    setTyyp(algTyyp);
+    setKategooria(algKategooria);
+    setTuluallikas("muu");
+    setSummaViga("");
+    setKategooriaViga("");
+    sulge();
+  }
 
   // Kontrollib välju ja salvestab tehingu
   function lisa(e) {
@@ -42,30 +56,39 @@ function LisaTehing({ avatud, sulge, algKategooria = "" }) {
       setSummaViga(t("vead.summa_positiivne"));
       return;
     }
-    if (kategooria === "") {
+    if (tyyp === "kulu" && kategooria === "") {
       setKategooriaViga(t("vead.kategooria_puudub"));
       return;
     }
 
-    const id = lisaTehing({
+    const tehing = {
       summa,
-      tyyp: "kulu",
-      kategooria,
+      tyyp,
+      kategooria: tyyp === "kulu" ? kategooria : null,
       konto: kontoRef.current.value,
       kuupaev: kuupaevRef.current.value || tana,
       marge: margeRef.current.value
-    });
+    };
+
+    // Tulu: tuluallikas (muu tulul null). Ette arvestamata tulu on suunamata, kuni kasutaja otsustab, kuhu see läheb
+    if (tyyp === "tulu") {
+      const allikas = tuluallikad.find(el => el.id === tuluallikas);
+      tehing.tuluallikas = allikas ? allikas.id : null;
+      if (!allikas || !allikas.arvestaEtte) {
+        tehing.suunatud = false;
+      }
+    }
+    const id = lisaTehing(tehing);
 
     // Tühjenda vorm, sulge paneel ja näita teadet; "Võta tagasi" kustutab just lisatud tehingu
     summaRef.current.value = "";
     margeRef.current.value = "";
-    setKategooria(algKategooria);
-    sulge();
-    naitaTeadet(t("teade.kulu_lisatud"), () => kustutaTehing(id));
+    sulgeJaTaasta();
+    naitaTeadet(t(tyyp === "kulu" ? "teade.kulu_lisatud" : "teade.tulu_lisatud"), () => kustutaTehing(id));
   }
 
   return (
-    <AlumineLeht avatud={avatud} sulge={sulge} pealkiri={t("tehing.uus")}>
+    <AlumineLeht avatud={avatud} sulge={sulgeJaTaasta} pealkiri={t("tehing.uus")}>
       <form className="tehingu-vorm" onSubmit={lisa} noValidate>
         {/* Summa: suur väli keskel */}
         <label className="summa-kaart">
@@ -77,22 +100,50 @@ function LisaTehing({ avatud, sulge, algKategooria = "" }) {
         </label>
         {summaViga && <p className="sisend-viga" role="alert"><Ikoon nimi="viga" suurus={16} />{summaViga}</p>}
 
-        {/* Kategooria: kõrvale keritavad ümarad nupud */}
-        <div className="tehingu-kategooriad">
-          <div className="tehingu-kategooriad-pais">
-            <span>{t("tehing.kategooria")}</span>
-            <span className="vaike">{t("tehing.kategooriaid", { count: kategooriad.length })}</span>
-          </div>
-          <ValikKaart
-            nimi="tehingu-kategooria"
-            silt={t("tehing.kategooria")}
-            variant="mull"
-            valikud={kategooriad.map(k => ({ vaartus: k.id, silt: t("kategooriad." + k.id, k.nimi), ikoon: k.ikoon }))}
-            valitud={kategooria}
-            muuda={setKategooria}
-          />
-          {kategooriaViga && <p className="sisend-viga" role="alert"><Ikoon nimi="viga" suurus={16} />{kategooriaViga}</p>}
-        </div>
+        {/* Kulu või tulu */}
+        <Lulitus
+          silt={t("tehing.tyyp")}
+          valikud={[
+            { vaartus: "kulu", silt: t("tehing.kulu") },
+            { vaartus: "tulu", silt: t("tehing.tulu") }
+          ]}
+          valitud={tyyp}
+          muuda={setTyyp}
+        />
+
+        {/* Kulul kategooria, tulul tuluallikas: kõrvale keritavad ümarad nupud */}
+        {tyyp === "kulu"
+          ? <div className="tehingu-kategooriad">
+              <div className="tehingu-kategooriad-pais">
+                <span>{t("tehing.kategooria")}</span>
+                <span className="vaike">{t("tehing.kategooriaid", { count: kategooriad.length })}</span>
+              </div>
+              <ValikKaart
+                nimi="tehingu-kategooria"
+                silt={t("tehing.kategooria")}
+                variant="mull"
+                valikud={kategooriad.map(k => ({ vaartus: k.id, silt: t("kategooriad." + k.id, k.nimi), ikoon: k.ikoon }))}
+                valitud={kategooria}
+                muuda={setKategooria}
+              />
+              {kategooriaViga && <p className="sisend-viga" role="alert"><Ikoon nimi="viga" suurus={16} />{kategooriaViga}</p>}
+            </div>
+          : <div className="tehingu-kategooriad">
+              <div className="tehingu-kategooriad-pais">
+                <span>{t("tehing.tuluallikas")}</span>
+              </div>
+              <ValikKaart
+                nimi="tehingu-tuluallikas"
+                silt={t("tehing.tuluallikas")}
+                variant="mull"
+                valikud={tuluallikad
+                  .map(allikas => ({ vaartus: allikas.id, silt: allikas.nimi, ikoon: allikas.tyyp === "pysiv" ? "palk" : allikas.sagedus === "aasta" ? "kviitung" : "lisatulu" }))
+                  .concat({ vaartus: "muu", silt: t("tehing.muu_tulu"), ikoon: "pluss" })}
+                valitud={tuluallikas}
+                muuda={setTuluallikas}
+              />
+            </div>
+        }
 
         {/* Konto, kuupäev (vaikimisi täna) ja valikuline märge */}
         <div className="tehingu-read">

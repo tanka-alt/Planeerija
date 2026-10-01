@@ -1,6 +1,6 @@
 # "7" promptid Claude Code'ile
 
-Kopeeri siia iga prompt enne kasutamist. Märgi tehtud prompt linnukesega [x].
+Kopeeri siia iga prompt enne kasutamist. Tehtud prompti täistekst kustutatakse ja "Tehtud" jaotisesse jääb sellest üks rida.
 Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 
 Üldreegel, mis käib iga prompti juurde:
@@ -66,6 +66,10 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] L8 Planeerija Auto voog (reeglid ja otsused: ASSISTENT.md → „Planeerija · Auto“)
 - [x] **Etapp 1 valmis**
 
+### Etapp 2
+
+- [x] E1 Tulud (tulude vaade, tuluallika lisamine, oodatud tulu kinnitamine, lisatulu suunamine)
+
 ---
 
 ## Tegemata
@@ -73,20 +77,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2
 
 Iga prompti juurde käib: vaata disainist (ekraanide numbrid leiad disain/0 Sisukord.dc.html failist) ja järgi täpselt; kui minu kirjeldus erineb, on disain õige. Kasuta olemasolevaid komponente. Kõik numbrid tulevad arvutused/ funktsioonidest koos kontrollnäidetega. Tekstid tõlkevõtmetega, ka inglise keeles.
-
-#### [ ] E1 Tulud
-
-```
-Ehita Eelarve lehe "Tulud" vaade (disain/7 Eelarve.dc.html, tulude ekraanid 3a–3d) ja asenda praegune "Tulud tulevad peagi".
-- Aken "Selle perioodi tulud": laekunud kokku 2 280 € (palk 2 100 € + lisatulu 180 €).
-- Suunamata lisatulu aken: "Said 180 € lisatulu. Kuhu see suunata?" valikutega (Vaba raha, Uus diivan, Puhvrifond). Valik märgib tehingu suunatud: true; eesmärgi valikul tehakse kanne eesmärgile. Suunamise kinnitus Taepiringiga (disaini 3d): "180 € liikus eesmärgile Uus diivan", 1 740 / 3 000 €, 58%. "Võta tagasi".
-- Aken "Järgmine palk": kuupäev ja päevi palgapäevani.
-- Aken "Tuluallikad": NimekirjaRead (tüüp, sagedus, summa, olek "Laekunud" / "Oodatud" / "Kord aastas"), nupp "Lisa tuluallikas".
-- Tuluallika lisamine (AlumineLeht): nimi, Lulitus Püsiv / Ebaregulaarne, summa (neto), sagedus, kuupäev, konto, lüliti "Arvesta eelarves ette" (ebaregulaarsel vaikimisi väljas, selgitusega).
-- Oodatud tulu kinnitamine: rida olekus "Oodatud" → väike aken "Kas palk laekus?", summa eeltäidetud ja muudetav, "Jah, laekus" lisab tulu tehingu.
-- Viimase 6 kuu tulud: kui disainis on, kasuta näidisandmetes tulude ajalugu (apr 2 410, mai 2 100, juuni 2 250, juuli 2 100, aug 2 160, sept 2 280).
-- Arvutused arvutused/eelarve.js-i: laekunudTulud(tehingud, periood) → 2 280; suunamataTulud(tehingud) → [lisatöö 180].
-```
 
 #### [ ] E2 Keele vahetus ja lihtne Konto leht
 

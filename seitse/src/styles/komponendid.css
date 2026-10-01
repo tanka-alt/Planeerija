@@ -27,7 +27,8 @@
    24. LisaTehing
    25. HoiatusTeade
    26. EesmargiPopup
-   27. Luliti */
+   27. Luliti
+   28. LisaTuluallikas */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -1585,6 +1586,26 @@
   }
 }
 
+/* Keskel aken (näiteks "Kas palk laekus?", 3c): väike valge aken ekraani keskel ka mobiilis, sanga ja päiseta.
+   Avaneb tumenemisega, mitte alt üles */
+.alumine-leht.keskel {
+  width: calc(100% - 40px);
+  max-width: 400px;
+  margin: auto;
+  border-radius: 24px;
+  background: var(--aken);
+  box-shadow: var(--vari-dialoog);
+}
+
+.alumine-leht.keskel .alumine-leht-sisu {
+  gap: 14px;
+  padding: 22px 20px 16px;
+}
+
+.alumine-leht.keskel[open] {
+  animation-name: taust-tumeneb;
+}
+
 /* ========== 19. SAMMUNAIDIK ========== */
 /* Lõigud: iga samm üks 6px lõik, läbitud ja praegune tumedad */
 .sammunaidik-loigud {
@@ -1669,8 +1690,9 @@
   box-shadow: var(--vari-fookusaken);
 }
 
+/* Valitud ruut: 1,5px rõngas sees eesmärgi tumedas toonis (nagu teistel valikutel), kaardi enda vari jääb */
 .valikud-ruut .valik-kaart.valitud {
-  box-shadow: 0 0 0 1px var(--id-tume, var(--ikoon)), var(--vari-fookusaken);
+  box-shadow: inset 0 0 0 1.5px var(--id-tume, var(--ikoon)), var(--vari-fookusaken);
 }
 
 .valikud-ruut .valik-silt {
@@ -1684,13 +1706,16 @@
   font-weight: 700;
 }
 
-/* Ikoon poolläbipaistvas kastis */
+/* Ikoon poolläbipaistvas kastis. Fikseeritud suurus, aspect-ratio ja flex: none: flexbox ei saa seda
+   kokku suruda (muidu läheks mull ovaaliks ja valitud rõngas poleks kontsentriline) */
 .valik-ikoon {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 56px;
   height: 56px;
+  aspect-ratio: 1;
   border-radius: 17px;
   background: var(--klaas);
   box-shadow: var(--vari-eesmargi-ikoon);
@@ -1730,15 +1755,15 @@
 .valikud-rida:not(.mitu) .valikud-vabad .valik-kaart {
   gap: 14px;
   min-height: 64px;
-  padding: 10px 14px;
-  border: 1.5px solid transparent;
+  padding: 11.5px 15.5px;
   border-radius: var(--ruudu-raadius);
   background: var(--aken);
 }
 
-/* Valitud rida: tume ääris (disaini #D4DBDC oli valgel taustal peaaegu nähtamatu), sama mis valitud variandil */
+/* Valitud rida: tume rõngas sees (box-shadow, suurus ei muutu; disaini #D4DBDC oli valgel taustal peaaegu nähtamatu),
+   sama mis valitud variandil */
 .valikud-rida:not(.mitu) .valikud-vabad .valik-kaart.valitud {
-  border-color: var(--ikoon);
+  box-shadow: inset 0 0 0 1.5px var(--ikoon);
 }
 
 .valikud-rida:not(.mitu) .valik-silt {
@@ -1798,14 +1823,19 @@
 .valikud-mull .valikud-vabad {
   display: flex;
   overflow-x: auto;
-  margin-right: calc(-1 * var(--mobiil-kylg));
-  padding: 4px var(--mobiil-kylg) 4px 2px;
+  /* Keritav rida lõikab kõik, mis jääb tema sisemusest välja. Fookusrõngas ulatub mullist 5px välja (2px + 3px vahe),
+     seega on igal pool 6px ruumi; negatiivne margin hoiab mullid samas kohas */
+  margin: -2px calc(-1 * var(--mobiil-kylg)) -2px -4px;
+  padding: 6px var(--mobiil-kylg) 6px 6px;
+  align-items: flex-start;
   scrollbar-width: none;
 }
 
+/* Ring on alati üleval: sildi pikkus (üks või kaks rida) ei mõjuta ringi asukohta */
 .valikud-mull .valik-kaart {
   flex: none;
   flex-direction: column;
+  justify-content: flex-start;
   gap: 6px;
   width: 76px;
 }
@@ -1823,12 +1853,13 @@
   stroke-width: 1.8;
 }
 
-/* Valitud: tume rõngas ümber nupu, silt paksem */
+/* Valitud: 1,5px tume rõngas ringi sees (box-shadow inset: suurus ja asukoht ei muutu), lisavarju pole; silt paksem */
 .valikud-mull .valitud .valik-ikoon {
-  box-shadow: 0 0 0 1.5px var(--ikoon), var(--vari-ikoonnupp);
+  box-shadow: inset 0 0 0 1.5px var(--ikoon);
 }
 
 .valikud-mull .valik-silt {
+  flex: none;
   width: 100%;
   font-size: var(--silt);
   line-height: 15px;
@@ -1921,6 +1952,39 @@
 
 .valik-lisa:disabled svg {
   color: var(--ikoon-passiivne);
+}
+
+/* --- Kiibid (tulu sagedus, 3b): ümarad tekstinupud reas, murduvad uuele reale --- */
+.valikud-kiip .valikud-vabad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+}
+
+.valikud-kiip .valik-kaart {
+  height: 34px;
+  padding: 0 18px;
+  border-radius: 17px;
+  background: var(--taust);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Puuteala 44px: nähtav kiip on 34px, ala ulatub 5px üles ja alla (reavahe 10px) */
+.valikud-kiip .valik-kaart::before {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
+}
+
+.valikud-kiip .valik-kaart.valitud {
+  background: var(--valitud-segment);
+  box-shadow: var(--vari-segment);
+  color: var(--tekst-tumedaim);
+}
+
+.valikud-kiip .valik-silt {
+  flex: none;
 }
 
 /* ========== 21. TUHIOLEK ========== */
@@ -2143,9 +2207,11 @@
   gap: 6px;
 }
 
-/* Väli on nii lai kui 7 märki, et summa püsiks keskel */
+/* Summa on keskel. Väli on 7 märki lai; kui brauser oskab field-sizing, on väli sisu laiune,
+   siis on ka number koos €-märgiga keskel */
 .summa-kaart-vali input {
   width: 7ch;
+  max-width: 10ch;
   padding: 0;
   border: none;
   outline: none;
@@ -2154,7 +2220,15 @@
   font-size: var(--summa-l);
   line-height: 48px;
   font-weight: 600;
-  text-align: right;
+  text-align: center;
+}
+
+@supports (field-sizing: content) {
+  .summa-kaart-vali input {
+    width: auto;
+    min-width: 1ch;
+    field-sizing: content;
+  }
 }
 
 .summa-kaart-vali input::placeholder {
@@ -2423,9 +2497,10 @@
   cursor: pointer;
 }
 
+/* Valitud: valge ja 1,5px rõngas sees (inset: kast jääb naabritega sama suureks), lisavarju pole */
 .kanne-kiirvalik.valitud {
   background: var(--aken);
-  box-shadow: 0 0 0 1.5px var(--ikoon);
+  box-shadow: inset 0 0 0 1.5px var(--ikoon);
 }
 
 .kanne-kiirvalik:focus-visible {
@@ -2566,4 +2641,51 @@
 .luliti:focus-visible {
   outline: 2px solid var(--ikoon);
   outline-offset: 2px;
+}
+
+/* ========== 28. LISATULUALLIKAS ========== */
+/* Vorm (3b): väljad valges aknas, all põhinupp */
+.tulu-vorm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tulu-vorm .aken {
+  gap: 16px;
+}
+
+/* Tüübi lüliti valgel aknal: hall rööbas */
+.tulu-vorm .lulitus {
+  height: 48px;
+  background: var(--taust);
+}
+
+/* Laekumise kuupäev ja konto kõrvuti */
+.tulu-vorm-read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.tulu-vorm select {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--tekst);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Arvesta ette: hall plokk, tekst vasakul, lüliti paremal */
+.tulu-ette {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--taust);
 }

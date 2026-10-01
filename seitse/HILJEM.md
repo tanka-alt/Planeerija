@@ -37,12 +37,11 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kuupäeva rida: disainis on paremal tekst „Täna“ ja nool (avab kuupäeva valiku), praegu on seal brauseri kuupäevaväli (23/09/2026).
 - Konto rida: praegu brauseri `<select>` (paistab nagu disainis, aga avaneb brauseri nimekiri). Hiljem võib teha oma valiku paneeli.
 - Kategooriate rea paremas servas on disainis hajuv üleminek ja ümar noolenupp (näitab, et saab kerida) → praegu ainult keritav rida.
-- Paneelis on ainult kulu. Tulu lisamine (kiirtegevus „Lisa tulu“) tuleb etapis 2 koos Tuludega.
+- Kulu/Tulu lüliti summa all on kasutaja otsus (disainis 2h seda pole). Tulu puhul on kategooriate asemel tuluallikad + „Muu tulu“ (ikoon pluss, sest oma ikooni pole).
 - Paneel sulgub animatsioonita (avamisel libiseb üles). Kui vaja, lisada sulgemise animatsioon.
 
 ## Eelarve leht (L2)
 
-- Tulude vaade: praegu TuhiOlek „Tulud tulevad peagi“ → Tulude leht (etapp 2).
 - „Viimased 7 päeva“ akna ↗ nupp ja päise kolme punktiga nupp ei tee praegu midagi.
 - „Kategooriad“ pliiatsinupp ei tee praegu midagi → kategooriate ja limiitide muutmine (etapp 3).
 - Fookusaknas on disainis „Viis kategooriat kuuest“ sõnadega, praegu numbritega („5 kategooriat 6-st“), sest arvud tulevad andmetest.
@@ -121,7 +120,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Ülevaate leht, lisad
 
-- Kiirtegevus „Lisa tulu“ ei tee praegu midagi → tulu lisamise paneel (etapp 2).
 - Kiirtegevus „Kanna eesmärki“ avab paneeli eesmärkide nimekirjaga. Kui eesmärke pole, on paneelis ainult tekst „Mille jaoks tahaksid koguda?“ → koos eesmärkide tühja olekuga (2j) suunata uue eesmärgi loomisele.
 - Päise kolme punktiga menüünupp (mobiil) ei tee praegu midagi → disainis avab see menüü (nt privaatsusrežiim, ekraan 4e).
 - Privaatsusrežiim (4e): summad peidetud („•••“) → etapp 3.
@@ -132,6 +130,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Eelarve kategooriate all on disainis (1c) vihjerida „Väljas söömine läks plaanist üle 40 € võrra. Assistendil on ettepanek →“ → lisada `VihjeRida` komponendiga.
 - Ülevaates on sama vihjerida Väljas söömise rea all (1a) → samuti `VihjeRida`.
 - Kategooria detailis (2g) on vihjerida hoiatuse all samas aknas → `VihjeRida`.
+- Tuludes (3a) on suunamata lisatulu akna all vihjerida „Assistendil on ettepanek →“ (R4) → `VihjeRida`.
 - Eesmärgi detailis (4p, Uus diivan „veidi maas“) on „Soovituslik sissemakse“ aknas teksti all vihjerida „Assistendil on ettepanek →“ (R3) → `VihjeRida`.
 - `const lugemata = true` failides `TabRiba.jsx` ja `VeebiPais.jsx` → tuleb assistendi soovitustest (lugemata soovitusi on või pole). Siis ka ühte kohta, mitte kahte.
 
@@ -146,6 +145,19 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kinnitamisel ei looda tehingut ega igakuist ülekannet; eesmärk „Auto“ saab plaanitud kuusumma. Päris ülekanded → backend.
 - Otse avatud `/planeeri/auto/kinnitatud` (demo) näitab praegu arvutatud varianti; „Vaata eesmärki“ viib siis eesmärkide lehele.
 - Veebi paigutus (8 Veeb Planeeri) pole tehtud; veebis on voog 640px veerus keskel.
+
+## Tulud (E1)
+
+- Veebi paigutus (8 Veeb Eelarve, Tulud) pole tehtud, veebis on mobiili paigutus laiemalt (nagu Kulude vaates).
+- Suunamise valikutes on eesmärgi enda illustratsioon eesmärgi värvis; disainis on joonikoonid kategooria toonis. Eesmärgid on andmete järjekorras (Uus diivan, Lissaboni reis, Puhvrifond); disainis on Puhvrifond enne Lissabonit (R4 järjekord: maas olevad, siis Puhvrifond) → assistendi reeglikihiga (E4) järjestada.
+- Oleku silt („Laekunud 10.09“, „Oodatud“, „Kord aastas“) on praegu `span.tulu-olek` → `Silt` komponent (E3).
+- Tuluallikat ei saa muuta ega kustutada ja „Tuluallikas lisatud“ teatel pole „Võta tagasi“ nuppu → Konto → Sissetulek (etapp 3).
+- Tulu lisamine ja kinnitamine ei muuda konto jääki (nagu kulude puhul). Suunamine eesmärgile vähendab konto jääki (sama `kanna()` nagu kandmisel).
+- Vaba raha alla suunatud lisatulu suurendab ainult selle perioodi vaba raha Ülevaates (kasutaja otsus). Planeerija kuine arvestus (kasutamata raha 165 €) ei muutu.
+- Kinnitatud oodatud tulu kuupäev on täna, mitte oodatud kuupäev. „Summa oli teine“ ainult valib summa välja (eraldi olekut pole).
+- „Iga 2 nädala tagant“ tulu: `sissetulek()` arvestab summa kuus ühe korra ja oodatud kuupäev on perioodis ainult üks (tuluallika päev). Kui vaja, arvestada kaks laekumist kuus.
+- Näidisandmetes on Lisatöö ühekordne, aga ajaloos laekunud kolm korda (juuni, aug, sept), et „Viimased 6 kuud“ klapiks disainiga.
+- Laekumise kuupäev on brauseri kuupäevaväli (disainis tekst + kalendri ikoon), konto on brauseri `<select>` (disainis nool paremal).
 
 ## Planeeri (etapp 2 ja 3)
 
