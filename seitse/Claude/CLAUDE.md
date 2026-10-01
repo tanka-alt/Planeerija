@@ -161,6 +161,7 @@ tana: "2026-09-23"                                                              
 - Püsikulu `ikoon` on joonikooni nimi (`yyr`, `kommunaalid`, `telefon`, `tellimused`, `liising`, `kindlustus`, oma lisatud `muu`). Onboardingu Liising ja Kindlustus saavad `maksepaev: null` (maksepäeva pole veel küsitud).
 - Onboardingus loodud eesmärk: `kogutud: 0`, `tahtaeg: null`, `plaanitudKuus: 0`, `liikmed: []`, `pilt: null`, värv `vabaVarv()`, sihtsumma vaikimisi Reis 1 000 / Kodu 3 000 / Auto 3 000 (kasutaja saab kohe muuta).
 - Kasutaja `alustatud: true` = onboarding on tehtud (sisselogimine suunab siis Ülevaatele, muidu `/alustamine`).
+- Peidetud soovitused: localStorage võti `"peidetudSoovitused"` kujul `{ "r3-1": "2026-09-24" }` (soovituse id: kuupäev, milleni see on peidetud). Provider jagab `peidetudSoovitused` ja `peidaSoovitus(id, kuni)`; „Taasta näidisandmed“ tühjendab selle.
 - Sisselogimine (näidis, backendita): localStorage võti `"sisselogitud"` (`true` või puudub). Provider jagab `sisselogitud`, `logiSisse()` (laeb Kertu näidisandmed), `logiValja()` (andmed jäävad), `looKonto(nimi, epost)` (uus tühi kasutaja: `alustatud: false`, palgapäev 10, üks Palgakonto jäägiga 0, muud massiivid tühjad; sisse logitud). App.jsx suunab `<Navigate>` abil ainult siis, kui `DEMOREZIIM` on `false` (vt Tehnoloogia): sisse logimata → `/sisselogimine` (va `/sisselogimine`, `/registreerimine`, `/naidised`), alustamata → `/alustamine/1`.
 - E-posti kuju kontroll: `epostOnOige()` failis `arvutused/yldine.js` (sisselogimine ja registreerimine).
 - `tana` on näidisandmetes ja Provider jagab seda kogu äpile. Päris kuupäevale üleminek on üks rida Provideris.
@@ -195,6 +196,7 @@ function vajalikSissemakse(sihtsumma, kogutud, kuid) { ... }
 - **Kasutamata raha** = vaba raha − kategooriate limiidid − kasutaja enda plaanitud sissemaksed (`eesmark.plaanitudKuus`, ühisel eesmärgil ainult tema osa, mitte × liikmete arv) (1265 − 940 − 160 = 165).
 - **Planeerija** (Auto): funktsioonid failis `arvutused/planeerija.js`: `kasutamataRaha()` (165), `kuuSumma()` (ümardus üles: 3000/9 → 334), `jaotaKarped()` (sama protsent valitud kategooriatest, piir 60% ehk uus limiit ≥ 40%), `valmisKuu()`, `variandid()` (Kiire 6 / Tasakaalus 9 / Mugav 12 kuud), `soovitatud()`, `parastOstu()` (920), `saastuKonto()`; konstandid `VARIANDID`, `MIN_OSA` (0.4), `SAASTUDEST` (500). Kõik reeglid ja kontrollnäited: `ASSISTENT.md` → „Planeerija · Auto“.
 - Staatus "graafikus" / "veidi maas" / "maas" ja kõik assistendi soovitused: vt `ASSISTENT.md`.
+- **Assistent** (`arvutused/assistent.js`): `soovitused(andmed, tana, peidetud)` (reeglid R1–R6, prioriteedi järjekorras; näidisandmetes R1 Väljas söömine → Riided 100 → 60, R3 Uus diivan 60 € kuus, R4 Lisatöö 180 € → Uus diivan 160 → 140), `jargminePaev(tana)`. Soovituse kuju, tekstide võtmed ja kõik kontrollnäited: `ASSISTENT.md` → „Kood“ ja „Reeglid“. R7 (eesmärgi peatamine) on kirjeldatud, kood tuleb E10-s.
 - Finantsvalemite korral (näiteks laenu kuumakse) kasuta õiget valemit (annuiteet).
 
 ## Keeled (i18n)

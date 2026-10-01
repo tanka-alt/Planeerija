@@ -22,6 +22,19 @@ function EelarveContextProvider({ children }) {
   // Kas kasutaja on sisse logitud (näidis: backendi veel pole, hoitakse localStorage'is)
   const [sisselogitud, setSisselogitud] = useState(JSON.parse(localStorage.getItem("sisselogitud")) || false);
 
+  // Peidetud soovitused ("Hiljem", "Selge", sulgemine): { soovituse id: kuupäev, milleni see on peidetud }
+  const [peidetudSoovitused, setPeidetudSoovitused] = useState(JSON.parse(localStorage.getItem("peidetudSoovitused")) || {});
+
+  // Peidab soovituse kuni antud kuupäevani (arvutused/assistent.js annab kuupäeva tegevuse juures: peidaKuni)
+  function peidaSoovitus(id, kuni) {
+    setPeidetudSoovitused(vanad => {
+      const uued = { ...vanad };
+      uued[id] = kuni;
+      localStorage.setItem("peidetudSoovitused", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
   // Sisselogimine (näidis): laeb Kertu andmed. Väljalogimisel andmed jäävad alles
   function logiSisse() {
     taastaNaidisandmed();
@@ -156,6 +169,8 @@ function EelarveContextProvider({ children }) {
     setKaardid(naidisandmed.kaardid);
     setEesmargid(naidisandmed.eesmargid);
     setTehingud(naidisandmed.tehingud);
+    localStorage.removeItem("peidetudSoovitused");
+    setPeidetudSoovitused({});
   }
 
   return (
@@ -180,7 +195,9 @@ function EelarveContextProvider({ children }) {
       kontod, setKontod,
       kaardid, setKaardid,
       eesmargid, setEesmargid,
-      tehingud, setTehingud
+      tehingud, setTehingud,
+      peidetudSoovitused,
+      peidaSoovitus
     }}>
       {children}
     </EelarveContext.Provider>

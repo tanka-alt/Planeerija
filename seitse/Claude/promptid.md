@@ -71,6 +71,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] E1 Tulud (tulude vaade, tuluallika lisamine, oodatud tulu kinnitamine, lisatulu suunamine)
 - [x] E2 Keele vahetus ja lihtne Konto leht (keel, logi välja, ülejäänud „Tulekul“; inglise keele kontroll)
 - [x] E3 Etapi 2 komponendid (Silt, KinnitusDialoog, VihjeRida, SoovitusKaart; HoiatusTeade oli olemas)
+- [x] E4 Assistendi reeglikiht (arvutused/assistent.js R1–R6, peidetud soovitused; R7 kirjeldatud ASSISTENT.md-s)
 
 ---
 
@@ -79,17 +80,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2
 
 Iga prompti juurde käib: vaata disainist (ekraanide numbrid leiad disain/0 Sisukord.dc.html failist) ja järgi täpselt; kui minu kirjeldus erineb, on disain õige. Kasuta olemasolevaid komponente. Kõik numbrid tulevad arvutused/ funktsioonidest koos kontrollnäidetega. Tekstid tõlkevõtmetega, ka inglise keeles.
-
-#### [ ] E4 Assistendi reeglikiht (arvutused)
-
-```
-Loo arvutused/assistent.js reeglitega R1–R6 täpselt ASSISTENT.md järgi.
-- Peafunktsioon saab sisendiks andmed ja tänase kuupäeva ning tagastab aktiivsete soovituste nimekirja prioriteedi järjekorras (R1 → R4, R5 ainult kui teisi pole, R6 kui andmeid on liiga vähe).
-- Iga soovitus sisaldab: id, reegel, tekst (tõlkevõti + muutujad), põhjendus, tegevused ja muudatused, mida kinnitamine teeks (näiteks limiitide muutus).
-- Kõik ASSISTENT.md kontrollnäited kommentaaridesse ja läbi jooksutatud: R1 Riided 100 → 60, Väljas söömine 150 → 190; R3 diivan vajalik 160, plaanis 100, veidi maas, suuna 60 € kasutamata rahast (165 €); R4 180 € → Uus diivan, vajadus 160 → 140; R5 38 € < 43 €.
-- "Hiljem" peidab soovituse järgmise päevani (salvestatakse localStorage'isse).
-Kood kirjuta alles siis, kui oled mulle reeglid lühidalt üle kinnitanud.
-```
 
 #### [ ] E5 Planeeri: assistent soovitab
 
@@ -145,6 +135,21 @@ Backendi pole: kutse kood on näidis (näiteks /kutse/lissabon). Lisa see /naidi
 Ehita püsikulude leht /pysikulud (disaini järgi): nimekiri, kokku 835 €, "+ Lisa püsikulu" (AlumineLeht: nimi, summa, maksepäev). Rida avab muutmise samas paneelis, seal ka kustutamine.
 Lingid: Ülevaate tühja oleku "Lisa püsikulud", lähenevate püsikulude aken, onboardingu samm 2 "Lisa oma püsikulu" kasutab sama paneeli.
 Püsikulude muutmisel uueneb vaba raha kõikjal.
+```
+
+#### [ ] E10 Eesmärgi ajutine peatamine (R7)
+
+```
+Ehita reegel R7 ASSISTENT.md järgi ("R7 · Eesmärgi ajutine peatamine (prioriteedi nihe)").
+- Tingimus: R3 eesmärk on maas ja kasutamata raha ei kata puudujääki täielikult. Leidub teine eesmärk (doonor), mis on isiklik (ühiseid ei peatata kunagi automaatselt), mille plaanitud kuine sissemakse > 0 ja mis on kas tähtajata või jääb pärast peatamist ikka graafikusse.
+- Pakkumine: peata doonori sissemaksed N kuuks (N = vajalik kuude arv, max 3) ja suuna vabanev summa maas olevale eesmärgile. R7 kaart näidatakse R3 kaardi asemel.
+- Tekst (nimed nimetavas): "Eesmärk Uus diivan on graafikust maas ja kasutamata rahast ei jätku. Kui peatad eesmärgi Puhvrifond sissemaksed 2 kuuks, saab Uus diivan 50 € kuus juurde. Puhvrifondi täitumine lükkub 2 kuud edasi."
+- Tegevused: "Peata 2 kuuks" / "Hiljem". Eelvaade näitab mõlema eesmärgi uut seisu.
+- Andmed: eesmärgil väli peatatudKuni (kuupäev või null). Peatatud eesmärgil silt "Peatatud kuni …", detailis nupp "Jätka sissemakseid". Peatus lõpeb automaatselt. Tagasivõtmine "Minu plaanide" kaudu.
+- Käsitsi: eesmärgi menüüsse rida "Peata ajutiselt".
+- Demo: /naidised lehele stsenaarium, kus R7 käivitub (näiteks Puhvrifondi plaanitud sissemakse 50 € ja kasutamata raha 20 €).
+Disaini selle jaoks pole: kasuta olemasolevaid komponente (SoovitusKaart, "Tõstame raha ümber" eelvaate paneel, Silt, Nupp, eesmärgi menüü, Teade). Peatatud eesmärgi kaardi välimuse paku ise välja disainisüsteemi põhjal (näiteks hall riba ja pausi ikooniga silt) ja näita seda /naidised lehel enne, kui see kõikjale läheb.
+Arvutused arvutused/assistent.js-i (ja vajadusel eesmargid.js-i) koos kontrollnäidetega. Kood kirjuta alles siis, kui oled mulle reegli ja kontrollnäited lühidalt üle kinnitanud.
 ```
 
 ### Etapp 3

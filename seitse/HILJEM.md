@@ -178,6 +178,13 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Disainis 7 (liiga vähe andmeid) on kaardi päise täpiring heledam; praegu on kõigil olekutel sama logo.
 - Positiivse kaardi (R5) sulgemine ja „Hiljem“ ei tee `/naidised` lehel midagi → E5 (peidab kaardi, `localStorage`).
 
+## Assistendi reeglikiht (E4)
+
+- `soovitused()` on valmis, aga ükski leht seda veel ei kasuta → Planeeri „Assistent soovitab“ (E5) ja vihjeread (E6). Soovituse tekst tuleb lehel teha `t(voti, muutujad)` abil: summad `vormindaSumma()`-ga, kategooriad `t("kategooriad." + id, nimi)`-ga.
+- R7 (eesmärgi ajutine peatamine) on kirjeldatud ASSISTENT.md-s, kood → E10.
+- Kui soovitus kinnitatakse, kaob see ise (tingimus ei kehti enam). „Minu plaanid“ ajalugu ja tagasivõtmine → E5.
+- R2 „Selge“ ja „Hiljem“ peidavad kaardi kuupäeva järgi; kui kasutaja vahetab seadmes kuupäeva, ei tule kaart varem tagasi (tana tuleb Providerist).
+
 ## Planeeri (etapp 2 ja 3)
 
 - `/planeeri` algusvaates (2n) on etapis 1 ainult teemad (Auto töötab, Reis/Kodu/Muu „Tulekul“). Puudu: „Assistent soovitab“ (R1–R6 kaardid), vaba teksti väli (vestlus, etapp 3), „Minu plaanid“ (Vaata / Võta tagasi), päise assistendi seadete nupp.

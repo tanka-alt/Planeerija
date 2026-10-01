@@ -1,0 +1,269 @@
+// assistent.js – assistendi reeglikiht R1–R6 (ASSISTENT.md): millised soovitused on aktiivsed ja mida kinnitamine muudaks.
+// Assistent ei arvuta ise: kõik numbrid tulevad eelarve.js, eesmargid.js ja planeerija.js funktsioonidest. Reacti koodi pole.
+//
+// Soovituse kuju:
+// { id, reegel, tekst: { voti, muutujad }, pohjendus: { voti, muutujad }, tegevused: [{ tyyp, voti, muutujad, peidaKuni, aadress }],
+//   muudatused, vihjed, kategooriaId / eesmarkId / tehingId }
+// Muutujates on summad arvudena (vormindatakse lehel keele järgi), count = päevad või kuud (ainsus/mitmus),
+// protsent on arv, kategooriad kujul { id, nimi } (nimi tõlgitakse lehel), eesmärgi nimi tekstina.
+import { umarda, protsent } from "./yldine.js";
+import { periood, paeviPalgapaevani, paevPerioodis, jargminePalgapaev, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis,
+  allesPerioodis, paevarytm, kulutatudKategoorias, viimasedPaevad, limiididKokku, suunamataTulud, suunatudVabaRahasse } from "./eelarve.js";
+import { kuidTahtajani, vajalikSissemakse, plaanitudKokku, staatus, puudu } from "./eesmargid.js";
+import { kasutamataRaha } from "./planeerija.js";
+
+// Järgmine päev ("Hiljem" peidab soovituse selle päevani)
+// Kontroll: "2026-09-23" → "2026-09-24", "2026-09-30" → "2026-10-01"
+export function jargminePaev(tana) {
+  return new Date(Date.parse(tana + "T00:00:00Z") + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+// Kategooria tekstiks: { id, nimi } (vaikekategooria nimi tõlgitakse lehel)
+function kat(kategooria) {
+  return { id: kategooria.id, nimi: kategooria.nimi };
+}
+
+// R1 · Limiit ületatud: iga ületatud kategooria eraldi, suurem ületus ees.
+// Doonor = suurima jäägiga (limiit − kulutatud) kategooria, mis pole kaitstud, pole üle limiidi ega sama kategooria.
+// Doonori jääk ≥ ületus → tõstetakse ületuse summa doonorilt ümber (limiidid kokku ei muutu); muidu ainult fakt (otsus 1).
+// Kontroll: Väljas söömine 190 / 150 → ületus 40; doonorid Transport 55, Meelelahutus 80, Riided 100, Muu 65 (Toit kaitstud)
+//   → doonor Riided: Riided 100 → 60, Väljas söömine 150 → 190, limiidid kokku 940
+function r1(read, paevi, tana) {
+  return read
+    .filter(rida => rida.kulutatud > rida.limiit)
+    .sort((a, b) => (b.kulutatud - b.limiit) - (a.kulutatud - a.limiit))
+    .map(rida => {
+      const ule = umarda(rida.kulutatud - rida.limiit);
+      const doonor = read
+        .filter(d => d.id !== rida.id && !d.kaitstud && d.kulutatud <= d.limiit)
+        .sort((a, b) => (b.limiit - b.kulutatud) - (a.limiit - a.kulutatud))[0];
+      const jaak = doonor ? umarda(doonor.limiit - doonor.kulutatud) : 0;
+      const yldine = { id: "r1-" + rida.id, reegel: "R1", kategooriaId: rida.id, vihjed: ["eelarve", "kategooria", "ylevaade"] };
+
+      // Ükski doonor ei kata ületust: ainult fakt, "Vaata kategooriat" ja "Hiljem"
+      if (!doonor || jaak < ule) {
+        return {
+          ...yldine,
+          tekst: { voti: "soovitus.r1_ilma_doonorita", muutujad: { kategooria: kat(rida), ule } },
+          pohjendus: { voti: "soovitus.r1_pohjendus_ilma_doonorita", muutujad: { kategooria: kat(rida), kulutatud: rida.kulutatud, limiit: rida.limiit } },
+          tegevused: [
+            { tyyp: "vaata", voti: "soovitus.vaata_kategooriat", aadress: "/eelarve/" + rida.id },
+            { tyyp: "hiljem", voti: "soovitus.hiljem", peidaKuni: jargminePaev(tana) }
+          ],
+          muudatused: null
+        };
+      }
+
+      return {
+        ...yldine,
+        tekst: { voti: "soovitus.r1_tekst", muutujad: { kategooria: kat(rida), ule, doonor: kat(doonor), jaak } },
+        pohjendus: doonor.kulutatud > 0
+          ? { voti: "soovitus.r1_pohjendus_kulu", muutujad: { kategooria: kat(rida), kulutatud: rida.kulutatud, limiit: rida.limiit,
+              doonor: kat(doonor), doonori_kulutatud: doonor.kulutatud, doonori_limiit: doonor.limiit, count: paevi } }
+          : { voti: "soovitus.r1_pohjendus", muutujad: { kategooria: kat(rida), kulutatud: rida.kulutatud, limiit: rida.limiit, doonor: kat(doonor), count: paevi } },
+        tegevused: [
+          { tyyp: "eelvaade", voti: "soovitus.vaatame_koos" },
+          { tyyp: "hiljem", voti: "soovitus.hiljem", peidaKuni: jargminePaev(tana) }
+        ],
+        muudatused: {
+          kategooriad: [
+            { id: doonor.id, nimi: doonor.nimi, praegu: doonor.limiit, uus: umarda(doonor.limiit - ule) },
+            { id: rida.id, nimi: rida.nimi, praegu: rida.limiit, uus: umarda(rida.limiit + ule) }
+          ],
+          limiididKokku: limiididKokku(read)
+        }
+      };
+    });
+}
+
+// R2 · Limiit läheneb: 80% ≤ kulutatud < 100% limiidist (otsus 2: täpselt 100% ei loe, muidu tekiks pärast R1 kinnitamist kohe R2).
+// "Selge" peidab perioodi lõpuni (järgmise palgapäevani), "Vaata kategooriat" viib kategooria lehele.
+// Kontroll: limiit 100, kulutatud 85 → alles 15, R2; kulutatud 100 → ei ole R2; näidisandmetes R2 pole (Toit 60%, Transport 54%)
+function r2(read, paevi, tana, palgapaev) {
+  return read
+    .filter(rida => rida.limiit > 0 && rida.kulutatud >= rida.limiit * .8 && rida.kulutatud < rida.limiit)
+    .map(rida => ({
+      id: "r2-" + rida.id,
+      reegel: "R2",
+      kategooriaId: rida.id,
+      vihjed: ["eelarve", "kategooria"],
+      tekst: { voti: "soovitus.r2_tekst", muutujad: { kategooria: kat(rida), jaak: umarda(rida.limiit - rida.kulutatud), count: paevi } },
+      pohjendus: { voti: "soovitus.r2_pohjendus", muutujad: { kategooria: kat(rida), kulutatud: rida.kulutatud, limiit: rida.limiit,
+        protsent: Math.round(protsent(rida.kulutatud, rida.limiit)) } },
+      tegevused: [
+        { tyyp: "selge", voti: "soovitus.selge", peidaKuni: jargminePalgapaev(tana, palgapaev) },
+        { tyyp: "vaata", voti: "soovitus.vaata_kategooriat", aadress: "/eelarve/" + rida.id }
+      ],
+      muudatused: null
+    }));
+}
+
+// R3 · Eesmärk graafikust maas: tähtajaga eesmärk, plaanitud < vajalik. Puudujääk = vajalik − plaanitud.
+// Ühisel eesmärgil pakutakse ainult kasutaja osa puudujäägist (puudujääk / liikmeid), sest plaanitudKuus on inimese osa (otsus 3).
+// Pakkumine = puudujääk (ümardatud üles täiseuroni), aga mitte üle kasutamata raha (allapoole täiseuroni); 0 → kaarti pole.
+// Kontroll: Uus diivan 1 560 / 3 000, juuni 2027 → 9 kuud, vajalik 160, plaanis 100 → 62,5% "veidi_maas", puudujääk 60,
+//   kasutamata 165 ≥ 60 → suuna 60 € (plaanitudKuus 100 → 160, kasutamata 165 → 105)
+// Kontroll 2: Lissaboni reis 960 / 2 400, mai 2027 → vajalik 180, plaanis 3 × 60 = 180 → "graafikus", soovitust pole
+// Kontroll 3: kasutamata 40 < puudujääk 60 → suuna 40 €; kasutamata 0 → kaarti pole
+function r3(eesmargid, kasutamata, tana) {
+  const tulemus = [];
+  eesmargid.forEach(eesmark => {
+    if (!eesmark.tahtaeg) {
+      return;
+    }
+    const kuid = kuidTahtajani(tana, eesmark.tahtaeg);
+    const vajalik = vajalikSissemakse(eesmark.sihtsumma, eesmark.kogutud, kuid);
+    const plaanitud = plaanitudKokku(eesmark);
+    const seis = staatus(plaanitud, vajalik);
+    if (seis === "graafikus") {
+      return;
+    }
+    const liikmeid = eesmark.liikmed.length > 0 ? eesmark.liikmed.length : 1;
+    const osa = Math.ceil((vajalik - plaanitud) / liikmeid);
+    const summa = Math.min(osa, Math.floor(Math.max(kasutamata, 0)));
+    if (summa <= 0) {
+      return;
+    }
+    tulemus.push({
+      id: "r3-" + eesmark.id,
+      reegel: "R3",
+      eesmarkId: eesmark.id,
+      vihjed: ["eesmark"],
+      tekst: { voti: "soovitus.r3_tekst_" + seis, muutujad: { eesmark: eesmark.nimi, vajalik, plaanitud, kasutamata, summa } },
+      pohjendus: { voti: "soovitus.r3_pohjendus", muutujad: { eesmark: eesmark.nimi, kogutud: eesmark.kogutud, sihtsumma: eesmark.sihtsumma,
+        puudu: puudu(eesmark.sihtsumma, eesmark.kogutud), count: kuid, vajalik, plaanitud } },
+      tegevused: [
+        { tyyp: "kinnita", voti: "soovitus.suuna_kuus", muutujad: { summa } },
+        { tyyp: "hiljem", voti: "soovitus.hiljem", peidaKuni: jargminePaev(tana) }
+      ],
+      muudatused: {
+        eesmargid: [{ id: eesmark.id, plaanitudKuus: { praegu: eesmark.plaanitudKuus, uus: umarda(eesmark.plaanitudKuus + summa) } }],
+        kasutamata: { praegu: kasutamata, uus: umarda(kasutamata - summa) }
+      }
+    });
+  });
+  return tulemus;
+}
+
+// R4 · Lisatulu suunamata: iga suunamata tulu kohta üks soovitus. Kuhu:
+// 1) tähtajaga eesmärk, mis on "veidi_maas" või "maas" (kõige rohkem maas olev, s.t väikseim plaanitud / vajalik);
+// 2) muidu tähtajata eesmärk, mis pole täis (esimene); 3) muidu vaba raha.
+// Kontroll: 180 € → Uus diivan (veidi maas): kogutud 1 560 → 1 740 (58%), puudu 1 260, 9 kuud, vajalik 160 → 140 € kuus
+function r4(tehingud, eesmargid, tana) {
+  return suunamataTulud(tehingud).map(tehing => {
+    const summa = tehing.summa;
+    const yldine = {
+      id: "r4-" + tehing.id,
+      reegel: "R4",
+      tehingId: tehing.id,
+      vihjed: ["tulud"],
+      tegevused: [
+        { tyyp: "kinnita", voti: "soovitus.suuna_soovitatud" },
+        { tyyp: "vali_ise", voti: "soovitus.vali_ise", aadress: "/eelarve?vaade=tulud" }
+      ]
+    };
+
+    // 1) Kõige rohkem graafikust maas olev tähtajaga eesmärk
+    const maas = eesmargid
+      .filter(eesmark => eesmark.tahtaeg && puudu(eesmark.sihtsumma, eesmark.kogutud) > 0)
+      .map(eesmark => {
+        const kuid = kuidTahtajani(tana, eesmark.tahtaeg);
+        const vajalik = vajalikSissemakse(eesmark.sihtsumma, eesmark.kogutud, kuid);
+        return { eesmark, kuid, vajalik, osa: vajalik > 0 ? plaanitudKokku(eesmark) / vajalik : 1 };
+      })
+      .filter(r => r.osa < 1)
+      .sort((a, b) => a.osa - b.osa)[0];
+    if (maas) {
+      const e = maas.eesmark;
+      const kogutud = umarda(e.kogutud + summa);
+      const uus = vajalikSissemakse(e.sihtsumma, kogutud, maas.kuid);
+      return {
+        ...yldine,
+        eesmarkId: e.id,
+        tekst: { voti: "soovitus.r4_tekst", muutujad: { summa, eesmark: e.nimi, vana: maas.vajalik, uus } },
+        pohjendus: { voti: "soovitus.r4_pohjendus", muutujad: { kogutud, sihtsumma: e.sihtsumma, protsent: Math.round(protsent(kogutud, e.sihtsumma)),
+          puudu: puudu(e.sihtsumma, kogutud), count: maas.kuid } },
+        muudatused: { suuna: { tehingId: tehing.id, summa, eesmarkId: e.id },
+          eesmark: { id: e.id, kogutud: { praegu: e.kogutud, uus: kogutud }, vajalik: { praegu: maas.vajalik, uus } } }
+      };
+    }
+
+    // 2) Tähtajata eesmärk, mis pole täis (näiteks Puhvrifond)
+    const tahtajata = eesmargid.find(eesmark => !eesmark.tahtaeg && puudu(eesmark.sihtsumma, eesmark.kogutud) > 0);
+    if (tahtajata) {
+      const kogutud = umarda(tahtajata.kogutud + summa);
+      return {
+        ...yldine,
+        eesmarkId: tahtajata.id,
+        tekst: { voti: "soovitus.r4_tekst_tahtajata", muutujad: { summa, eesmark: tahtajata.nimi, vana: tahtajata.kogutud, uus: kogutud } },
+        pohjendus: { voti: "soovitus.r4_pohjendus_tahtajata", muutujad: { eesmark: tahtajata.nimi, protsent: Math.round(protsent(kogutud, tahtajata.sihtsumma)),
+          puudu: puudu(tahtajata.sihtsumma, kogutud) } },
+        muudatused: { suuna: { tehingId: tehing.id, summa, eesmarkId: tahtajata.id },
+          eesmark: { id: tahtajata.id, kogutud: { praegu: tahtajata.kogutud, uus: kogutud } } }
+      };
+    }
+
+    // 3) Vaba raha
+    return {
+      ...yldine,
+      eesmarkId: null,
+      tekst: { voti: "soovitus.r4_tekst_vaba_raha", muutujad: { summa } },
+      pohjendus: { voti: "soovitus.r4_pohjendus_vaba_raha", muutujad: {} },
+      muudatused: { suuna: { tehingId: tehing.id, summa, eesmarkId: null } }
+    };
+  });
+}
+
+// R5 · Positiivne tagasiside: viimase 7 päeva keskmine kulu päevas < päevarütm (perioodis alles / päevi palgapäevani).
+// Ainult teade, saab sulgeda (peidab järgmise päevani). Täiseurodeks ümardatud.
+// Kontroll: 263 / 7 = 37,57 ≈ 38 € päevas; päevarütm 725 / 17 = 42,65 ≈ 43 €; 38 < 43 → kaart
+function r5(tehingud, rytm, tana) {
+  const keskmine = umarda(viimasedPaevad(tehingud, tana, 7).kokku / 7);
+  if (!(keskmine < rytm)) {
+    return [];
+  }
+  return [{
+    id: "r5",
+    reegel: "R5",
+    vihjed: [],
+    tekst: { voti: "soovitus.r5_tekst", muutujad: { keskmine: Math.round(keskmine), rytm: Math.round(rytm) } },
+    pohjendus: null,
+    tegevused: [{ tyyp: "sulge", voti: "yldine.sulge", peidaKuni: jargminePaev(tana) }],
+    muudatused: null
+  }];
+}
+
+// Kõik aktiivsed soovitused prioriteedi järjekorras: R1 → R2 → R3 → R4; R5 ainult siis, kui ükski R1–R4 pole nähtav;
+// R6 (liiga vähe andmeid: perioodis alla 3 kulu või perioodi algusest möödunud alla 3 päeva) → ainult R6 kaart.
+// peidetud: { soovituse id: kuupäev, milleni see on peidetud } ("Hiljem", "Selge", sulgemine; loetakse localStorage'ist Provideris)
+// Kontroll näidisandmetest (tana 2026-09-23): R1 Väljas söömine (→ Riided), R3 Uus diivan (60 €), R4 Lisatöö (→ Uus diivan) → 3 soovitust
+// Kontroll: uus kasutaja (tehinguid pole) → [R6]
+export function soovitused(andmed, tana, peidetud = {}) {
+  const { kasutaja, kategooriad, tehingud, eesmargid, tuluallikad, pysikulud } = andmed;
+  const { algus, lopp } = periood(tana, kasutaja.palgapaev);
+
+  // R6: liiga vähe andmeid
+  const kulusid = tehingud.filter(tehing => tehing.tyyp === "kulu" && tehing.kuupaev >= algus && tehing.kuupaev <= lopp).length;
+  if (kulusid < 3 || paevPerioodis(tana, kasutaja.palgapaev).paev <= 3) {
+    return [{
+      id: "r6", reegel: "R6", vihjed: [], tekst: { voti: "soovitus.vahe_andmeid", muutujad: {} }, pohjendus: null, tegevused: [], muudatused: null
+    }];
+  }
+
+  // Ühised numbrid: kategooriate kulutatud, päevi palgapäevani, vaba raha, kasutamata raha ja päevarütm
+  const read = kategooriad.map(kategooria => ({ ...kategooria, kulutatud: kulutatudKategoorias(tehingud, kategooria.id, algus, lopp) }));
+  const paevi = paeviPalgapaevani(tana, kasutaja.palgapaev);
+  const kuuVaba = vabaRaha(sissetulek(tuluallikad), pysikuludKokku(pysikulud));
+  const kasutamata = kasutamataRaha(kuuVaba, kategooriad, eesmargid);
+  const alles = allesPerioodis(vabaRaha(sissetulek(tuluallikad) + suunatudVabaRahasse(tehingud, algus, lopp), pysikuludKokku(pysikulud)),
+    kulutatudPerioodis(tehingud, algus, lopp));
+
+  const nahtav = soovitus => !(peidetud[soovitus.id] && peidetud[soovitus.id] > tana);
+  const pohilised = r1(read, paevi, tana)
+    .concat(r2(read, paevi, tana, kasutaja.palgapaev), r3(eesmargid, kasutamata, tana), r4(tehingud, eesmargid, tana))
+    .filter(nahtav);
+  if (pohilised.length > 0) {
+    return pohilised;
+  }
+  return r5(tehingud, paevarytm(alles, paevi), tana).filter(nahtav);
+}
