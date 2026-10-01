@@ -17,12 +17,13 @@ import Sisend from "../../components/Sisend";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import AlumineLeht from "../../components/AlumineLeht";
 import LisaTuluallikas from "../../components/LisaTuluallikas";
+import VihjeRida from "../../components/VihjeRida";
 
 function Tulud() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const navigate = useNavigate();
-  const { tana, kasutaja, tuluallikad, tehingud, eesmargid, kontod, lisaTehing, kustutaTehing, suunaTulu } = useContext(EelarveContext);
+  const { tana, kasutaja, tuluallikad, tehingud, eesmargid, kontod, lisaTehing, kustutaTehing, suunaTulu, aktiivsedSoovitused } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Tuluallika lisamise paneel ja kinnitatav oodatud tuluallikas (null = kinnituse aken on kinni)
@@ -196,6 +197,7 @@ function Tulud() {
           <p className="vaike">{t("tulud.enne_valikut")}</p>
         </Aken>
       }
+      {suunamata && aktiivsedSoovitused.some(soovitus => soovitus.id === "r4-" + suunamata.id) && <VihjeRida soovitus={"r4-" + suunamata.id} />}
 
       {/* Järgmine palk: kuupäev, päevi jäänud ja perioodi päevad lõikudena (tänane kõrgem) */}
       <FookusAken seeme={5}>

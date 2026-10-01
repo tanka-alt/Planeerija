@@ -1,5 +1,5 @@
 // Eelarve.jsx – perioodi kulud: kokkuvõte, viimased 7 päeva, kategooriad, üle plaani hoiatus; Tulude vaade failis Tulud.jsx
-import { useContext } from "react";
+import { Fragment, useContext } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
@@ -14,12 +14,13 @@ import FookusAken from "../../components/FookusAken";
 import Edenemisriba from "../../components/Edenemisriba";
 import KategooriaRuut from "../../components/KategooriaRuut";
 import HoiatusTeade from "../../components/HoiatusTeade";
+import VihjeRida from "../../components/VihjeRida";
 import Tulud from "./Tulud";
 
 function Eelarve() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
-  const { tana, kasutaja, kategooriad, tehingud } = useContext(EelarveContext);
+  const { tana, kasutaja, kategooriad, tehingud, aktiivsedSoovitused } = useContext(EelarveContext);
 
   // Kulud või tulud: vaade on aadressis (/eelarve?vaade=tulud), et "Tagasi tuludesse" saaks otse Tulude vaatesse viia
   const [otsing, setOtsing] = useSearchParams();
@@ -145,13 +146,16 @@ function Eelarve() {
             )}
           </div>
 
-          {/* Üle plaani: ainult fakt, ettepanek (VihjeRida) tuleb etapis 2 */}
+          {/* Üle plaani: fakt ja assistendi vihje (kui selle kategooria R1 soovitus on aktiivne) */}
           {ulePlaanis.length > 0 &&
             <Aken>
               {ulePlaanis.map(rida =>
-                <HoiatusTeade key={rida.id}>
-                  {t("eelarve.ule_plaani_tekst", { kategooria: rida.nimi, summa: vormindaSumma(rida.ule, keel) })}
-                </HoiatusTeade>
+                <Fragment key={rida.id}>
+                  <HoiatusTeade>
+                    {t("eelarve.ule_plaani_tekst", { kategooria: rida.nimi, summa: vormindaSumma(rida.ule, keel) })}
+                  </HoiatusTeade>
+                  {aktiivsedSoovitused.some(soovitus => soovitus.id === "r1-" + rida.id) && <VihjeRida soovitus={"r1-" + rida.id} />}
+                </Fragment>
               )}
             </Aken>
           }

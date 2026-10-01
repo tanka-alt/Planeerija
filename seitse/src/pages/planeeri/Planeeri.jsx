@@ -2,7 +2,7 @@
 // R1 "Vaatame koos" avab paneeli "Tõstame raha ümber" (3l); kinnitamisel Teade + "Võta tagasi" (3m).
 // Demorežiimis ?olek=korras (R5, disain 4f) ja ?olek=uus (R6, disain 4g) – andmeid ei muudeta
 import { useContext, useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
@@ -45,6 +45,15 @@ function Planeeri() {
 
   // R1 soovitus, mille "Tõstame raha ümber" paneel on lahti (null = kinni)
   const [eelvaade, setEelvaade] = useState(null);
+
+  // Vihjereast tulles (/planeeri#soovitus-r1-valjas_soomine) keritakse õige kaart ekraani keskele
+  const { hash } = useLocation();
+  useEffect(() => {
+    const kaart = hash ? document.getElementById(hash.slice(1)) : null;
+    if (kaart) {
+      kaart.scrollIntoView({ block: "center" });
+    }
+  }, [hash]);
 
   // Planeeri lehel käimine märgib soovitused nähtuks (Planeeri mulli täpp kaob); funktsioon ise ei muuda midagi, kui uusi pole
   useEffect(() => {

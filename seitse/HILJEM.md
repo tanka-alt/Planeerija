@@ -124,13 +124,10 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Privaatsusrežiim (4e): summad peidetud („•••“) → etapp 3.
 - Veebis on „Sel perioodil“ akna paremal disainis tekstilink „Ava eelarve ↗“, praegu on seal (nagu mobiilis) ümar noolenupp.
 
-## Assistent (soovitused, etapp 2)
+## Vihjeread (E6)
 
-- Eelarve kategooriate all on disainis (1c) vihjerida „Väljas söömine läks plaanist üle 40 € võrra. Assistendil on ettepanek →“ → lisada `VihjeRida` komponendiga.
-- Ülevaates on sama vihjerida Väljas söömise rea all (1a) → samuti `VihjeRida`.
-- Kategooria detailis (2g) on vihjerida hoiatuse all samas aknas → `VihjeRida`.
-- Tuludes (3a) on suunamata lisatulu akna all vihjerida „Assistendil on ettepanek →“ (R4) → `VihjeRida`.
-- Eesmärgi detailis (4p, Uus diivan „veidi maas“) on „Soovituslik sissemakse“ aknas teksti all vihjerida „Assistendil on ettepanek →“ (R3) → `VihjeRida`.
+- R2 („limiit läheneb“) vihjet Eelarves ja kategooria detailis pole: seal on hoiatus ainult üle limiidi kategooriatel. Kui R2 vihjet on vaja, lisada see kategooria ruudu/kokkuvõtte juurde.
+- Vihjereast tulles keritakse Planeeri lehel kaart ekraani keskele, aga kaarti esile ei tõsteta (nt lühike värvimuutus) → kui jääb aega.
 
 ## Planeerija voog (L8)
 

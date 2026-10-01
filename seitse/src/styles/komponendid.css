@@ -2825,6 +2825,25 @@
   outline-offset: -2px;
 }
 
+/* Paigutus lehtedel (disain 1c, 2g, 1a, 4p, 3a): hoiatuse all hoiatuse tekstiga samal joonel (40px ring + 12px vahe),
+   kategooria rea ja eesmärgi teksti all tekstiga samal joonel, Tuludes akna all veidi lähemal */
+.hoiatus-teade + .vihje-rida {
+  margin-top: -4px;
+  padding-left: 52px;
+}
+
+.ylevaade-kategooriad .vihje-rida {
+  margin: -6px 0 0 -8px;
+}
+
+.eesmark .vihje-rida {
+  margin-left: -8px;
+}
+
+.aken:has(.tulud-suuna-valikud) + .vihje-rida {
+  margin-top: -4px;
+}
+
 /* ========== 32. SOOVITUSKAART ========== */
 /* Valge aken (disain 1–9): päises logo ja silt, tekst, "Miks?", nupud */
 .soovitus-kaart {

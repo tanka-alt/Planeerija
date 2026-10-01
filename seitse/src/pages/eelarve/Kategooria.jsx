@@ -11,6 +11,7 @@ import Nupp from "../../components/Nupp";
 import Ikoon from "../../components/Ikoon";
 import Edenemisriba from "../../components/Edenemisriba";
 import HoiatusTeade from "../../components/HoiatusTeade";
+import VihjeRida from "../../components/VihjeRida";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import TuhiOlek from "../../components/TuhiOlek";
 import LisaTehing from "../../components/LisaTehing";
@@ -19,7 +20,7 @@ function Kategooria() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const { kategooria: kategooriaId } = useParams();
-  const { tana, kasutaja, kategooriad, kontod, tehingud } = useContext(EelarveContext);
+  const { tana, kasutaja, kategooriad, kontod, tehingud, aktiivsedSoovitused } = useContext(EelarveContext);
 
   // Tehingu lisamise paneel avatud või kinni
   const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
@@ -117,10 +118,11 @@ function Kategooria() {
         </div>
       </Aken>
 
-      {/* Üle plaani: ainult fakt, ettepanek (VihjeRida) tuleb etapis 2 */}
+      {/* Üle plaani: fakt ja assistendi vihje (kui R1 soovitus on aktiivne) */}
       {ule > 0 &&
         <Aken>
           <HoiatusTeade>{t("eelarve.ule_plaani_tekst", { kategooria: nimi, summa: vormindaSumma(ule, keel) })}</HoiatusTeade>
+          {aktiivsedSoovitused.some(soovitus => soovitus.id === "r1-" + kategooria.id) && <VihjeRida soovitus={"r1-" + kategooria.id} />}
         </Aken>
       }
 

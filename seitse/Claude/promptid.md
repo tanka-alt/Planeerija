@@ -73,6 +73,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] E3 Etapi 2 komponendid (Silt, KinnitusDialoog, VihjeRida, SoovitusKaart; HoiatusTeade oli olemas)
 - [x] E4 Assistendi reeglikiht (arvutused/assistent.js R1–R6, peidetud soovitused; R7 kirjeldatud ASSISTENT.md-s)
 - [x] E5 Planeeri: assistent soovitab (soovituskaardid, „Tõstame raha ümber“, Minu plaanid, lugemata täpp, R5/R6 demo)
+- [x] E6 Vihjeread teistel lehtedel (Eelarve, kategooria, Ülevaade, Tulud, eesmärgi detail; Planeeri kerib kaardini)
 
 ---
 
@@ -81,19 +82,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2
 
 Iga prompti juurde käib: vaata disainist (ekraanide numbrid leiad disain/0 Sisukord.dc.html failist) ja järgi täpselt; kui minu kirjeldus erineb, on disain õige. Kasuta olemasolevaid komponente. Kõik numbrid tulevad arvutused/ funktsioonidest koos kontrollnäidetega. Tekstid tõlkevõtmetega, ka inglise keeles.
-
-#### [ ] E6 Vihjeread teistel lehtedel
-
-```
-Lisa VihjeRead disaini järgi (ASSISTENT.md "Vihjed teistel ekraanidel"):
-- Eelarve ja kategooria detail: üle limiidi hoiatuse alla, viib Planeeri R1 kaardi juurde.
-- Ülevaade: kategooriate aknas väljas söömise juures.
-- Tulud: suunamata lisatulu akna alla.
-- Eesmärgi detail (Uus diivan, staatus veidi maas): viib R3 kaardi juurde.
-- Eesmärkide nimekirjas ainult staatus, vihjerida pole.
-Link avab Planeeri ja kerib õige kaardi juurde (näiteks aadress /planeeri#soovitus-r1).
-Kui soovitus on kinnitatud või peidetud, kaob ka vihjerida.
-```
 
 #### [ ] E7 Uus ja muuda eesmärki, kustutamine
 

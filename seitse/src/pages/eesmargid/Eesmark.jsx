@@ -8,6 +8,7 @@ import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
+import VihjeRida from "../../components/VihjeRida";
 import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import Banner from "../../components/Banner";
@@ -22,7 +23,7 @@ function Eesmark() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const { id } = useParams();
-  const { tana, kasutaja, eesmargid } = useContext(EelarveContext);
+  const { tana, kasutaja, eesmargid, aktiivsedSoovitused } = useContext(EelarveContext);
 
   // Menüü ja kandmise paneel avatud või kinni
   const [menyyAvatud, setMenyyAvatud] = useState(false);
@@ -154,7 +155,7 @@ function Eesmark() {
         </Aken>
       }
 
-      {/* Soovituslik sissemakse: kaks ruutu, selgitus ja kandmise nupp. Assistendi vihjerida tuleb etapis 2 */}
+      {/* Soovituslik sissemakse: kaks ruutu, selgitus, assistendi vihje (kui R3 soovitus on aktiivne) ja kandmise nupp */}
       <Aken pealkiri={t("eesmark.soovituslik")}>
         <div className="eesmark-ruudud">
           {ruudud.map(ruut =>
@@ -165,6 +166,7 @@ function Eesmark() {
           )}
         </div>
         <p className="eesmark-selgitus">{soovitusTekst}</p>
+        {aktiivsedSoovitused.some(soovitus => soovitus.id === "r3-" + eesmark.id) && <VihjeRida soovitus={"r3-" + eesmark.id} />}
         <Nupp variant="pohi" onClick={() => setKanneAvatud(true)}>{t("eesmark.kanna")}</Nupp>
       </Aken>
 
