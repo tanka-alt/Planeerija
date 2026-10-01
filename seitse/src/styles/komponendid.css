@@ -180,6 +180,21 @@
   color: var(--ikoon-passiivne);
 }
 
+/* PildiNupp: valge pill (bänneril), peidetud failiväli sees; fookus tuleb peidetud väljalt */
+.pildi-nupp {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: var(--aken);
+  box-shadow: var(--vari-teisene-nupp);
+  font-size: 14px;
+}
+
+.pildi-nupp:has(input:focus-visible) {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
 /* ========== 3. SISEND ========== */
 .sisend {
   display: flex;

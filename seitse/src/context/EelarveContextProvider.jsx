@@ -242,6 +242,63 @@ function EelarveContextProvider({ children }) {
     }
   }
 
+  // Lisab uue eesmärgi ja salvestab; tagastab uue eesmärgi id
+  function lisaEesmark(eesmark) {
+    const id = Math.max(0, ...eesmargid.map(olemasolev => olemasolev.id)) + 1;
+    setEesmargid(vanad => {
+      const uued = vanad.concat({ ...eesmark, id });
+      localStorage.setItem("eesmargid", JSON.stringify(uued));
+      return uued;
+    });
+    return id;
+  }
+
+  // Muudab eesmärgi välju (nimi, ikoon, värv, pilt, sihtsumma, tähtaeg …)
+  function muudaEesmarki(id, muutused) {
+    setEesmargid(vanad => {
+      const uued = vanad.map(eesmark => eesmark.id === id ? { ...eesmark, ...muutused } : eesmark);
+      localStorage.setItem("eesmargid", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Kustutab isikliku eesmärgi: kogutud summa läheb põhikonto jäägile tagasi.
+  // Tagastab andmed "Võta tagasi" jaoks: eesmärk, selle koht nimekirjas, konto ja summa
+  function kustutaEesmark(eesmark) {
+    const pohikonto = kontod.find(konto => konto.pohikonto);
+    const tagasi = { eesmark, indeks: eesmargid.findIndex(e => e.id === eesmark.id), kontoId: pohikonto ? pohikonto.id : null, summa: eesmark.kogutud };
+    setEesmargid(vanad => {
+      const uued = vanad.filter(e => e.id !== eesmark.id);
+      localStorage.setItem("eesmargid", JSON.stringify(uued));
+      return uued;
+    });
+    muudaKontoJaaki(tagasi.kontoId, tagasi.summa);
+    return tagasi;
+  }
+
+  // "Võta tagasi" kustutamisele: eesmärk samale kohale tagasi, summa kontolt tagasi eesmärgile
+  function taastaEesmark(tagasi) {
+    setEesmargid(vanad => {
+      const uued = vanad.slice();
+      uued.splice(tagasi.indeks, 0, tagasi.eesmark);
+      localStorage.setItem("eesmargid", JSON.stringify(uued));
+      return uued;
+    });
+    muudaKontoJaaki(tagasi.kontoId, -tagasi.summa);
+  }
+
+  // Muudab konto jääki (positiivne summa juurde, negatiivne maha)
+  function muudaKontoJaaki(kontoId, summa) {
+    if (!kontoId || !summa) {
+      return;
+    }
+    setKontod(vanad => {
+      const uued = vanad.map(konto => konto.id === kontoId ? { ...konto, jaak: umarda(konto.jaak + summa) } : konto);
+      localStorage.setItem("kontod", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
   // Salvestab planeerija plaani (uued limiidid, eesmärk, konto jääk) või taastab endise seisu ("Võta tagasi")
   function salvestaPlaan(andmed) {
     setKategooriad(andmed.kategooriad);
@@ -305,6 +362,10 @@ function EelarveContextProvider({ children }) {
       kanna,
       lisaTuluallikas,
       suunaTulu,
+      lisaEesmark,
+      muudaEesmarki,
+      kustutaEesmark,
+      taastaEesmark,
       alusta,
       salvestaPlaan,
       kasutaja, setKasutaja,

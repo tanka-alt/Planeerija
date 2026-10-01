@@ -13,7 +13,8 @@
    10. Planeeri
    11. Tulud
    12. Suunamise kinnitus
-   13. Konto */
+   13. Konto
+   14. Eesmärgi vorm ja eesmärkide tühi olek */
 
 /* ========== 1. LEHE RAAM ========== */
 /* Mobiil: sisu 16px servast, akende vahe 12px.
@@ -2325,5 +2326,249 @@
 @media (min-width: 1024px) {
   .konto {
     max-width: 640px;
+  }
+}
+
+/* ========== 14. EESMÄRGI VORM JA EESMÄRKIDE TÜHI OLEK ========== */
+/* Vorm (2k, 2z): väljad valges aknas, soovitus eesmärgi värvis, all põhinupp */
+.eesmargi-vorm .aken {
+  gap: 16px;
+}
+
+/* Rea pealkiri: silt vasakul, väike tekst paremal ("valikuline", värvi nimi) */
+.vorm-rida-pais {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Ikoonid: ruudud eesmärgi värvi heledal pinnal, valitud gradient, tume rõngas sees ja linnukesega mull */
+.vorm-ikoonid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vorm-ikoon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: var(--id-rida);
+  color: var(--id-tume);
+  cursor: pointer;
+}
+
+.vorm-ikoon.valitud {
+  background: var(--banneri-laige), var(--id-gradient);
+  box-shadow: inset 0 0 0 1.5px var(--id-tume);
+}
+
+.vorm-ikoon:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.vorm-ikoon-mark {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--id-tume);
+  color: var(--aken);
+}
+
+.vorm-ikoon-mark svg {
+  color: var(--aken);
+  stroke-width: 3;
+}
+
+/* "+": valge, katkendjoonega (rohkem ikoone) */
+.vorm-ikoon.lisa {
+  border: 1.5px dashed var(--katkendjoon);
+  background: var(--aken);
+  color: var(--ikoon);
+}
+
+/* Värvid: mullid vasakult, riba toonis (ikooni heleda ja tumeda osa vahepealne toon, nii et mull paistab sama värvi nagu ikoon).
+   Kõik värvid on alati valitavad; valitul valge vahe ja tume rõngas sees (box-shadow, suurus ei muutu) */
+.vorm-varvid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vorm-varv {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--id-riba);
+  cursor: pointer;
+}
+
+.vorm-varv.valitud {
+  box-shadow: inset 0 0 0 1.5px var(--id-tume), inset 0 0 0 4px var(--aken);
+}
+
+.vorm-varv:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* Bänner vormis madalam, nupud paremal all */
+.vorm-banner {
+  position: relative;
+}
+
+.vorm-banner .banner {
+  height: 120px;
+}
+
+.vorm-banner-nupud {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.vorm-banner-nupud .nupp-ikoon {
+  width: 36px;
+  height: 36px;
+  background: var(--aken);
+}
+
+/* Sihtsumma ja tähtaeg kõrvuti */
+.vorm-read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* Kes kogub: lüliti hallil rööpal (valgel aknal) */
+.eesmargi-vorm .lulitus {
+  height: 48px;
+  background: var(--taust);
+}
+
+/* Soovituslik sissemakse eesmärgi värvis */
+.vorm-soovitus .aken-fookus {
+  background: var(--banneri-laige), var(--id-gradient);
+}
+
+.vorm-soovitus-pais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vorm-soovitus .silt-hall {
+  background: var(--aken);
+}
+
+/* Liikmed ja kutsumine */
+.vorm-liikmed {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vorm-liikmed li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+}
+
+.vorm-liikmed li + li {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.vorm-kutsu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Liikme mull vormis suurem (disain 2z: 40px) */
+.vorm-liikmed .liikme-mull,
+.vorm-kutsu .liikme-mull {
+  width: 40px;
+  height: 40px;
+  font-size: var(--pohitekst);
+}
+
+/* Eesmärkide tühi olek (2j): kolm kiirvalikut eesmärgi värvides */
+.eesmargid-kiirvalikud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-self: stretch;
+}
+
+.eesmargid-kiirvalik {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px;
+  border-radius: 16px;
+  background: var(--banneri-laige), var(--id-gradient);
+  color: var(--tekst-tumedaim);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.eesmargid-kiirvalik .valik-ikoon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+
+.eesmargid-kiirvalik:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* Eesmärgi lehe bänner: pliiats paremal üleval (pildi vahetamine) */
+.eesmark-banner {
+  position: relative;
+}
+
+.eesmark-banner .pildi-nupp {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+@media (min-width: 1024px) {
+  .eesmargi-vorm {
+    max-width: 640px;
+  }
+
+  .vorm-ikoonid {
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
   }
 }

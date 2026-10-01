@@ -1,6 +1,6 @@
-// Eesmargid.jsx – kõikide eesmärkide nimekiri (Kõik / Minu / Ühised), all "Uus eesmärk"
+// Eesmargid.jsx – kõikide eesmärkide nimekiri (Kõik / Minu / Ühised), all "Uus eesmärk"; eesmärkideta tühi olek kiirvalikutega (2j)
 import { useContext, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
@@ -8,7 +8,6 @@ import { eesmargiStaatus } from "../../arvutused/eesmargid";
 import { protsent } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Nupp from "../../components/Nupp";
-import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import EesmargiKaart from "../../components/EesmargiKaart";
 import Lulitus from "../../components/Lulitus";
@@ -54,8 +53,22 @@ function Eesmargid() {
         muuda={setFilter}
       />
 
-      {/* Valikus pole ühtegi eesmärki */}
-      {naidatavad.length === 0 &&
+      {/* Eesmärke pole üldse (2j): kiirvalikud ja "Loo esimene eesmärk" */}
+      {eesmargid.length === 0 &&
+        <TuhiOlek ikoon="buy" pealkiri={t("eesmargid.tyhi_pealkiri")} tekst={t("eesmargid.tyhi_tekst")} nupp={t("eesmargid.loo_esimene")} to="/eesmargid/uus">
+          <div className="eesmargid-kiirvalikud">
+            {[["puhvrifond", "cover", "roosa"], ["reis", "fly", "eukalypt"], ["auto", "car", "mauve"]].map(([nimi, ikoon, varv]) =>
+              <Link key={nimi} to={"/eesmargid/uus?nimi=" + t("valik." + nimi) + "&ikoon=" + ikoon} className={"eesmargid-kiirvalik id-" + varv}>
+                <span className="valik-ikoon"><Ikoon tyyp="illustratsioon" nimi={ikoon} suurus={24} /></span>
+                {t("valik." + nimi)}
+              </Link>
+            )}
+          </div>
+        </TuhiOlek>
+      }
+
+      {/* Eesmärke on, aga valitud filtris pole ühtegi */}
+      {eesmargid.length > 0 && naidatavad.length === 0 &&
         <TuhiOlek ikoon="buy" pealkiri={t("eesmargid.valikus_pole")} tekst={t("eesmargid.valikus_pole_tekst")} />
       }
 
@@ -77,11 +90,8 @@ function Eesmargid() {
         />
       )}
 
-      {/* Uue eesmärgi loomine tuleb etapis 2, seni keelatud */}
-      <Nupp variant="lisa" keelatud>
-        {t("eesmargid.uus")}
-        <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
-      </Nupp>
+      {/* Uus eesmärk (kui eesmärke pole, on nupp tühja oleku all) */}
+      {eesmargid.length > 0 && <Nupp variant="lisa" to="/eesmargid/uus">{t("eesmargid.uus")}</Nupp>}
     </div>
   )
 }

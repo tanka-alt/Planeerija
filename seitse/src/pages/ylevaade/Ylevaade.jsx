@@ -194,7 +194,12 @@ function Ylevaade() {
       >
         {kanneAvatud && kanneEesmark === null &&
           <Aken>
-            {eesmargid.length === 0 && <p className="vaike">{t("ylevaade.eesmargid_tyhi")}</p>}
+            {eesmargid.length === 0 &&
+              <>
+                <p className="vaike">{t("ylevaade.eesmargid_tyhi")}</p>
+                <Nupp variant="lisa" to="/eesmargid/uus">{t("ylevaade.lisa_eesmark")}</Nupp>
+              </>
+            }
             {eesmargid.map(eesmark =>
               <EesmargiKaart
                 key={eesmark.id}

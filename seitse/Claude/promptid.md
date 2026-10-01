@@ -74,6 +74,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] E4 Assistendi reeglikiht (arvutused/assistent.js R1–R6, peidetud soovitused; R7 kirjeldatud ASSISTENT.md-s)
 - [x] E5 Planeeri: assistent soovitab (soovituskaardid, „Tõstame raha ümber“, Minu plaanid, lugemata täpp, R5/R6 demo)
 - [x] E6 Vihjeread teistel lehtedel (Eelarve, kategooria, Ülevaade, Tulud, eesmärgi detail; Planeeri kerib kaardini)
+- [x] E7 Uus ja muuda eesmärki, isikliku eesmärgi kustutamine (ikoonid, bänner ja pildi üleslaadimine, eesmärkide tühi olek)
 
 ---
 
@@ -83,15 +84,17 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 
 Iga prompti juurde käib: vaata disainist (ekraanide numbrid leiad disain/0 Sisukord.dc.html failist) ja järgi täpselt; kui minu kirjeldus erineb, on disain õige. Kasuta olemasolevaid komponente. Kõik numbrid tulevad arvutused/ funktsioonidest koos kontrollnäidetega. Tekstid tõlkevõtmetega, ka inglise keeles.
 
-#### [ ] E7 Uus ja muuda eesmärki, kustutamine
+#### [ ] E7b Väljakanne ja ühise eesmärgi kustutamine
 
 ```
-Ehita uue eesmärgi loomine /eesmargid/uus ja muutmine /eesmargid/:id/muuda (sama komponent, disain/7 Eesmargid.dc.html ekraan 2k ja "Muuda eesmärki").
-- Nimi, ikoon, identiteedivärv (valikus ainult vabad värvid, uus eesmärk saab automaatselt järgmise vaba), bänneri pilt (valikuline; ilma pildita RingiMuster), sihtsumma, tähtaeg (valikuline), Isiklik / Ühine.
-- Aken "Soovituslik sissemakse" uueneb väljade muutmisel (ühisel eesmärgil ka summa inimese kohta).
-- Aktiveeri eesmärgi menüüs "Muuda eesmärki" ja "Kustuta eesmärk" (KinnitusDialoog: "Kustutame Lissaboni reisi? …"). Kustutamisel Teade + "Võta tagasi".
-- Aktiveeri Eesmärkide lehe nupp "Uus eesmärk".
-Kontrollnäide: sihtsumma 2 000 €, tähtaeg 30.06.2027 → 9 kuud, 223 € kuus (ümardus üles), 3 liiget → 75 € inimese kohta.
+Lisa eesmärgile väljakanne ja ühise eesmärgi kustutamine (kasutaja otsused E7 juures):
+- Eesmärgi lehel paremal üleval kolme punkti menüüsse (2y) rida "Võta raha välja" (väljakanne). Summa valik nagu kandmisel (EesmargiPopup stiilis), konto vaikimisi põhikonto.
+- Isiklik eesmärk: väljakanne läheb kohe põhikontole (kogutud väheneb), Teade + "Võta tagasi".
+- Ühine eesmärk: kasutaja saab välja kanda ainult oma panust ja ainult kõigi liikmete loal. Pärast taotlust on eesmärgi lehel Silt "Ootel" (hoiatuse toon: --hoiatus-silt / --hoiatus-tekst, nagu "Laekunud 10.09" silt), taotlust saab tühistada.
+- Backendi pole: demorežiimis on "Ootel" sildi juures nupp "Liikmed nõustusid (demo)", siis läheb kasutaja panus põhikontole ja kogutud väheneb. Ilma demorežiimita jääb taotlus ootele (backend hiljem).
+- Ühise eesmärgi "Kustuta eesmärk" töötab alles siis, kui kasutaja raha on eesmärgist välja kantud (tema panus 0). Siis kustutab see eesmärgi kasutaja jaoks (KinnitusDialoog hoiatusega, Teade + "Võta tagasi").
+- Andmete kuju: eesmärgil väljakande taotlus (näiteks valjakanne: { summa, kuupaev } või null) – lisa CLAUDE.md-sse.
+Arvutused (näiteks parastValjakannet) arvutused/eesmargid.js-i koos kontrollnäidetega. Kui midagi jääb lahtiseks, küsi enne.
 ```
 
 #### [ ] E8 Kutsumine ja kutse vastuvõtmine

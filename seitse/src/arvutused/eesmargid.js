@@ -107,10 +107,27 @@ export function parastKannet(eesmark, summa, kandja) {
   };
 }
 
-// Uue eesmärgi värv: järjekorras esimene identiteedivärv, mida ükski eesmärk veel ei kasuta (kõik kasutusel → esimene)
-// Kontroll: näidisandmed (eukalypt, roosa, mauve) → "sinine", eesmärke pole → "eukalypt"
+// Soovituslik kuine sissemakse uue või muudetud eesmärgi jaoks: puuduolev summa / kuid tähtajani, ÜLES täiseuroni
+// (eesmärk täitub kindlasti, nagu planeerijas); ühisel eesmärgil ka summa inimese kohta (samuti üles).
+// Tähtajata, täis või möödunud tähtajaga eesmärgil kuus 0
+// Kontroll: sihtsumma 2000, kogutud 0, tähtaeg "2027-06-30", tana "2026-09-23" → 9 kuud, 2000 / 9 = 222,2 → 223 € kuus,
+//   3 liiget → 223 / 3 = 74,3 → 75 € inimese kohta
+// Kontroll: Lissabon 2400 − 960 = 1440, mai 2027 → 8 kuud, 180 € kuus, 3 liiget → 60; tähtaeg null → { kuid: null, kuus: 0 }
+export function soovituslikSissemakse(sihtsumma, kogutud, tahtaeg, tana, liikmeid) {
+  const puuduSumma = puudu(sihtsumma, kogutud);
+  const kuid = kuidTahtajani(tana, tahtaeg);
+  if (!(kuid > 0) || !(puuduSumma > 0)) {
+    return { kuid, puudu: puuduSumma, kuus: 0, inimeseKohta: 0 };
+  }
+  const kuus = Math.ceil(umarda(puuduSumma / kuid));
+  return { kuid, puudu: puuduSumma, kuus, inimeseKohta: Math.ceil(umarda(kuus / Math.max(liikmeid || 1, 1))) };
+}
+
+// Uue eesmärgi vaikevärv: järjekorras esimene identiteedivärv, mida ükski eesmärk veel ei kasuta;
+// kui kõik on kasutusel, siis järjekorras järgmine (eesmärkide arv jagatuna 7-ga, jääk). Kasutaja võib värvi vabalt muuta
+// Kontroll: näidisandmed (eukalypt, roosa, mauve) → "sinine", eesmärke pole → "eukalypt", 7 eesmärki kõigi värvidega → "eukalypt", 8 → "roosa"
 export function vabaVarv(eesmargid) {
   const varvid = ["eukalypt", "roosa", "mauve", "sinine", "lilla", "roheline", "kollane"];
   const vaba = varvid.find(varv => !eesmargid.some(eesmark => eesmark.varv === varv));
-  return vaba || varvid[0];
+  return vaba || varvid[eesmargid.length % varvid.length];
 }

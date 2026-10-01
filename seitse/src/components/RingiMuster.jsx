@@ -38,7 +38,14 @@ const mustrid = {
 function RingiMuster({ variant = "fookus", seeme = 0 }) {
   // Nihe -10…10 numbri järgi. Sama seeme annab alati sama mustri
   // Kontroll: seeme 1, number 1 → (37 + 23) % 21 - 10 = 60 % 21 - 10 = 8
-  const s = Number(seeme) || 0;
+  // Tekst (nt eesmärgi ikooni nimi "fly") muudetakse numbriks tähtede koodide summana, nii et iga ikoon annab oma mustri
+  let s = Number(seeme) || 0;
+  if (typeof seeme === "string") {
+    s = 0;
+    for (let i = 0; i < seeme.length; i++) {
+      s = s + seeme.charCodeAt(i);
+    }
+  }
   const n = i => (s * 37 + i * 23) % 21 - 10;
   const muster = mustrid[variant];
 

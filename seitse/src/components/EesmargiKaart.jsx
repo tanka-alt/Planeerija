@@ -83,7 +83,7 @@ function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma
   // Kaart: noolelink katab CSS-iga (::after) kogu kaardi, nii on kogu kaart klikitav ja "+" nupp pole lingi sees
   return (
     <article className={"eesmargi-kaart id-" + varv}>
-      <Banner pilt={pilt} asetus={asetus} varv={varv} seeme={id} />
+      <Banner pilt={pilt} asetus={asetus} varv={varv} seeme={ikoon} />
 
       <span className="eesmargi-sisu">
         {/* Ikoon, nimi, tähtaeg või liikmed, paremal protsent */}

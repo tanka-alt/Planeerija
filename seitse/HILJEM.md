@@ -22,9 +22,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## TuhiOlek, lisad
 
-- Eesmärkide tühjas olekus (2j) on teksti all kolm kiirvaliku ruutu (Puhvrifond, Reis, Auto; identiteedivärviga, ikoon kastis, 14px tekst) → anda `children` kaudu, kui ehitame Eesmärkide lehe tühja oleku.
 - Disainis vahetuvad tühja oleku täpiringis ikoonid ja täpid käivad ringiratast (nagu "motleb"). Praegu on ring paigal ("oota") ühe ikooniga, nagu kokku lepitud.
-- Nupp viib aadressile `/eesmargid/uus`, mida veel pole (etapp 2).
 - Ülevaate tühi olek (1b) on tehtud hallina FookusAknana („Alustame ühest kulust“), kui perioodis pole kulusid. Disaini 1b „Sel perioodil“ akna olek ilma püsikuludeta („Palgapäev on 10. kuupäeval. Lisa püsikulud…“ + nupp „Lisa püsikulud“) on veel tegemata → Püsikulude lehe (etapp 2) juures.
 
 ## Teade, lisad
@@ -55,14 +53,13 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Eesmärkide leht (L4)
 
-- „Uus eesmärk“ nupp on keelatud sildiga „Tulekul“ → uue eesmärgi vorm `/eesmargid/uus` (etapp 2), siis `keelatud` ja silt ära.
 - Päise kolme punktiga nupp ei tee praegu midagi.
-- Kui eesmärke pole üldse, näidatakse praegu filtri tühja olekut („Selles valikus eesmärke pole.“). Disainis on selleks 2j: „Kogume millegi ilusa jaoks“ + kiirvalikud + „Loo esimene eesmärk“ (tõlked on juba olemas: `eesmargid.tyhi_pealkiri`, `tyhi_tekst`, `loo_esimene`) → teha koos uue eesmärgi vormiga.
+- Eesmärkide tühja oleku (2j) täpiringis on disainis lõkke ikoon („burn“); praegu ostukorv (`buy`), sest lõkke illustratsiooni pole `ikoonid.js`-is.
 - Veebi paigutus (8 Veeb Eesmargid) pole veel tehtud.
 
 ## Eesmärgi detail ja kandmine (L5)
 
-- Menüüs (2y) on „Muuda eesmärki“, „Kutsu liikmeid“ ja „Kustuta eesmärk“ sildiga „Tulekul“ ja neid ei saa vajutada → uue/muuda eesmärgi vorm, kutsumise paneel ja `KinnitusDialoog` (etapp 2), siis `onClick` + `nool` ja silt ära.
+- Menüüs (2y) on „Kutsu liikmeid“ ja ühise eesmärgi „Kustuta eesmärk“ sildiga „Tulekul“ → kutsumine (E8) ja ühise eesmärgi kustutamine pärast väljakannet (E7b).
 - Liikmete akna päises on „+ Kutsu“ keelatud → kutsumise paneel (etapp 2).
 - Tähtajata eesmärgi (Puhvrifond) detaili disainis pole: praegu ruudud „Plaanis“ / „Puudu“ ja tekst „Tähtaega pole, kanna siis, kui saad.“ Soovitatud kanne on siis plaanitud summa (Puhvrifondil 0 → soovituse nuppu pole).
 - Kasutaja leitakse ühise eesmärgi liikmete seast eesnime järgi (`kasutaja.nimi` esimene sõna = `liige.nimi`) → backendiga saab liige kasutaja id.
@@ -108,7 +105,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## EesmargiKaart (lisad)
 
-- Värvireegel (CLAUDE.md): `vabaVarv(eesmargid)` on olemas (onboarding kasutab). Uue eesmärgi vormis (`/eesmargid/uus`, etapp 2) näidata värvivalikus ainult vabu värve.
 - Kaardi alumine osa erineb disainist 4d (kasutaja otsus L5b): disainis on „+ Tee kanne“ lisa-nupp ja jalus „Vaata eesmärki →“, praegu kaks ümarat ikoonnuppu (+ ja nool) kokkuvõtte real.
 - Liikme mull: disainis on kasutaja enda mullis tema foto (`"/pildid/" + kasutaja.pilt`), teistel esitäht. Praegu on kõigil esitäht.
 - Pildi asukoht: disainis on Lissaboni pilt kaardil ja eesmärgi detailis `center 40%`. Eesmärgi andmetes asukoha välja pole; vajadusel lisada `asetus` (ja CLAUDE.md „Andmete kuju“ alla).
@@ -119,7 +115,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Ülevaate leht, lisad
 
-- Kiirtegevus „Kanna eesmärki“ avab paneeli eesmärkide nimekirjaga. Kui eesmärke pole, on paneelis ainult tekst „Mille jaoks tahaksid koguda?“ → koos eesmärkide tühja olekuga (2j) suunata uue eesmärgi loomisele.
 - Päise kolme punktiga menüünupp (mobiil) ei tee praegu midagi → disainis avab see menüü (nt privaatsusrežiim, ekraan 4e).
 - Privaatsusrežiim (4e): summad peidetud („•••“) → etapp 3.
 - Veebis on „Sel perioodil“ akna paremal disainis tekstilink „Ava eelarve ↗“, praegu on seal (nagu mobiilis) ümar noolenupp.
@@ -180,6 +175,18 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - R7 (eesmärgi ajutine peatamine) on kirjeldatud ASSISTENT.md-s, kood → E10.
 - Kui soovitus kinnitatakse, kaob see ise (tingimus ei kehti enam). „Minu plaanid“ ajalugu ja tagasivõtmine → E5.
 - R2 „Selge“ ja „Hiljem“ peidavad kaardi kuupäeva järgi; kui kasutaja vahetab seadmes kuupäeva, ei tule kaart varem tagasi (tana tuleb Providerist).
+
+## Uus ja muuda eesmärki (E7)
+
+- Muutmisel jääb plaanitud kuine sissemakse (`plaanitudKuus`) samaks; „Uus soovituslik sissemakse“ on ainult info. Uuel eesmärgil pannakse plaanitud sissemakseks soovitus (ühisel kasutaja osa).
+- Muutmise vormis liikmeid eemaldada ei saa (disainis „−“ nupud) ja „Kutsu veel“ / uue ühise eesmärgi „Kutsu“ on „Tulekul“ → E8.
+- Uus ühine eesmärk luuakse ainult kasutajaga liikmena (kasutaja otsus) → kutsumine E8.
+- Disainis 2k pole värvivalikut; vormis on see nagu 2z (ka uuel eesmärgil), et saaks valida vaba värvi.
+- Värvimullid on `--id-riba` toonis, vasakule joondatud (kasutaja otsus).
+- Disainis on pildita bänneri asemel katkendjoonega kast „Lisa bänneri pilt“; praegu on kohe muster eesmärgi värvis ja ikooni järgi (kasutaja otsus) ning „Lisa pilt“ nupp.
+- Üleslaaditud pilt vähendatakse kuni 1200px laiuseks JPEG-iks (~100–200 kB) ja salvestatakse eesmärgi andmetesse (localStorage). Paljude piltide korral võib localStorage (~5 MB) täis saada → backendiga piltide salvestamine serverisse.
+- Vormis on näha 9 ikooni, „+“ avab paneeli kõigi 18-ga. Uusi ikoone saab lisada failist `disain/ikoonipakett/` (`ikoonid.js`, `IKOONID` massiiv `EesmargiVorm.jsx`-is ja tõlge `eesmargivorm.ikoonid`).
+- Isikliku eesmärgi kustutamisel läheb kogutud summa põhikontole (kasutaja otsus). Ühise eesmärgi kustutamine ja väljakanne → E7b.
 
 ## Planeeri (etapp 2 ja 3)
 

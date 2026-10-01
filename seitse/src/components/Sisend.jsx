@@ -1,7 +1,8 @@
 // Sisend.jsx – sisestusväli koos sildi, valikulise lõpu (€) ja veateatega
+// muuda: valikuline funktsioon, mida kutsutakse iga muutuse korral uue tekstiga (kui leht peab väärtust kohe kasutama)
 import Ikoon from "./Ikoon";
 
-function Sisend({ silt, ref, tyyp = "text", klaviatuur, vaartus, kohatait, lopp, viga }) {
+function Sisend({ silt, ref, tyyp = "text", klaviatuur, vaartus, kohatait, lopp, viga, muuda }) {
   return (
     <label className="sisend">
       <span className="sisend-silt">{silt}</span>
@@ -15,6 +16,7 @@ function Sisend({ silt, ref, tyyp = "text", klaviatuur, vaartus, kohatait, lopp,
           defaultValue={vaartus}
           placeholder={kohatait}
           aria-invalid={viga ? "true" : "false"}
+          onChange={muuda ? e => muuda(e.target.value) : undefined}
         />
         {lopp && <span className="sisend-lopp">{lopp}</span>}
       </span>
