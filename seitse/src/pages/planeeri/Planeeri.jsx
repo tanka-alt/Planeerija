@@ -4,6 +4,7 @@
 import { useContext, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { kategooriaNimi } from "../../components/kategooriaNimi";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
@@ -17,13 +18,14 @@ import Taepiring from "../../components/Taepiring";
 import SoovitusKaart from "../../components/SoovitusKaart";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import AlumineLeht from "../../components/AlumineLeht";
+import KategooriaVorm from "../../components/KategooriaVorm";
 
 function Planeeri() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const navigate = useNavigate();
   const andmed = useContext(EelarveContext);
-  const { tana, kategooriad, aktiivsedSoovitused, plaanid, peidaSoovitus, margiSoovitusedNahtuks, rakendaSoovitus, votaPlaanTagasi } = andmed;
+  const { tana, kategooriad, aktiivsedSoovitused, plaanid, peidaSoovitus, margiSoovitusedNahtuks, rakendaSoovitus, votaPlaanTagasi, muudaKategooriat } = andmed;
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Demorežiimi olekud: "korras" = R1–R4 peidetud (näha R5), "uus" = tehinguid pole (R6, plaane pole)
@@ -45,6 +47,10 @@ function Planeeri() {
 
   // R1 soovitus, mille "Tõstame raha ümber" paneel on lahti (null = kinni)
   const [eelvaade, setEelvaade] = useState(null);
+
+  // "Muudan ise": limiidi paneel selle kategooria jaoks (id või null = kinni)
+  const [limiitId, setLimiitId] = useState(null);
+  const limiidiKategooria = kategooriad.find(k => k.id === limiitId);
 
   // Vihjereast tulles (/planeeri#soovitus-r1-valjas_soomine) keritakse õige kaart ekraani keskele
   const { hash } = useLocation();
@@ -69,7 +75,7 @@ function Planeeri() {
     Object.keys(osa.muutujad).forEach(nimi => {
       const vaartus = osa.muutujad[nimi];
       if (vaartus !== null && typeof vaartus === "object") {
-        muutujad[nimi] = t("kategooriad." + vaartus.id, vaartus.nimi);
+        muutujad[nimi] = nimiIdJargi(vaartus.id);
       } else if (typeof vaartus === "number" && nimi !== "count" && nimi !== "protsent") {
         muutujad[nimi] = vormindaSumma(vaartus, keel);
       } else {
@@ -119,14 +125,29 @@ function Planeeri() {
     naitaTeadet(t("planeerija.taastatud"));
   }
 
+  // "Muudan ise": eelvaade sulgub ja avaneb limiidi paneel õige kategooriaga
+  function muudanIse(kategooriaId) {
+    setEelvaade(null);
+    setLimiitId(kategooriaId);
+  }
+
+  // Limiit salvestatud: paneel sulgub, Teade + "Võta tagasi"
+  function salvestaLimiit(andmed) {
+    const kategooria = limiidiKategooria;
+    muudaKategooriat(kategooria.id, { limiit: andmed.limiit });
+    setLimiitId(null);
+    naitaTeadet(t("kategooriad_leht.limiit_muudetud", { nimi: nimiIdJargi(kategooria.id), summa: vormindaSumma(andmed.limiit, keel) }),
+      () => muudaKategooriat(kategooria.id, { limiit: kategooria.limiit }));
+  }
+
   // Plaani rida: nimi ja kirjeldus ("Riided → Väljas söömine", "40 € · 23.09")
-  function kategooriaNimi(id) {
+  function nimiIdJargi(id) {
     const kategooria = kategooriad.find(k => k.id === id);
-    return t("kategooriad." + id, kategooria ? kategooria.nimi : id);
+    return kategooria ? kategooriaNimi(kategooria, t) : id;
   }
   function plaaniNimi(plaan) {
     if (plaan.tyyp === "limiidid") {
-      return kategooriaNimi(plaan.kategooriad[0].id) + " → " + kategooriaNimi(plaan.kategooriad[1].id);
+      return nimiIdJargi(plaan.kategooriad[0].id) + " → " + nimiIdJargi(plaan.kategooriad[1].id);
     }
     if (plaan.tyyp === "sissemakse") {
       return t("planeerija.plaan_sissemakse", { eesmark: plaan.nimi });
@@ -245,13 +266,18 @@ function Planeeri() {
         }
       </Aken>
 
+      {/* "Muudan ise": sama limiidi paneel mis kategooria lehel */}
+      <AlumineLeht avatud={Boolean(limiidiKategooria)} sulge={() => setLimiitId(null)} pealkiri={t("kategooria.muuda_limiiti")}>
+        {limiidiKategooria && <KategooriaVorm key={limiitId} kategooria={limiidiKategooria} ainultLimiit salvesta={salvestaLimiit} />}
+      </AlumineLeht>
+
       {/* R1 eelvaade (3l): mis muutub, kinnita või muuda ise (kategooria leht) */}
       <AlumineLeht avatud={eelvaade !== null} sulge={() => setEelvaade(null)} pealkiri={t("soovitus.tostame")}>
         {eelvaade &&
           <>
             <div className="planeeri-tostame">
               {eelvaateRead.map(rida =>
-                <NimekirjaRida key={rida.id} ikoon={(kategooriad.find(k => k.id === rida.id) || {}).ikoon || "muu"} nimi={kategooriaNimi(rida.id)}>
+                <NimekirjaRida key={rida.id} ikoon={(kategooriad.find(k => k.id === rida.id) || {}).ikoon || "muu"} nimi={nimiIdJargi(rida.id)}>
                   <span className="planeeri-tostame-summa">
                     <s>{vormindaSumma(rida.praegu, keel)}</s>
                     <Ikoon nimi="nool" suurus={16} />
@@ -266,7 +292,7 @@ function Planeeri() {
             </p>
             <div className="planeeri-tostame-nupud">
               <Nupp variant="pohi" onClick={() => kinnita(eelvaade)}>{t("soovitus.kinnita")}</Nupp>
-              <Nupp variant="teisene" onClick={() => navigate("/eelarve/" + eelvaade.kategooriaId)}>{t("soovitus.muudan_ise")}</Nupp>
+              <Nupp variant="teisene" onClick={() => muudanIse(eelvaade.kategooriaId)}>{t("soovitus.muudan_ise")}</Nupp>
             </div>
           </>
         }

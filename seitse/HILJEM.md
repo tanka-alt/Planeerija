@@ -177,10 +177,14 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Muutmisel jääb plaanitud kuine sissemakse (`plaanitudKuus`) samaks; „Uus soovituslik sissemakse“ on ainult info. Uuel eesmärgil pannakse plaanitud sissemakseks soovitus (ühisel kasutaja osa).
 - Muutmise vormis liikmeid ega kutsutuid eemaldada ei saa (disainis „−“ nupud).
-- Uus ühine eesmärk luuakse ainult kasutajaga liikmena (kasutaja otsus); valitud kontaktid lähevad `kutsutud` nimekirja.
+- Uus ühine eesmärk luuakse ainult kasutajaga liikmena (kasutaja otsus); kutsutud (nimi ja e-post või kontaktidest) lähevad eraldi `kutsutud` nimekirja, mitte liikmeteks olekuga (kasutaja otsus: liikmete arv ja arvutused jäävad õigeks).
 - Disainis 2k pole värvivalikut; vormis on see nagu 2z (ka uuel eesmärgil), et saaks valida vaba värvi.
 - Värvimullid on `--id-riba` toonis, vasakule joondatud (kasutaja otsus).
-- Disainis on pildita bänneri asemel katkendjoonega kast „Lisa bänneri pilt“; praegu on kohe muster eesmärgi värvis ja ikooni järgi (kasutaja otsus) ning „Lisa pilt“ nupp.
+- Bänneri väli on nagu 2k: pildita katkendjoonega kast „Lisa bänneri pilt“, pildiga eelvaade ning „Vaheta pilt“ / „Eemalda“. Pildita valmis eesmärgil on bänneril muster eesmärgi värvis ja ikooni järgi.
+- Soovituse fookusaken on eesmärgi värvis (nagu 2k, kus eesmärk on mauve). Uue eesmärgi vaikevärv on järgmine vaba (näidisandmetes Sinine), seega on aken alguses sinakas, roosakaks läheb see Roosa või Mauve valimisel.
+- Tähtajata eesmärgil jääb soovituse aknasse „Tähtaega pole · Kanna siis, kui saad. Kui lisad tähtaja, arvutan kuise summa.“: ilma tähtajata pole kuist summat millegi järgi arvutada, seega numbrit välja ei mõelda.
+- Tähtaeg on tekstiväli (`KuupaevaSisend`): eesti keeles pp.kk.aaaa, inglise keeles pp/kk/aaaa (Euroopa järjekord, mitte USA kk/pp). Kalendrinupp avab brauseri valija peidetud väljast (`showPicker()`); vanemas brauseris, kus seda pole, saab kuupäeva ikka kirjutada.
+- „Kolmekesi …“ sõnad on 2–10 inimesele (Kahekesi … Kümnekesi), suurema arvu korral „11 inimese peale on see …“.
 - Üleslaaditud pilt vähendatakse kuni 1200px laiuseks JPEG-iks (~100–200 kB) ja salvestatakse eesmärgi andmetesse (localStorage). Paljude piltide korral võib localStorage (~5 MB) täis saada → backendiga piltide salvestamine serverisse.
 - Vormis on näha 9 ikooni, „+“ avab paneeli kõigi 18-ga. Uusi ikoone saab lisada failist `disain/ikoonipakett/` (`ikoonid.js`, `IKOONID` massiiv `EesmargiVorm.jsx`-is ja tõlge `eesmargivorm.ikoonid`).
 - Isikliku eesmärgi kustutamisel läheb kogutud summa põhikontole (kasutaja otsus).
@@ -212,6 +216,14 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Veebi paigutus (8 Veeb Ülevaade, Püsikulud: „< Ülevaade“ ja suur pealkiri vasakul) pole tehtud; veebis on leht 640px veerus keskel tavalise päisega.
 - Püsikulu kustutamine on kohe (Teade + „Võta tagasi“), kinnitusdialoogi pole (disainis kustutamist pole).
 - Ülevaate 1b („Lisa püsikulud“) näidatakse, kui püsikulusid pole; siis pole ka kategooriate ridu (nagu disainis).
+
+## Nuppude ja tekstide parandused (E9b)
+
+- Kategooriate lehte (3t) ja muutmist (3u) saab kasutada, aga kategooriat kustutada ei saa (disainis pole). Kustutamine vajab otsust, mis saab selle kategooria tehingutest → etapp 3.
+- 3u disainis on valitud ikoonil väline rõngas (`0 0 0 3px #fff, 0 0 0 4.5px`); siin on meie reegel: õhuke tume rõngas sees, lisavarju pole.
+- Prompt nimetas Eelarve lisamisnuppu tekstinupuks; disainis 1c on see väike katkendjoonega pill „+ Lisa kategooria“ → tehtud disaini järgi.
+- „Sissetulek ja palgapäev“ (Eelarve menüü ja Konto) on „Tulekul“ → disain 3p (etapp 3).
+- Planeeri R1 eelvaade „Muudan ise“ ei vii enam kategooria lehele, vaid avab limiidi paneeli samal lehel.
 
 ## Planeeri (etapp 2 ja 3)
 

@@ -135,9 +135,12 @@
     "viimased_paevad_other": "Viimased {{count}} päeva",
     "kokku": "Kokku {{summa}}",
     "ava_paevad": "Ava päevade kaupa",
-    "muuda_kategooriaid": "Muuda kategooriaid",
     "ule_plaani_tekst": "{{kategooria}} läks plaanist üle {{summa}} võrra.",
-    "paev_kuu": "{{paev}}.{{kuu}}"
+    "paev_kuu": "{{paev}}.{{kuu}}",
+    "halda_kategooriaid": "Halda kategooriaid",
+    "halda_kategooriaid_tekst": "Nimed, ikoonid ja limiidid",
+    "pysikulud_tekst": "Üür, kommunaalid ja muud igakuised maksed",
+    "sissetulek_tekst": "Palk ja palgapäev"
   },
   "tulud": {
     "laekunud_kokku": "Laekunud kokku",
@@ -312,9 +315,7 @@
     "varv": "Värv",
     "banner": "Bänneri pilt",
     "valikuline": "valikuline",
-    "lisa_pilt": "Lisa pilt",
     "vaheta_pilt": "Vaheta pilt",
-    "eemalda_pilt": "Eemalda pilt",
     "sihtsumma": "Sihtsumma",
     "tahtaeg": "Tähtaeg (valikuline)",
     "kes_kogub": "Kes kogub?",
@@ -378,7 +379,26 @@
     "saavad_kutse_one": "{{nimed}} saab kutse, kui eesmärk on loodud.",
     "saavad_kutse_other": "{{nimed}} saavad kutse, kui eesmärk on loodud.",
     "loodud_kutse_one": "Eesmärk {{nimi}} loodud. {{nimed}} sai kutse.",
-    "loodud_kutse_other": "Eesmärk {{nimi}} loodud. {{nimed}} said kutse."
+    "loodud_kutse_other": "Eesmärk {{nimi}} loodud. {{nimed}} said kutse.",
+    "lisa_banner": "Lisa bänneri pilt",
+    "eemalda": "Eemalda",
+    "epost": "E-post",
+    "kutsutu_nimi_naide": "nt Sandra",
+    "lisa_kutsutu": "Lisa",
+    "vali_kontaktidest": "Vali kontaktidest",
+    "kutsutu_eemaldatud": "{{nimi}} eemaldati kutsutute hulgast.",
+    "inimese_kohta_kesi": "{{kesi}} on see {{summa}} inimese kohta.",
+    "kesi": {
+      "2": "Kahekesi",
+      "3": "Kolmekesi",
+      "4": "Neljakesi",
+      "5": "Viiekesi",
+      "6": "Kuuekesi",
+      "7": "Seitsmekesi",
+      "8": "Kaheksakesi",
+      "9": "Üheksakesi",
+      "10": "Kümnekesi"
+    }
   },
   "planeerija": {
     "pealkiri": "Planeeri",
@@ -467,7 +487,7 @@
     "iga_kuu": "Iga kuu {{paev}}. kuupäeval",
     "tagasi_selgitus": "Tagasi võttes taastuvad kõik endised limiidid.",
     "taastatud": "Endised summad taastatud.",
-    "kysi": "Küsi assistendilt",
+    "kysi": "Küsi Planeerijalt",
     "mida_saavutada": "Mida soovid saavutada?",
     "andmed_kontol": "Sinu andmed jäävad sinu kontole.",
     "limiidid_uuendatud_teade": "Limiidid uuendatud.",
@@ -478,12 +498,12 @@
     "minu_plaanid": "Minu plaanid",
     "plaanid_tyhi": "Siia jäävad kõik plaanid, mille kinnitad.",
     "vaata": "Vaata",
-    "seaded": "Assistendi seaded"
+    "seaded": "Planeerija seaded"
   },
   "soovitus": {
     "silt": "Soovitus",
     "vaatame_koos": "Vaatame koos",
-    "ettepanek": "Assistendil on ettepanek →",
+    "ettepanek": "Planeerijal on ettepanek →",
     "motlen": "Mõtlen…",
     "miks": "Miks?",
     "eelvaade": "Eelvaade",
@@ -525,8 +545,8 @@
     "selge": "Selge",
     "suuna_kuus": "Suuna {{summa}} kuus",
     "suuna_soovitatud": "Suuna soovitatud kohta",
-    "assistent": "Assistent",
-    "assistent_soovitab": "Assistent soovitab",
+    "assistent": "Planeerija",
+    "assistent_soovitab": "Planeerija soovitab",
     "r6_pealkiri": "Soovitused tulevad paari päeva pärast",
     "r6_tekst": "Kui oled lisanud mõned kulud, näen, kuhu raha läheb, ja oskan soovitada.",
     "tostame": "Tõstame raha ümber",
@@ -751,5 +771,44 @@
     "ei_leitud": "Kutset ei leitud",
     "ei_leitud_tekst": "Link võib olla vale või aegunud. Küsi kutsujalt uus link.",
     "avalehele": "Avalehele"
+  },
+  "kategooriad_leht": {
+    "pealkiri": "Kategooriad",
+    "limiidid_kokku": "Limiidid kokku",
+    "arv_one": "{{count}} kategooria",
+    "arv_other": "{{count}} kategooriat",
+    "perioodis": "perioodis",
+    "lisa": "Lisa kategooria",
+    "muuda": "Muuda kategooriat",
+    "salvesta": "Salvesta",
+    "nimi_naide": "nt Kodu ja aed",
+    "ikoon": "Ikoon",
+    "koik_ikoonid": "Kõik ikoonid",
+    "limiit": "Limiit perioodis",
+    "uus_limiit": "Uus limiit",
+    "kasutamata_muutub": "Kasutamata raha muutub",
+    "ule_vaba": "Limiidid kokku lähevad üle vaba raha. Saad siiski salvestada, aga mõnest kategooriast tuleb hiljem kärpida.",
+    "lisatud": "Kategooria {{nimi}} lisatud.",
+    "salvestatud": "Muudatused salvestatud.",
+    "limiit_muudetud": "{{nimi}} limiit on nüüd {{summa}}.",
+    "ikoonid": {
+      "toit": "Ostukorv",
+      "valjas_soomine": "Söögiriistad",
+      "transport": "Buss",
+      "meelelahutus": "Muusika",
+      "riided": "Särk",
+      "muu": "Muu",
+      "yyr": "Kodu",
+      "liising": "Auto",
+      "telefon": "Telefon",
+      "kviitung": "Arve",
+      "silt": "Silt",
+      "raha": "Raha"
+    }
+  },
+  "kuupaev": {
+    "kuju": "pp.kk.aaaa",
+    "vihje": "Kirjuta kuupäev kujul pp.kk.aaaa, näiteks 30.06.2027.",
+    "ava_kalender": "Ava kalender"
   }
 }

@@ -35,7 +35,10 @@
    32. SoovitusKaart
    33. KontaktiValik
    34. KutsuPaneel
-   35. PysikuluVorm */
+   35. PysikuluVorm
+   36. KategooriaVorm
+   37. KuupaevaSisend
+   38. KutsutuVorm */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -134,14 +137,14 @@
   font-size: 16px;
 }
 
-/* Tekstinupp: allajoonitud tekst */
+/* Tekstinupp: link-värvi tekst ilma allajoonimiseta (klaviatuuriga on fookus nähtav .nupp:focus-visible rõngaga) */
 .nupp-tekst {
+  gap: 6px;
   height: var(--tekstinupp);
   padding: 0 4px;
   color: var(--tekst-link);
   font-size: 15px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 
 .nupp-tekst:hover {
@@ -3370,4 +3373,170 @@
   gap: 6px;
   color: var(--viga);
   text-decoration: none;
+}
+
+/* ========== 36. KATEGOORIAVORM ========== */
+/* Kategooria lisamine ja muutmine (disain 3u): ikoonid 52px ringidena (valimata kahvatumad), eelvaade ja pehme hoiatus */
+.kategooria-vorm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kategooria-vorm .aken {
+  gap: 16px;
+}
+
+.kategooriavorm-ikoonid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 0 2px;
+}
+
+.kategooriavorm-ikoon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--ikoonnupu-laige), var(--taust);
+  box-shadow: var(--vari-eesmargi-ikoon);
+  color: var(--ikoon-kategooria);
+  opacity: .6;
+  cursor: pointer;
+}
+
+.kategooriavorm-ikoon svg {
+  stroke-width: 1.8;
+}
+
+/* Valitud: täiesti nähtav, 1,5px tume rõngas sees (box-shadow, suurus ei muutu), lisavarju pole */
+.kategooriavorm-ikoon.valitud {
+  box-shadow: inset 0 0 0 1.5px var(--ikoon);
+  opacity: 1;
+}
+
+/* "+": valge katkendjoonega ring */
+.kategooriavorm-ikoon.lisa {
+  border: 1.5px dashed var(--katkendjoon);
+  background: var(--aken);
+  box-shadow: none;
+  color: var(--tekst);
+  opacity: 1;
+}
+
+/* Eelvaade: hallil pinnal "Kasutamata raha muutub 165 € → 115 €" */
+.kategooriavorm-eelvaade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: var(--sisendi-raadius);
+  background: var(--taust);
+  font-size: 14px;
+}
+
+.kategooriavorm-eelvaade-summad {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tekst-hall);
+  white-space: nowrap;
+}
+
+.kategooriavorm-eelvaade-summad strong {
+  color: var(--tekst);
+  font-weight: 600;
+}
+
+/* Pehme hoiatus: hoiatuse toonides, salvestada saab */
+.kategooriavorm-hoiatus {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--hoiatus-silt);
+  color: var(--hoiatus-tekst);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+  text-wrap: pretty;
+}
+
+.kategooriavorm-hoiatus svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* Fookus klaviatuuriga: ümarad valiku- ja ikoonnupud (kategooria, püsikulu, kontaktid, kutsumine) */
+.kategooriavorm-ikoon:focus-visible,
+.pysikulu-ikoon:focus-visible,
+.kontakt:focus-visible,
+.kontakti-kiip button:focus-visible,
+.kutsu-nupp:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* ========== 37. KUUPAEVASISEND ========== */
+/* Tekstiväli pp.kk.aaaa, paremal kalendrinupp; brauseri kuupäevaväli on nähtamatu (ainult valija avamiseks) */
+.kuupaeva-vali {
+  position: relative;
+}
+
+.kuupaeva-nupp {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -6px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--tekst-hall);
+  cursor: pointer;
+}
+
+.kuupaeva-nupp:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.kuupaeva-kalender {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ========== 38. KUTSUTUVORM ========== */
+/* Kutsutu lisamine (2k "+"): nimi ja e-post valges aknas, "Lisa", all "Vali kontaktidest" */
+.kutsutu-vorm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kutsutu-vorm .aken {
+  gap: 16px;
+}
+
+.kutsutu-vorm > .nupp-tekst {
+  align-self: center;
 }

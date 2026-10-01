@@ -309,3 +309,16 @@ export function pohituluStabiilne(kuud) {
   const summad = kuud.map(kuu => kuu.pysiv).filter(summa => summa > 0);
   return summad.length >= 3 && Math.max(...summad) === Math.min(...summad);
 }
+
+// Limiidi muutmise või uue kategooria mõju: kasutamata raha pärast muutust ja kas limiidid kokku läheksid üle vaba raha.
+// kategooriaId = muudetav kategooria (uuel null, siis endine limiit 0); kasutamata = praegune kasutamata raha (planeerija.js kasutamataRaha)
+// Kontroll (vaba 1265, limiidid 940, kasutamata 165): toit 350 → 400 → { parast: 115, uleVaba: false } (limiidid 990)
+// Kontroll: uus kategooria 400 → { parast: −235, uleVaba: true } (limiidid 1340 > 1265); toit 350 → 300 → { parast: 215, uleVaba: false }
+export function limiidiMoju(vabaRaha, kategooriad, kasutamata, kategooriaId, uusLimiit) {
+  const kategooria = kategooriad.find(k => k.id === kategooriaId);
+  const vahe = (uusLimiit || 0) - (kategooria ? kategooria.limiit : 0);
+  return {
+    parast: umarda(kasutamata - vahe),
+    uleVaba: limiididKokku(kategooriad) + vahe > vabaRaha
+  };
+}

@@ -6,7 +6,7 @@ export const menyypunktid = [
   { aadress: "/eelarve", nimi: "menyy.eelarve", ikoon: "eelarve" },
   { aadress: "/planeeri", nimi: "menyy.planeeri", ikoon: "planeeri", mull: true },
   { aadress: "/eesmargid", nimi: "menyy.eesmargid", ikoon: "eesmargid" },
-  { aadress: "/konto", nimi: "menyy.konto", ikoon: "konto" }
+  { aadress: "/konto", nimi: "menyy.konto", ikoon: "konto", alamlehed: ["/kategooriad"] }
 ];
 
 // Lehed, kus menüüd ei näidata (aadress algab nendega, nt /alustamine/2); kutse vaade on kutsutu vaade (disain 2m)

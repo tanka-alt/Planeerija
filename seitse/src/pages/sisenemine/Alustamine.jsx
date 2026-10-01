@@ -20,6 +20,7 @@ import FookusAken from "../../components/FookusAken";
 import AlumineLeht from "../../components/AlumineLeht";
 import PysikuluVorm from "../../components/PysikuluVorm";
 import { pysikuluNimi } from "../../components/pysikuluNimi";
+import { kategooriaNimi } from "../../components/kategooriaNimi";
 
 // Eeltäidetud püsikulud (samad mis näidisandmetes), Liising ja Kindlustus alguses väljas
 const algusPysikulud = [
@@ -399,7 +400,7 @@ function Alustamine() {
                 <div key={kategooria.id} className="alustamine-kategooria">
                   <span className="rida-ikoon"><Ikoon nimi={kategooria.ikoon} suurus={20} /></span>
                   <span className="rida-tekst">
-                    <span className="vaike">{t("kategooriad." + kategooria.id, kategooria.nimi)}</span>
+                    <span className="vaike">{kategooriaNimi(kategooria, t)}</span>
                     <span className="alustamine-kategooria-summa">{vormindaSumma(kategooria.limiit, keel)}</span>
                   </span>
                 </div>

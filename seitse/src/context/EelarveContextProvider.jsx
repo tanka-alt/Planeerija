@@ -220,7 +220,40 @@ function EelarveContextProvider({ children }) {
     });
   }
 
-  // Lisab püsikulu ja salvestab; tagastab uue püsikulu id. Püsikulude muutmine muudab vaba raha kõikjal (kõik lehed loevad sama olekut)
+  // Lisab kategooria ja salvestab; id on "oma-1", "oma-2" … (vaikimisi kategooriate id-d on tõlkevõtmed, nt "toit"). Tagastab id
+  function lisaKategooria(kategooria) {
+    let n = 1;
+    while (kategooriad.some(k => k.id === "oma-" + n)) {
+      n++;
+    }
+    const id = "oma-" + n;
+    setKategooriad(vanad => {
+      const uued = vanad.concat({ ...kategooria, id, kaitstud: false });
+      localStorage.setItem("kategooriad", JSON.stringify(uued));
+      return uued;
+    });
+    return id;
+  }
+
+  // Muudab kategooria välju (nimi, ikoon, limiit)
+  function muudaKategooriat(id, muutused) {
+    setKategooriad(vanad => {
+      const uued = vanad.map(kategooria => kategooria.id === id ? { ...kategooria, ...muutused } : kategooria);
+      localStorage.setItem("kategooriad", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Kustutab kategooria ("Võta tagasi" uuele kategooriale)
+  function kustutaKategooria(id) {
+    setKategooriad(vanad => {
+      const uued = vanad.filter(kategooria => kategooria.id !== id);
+      localStorage.setItem("kategooriad", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+    // Lisab püsikulu ja salvestab; tagastab uue püsikulu id. Püsikulude muutmine muudab vaba raha kõikjal (kõik lehed loevad sama olekut)
   function lisaPysikulu(pysikulu) {
     const id = Math.max(0, ...pysikulud.map(olemasolev => olemasolev.id)) + 1;
     setPysikulud(vanad => {
@@ -418,6 +451,9 @@ function EelarveContextProvider({ children }) {
       kustutaTehing,
       kanna,
       lisaTuluallikas,
+      lisaKategooria,
+      muudaKategooriat,
+      kustutaKategooria,
       lisaPysikulu,
       muudaPysikulu,
       kustutaPysikulu,

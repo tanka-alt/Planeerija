@@ -11,6 +11,7 @@ import ValikKaart from "./ValikKaart";
 import Lulitus from "./Lulitus";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
+import { kategooriaNimi } from "./kategooriaNimi";
 
 function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
   const { t } = useTranslation();
@@ -122,7 +123,7 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
                 nimi="tehingu-kategooria"
                 silt={t("tehing.kategooria")}
                 variant="mull"
-                valikud={kategooriad.map(k => ({ vaartus: k.id, silt: t("kategooriad." + k.id, k.nimi), ikoon: k.ikoon }))}
+                valikud={kategooriad.map(k => ({ vaartus: k.id, silt: kategooriaNimi(k, t), ikoon: k.ikoon }))}
                 valitud={kategooria}
                 muuda={setKategooria}
               />

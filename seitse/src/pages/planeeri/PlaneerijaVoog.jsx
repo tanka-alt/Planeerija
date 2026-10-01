@@ -3,6 +3,7 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { kategooriaNimi } from "../../components/kategooriaNimi";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
 import { sissetulek, pysikuludKokku, vabaRaha, jargminePalgapaev } from "../../arvutused/eelarve";
@@ -77,9 +78,9 @@ function PlaneerijaVoog() {
   }, [samm, teema, navigate]);
 
   // Kategooria nimi (vaikekategooria tõlgitakse)
-  function kategooriaNimi(id) {
+  function nimiIdJargi(id) {
     const kategooria = kategooriad.find(k => k.id === id);
-    return t("kategooriad." + id, kategooria ? kategooria.nimi : id);
+    return kategooria ? kategooriaNimi(kategooria, t) : id;
   }
 
   // Kuu nimi käändes kuupäevast "2027-06-01": "juunis" (valmis), "oktoobril" (palgapäeval)
@@ -272,10 +273,10 @@ function PlaneerijaVoog() {
             mitu
             valikud={[
               ...kategooriad.filter(k => !k.kaitstud).map(k => ({
-                vaartus: k.id, silt: kategooriaNimi(k.id), alltekst: t("yldine.kuus", { summa: vormindaSumma(k.limiit, keel) })
+                vaartus: k.id, silt: nimiIdJargi(k.id), alltekst: t("yldine.kuus", { summa: vormindaSumma(k.limiit, keel) })
               })),
               ...kategooriad.filter(k => k.kaitstud).map(k => ({
-                vaartus: k.id, silt: kategooriaNimi(k.id), alltekst: t("yldine.kuus", { summa: vormindaSumma(k.limiit, keel) }), lukus: true
+                vaartus: k.id, silt: nimiIdJargi(k.id), alltekst: t("yldine.kuus", { summa: vormindaSumma(k.limiit, keel) }), lukus: true
               })),
               { vaartus: "pysikulud", silt: t("valik.pysikulud"), alltekst: t("yldine.kuus", { summa: vormindaSumma(pysikuludKokku(pysikulud), keel) }), lukus: true }
             ]}
@@ -421,7 +422,7 @@ function PlaneerijaVoog() {
               <span className="variant-tekst">{v.lubatud ? t("planeerija.kirjeldus_" + v.nimi) : t("planeerija.keelatud")}</span>
               {v.lubatud && v.read.length > 0 &&
                 <span className="variant-karped">
-                  {v.read.map(rida => <span key={rida.id} className="variant-karbe">{kategooriaNimi(rida.id) + " −" + vormindaSumma(rida.vahe, keel)}</span>)}
+                  {v.read.map(rida => <span key={rida.id} className="variant-karbe">{nimiIdJargi(rida.id) + " −" + vormindaSumma(rida.vahe, keel)}</span>)}
                 </span>
               }
             </button>
@@ -489,7 +490,7 @@ function PlaneerijaVoog() {
               </div>
               {variant.read.map(rida =>
                 <div key={rida.id} className="muutused-rida" role="row">
-                  <span role="cell">{kategooriaNimi(rida.id)}</span>
+                  <span role="cell">{nimiIdJargi(rida.id)}</span>
                   <span role="cell">{vormindaSumma(rida.limiit, keel)}</span>
                   <span role="cell">{vormindaSumma(rida.uus, keel)}</span>
                   <span role="cell">{"−" + vormindaSumma(rida.vahe, keel)}</span>

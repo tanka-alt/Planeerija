@@ -144,6 +144,12 @@
   padding: 6px 4px 0;
 }
 
+/* "+ Lisa kategooria": väike katkendjoonega pill (disain 1c) */
+.eelarve-kategooriad-pais .nupp-lisa {
+  height: 40px;
+  padding: 0 16px;
+}
+
 /* Kategooriate ruudustik: kaks veergu */
 .kategooriad-ruudustik {
   display: grid;
@@ -161,6 +167,12 @@
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+/* "Muuda limiiti" paremal */
+.kategooria-pais .nupp-tekst {
+  flex: none;
+  font-size: 14px;
 }
 
 .kategooria-limiit {
@@ -2462,10 +2474,16 @@
   gap: 8px;
 }
 
-.vorm-banner-nupud .nupp-ikoon {
-  width: 36px;
-  height: 36px;
-  background: var(--aken);
+/* Pildita (2k): 88px katkendjoonega kast, keskel pildiikoon ja "Lisa bänneri pilt"; kogu kast on nupp */
+.pildi-nupp.vorm-banner-lisa {
+  width: 100%;
+  height: 88px;
+  gap: 10px;
+  border: 1.5px dashed var(--katkendjoon);
+  border-radius: var(--sisendi-raadius);
+  box-shadow: none;
+  color: var(--tekst-tumedaim);
+  font-size: 15px;
 }
 
 /* Sihtsumma ja tähtaeg kõrvuti */
@@ -2495,6 +2513,27 @@
 
 .vorm-soovitus .silt-hall {
   background: var(--aken);
+}
+
+/* Soovituse tekstid nagu disainis 2k: pealkiri 17px, summa 40px, all inimese kohta 14px */
+.vorm-soovitus-pealkiri {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.vorm-soovitus-summa {
+  font-family: var(--font-pealkiri);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: var(--tekst-tumedaim);
+}
+
+.vorm-soovitus-tekst {
+  font-size: 14px;
+  line-height: 20px;
 }
 
 /* Liikmed ja kutsumine */
@@ -2546,6 +2585,20 @@
 
 .vorm-kutsu .vaike {
   text-wrap: pretty;
+}
+
+/* Kutsutu mull on nupp: puudutus eemaldab */
+.vorm-kutsu-mull {
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vorm-kutsu-mull:focus-visible,
+.vorm-kutsu-lisa:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
 }
 
 /* Liikme mull vormis suurem (disain 2z: 40px) */
@@ -2610,6 +2663,18 @@
 
   .vorm-ikoonid {
     grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  }
+}
+
+/* Eesmärkide alumine "Uus eesmärk" ainult mobiilis (veebis on päises "+") */
+.eesmargid-uus {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .eesmargid-uus {
+    display: none;
   }
 }
 
@@ -2804,6 +2869,12 @@
   text-decoration: none;
 }
 
+/* Fookus klaviatuuriga: − / + nupud */
+.kutse-samm-nupp:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
 /* Liitumise kinnitus (4c): kera, pealkiri ja tekst keskel */
 .kutse-kinnitus {
   display: flex;
@@ -2836,7 +2907,7 @@
 }
 
 /* ========== 16. PÜSIKULUD ========== */
-/* Püsikulude leht (disain 3j): fookusaknas kokku kuus ja selgitus paremal all, valges aknas read, all lisa-nupp */
+/* Püsikulude leht (disain 3j) ja kategooriate leht (3t, samad klassid): fookusaknas kokku ja selgitus paremal all, valges aknas read, all lisa-nupp */
 .pysikulud-kokku {
   position: relative;
   display: flex;
@@ -2890,7 +2961,8 @@
 }
 
 @media (min-width: 1024px) {
-  .pysikulud {
+  .pysikulud,
+  .kategooriad-leht {
     max-width: 640px;
   }
 }

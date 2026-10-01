@@ -135,9 +135,12 @@
     "viimased_paevad_other": "Last {{count}} days",
     "kokku": "Total {{summa}}",
     "ava_paevad": "Open by day",
-    "muuda_kategooriaid": "Edit categories",
     "ule_plaani_tekst": "{{kategooria}} went over plan by {{summa}}.",
-    "paev_kuu": "{{kuu}}/{{paev}}"
+    "paev_kuu": "{{kuu}}/{{paev}}",
+    "halda_kategooriaid": "Manage categories",
+    "halda_kategooriaid_tekst": "Names, icons and limits",
+    "pysikulud_tekst": "Rent, utilities and other monthly payments",
+    "sissetulek_tekst": "Salary and payday"
   },
   "tulud": {
     "laekunud_kokku": "Received in total",
@@ -312,9 +315,7 @@
     "varv": "Colour",
     "banner": "Banner image",
     "valikuline": "optional",
-    "lisa_pilt": "Add image",
     "vaheta_pilt": "Change image",
-    "eemalda_pilt": "Remove image",
     "sihtsumma": "Target amount",
     "tahtaeg": "Deadline (optional)",
     "kes_kogub": "Who is saving?",
@@ -322,7 +323,7 @@
     "makseid_other": "{{count}} payments on paydays",
     "pead_korvale": "For this you need to set aside",
     "inimese_kohta_one": "Your share is {{summa}} a month.",
-    "inimese_kohta_other": "Split between {{count}} people that is {{summa}} per person.",
+    "inimese_kohta_other": "Split between {{count}} people, that's {{summa}} per person.",
     "puudu_kuud_one": "{{puudu}} to go · {{count}} month",
     "puudu_kuud_other": "{{puudu}} to go · {{count}} months",
     "uueneb": "Updates as you edit",
@@ -378,7 +379,26 @@
     "saavad_kutse_one": "{{nimed}} will get an invite once the goal is created.",
     "saavad_kutse_other": "{{nimed}} will get an invite once the goal is created.",
     "loodud_kutse_one": "Goal {{nimi}} created. Invite sent to {{nimed}}.",
-    "loodud_kutse_other": "Goal {{nimi}} created. Invites sent to {{nimed}}."
+    "loodud_kutse_other": "Goal {{nimi}} created. Invites sent to {{nimed}}.",
+    "lisa_banner": "Add banner image",
+    "eemalda": "Remove",
+    "epost": "Email",
+    "kutsutu_nimi_naide": "e.g. Sandra",
+    "lisa_kutsutu": "Add",
+    "vali_kontaktidest": "Choose from contacts",
+    "kutsutu_eemaldatud": "{{nimi}} removed from the invite list.",
+    "inimese_kohta_kesi": "Split {{kesi}} ways, that's {{summa}} per person.",
+    "kesi": {
+      "2": "two",
+      "3": "three",
+      "4": "four",
+      "5": "five",
+      "6": "six",
+      "7": "seven",
+      "8": "eight",
+      "9": "nine",
+      "10": "ten"
+    }
   },
   "planeerija": {
     "pealkiri": "Plan",
@@ -467,7 +487,7 @@
     "iga_kuu": "Every month on day {{paev}}",
     "tagasi_selgitus": "Undoing restores all previous limits.",
     "taastatud": "Previous amounts restored.",
-    "kysi": "Ask the assistant",
+    "kysi": "Ask the Planner",
     "mida_saavutada": "What would you like to achieve?",
     "andmed_kontol": "Your data stays in your account.",
     "limiidid_uuendatud_teade": "Limits updated.",
@@ -478,12 +498,12 @@
     "minu_plaanid": "My plans",
     "plaanid_tyhi": "All the plans you confirm will appear here.",
     "vaata": "View",
-    "seaded": "Assistant settings"
+    "seaded": "Planner settings"
   },
   "soovitus": {
     "silt": "Suggestion",
     "vaatame_koos": "Let's look together",
-    "ettepanek": "The assistant has a suggestion →",
+    "ettepanek": "Planner has a suggestion →",
     "motlen": "Thinking…",
     "miks": "Why?",
     "eelvaade": "Preview",
@@ -525,8 +545,8 @@
     "selge": "Got it",
     "suuna_kuus": "Move {{summa}} a month",
     "suuna_soovitatud": "Move to the suggested goal",
-    "assistent": "Assistant",
-    "assistent_soovitab": "Assistant suggests",
+    "assistent": "Planner",
+    "assistent_soovitab": "Planner suggests",
     "r6_pealkiri": "Suggestions will come in a couple of days",
     "r6_tekst": "Once you have added a few expenses, I can see where your money goes and make suggestions.",
     "tostame": "Let's move money",
@@ -751,5 +771,44 @@
     "ei_leitud": "Invite not found",
     "ei_leitud_tekst": "The link may be wrong or expired. Ask for a new link.",
     "avalehele": "Go to overview"
+  },
+  "kategooriad_leht": {
+    "pealkiri": "Categories",
+    "limiidid_kokku": "Limits in total",
+    "arv_one": "{{count}} category",
+    "arv_other": "{{count}} categories",
+    "perioodis": "this period",
+    "lisa": "Add category",
+    "muuda": "Edit category",
+    "salvesta": "Save",
+    "nimi_naide": "e.g. Home and garden",
+    "ikoon": "Icon",
+    "koik_ikoonid": "All icons",
+    "limiit": "Limit per period",
+    "uus_limiit": "New limit",
+    "kasutamata_muutub": "Unallocated money changes",
+    "ule_vaba": "Your limits add up to more than your free money. You can still save, but you'll need to cut another category later.",
+    "lisatud": "Category {{nimi}} added.",
+    "salvestatud": "Changes saved.",
+    "limiit_muudetud": "{{nimi}} limit is now {{summa}}.",
+    "ikoonid": {
+      "toit": "Basket",
+      "valjas_soomine": "Cutlery",
+      "transport": "Bus",
+      "meelelahutus": "Music",
+      "riided": "Shirt",
+      "muu": "Other",
+      "yyr": "Home",
+      "liising": "Car",
+      "telefon": "Phone",
+      "kviitung": "Bill",
+      "silt": "Tag",
+      "raha": "Money"
+    }
+  },
+  "kuupaev": {
+    "kuju": "dd/mm/yyyy",
+    "vihje": "Type the date as dd/mm/yyyy, for example 30/06/2027.",
+    "ava_kalender": "Open calendar"
   }
 }

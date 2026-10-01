@@ -58,3 +58,37 @@ export function nimekiri(nimed, ja) {
   }
   return nimed.slice(0, -1).join(", ") + " " + ja + " " + nimed[nimed.length - 1];
 }
+
+// Kuupäev tekstist → "aaaa-kk-pp". Sobib pp.kk.aaaa, ka "/" või "-" eraldajaga, 1–2-kohaline päev ja kuu, või 8 numbrit järjest (ppkkaaaa).
+// Vale kuju või olematu kuupäev → null
+// Kontroll: "30.06.2027" → "2027-06-30", "3.6.2027" → "2027-06-03", "30/06/2027" → "2027-06-30", "30062027" → "2027-06-30"
+// Kontroll: "31.06.2027" → null, "29.02.2028" → "2028-02-29", "29.02.2027" → null, "30.06" → null, "30.06.27" → null, "aa.bb.cccc" → null
+export function loeKuupaev(tekst) {
+  const puhas = tekst.trim();
+  let osad = puhas.split("/").join(".").split("-").join(".").split(".");
+  if (osad.length === 1 && puhas.length === 8) {
+    osad = [puhas.slice(0, 2), puhas.slice(2, 4), puhas.slice(4)];
+  }
+  if (osad.length !== 3 || osad[2].length !== 4) {
+    return null;
+  }
+  const paev = Number(osad[0]);
+  const kuu = Number(osad[1]);
+  const aasta = Number(osad[2]);
+  if (!Number.isInteger(paev) || !Number.isInteger(kuu) || !Number.isInteger(aasta) || kuu < 1 || kuu > 12) {
+    return null;
+  }
+  const liigaasta = (aasta % 4 === 0 && aasta % 100 !== 0) || aasta % 400 === 0;
+  const paevi = [31, liigaasta ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][kuu - 1];
+  if (paev < 1 || paev > paevi) {
+    return null;
+  }
+  return aasta + "-" + (kuu < 10 ? "0" : "") + kuu + "-" + (paev < 10 ? "0" : "") + paev;
+}
+
+// Kuupäev ekraanile: eesti keeles "30.06.2027", inglise keeles "30/06/2027" (päev enne kuud, nagu Euroopas)
+// Kontroll: ("2027-06-30", "et") → "30.06.2027", ("2027-06-30", "en") → "30/06/2027"
+export function vormindaKuupaev(iso, keel) {
+  const [aasta, kuu, paev] = iso.split("-");
+  return keel === "en" ? paev + "/" + kuu + "/" + aasta : paev + "." + kuu + "." + aasta;
+}

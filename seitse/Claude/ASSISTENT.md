@@ -2,6 +2,8 @@
 
 ## Põhimõte
 
+**Kasutajale nimetatakse assistenti alati „Planeerijaks“** (et: Planeerija, en: Planner): äpis pole eraldi „assistenti“, soovitused tulevad Planeerijalt ehk äpilt endalt. Koodis ja failinimedes jääb „assistent“ (`assistent.js`, `ASSISTENT.md`, `SoovitusKaart`).
+
 **Assistent ei arvuta, assistent selgitab.** Kõik numbrid tulevad `arvutused/` failide funktsioonidest. Assistent otsustab reeglite järgi, millal soovitus tekib, ja sõnastab selle inimlikult.
 
 Assistent ehitatakse kahes kihis:
@@ -28,7 +30,8 @@ Assistent ehitatakse kahes kihis:
 - "Lähtesta peidetud soovitused" ja "Kustuta vestluste ajalugu".
 
 ### Vihjed teistel ekraanidel
-Teistel ekraanidel on ainult fakt ("40 € üle plaani", "veidi maas") ja väike vihjerida täpiringiga "Assistendil on ettepanek →", mis avab Planeeri õige soovituse juures. Planeeri mullil on väike täpp, kui on lugemata soovitusi.
+Teistel ekraanidel on ainult fakt ("40 € üle plaani", "veidi maas") ja väike vihjerida täpiringiga "Planeerijal on ettepanek →", mis avab Planeeri õige soovituse juures (Eelarve hoiatuse all, kategooria detail, Tulud, eesmärgi detail). Planeeri mullil on väike täpp, kui on lugemata soovitusi.
+Ülevaates vihjerida pole (E9b): veebis lõhkus see kategooriate ruudustiku. Ülevaates jääb ainult kategooria enda hoiatus ("40 € üle plaani"), ettepanekust annab teada Planeeri mulli täpp.
 
 ### Vestlus (AI kiht)
 - Kasutaja küsib vabas vormis, näiteks "Kas saan endale lubada 300 € telefoni?".

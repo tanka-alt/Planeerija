@@ -38,7 +38,7 @@ function Eesmargid() {
     <div className="leht eesmargid">
       <Pais
         pealkiri={t("eesmargid.pealkiri")}
-        parem={<Nupp variant="ikoon" silt={t("yldine.menyy")}><Ikoon nimi="menyy" suurus={20} /></Nupp>}
+        parem={<Nupp variant="ikoon" silt={t("eesmargid.uus")} to="/eesmargid/uus"><Ikoon nimi="pluss" suurus={20} /></Nupp>}
       />
 
       {/* Kõik / Minu / Ühised */}
@@ -90,8 +90,12 @@ function Eesmargid() {
         />
       )}
 
-      {/* Uus eesmärk (kui eesmärke pole, on nupp tühja oleku all) */}
-      {eesmargid.length > 0 && <Nupp variant="lisa" to="/eesmargid/uus">{t("eesmargid.uus")}</Nupp>}
+      {/* Uus eesmärk ainult mobiilis (veebis on päises "+"); kui eesmärke pole, on nupp tühja oleku all */}
+      {eesmargid.length > 0 &&
+        <div className="eesmargid-uus">
+          <Nupp variant="lisa" to="/eesmargid/uus">{t("eesmargid.uus")}</Nupp>
+        </div>
+      }
     </div>
   )
 }

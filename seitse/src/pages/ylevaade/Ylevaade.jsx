@@ -1,5 +1,5 @@
 // Ylevaade.jsx – avaleht: tervitus, bänner, kiirtegevused, sel perioodil (vaba raha ja kategooriad), eesmärgid
-import { Fragment, useContext, useState } from "react";
+import { useContext, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
@@ -15,7 +15,7 @@ import FookusAken from "../../components/FookusAken";
 import Edenemisriba from "../../components/Edenemisriba";
 import Kiirtegevused from "../../components/Kiirtegevused";
 import KategooriaRuut from "../../components/KategooriaRuut";
-import VihjeRida from "../../components/VihjeRida";
+import { kategooriaNimi } from "../../components/kategooriaNimi";
 import EesmargiKaart from "../../components/EesmargiKaart";
 import LisaTehing from "../../components/LisaTehing";
 import AlumineLeht from "../../components/AlumineLeht";
@@ -25,7 +25,7 @@ function Ylevaade() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const andmed = useContext(EelarveContext);
-  const { tana, kasutaja, kategooriad, tuluallikad, pysikulud, aktiivsedSoovitused } = andmed;
+  const { tana, kasutaja, kategooriad, tuluallikad, pysikulud } = andmed;
 
   // Demorežiimis näitab aadress /?olek=tyhi tühja olekut (tehinguid ja eesmärke pole), andmeid ei muudeta.
   // useSearchParams loeb aadressi ?-järgse osa (otsing.get("olek") → "tyhi")
@@ -143,19 +143,17 @@ function Ylevaade() {
                   const kulutatud = kulutatudKategoorias(tehingud, kategooria.id, algus, lopp);
                   const ule = ulePlaani(kulutatud, kategooria.limiit);
                   return (
-                    <Fragment key={kategooria.id}>
-                      <KategooriaRuut
-                        variant="rida"
-                        id={kategooria.id}
-                        ikoon={kategooria.ikoon}
-                        nimi={t("kategooriad." + kategooria.id, kategooria.nimi)}
-                        kulutatud={kulutatud}
-                        limiit={kategooria.limiit}
-                        protsent={protsent(kulutatud, kategooria.limiit)}
-                        ule={ule}
-                      />
-                      {ule > 0 && aktiivsedSoovitused.some(soovitus => soovitus.id === "r1-" + kategooria.id) && <VihjeRida soovitus={"r1-" + kategooria.id} />}
-                    </Fragment>
+                    <KategooriaRuut
+                      key={kategooria.id}
+                      variant="rida"
+                      id={kategooria.id}
+                      ikoon={kategooria.ikoon}
+                      nimi={kategooriaNimi(kategooria, t)}
+                      kulutatud={kulutatud}
+                      limiit={kategooria.limiit}
+                      protsent={protsent(kulutatud, kategooria.limiit)}
+                      ule={ule}
+                    />
                   )
                 })}
               </div>

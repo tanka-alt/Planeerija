@@ -154,8 +154,11 @@ function Tulud() {
         </div>
       </FookusAken>
 
-      {/* Tuluallikad: oodatud rida avab kinnituse akna */}
-      <Aken pealkiri={t("tulud.tuluallikad")}>
+      {/* Tuluallikad: päises "+ Lisa tuluallikas"; oodatud rida avab kinnituse akna */}
+      <Aken
+        pealkiri={t("tulud.tuluallikad")}
+        tegevus={<Nupp variant="tekst" onClick={() => setLisaAvatud(true)}><Ikoon nimi="pluss" suurus={16} />{t("tulud.lisa_tuluallikas")}</Nupp>}
+      >
         <div className="tuluallikad">
           {tuluallikad.map(allikas => {
             const olek = tuluallikaOlek(allikas, tehingud, algus, lopp);
@@ -175,7 +178,6 @@ function Tulud() {
             )
           })}
         </div>
-        <Nupp variant="lisa" onClick={() => setLisaAvatud(true)}>{t("tulud.lisa_tuluallikas")}</Nupp>
       </Aken>
 
       {/* Suunamata lisatulu: vaba raha või eesmärk, mis pole veel täis */}

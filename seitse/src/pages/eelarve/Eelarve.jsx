@@ -1,8 +1,11 @@
-// Eelarve.jsx – perioodi kulud: kokkuvõte, viimased 7 päeva, kategooriad, üle plaani hoiatus; Tulude vaade failis Tulud.jsx
-import { Fragment, useContext } from "react";
+// Eelarve.jsx – perioodi kulud: kokkuvõte, viimased 7 päeva, kategooriad ("+ Lisa kategooria"), üle plaani hoiatus; päise menüü.
+// Tulude vaade failis Tulud.jsx
+import { Fragment, useContext, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
+import { TeadeContext } from "../../context/TeadeContext";
+import { kategooriaNimi } from "../../components/kategooriaNimi";
 import { periood, paeviPalgapaevani, kulutatudPerioodis, allesPerioodis, kulutatudKategoorias, ulePlaani, limiididKokku, kategooriadPiires, viimasedPaevad } from "../../arvutused/eelarve";
 import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
@@ -15,12 +18,28 @@ import Edenemisriba from "../../components/Edenemisriba";
 import KategooriaRuut from "../../components/KategooriaRuut";
 import HoiatusTeade from "../../components/HoiatusTeade";
 import VihjeRida from "../../components/VihjeRida";
+import Silt from "../../components/Silt";
+import NimekirjaRida from "../../components/NimekirjaRida";
+import AlumineLeht from "../../components/AlumineLeht";
+import KategooriaVorm from "../../components/KategooriaVorm";
 import Tulud from "./Tulud";
 
 function Eelarve() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
-  const { tana, kasutaja, kategooriad, tehingud, aktiivsedSoovitused } = useContext(EelarveContext);
+  const { tana, kasutaja, kategooriad, tehingud, aktiivsedSoovitused, lisaKategooria, kustutaKategooria } = useContext(EelarveContext);
+  const { naitaTeadet } = useContext(TeadeContext);
+
+  // Päise menüü ja kategooria lisamise paneel
+  const [menyyAvatud, setMenyyAvatud] = useState(false);
+  const [lisaAvatud, setLisaAvatud] = useState(false);
+
+  // Uus kategooria: paneel sulgub, Teade + "Võta tagasi"
+  function lisa(andmed) {
+    const id = lisaKategooria(andmed);
+    setLisaAvatud(false);
+    naitaTeadet(t("kategooriad_leht.lisatud", { nimi: andmed.nimi }), () => kustutaKategooria(id));
+  }
 
   // Kulud või tulud: vaade on aadressis (/eelarve?vaade=tulud), et "Tagasi tuludesse" saaks otse Tulude vaatesse viia
   const [otsing, setOtsing] = useSearchParams();
@@ -47,7 +66,7 @@ function Eelarve() {
     const kategooriasKulutatud = kulutatudKategoorias(tehingud, kategooria.id, algus, lopp);
     return {
       ...kategooria,
-      nimi: t("kategooriad." + kategooria.id, kategooria.nimi),
+      nimi: kategooriaNimi(kategooria, t),
       kulutatud: kategooriasKulutatud,
       ule: ulePlaani(kategooriasKulutatud, kategooria.limiit)
     };
@@ -58,7 +77,7 @@ function Eelarve() {
     <div className="leht eelarve">
       <Pais
         pealkiri={t("eelarve.pealkiri")}
-        parem={<Nupp variant="ikoon" silt={t("yldine.menyy")}><Ikoon nimi="menyy" suurus={20} /></Nupp>}
+        parem={<Nupp variant="ikoon" silt={t("yldine.menyy")} onClick={() => setMenyyAvatud(true)}><Ikoon nimi="menyy" suurus={20} /></Nupp>}
       />
 
       <Lulitus
@@ -126,10 +145,10 @@ function Eelarve() {
             </ul>
           </Aken>
 
-          {/* Kategooriad kahes veerus. Pliiatsiga muutmine tuleb etapis 3 */}
+          {/* Kategooriad kahes veerus; päises "+ Lisa kategooria" (disain 1c) */}
           <div className="eelarve-kategooriad-pais">
             <h3>{t("eelarve.kategooriad")}</h3>
-            <Nupp variant="ikoon" silt={t("eelarve.muuda_kategooriaid")}><Ikoon nimi="pliiats" suurus={18} /></Nupp>
+            <Nupp variant="lisa" onClick={() => setLisaAvatud(true)}>{t("kategooriad_leht.lisa")}</Nupp>
           </div>
           <div className="kategooriad-ruudustik">
             {read.map(rida =>
@@ -161,6 +180,22 @@ function Eelarve() {
           }
         </>
       }
+
+      {/* Päise menüü: kategooriad, püsikulud, sissetulek (tulekul) */}
+      <AlumineLeht avatud={menyyAvatud} sulge={() => setMenyyAvatud(false)} pealkiri={t("eelarve.pealkiri")}>
+        <div className="eesmargi-menyy">
+          <NimekirjaRida ikoon="silt" nimi={t("eelarve.halda_kategooriaid")} alltekst={t("eelarve.halda_kategooriaid_tekst")} nool to="/kategooriad" />
+          <NimekirjaRida ikoon="tellimused" nimi={t("pysikulud.pealkiri")} alltekst={t("eelarve.pysikulud_tekst")} nool to="/pysikulud" />
+          <NimekirjaRida ikoon="raha" nimi={t("konto.sissetulek")} alltekst={t("eelarve.sissetulek_tekst")}>
+            <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
+          </NimekirjaRida>
+        </div>
+      </AlumineLeht>
+
+      {/* Uue kategooria paneel (3u) */}
+      <AlumineLeht avatud={lisaAvatud} sulge={() => setLisaAvatud(false)} pealkiri={t("kategooriad_leht.lisa")}>
+        {lisaAvatud && <KategooriaVorm salvesta={lisa} />}
+      </AlumineLeht>
     </div>
   )
 }

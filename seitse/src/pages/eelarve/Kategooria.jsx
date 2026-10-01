@@ -1,8 +1,10 @@
-// Kategooria.jsx – ühe kategooria kokkuvõte (limiit, kulutatud, riba, üle plaani) ja tehingud päevade kaupa
+// Kategooria.jsx – ühe kategooria kokkuvõte (limiit ja "Muuda limiiti", kulutatud, riba, üle plaani) ja tehingud päevade kaupa
 import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
+import { TeadeContext } from "../../context/TeadeContext";
+import { kategooriaNimi } from "../../components/kategooriaNimi";
 import { periood, kulutatudKategoorias, ulePlaani, tehingudPaevaKaupa } from "../../arvutused/eelarve";
 import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
@@ -15,15 +17,19 @@ import VihjeRida from "../../components/VihjeRida";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import TuhiOlek from "../../components/TuhiOlek";
 import LisaTehing from "../../components/LisaTehing";
+import AlumineLeht from "../../components/AlumineLeht";
+import KategooriaVorm from "../../components/KategooriaVorm";
 
 function Kategooria() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const { kategooria: kategooriaId } = useParams();
-  const { tana, kasutaja, kategooriad, kontod, tehingud, aktiivsedSoovitused } = useContext(EelarveContext);
+  const { tana, kasutaja, kategooriad, kontod, tehingud, aktiivsedSoovitused, muudaKategooriat } = useContext(EelarveContext);
+  const { naitaTeadet } = useContext(TeadeContext);
 
-  // Tehingu lisamise paneel avatud või kinni
+  // Tehingu lisamise ja limiidi muutmise paneel avatud või kinni
   const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
+  const [limiitAvatud, setLimiitAvatud] = useState(false);
 
   // Kategooria aadressist, periood ja kategooria numbrid
   const kategooria = kategooriad.find(k => k.id === kategooriaId);
@@ -66,8 +72,16 @@ function Kategooria() {
     )
   }
 
-  const nimi = t("kategooriad." + kategooria.id, kategooria.nimi);
+  const nimi = kategooriaNimi(kategooria, t);
   const ule = ulePlaani(kulutatud, kategooria.limiit);
+
+  // Uus limiit: paneel sulgub, Teade + "Võta tagasi" (endine limiit)
+  function muudaLimiiti(andmed) {
+    const vana = kategooria.limiit;
+    muudaKategooriat(kategooria.id, { limiit: andmed.limiit });
+    setLimiitAvatud(false);
+    naitaTeadet(t("kategooriad_leht.limiit_muudetud", { nimi, summa: vormindaSumma(andmed.limiit, keel) }), () => muudaKategooriat(kategooria.id, { limiit: vana }));
+  }
 
   return (
     <div className="leht kategooria">
@@ -85,7 +99,7 @@ function Kategooria() {
             <span className="rida-alltekst">{perioodTekst}</span>
             <span className="kategooria-limiit">{t("kategooria.limiit", { summa: vormindaSumma(kategooria.limiit, keel) })}</span>
           </div>
-          <Nupp variant="ikoon" silt={t("kategooria.muuda_limiiti")}><Ikoon nimi="pliiats" suurus={18} /></Nupp>
+          <Nupp variant="tekst" onClick={() => setLimiitAvatud(true)}><Ikoon nimi="pliiats" suurus={16} />{t("kategooria.muuda_limiiti")}</Nupp>
         </div>
 
         <div className="kategooria-summa-rida">
@@ -154,6 +168,11 @@ function Kategooria() {
 
       {/* key: teisel kategooria lehel luuakse paneel uuesti, et eelvalitud kategooria vahetuks */}
       <LisaTehing key={kategooria.id} avatud={lisaKuluAvatud} sulge={() => setLisaKuluAvatud(false)} algKategooria={kategooria.id} />
+
+      {/* Limiidi muutmine: ainult limiidi väli ja eelvaade "Kasutamata raha muutub …" */}
+      <AlumineLeht avatud={limiitAvatud} sulge={() => setLimiitAvatud(false)} pealkiri={t("kategooria.muuda_limiiti")}>
+        {limiitAvatud && <KategooriaVorm kategooria={kategooria} ainultLimiit salvesta={muudaLimiiti} />}
+      </AlumineLeht>
     </div>
   )
 }
