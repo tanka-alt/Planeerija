@@ -1,19 +1,20 @@
 // EesmargiPopup.jsx – eesmärgile raha kandmise sisu (pannakse AlumineLehe sisse): eesmärk, summa kiirvalikutega, konto, eelvaade
+// valja = väljakanne: raha eesmärgilt kontole (kiirvalik "kõik", konto "Kuhu"); ühisel eesmärgil, kus on teisi liikmeid, saadetakse taotlus
 // Leht paneb selle AlumineLehte ainult avatud ajal ({avatud && <EesmargiPopup ... />}), siis on väljad igal avamisel algseisus
 import { useContext, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
 import { TeadeContext } from "../context/TeadeContext";
-import { soovitatudKanne, parastKannet } from "../arvutused/eesmargid";
+import { soovitatudKanne, parastKannet, maxValjakanne, vajabNousolekut, parastValjakannet } from "../arvutused/eesmargid";
 import { loeSumma, protsent, vormindaSumma } from "../arvutused/yldine";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 import Edenemisriba from "./Edenemisriba";
 
-function EesmargiPopup({ eesmarkId, sulge }) {
+function EesmargiPopup({ eesmarkId, sulge, valja }) {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
-  const { tana, eesmargid, kontod, kanna } = useContext(EelarveContext);
+  const { tana, kasutaja, eesmargid, kontod, kanna, taotleValjakannet } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Eesmärk ja valitud konto (vaikimisi põhikonto)
@@ -22,17 +23,37 @@ function EesmargiPopup({ eesmarkId, sulge }) {
   const [kontoId, setKontoId] = useState(pohikonto.id);
   const konto = kontod.find(k => k.id === kontoId);
 
-  // Summa: väli loetakse useRef abil, olekus on loetud number eelvaate jaoks (vaikimisi soovitus)
+  // Väljakandel: kui palju saab välja võtta (isiklikul kogutud, ühisel oma panus) ja kas on vaja liikmete nõusolekut
+  const kandja = kasutaja.nimi.split(" ")[0];
+  const max = valja ? maxValjakanne(eesmark, kandja) : 0;
+  const nousolek = valja && vajabNousolekut(eesmark);
+
+  // Summa: väli loetakse useRef abil, olekus on loetud number eelvaate jaoks (kandmisel vaikimisi soovitus, väljakandel tühi)
   const summaRef = useRef();
-  const soovitus = soovitatudKanne(eesmark, tana);
+  const soovitus = valja ? 0 : soovitatudKanne(eesmark, tana);
   const [summa, setSumma] = useState(soovitus > 0 ? soovitus : null);
   const [viga, setViga] = useState("");
 
-  // Kiirvalikud: soovitus (kui on), 100 € ja 200 €
-  const kiirvalikud = [100, 200].filter(vaartus => vaartus !== soovitus);
+  // Kiirvalikud: kandmisel soovitus (kui on), 100 € ja 200 €; väljakandel "kõik", 100 € ja 200 € (kui need on väiksemad)
+  let kiirvalikud = [100, 200].filter(vaartus => vaartus !== soovitus);
+  if (valja) {
+    kiirvalikud = [100, 200].filter(vaartus => vaartus < max);
+  }
 
-  // Eelvaade: eesmärk pärast kannet (vale või tühja summa korral praegune seis)
-  const parast = parastKannet(eesmark, summa > 0 ? summa : 0, "");
+  // Eelvaade: eesmärk pärast kannet või väljakannet (vale või tühja summa korral praegune seis)
+  let parast = parastKannet(eesmark, summa > 0 ? summa : 0, "");
+  if (valja) {
+    parast = parastValjakannet(eesmark, summa > 0 ? Math.min(summa, max) : 0, kandja);
+  }
+
+  // Nupu tekst: kandmine, väljakanne või taotlus (summaga, kui see on sisestatud)
+  let nupuTekst = summa > 0 ? t("kanne.kanna_summa", { summa: vormindaSumma(summa, keel) }) : t("eesmark.kanna");
+  if (valja) {
+    nupuTekst = summa > 0 ? t("kanne.valja_summa", { summa: vormindaSumma(summa, keel) }) : t("eesmark.valja");
+  }
+  if (nousolek) {
+    nupuTekst = t("kanne.saada_taotlus");
+  }
 
   // Kiirvaliku nupust: summa väljale ja olekusse
   function valiSumma(uusSumma) {
@@ -55,8 +76,28 @@ function EesmargiPopup({ eesmarkId, sulge }) {
       setViga(t("vead.summa_positiivne"));
       return;
     }
-    if (loetud > konto.jaak) {
+    if (valja && loetud > max) {
+      setViga(t(eesmark.liikmed.length > 0 ? "vead.valja_panus" : "vead.valja_isiklik", { summa: vormindaSumma(max, keel) }));
+      return;
+    }
+    if (!valja && loetud > konto.jaak) {
       setViga(t("vead.jaak_vaike", { konto: konto.nimi, summa: vormindaSumma(konto.jaak, keel) }));
+      return;
+    }
+
+    // Väljakanne teiste liikmetega eesmärgilt: taotlus jääb ootele, "Võta tagasi" tühistab selle
+    if (nousolek) {
+      taotleValjakannet(eesmark.id, { summa: loetud, konto: konto.id, kuupaev: tana });
+      sulge();
+      naitaTeadet(t("teade.taotlus_saadetud"), () => taotleValjakannet(eesmark.id, null));
+      return;
+    }
+
+    // Väljakanne kohe: raha eesmärgilt kontole (kanne vastupidises suunas); "Võta tagasi" kannab summa eesmärgile tagasi
+    if (valja) {
+      kanna(eesmark.id, konto.id, -loetud);
+      sulge();
+      naitaTeadet(t("teade.valjakanne_tehtud", { summa: vormindaSumma(loetud, keel), konto: konto.nimi }), () => kanna(eesmark.id, konto.id, loetud));
       return;
     }
 
@@ -102,6 +143,12 @@ function EesmargiPopup({ eesmarkId, sulge }) {
 
         {/* Kiirvalikud: valitud on see, mis on praegu väljal */}
         <div className="kanne-kiirvalikud">
+          {valja && max > 0 &&
+            <button type="button" className={summa === max ? "kanne-kiirvalik valitud" : "kanne-kiirvalik"} aria-pressed={summa === max} onClick={() => valiSumma(max)}>
+              <span className="kanne-kiirvalik-summa">{vormindaSumma(max, keel)}</span>
+              <span className="kanne-kiirvalik-silt">{t("kanne.koik")}</span>
+            </button>
+          }
           {soovitus > 0 &&
             <button type="button" className={summa === soovitus ? "kanne-kiirvalik valitud" : "kanne-kiirvalik"} aria-pressed={summa === soovitus} onClick={() => valiSumma(soovitus)}>
               <span className="kanne-kiirvalik-summa">{vormindaSumma(soovitus, keel)}</span>
@@ -117,7 +164,7 @@ function EesmargiPopup({ eesmarkId, sulge }) {
 
         {/* Konto: värvitäpp, nimi (valik) ja jääk */}
         <label className="kanne-plokk">
-          <span className="kanne-silt">{t("kanne.kust")}</span>
+          <span className="kanne-silt">{valja ? t("kanne.kuhu") : t("kanne.kust")}</span>
           <span className={"kanne-konto id-" + konto.varv}>
             <span className="kanne-konto-tapp"></span>
             <select value={konto.id} onChange={e => setKontoId(e.target.value)}>
@@ -128,25 +175,26 @@ function EesmargiPopup({ eesmarkId, sulge }) {
           </span>
         </label>
 
-        {/* Ühisel eesmärgil: kanne läheb kasutaja panuseks */}
-        {eesmark.liikmed.length > 0 &&
+        {/* Ühisel eesmärgil: kanne läheb kasutaja panuseks; väljakandel teiste liikmetega on vaja nende nõusolekut */}
+        {!valja && eesmark.liikmed.length > 0 &&
           <p className="kanne-markus"><Ikoon nimi="info" suurus={16} />{t("kanne.sinu_panus")}</p>
+        }
+        {nousolek &&
+          <p className="kanne-markus"><Ikoon nimi="info" suurus={16} />{t("kanne.nousolek")}</p>
         }
       </div>
 
       {/* Eelvaade: seis pärast kannet eesmärgi värvis */}
       <div className={"kanne-eelvaade id-" + eesmark.varv}>
         <div className="kanne-eelvaade-rida">
-          <span className="kanne-silt">{t("kanne.parast")}</span>
+          <span className="kanne-silt">{valja ? t("kanne.parast_valja") : t("kanne.parast")}</span>
           <span className="kanne-eelvaade-protsent">{Math.round(protsent(parast.kogutud, eesmark.sihtsumma))}%</span>
         </div>
         <span className="kanne-eelvaade-summa">{vormindaSumma(parast.kogutud, keel) + " / " + vormindaSumma(eesmark.sihtsumma, keel)}</span>
         <Edenemisriba protsent={protsent(parast.kogutud, eesmark.sihtsumma)} variant="tume" />
       </div>
 
-      <Nupp variant="pohi" type="submit">
-        {summa > 0 ? t("kanne.kanna_summa", { summa: vormindaSumma(summa, keel) }) : t("eesmark.kanna")}
-      </Nupp>
+      <Nupp variant="pohi" type="submit">{nupuTekst}</Nupp>
     </form>
   )
 }

@@ -1,5 +1,5 @@
 // Silt.jsx – väike märgis: "Tulekul", "Soovitus", "Soovitame", "Laekunud 10.09" jne
-// variant: "tulekul" (10px hall), "soovitus" (assistendi kaardil), "soovitame" (roosa), "edu" (roheline), "hall"; ikoon on valikuline
+// variant: "tulekul" (10px hall), "soovitus" (assistendi kaardil), "soovitame" (roosa), "edu" (roheline), "hoiatus" (nt "Ootel"), "hall"; ikoon on valikuline
 import Ikoon from "./Ikoon";
 
 function Silt({ variant = "hall", ikoon, children }) {

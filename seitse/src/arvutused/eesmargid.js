@@ -131,3 +131,25 @@ export function vabaVarv(eesmargid) {
   const vaba = varvid.find(varv => !eesmargid.some(eesmark => eesmark.varv === varv));
   return vaba || varvid[eesmargid.length % varvid.length];
 }
+
+// Kui palju saab kasutaja eesmärgilt välja võtta: isiklikul kogu kogutud summa, ühisel ainult oma panus
+// Kontroll: diivan (isiklik, kogutud 1560) → 1560; Lissabon, Kertu panus 420 → 420; Lissabon, nimi mida liikmetes pole → 0
+export function maxValjakanne(eesmark, kandja) {
+  if (eesmark.liikmed.length === 0) {
+    return umarda(eesmark.kogutud || 0);
+  }
+  const liige = eesmark.liikmed.find(l => l.nimi === kandja);
+  return liige ? umarda(liige.panus) : 0;
+}
+
+// Kas väljakanne vajab teiste liikmete nõusolekut: ainult siis, kui ühisel eesmärgil on peale kasutaja veel liikmeid
+// Kontroll: diivan (0 liiget) → false, ühine ainult kasutajaga (1 liige) → false, Lissabon (3 liiget) → true
+export function vajabNousolekut(eesmark) {
+  return eesmark.liikmed.length > 1;
+}
+
+// Eesmärk pärast väljakannet: kogutud väheneb, ühisel eesmärgil väheneb ka kasutaja panus (kanne vastupidises suunas)
+// Kontroll: Lissabon 960 − 420 = 540, Kertu panus 420 − 420 = 0, teiste panus ei muutu; diivan 1560 − 560 = 1000
+export function parastValjakannet(eesmark, summa, kandja) {
+  return parastKannet(eesmark, -summa, kandja);
+}

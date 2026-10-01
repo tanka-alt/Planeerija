@@ -59,7 +59,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Eesmärgi detail ja kandmine (L5)
 
-- Menüüs (2y) on „Kutsu liikmeid“ ja ühise eesmärgi „Kustuta eesmärk“ sildiga „Tulekul“ → kutsumine (E8) ja ühise eesmärgi kustutamine pärast väljakannet (E7b).
+- Menüüs (2y) on „Kutsu liikmeid“ sildiga „Tulekul“ → kutsumine (E8).
 - Liikmete akna päises on „+ Kutsu“ keelatud → kutsumise paneel (etapp 2).
 - Tähtajata eesmärgi (Puhvrifond) detaili disainis pole: praegu ruudud „Plaanis“ / „Puudu“ ja tekst „Tähtaega pole, kanna siis, kui saad.“ Soovitatud kanne on siis plaanitud summa (Puhvrifondil 0 → soovituse nuppu pole).
 - Kasutaja leitakse ühise eesmärgi liikmete seast eesnime järgi (`kasutaja.nimi` esimene sõna = `liige.nimi`) → backendiga saab liige kasutaja id.
@@ -186,7 +186,16 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Disainis on pildita bänneri asemel katkendjoonega kast „Lisa bänneri pilt“; praegu on kohe muster eesmärgi värvis ja ikooni järgi (kasutaja otsus) ning „Lisa pilt“ nupp.
 - Üleslaaditud pilt vähendatakse kuni 1200px laiuseks JPEG-iks (~100–200 kB) ja salvestatakse eesmärgi andmetesse (localStorage). Paljude piltide korral võib localStorage (~5 MB) täis saada → backendiga piltide salvestamine serverisse.
 - Vormis on näha 9 ikooni, „+“ avab paneeli kõigi 18-ga. Uusi ikoone saab lisada failist `disain/ikoonipakett/` (`ikoonid.js`, `IKOONID` massiiv `EesmargiVorm.jsx`-is ja tõlge `eesmargivorm.ikoonid`).
-- Isikliku eesmärgi kustutamisel läheb kogutud summa põhikontole (kasutaja otsus). Ühise eesmärgi kustutamine ja väljakanne → E7b.
+- Isikliku eesmärgi kustutamisel läheb kogutud summa põhikontole (kasutaja otsus).
+
+## Väljakanne ja ühise eesmärgi kustutamine (E7b)
+
+- Disainis väljakannet pole: paneel on kandmise paneeli (3e) kujul (`EesmargiPopup valja`), kiirvalikud „kõik“, 100 €, 200 €, konto „Kuhu“. Menüü ikoon `valja` (nool alla, „Kanna“ ikooni peegelpilt) on lisatud ise.
+- Menüüs on „Võta raha välja“ (kui raha pole või taotlus on ootel) ja ühise eesmärgi „Kustuta eesmärk“ (kui kasutaja panus pole 0) vajutamatud read selgitava alltekstiga, nagu „Kutsu liikmeid“; disainis neid olekuid pole.
+- Väljakande taotlus (`valjakanne`) on ainult kasutaja enda andmetes: teised liikmed taotlust ei näe ega saa nõustuda → backend (teavitus liikmetele, nõusolek, raha liikumine). Demorežiimis on „Ootel“ ploki all nupp „Liikmed nõustusid (demo)“.
+- Ühise eesmärgi kustutamine eemaldab eesmärgi ainult kasutaja nimekirjast; teised liikmed teadet ei saa („Teised liikmed saavad teate“ on disainist) → backend.
+- Ühine eesmärk, kus kasutaja on ainuke liige: väljakanne läheb kohe kontole, nõusolekut pole vaja (kasutaja otsus).
+- Väljakanne (nagu kanne) ei lisa tehingut ega muuda eelarve numbreid, ainult eesmärgi kogutud summat, kasutaja panust ja konto jääki.
 
 ## Planeeri (etapp 2 ja 3)
 

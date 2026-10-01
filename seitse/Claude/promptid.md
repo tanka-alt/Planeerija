@@ -75,6 +75,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] E5 Planeeri: assistent soovitab (soovituskaardid, „Tõstame raha ümber“, Minu plaanid, lugemata täpp, R5/R6 demo)
 - [x] E6 Vihjeread teistel lehtedel (Eelarve, kategooria, Ülevaade, Tulud, eesmärgi detail; Planeeri kerib kaardini)
 - [x] E7 Uus ja muuda eesmärki, isikliku eesmärgi kustutamine (ikoonid, bänner ja pildi üleslaadimine, eesmärkide tühi olek)
+- [x] E7b Väljakanne ja ühise eesmärgi kustutamine (taotlus „Ootel“, demo nõusolek)
 
 ---
 
@@ -83,19 +84,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2
 
 Iga prompti juurde käib: vaata disainist (ekraanide numbrid leiad disain/0 Sisukord.dc.html failist) ja järgi täpselt; kui minu kirjeldus erineb, on disain õige. Kasuta olemasolevaid komponente. Kõik numbrid tulevad arvutused/ funktsioonidest koos kontrollnäidetega. Tekstid tõlkevõtmetega, ka inglise keeles.
-
-#### [ ] E7b Väljakanne ja ühise eesmärgi kustutamine
-
-```
-Lisa eesmärgile väljakanne ja ühise eesmärgi kustutamine (kasutaja otsused E7 juures):
-- Eesmärgi lehel paremal üleval kolme punkti menüüsse (2y) rida "Võta raha välja" (väljakanne). Summa valik nagu kandmisel (EesmargiPopup stiilis), konto vaikimisi põhikonto.
-- Isiklik eesmärk: väljakanne läheb kohe põhikontole (kogutud väheneb), Teade + "Võta tagasi".
-- Ühine eesmärk: kasutaja saab välja kanda ainult oma panust ja ainult kõigi liikmete loal. Pärast taotlust on eesmärgi lehel Silt "Ootel" (hoiatuse toon: --hoiatus-silt / --hoiatus-tekst, nagu "Laekunud 10.09" silt), taotlust saab tühistada.
-- Backendi pole: demorežiimis on "Ootel" sildi juures nupp "Liikmed nõustusid (demo)", siis läheb kasutaja panus põhikontole ja kogutud väheneb. Ilma demorežiimita jääb taotlus ootele (backend hiljem).
-- Ühise eesmärgi "Kustuta eesmärk" töötab alles siis, kui kasutaja raha on eesmärgist välja kantud (tema panus 0). Siis kustutab see eesmärgi kasutaja jaoks (KinnitusDialoog hoiatusega, Teade + "Võta tagasi").
-- Andmete kuju: eesmärgil väljakande taotlus (näiteks valjakanne: { summa, kuupaev } või null) – lisa CLAUDE.md-sse.
-Arvutused (näiteks parastValjakannet) arvutused/eesmargid.js-i koos kontrollnäidetega. Kui midagi jääb lahtiseks, küsi enne.
-```
 
 #### [ ] E8 Kutsumine ja kutse vastuvõtmine
 

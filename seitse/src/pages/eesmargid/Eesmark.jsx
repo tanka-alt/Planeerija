@@ -1,9 +1,9 @@
-// Eesmark.jsx – ühe eesmärgi detailvaade: bänner, nimi ja sildid, kogutud summa, liikmed, soovituslik sissemakse; menüü ja kandmine
+// Eesmark.jsx – ühe eesmärgi detailvaade: bänner, nimi ja sildid, kogutud summa, liikmed, soovituslik sissemakse; menüü, kandmine ja väljakanne
 import { useContext, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
-import { kuidTahtajani, plaanitudKokku, eesmargiStaatus, vahepunkt, puudu, soovituslikSissemakse } from "../../arvutused/eesmargid";
+import { kuidTahtajani, plaanitudKokku, eesmargiStaatus, vahepunkt, puudu, soovituslikSissemakse, maxValjakanne, vajabNousolekut } from "../../arvutused/eesmargid";
 import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Aken from "../../components/Aken";
@@ -21,18 +21,20 @@ import EesmargiPopup from "../../components/EesmargiPopup";
 import KinnitusDialoog from "../../components/KinnitusDialoog";
 import PildiNupp from "../../components/PildiNupp";
 import { TeadeContext } from "../../context/TeadeContext";
+import { DEMOREZIIM } from "../../seaded";
 
 function Eesmark() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const navigate = useNavigate();
   const { id } = useParams();
-  const { tana, kasutaja, eesmargid, kontod, aktiivsedSoovitused, muudaEesmarki, kustutaEesmark, taastaEesmark } = useContext(EelarveContext);
+  const { tana, kasutaja, eesmargid, kontod, aktiivsedSoovitused, kanna, muudaEesmarki, kustutaEesmark, taastaEesmark, taotleValjakannet, kinnitaValjakanne } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
-  // Menüü, kandmise paneel ja kustutamise kinnitus avatud või kinni
+  // Menüü, kandmise ja väljakande paneel ning kustutamise kinnitus avatud või kinni
   const [menyyAvatud, setMenyyAvatud] = useState(false);
   const [kanneAvatud, setKanneAvatud] = useState(false);
+  const [valjaAvatud, setValjaAvatud] = useState(false);
   const [kustutaAvatud, setKustutaAvatud] = useState(false);
 
   // Eesmärk aadressist (id on aadressis tekst, andmetes number)
@@ -58,6 +60,11 @@ function Eesmark() {
   const puuduSumma = puudu(eesmark.sihtsumma, eesmark.kogutud);
   const staatus = eesmargiStaatus(eesmark, tana);
   const { veerandeid, jargmine } = vahepunkt(eesmark.sihtsumma, eesmark.kogutud);
+
+  // Väljakanne: kui palju saab välja võtta (ühisel oma panus), kas on vaja liikmete nõusolekut ja ootel taotlus (või null)
+  const maxValja = maxValjakanne(eesmark, kandja);
+  const nousolek = vajabNousolekut(eesmark);
+  const taotlus = eesmark.valjakanne || null;
 
   // Tähtaeg: ühisel "1. mai 2027", isiklikul "juuni 2027"; tähtaja kuu kujul "juuniks" / "1. maiks"
   const tahtaeg = eesmark.tahtaeg ? new Date(eesmark.tahtaeg) : null;
@@ -104,7 +111,29 @@ function Eesmark() {
     setKanneAvatud(true);
   }
 
-  // Isikliku eesmärgi kustutamine: kogutud summa läheb põhikontole, eesmärkide lehele, Teade + "Võta tagasi"
+  // Menüüst väljakandele
+  function avaValjakanne() {
+    setMenyyAvatud(false);
+    setValjaAvatud(true);
+  }
+
+  // Taotluse tühistamine; "Võta tagasi" saadab sama taotluse uuesti
+  function tyhistaTaotlus() {
+    taotleValjakannet(eesmark.id, null);
+    naitaTeadet(t("teade.taotlus_tyhistatud"), () => taotleValjakannet(eesmark.id, taotlus));
+  }
+
+  // Demo: liikmed nõustusid, raha läheb kontole; "Võta tagasi" kannab summa eesmärgile tagasi ja taotlus on jälle ootel
+  function kinnitaDemo() {
+    const vana = kinnitaValjakanne(eesmark);
+    const konto = kontod.find(k => k.id === vana.konto);
+    naitaTeadet(t("teade.valjakanne_tehtud", { summa: vormindaSumma(vana.summa, keel), konto: konto ? konto.nimi : "" }), () => {
+      kanna(eesmark.id, vana.konto, vana.summa);
+      taotleValjakannet(eesmark.id, vana);
+    });
+  }
+
+  // Kustutamine: isiklikul läheb kogutud summa põhikontole, ühisel jääb teistele liikmetele; eesmärkide lehele, Teade + "Võta tagasi"
   function kustuta() {
     const tagasi = kustutaEesmark(eesmark);
     navigate("/eesmargid");
@@ -119,6 +148,25 @@ function Eesmark() {
   }
 
   const pohikonto = kontod.find(konto => konto.pohikonto);
+  const taotluseKonto = taotlus ? kontod.find(konto => konto.id === taotlus.konto) : null;
+
+  // Kustutamise kinnituse tekst: isiklikul raha läheb põhikontole, ühisel jääb liikmetele (disain 4b), tühjal kontod ei muutu
+  let kustutaTekst = t("eesmark.kustuta_tyhi");
+  if (eesmark.kogutud > 0 && yhine) {
+    kustutaTekst = t("eesmark.kustuta_yhine", { summa: vormindaSumma(eesmark.kogutud, keel) });
+  }
+  if (eesmark.kogutud > 0 && !yhine) {
+    kustutaTekst = t("eesmark.kustuta_raha", { summa: vormindaSumma(eesmark.kogutud, keel), konto: pohikonto ? pohikonto.nimi : "" });
+  }
+
+  // Menüü "Võta raha välja" alltekst: isiklikul kontole, ühisel liikmete loal; raha pole või taotlus on juba ootel
+  let valjaTekst = nousolek ? t("eesmark.valja_yhine_tekst") : t("eesmark.valja_tekst");
+  if (maxValja === 0) {
+    valjaTekst = t("eesmark.valja_tyhi");
+  }
+  if (taotlus) {
+    valjaTekst = t("eesmark.valja_ootel");
+  }
 
   return (
     <div className="leht eesmark">
@@ -181,6 +229,18 @@ function Eesmark() {
             </div>
           )}
           <p className="vaike">{t("eesmark.riba_selgitus", { summa: vormindaSumma(eesmark.kogutud, keel) })}</p>
+
+          {/* Ootel väljakande taotlus: silt, selgitus, tühistamine ja demorežiimis liikmete nõusolek */}
+          {taotlus &&
+            <div className="eesmark-ootel">
+              <Silt variant="hoiatus" ikoon="aeg">{t("eesmark.ootel")}</Silt>
+              <p>{t("eesmark.ootel_tekst", { summa: vormindaSumma(taotlus.summa, keel), konto: taotluseKonto ? taotluseKonto.nimi : "" })}</p>
+              <div className="eesmark-ootel-nupud">
+                {DEMOREZIIM && <Nupp variant="teisene" onClick={kinnitaDemo}>{t("eesmark.nousid_demo")}</Nupp>}
+                <Nupp variant="tekst" onClick={tyhistaTaotlus}>{t("eesmark.tyhista_taotlus")}</Nupp>
+              </div>
+            </div>
+          }
         </Aken>
       }
 
@@ -199,22 +259,25 @@ function Eesmark() {
         <Nupp variant="pohi" onClick={() => setKanneAvatud(true)}>{t("eesmark.kanna")}</Nupp>
       </Aken>
 
-      {/* Menüü: etapis 1 töötab ainult kandmine, ülejäänud tulevad etapis 2 */}
+      {/* Menüü (2y): muuda, kanna, võta raha välja, kutsu (E8); eraldi aknas kustuta */}
       <AlumineLeht avatud={menyyAvatud} sulge={() => setMenyyAvatud(false)} pealkiri={t("eesmark.pealkiri")}>
         <div className="eesmargi-menyy">
           <NimekirjaRida ikoon="pliiats" nimi={t("eesmark.muuda")} alltekst={t("eesmark.muuda_tekst")} nool to={"/eesmargid/" + eesmark.id + "/muuda"} />
           <NimekirjaRida ikoon="kanna" nimi={t("eesmark.kanna")} alltekst={t("eesmark.kanna_tekst")} nool onClick={avaKanne} />
+          {/* Väljakanne: ei saa vajutada, kui kasutaja raha eesmärgil pole või taotlus on juba ootel */}
+          {maxValja > 0 && !taotlus
+            ? <NimekirjaRida ikoon="valja" nimi={t("eesmark.valja")} alltekst={valjaTekst} nool onClick={avaValjakanne} />
+            : <NimekirjaRida ikoon="valja" nimi={t("eesmark.valja")} alltekst={valjaTekst} />
+          }
           <NimekirjaRida ikoon="kutsu" nimi={t("eesmark.kutsu_liikmeid")} alltekst={t("eesmark.kutsu_tekst")}>
             <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
           </NimekirjaRida>
         </div>
         <div className="eesmargi-menyy kustuta">
-          {/* Isiklikku saab kustutada kohe; ühist alles pärast väljakannet (E7b) */}
-          {yhine
-            ? <NimekirjaRida ikoon="kustuta" nimi={t("eesmark.kustuta")} alltekst={t("eesmark.kustuta_tekst")}>
-                <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
-              </NimekirjaRida>
-            : <NimekirjaRida ikoon="kustuta" nimi={t("eesmark.kustuta")} alltekst={t("eesmark.kustuta_isiklik_tekst")} nool
+          {/* Isiklikku saab kustutada kohe; ühist alles siis, kui kasutaja panus on välja kantud (0) */}
+          {yhine && maxValja > 0
+            ? <NimekirjaRida ikoon="kustuta" nimi={t("eesmark.kustuta")} alltekst={t("eesmark.kustuta_enne_valja")} />
+            : <NimekirjaRida ikoon="kustuta" nimi={t("eesmark.kustuta")} alltekst={yhine ? t("eesmark.kustuta_tekst") : t("eesmark.kustuta_isiklik_tekst")} nool
                 onClick={() => { setMenyyAvatud(false); setKustutaAvatud(true); }} />
           }
         </div>
@@ -225,14 +288,17 @@ function Eesmark() {
         {kanneAvatud && <EesmargiPopup eesmarkId={eesmark.id} sulge={() => setKanneAvatud(false)} />}
       </AlumineLeht>
 
+      {/* Väljakande paneel: sama sisu väljakande kujul */}
+      <AlumineLeht avatud={valjaAvatud} sulge={() => setValjaAvatud(false)} pealkiri={t("eesmark.valja")}>
+        {valjaAvatud && <EesmargiPopup eesmarkId={eesmark.id} sulge={() => setValjaAvatud(false)} valja />}
+      </AlumineLeht>
+
       {/* Kustutamise kinnitus (4b), pöördumatu tegevus: hoiatusikoon */}
       <KinnitusDialoog
         avatud={kustutaAvatud}
         sulge={() => setKustutaAvatud(false)}
         pealkiri={t("eesmark.kustuta_pealkiri", { nimi: eesmark.nimi })}
-        tekst={eesmark.kogutud > 0
-          ? t("eesmark.kustuta_raha", { summa: vormindaSumma(eesmark.kogutud, keel), konto: pohikonto ? pohikonto.nimi : "" })
-          : t("eesmark.kustuta_tyhi")}
+        tekst={kustutaTekst}
         kinnitaSilt={t("eesmark.kustuta")}
         kinnita={kustuta}
         hoiatus

@@ -42,7 +42,9 @@
     "parool_nork": "Password must be at least 8 characters and include a number.",
     "tingimused": "Please accept the terms to continue.",
     "kategooria_vali": "Choose at least one category.",
-    "tahtaeg_minevikus": "The deadline must be next month or later."
+    "tahtaeg_minevikus": "The deadline must be next month or later.",
+    "valja_isiklik": "The goal only has {{summa}}.",
+    "valja_panus": "Your contribution is {{summa}}."
   },
   "sisselogimine": {
     "pealkiri": "Welcome back",
@@ -283,7 +285,18 @@
     "kustuta_pealkiri": "Delete the goal {{nimi}}?",
     "kustuta_raha": "The {{summa}} saved goes back to {{konto}}.",
     "kustuta_tyhi": "The goal has no money, deleting it doesn't change any accounts.",
-    "kustuta_isiklik_tekst": "Saved money goes back to your main account"
+    "kustuta_isiklik_tekst": "Saved money goes back to your main account",
+    "valja": "Withdraw money",
+    "valja_tekst": "Money goes back to your account",
+    "valja_yhine_tekst": "Your contribution, with all members' approval",
+    "valja_tyhi": "None of your money is in this goal",
+    "valja_ootel": "Request is waiting for members' approval",
+    "kustuta_enne_valja": "Withdraw your money first",
+    "kustuta_yhine": "The {{summa}} saved stays in the members' accounts. Other members will be notified.",
+    "ootel": "Pending",
+    "ootel_tekst": "Withdrawal of {{summa}} to {{konto}} is waiting for all members' approval.",
+    "tyhista_taotlus": "Cancel request",
+    "nousid_demo": "Members approved (demo)"
   },
   "eesmargivorm": {
     "uus_pealkiri": "New goal",
@@ -549,7 +562,10 @@
     "tuluallikas_lisatud": "Income source added.",
     "tulu_lisatud": "Income added.",
     "vaba_rahale": "{{summa}} added to free money.",
-    "suunamine_tagasi": "Allocation undone."
+    "suunamine_tagasi": "Allocation undone.",
+    "valjakanne_tehtud": "{{summa}} moved to {{konto}}.",
+    "taotlus_saadetud": "Request sent. Waiting for members' approval.",
+    "taotlus_tyhistatud": "Request cancelled."
   },
   "naidised": {
     "pealkiri": "Samples",
@@ -596,7 +612,13 @@
     "kust": "From",
     "sinu_panus": "The transfer counts as your contribution.",
     "parast": "After the transfer",
-    "kanna_summa": "Transfer {{summa}}"
+    "kanna_summa": "Transfer {{summa}}",
+    "koik": "all",
+    "kuhu": "To",
+    "parast_valja": "After the withdrawal",
+    "valja_summa": "Withdraw {{summa}}",
+    "saada_taotlus": "Send request",
+    "nousolek": "You can only withdraw your own contribution. The money moves once all members approve."
   },
   "kuuks": {
     "1": "January",

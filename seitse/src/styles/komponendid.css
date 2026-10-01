@@ -2735,8 +2735,9 @@
   font-weight: 700;
 }
 
-/* Oleku silt: "edu" roheline (nt "Laekunud 10.09" linnukesega), "hall" (nt "Oodatud", "Kord aastas") */
+/* Oleku silt: "edu" roheline (nt "Laekunud 10.09" linnukesega), "hoiatus" (nt "Ootel"), "hall" (nt "Oodatud", "Kord aastas") */
 .silt-edu,
+.silt-hoiatus,
 .silt-hall {
   display: inline-flex;
   align-items: center;
@@ -2757,6 +2758,11 @@
 .silt-hall {
   background: var(--taust);
   color: var(--tekst-hall);
+}
+
+.silt-hoiatus {
+  background: var(--hoiatus-silt);
+  color: var(--hoiatus-tekst);
 }
 
 .silt-edu svg {

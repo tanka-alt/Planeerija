@@ -173,6 +173,7 @@ function Naidised() {
           <Silt variant="soovitus">{t("soovitus.silt")}</Silt>
           <Silt variant="soovitame">{t("planeerija.soovitame")}</Silt>
           <Silt variant="edu" ikoon="linnuke">{t("tulud.laekunud", { kuupaev: "10.09" })}</Silt>
+          <Silt variant="hoiatus" ikoon="aeg">{t("eesmark.ootel")}</Silt>
           <Silt>{t("tulud.oodatud")}</Silt>
         </div>
       </Aken>

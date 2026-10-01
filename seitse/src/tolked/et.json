@@ -42,7 +42,9 @@
     "parool_nork": "Parool peab olema vähemalt 8 tähemärki ja sisaldama numbrit.",
     "tingimused": "Nõustu tingimustega, et jätkata.",
     "kategooria_vali": "Vali vähemalt üks kategooria.",
-    "tahtaeg_minevikus": "Tähtaeg peab olema vähemalt järgmises kuus."
+    "tahtaeg_minevikus": "Tähtaeg peab olema vähemalt järgmises kuus.",
+    "valja_isiklik": "Eesmärgil on ainult {{summa}}.",
+    "valja_panus": "Sinu panus on {{summa}}."
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi",
@@ -283,7 +285,18 @@
     "kustuta_pealkiri": "Kustutame eesmärgi {{nimi}}?",
     "kustuta_raha": "Kogutud {{summa}} läheb tagasi kontole {{konto}}.",
     "kustuta_tyhi": "Eesmärgil pole raha, kustutamine ei muuda kontosid.",
-    "kustuta_isiklik_tekst": "Kogutud raha läheb põhikontole"
+    "kustuta_isiklik_tekst": "Kogutud raha läheb põhikontole",
+    "valja": "Võta raha välja",
+    "valja_tekst": "Raha läheb tagasi kontole",
+    "valja_yhine_tekst": "Sinu panus, kõigi liikmete loal",
+    "valja_tyhi": "Eesmärgil pole sinu raha",
+    "valja_ootel": "Taotlus ootab liikmete nõusolekut",
+    "kustuta_enne_valja": "Võta enne oma raha välja",
+    "kustuta_yhine": "Kogutud {{summa}} jääb liikmete kontodele. Teised liikmed saavad teate.",
+    "ootel": "Ootel",
+    "ootel_tekst": "Väljakanne {{summa}} kontole {{konto}} ootab kõigi liikmete nõusolekut.",
+    "tyhista_taotlus": "Tühista taotlus",
+    "nousid_demo": "Liikmed nõustusid (demo)"
   },
   "eesmargivorm": {
     "uus_pealkiri": "Uus eesmärk",
@@ -549,7 +562,10 @@
     "tuluallikas_lisatud": "Tuluallikas lisatud.",
     "tulu_lisatud": "Tulu lisatud.",
     "vaba_rahale": "{{summa}} lisati vabale rahale.",
-    "suunamine_tagasi": "Suunamine võeti tagasi."
+    "suunamine_tagasi": "Suunamine võeti tagasi.",
+    "valjakanne_tehtud": "{{summa}} kanti kontole {{konto}}.",
+    "taotlus_saadetud": "Taotlus saadetud. Ootame liikmete nõusolekut.",
+    "taotlus_tyhistatud": "Taotlus tühistatud."
   },
   "naidised": {
     "pealkiri": "Näidised",
@@ -596,7 +612,13 @@
     "kust": "Kust",
     "sinu_panus": "Kanne läheb sinu panuseks.",
     "parast": "Pärast kannet",
-    "kanna_summa": "Kanna {{summa}}"
+    "kanna_summa": "Kanna {{summa}}",
+    "koik": "kõik",
+    "kuhu": "Kuhu",
+    "parast_valja": "Pärast väljakannet",
+    "valja_summa": "Võta välja {{summa}}",
+    "saada_taotlus": "Saada taotlus",
+    "nousolek": "Saad välja võtta ainult oma panuse. Raha liigub, kui kõik liikmed on nõus."
   },
   "kuuks": {
     "1": "jaanuariks",

@@ -205,7 +205,7 @@ function EelarveContextProvider({ children }) {
   }
 
   // Kannab summa kontolt eesmärgile: eesmärgi kogutud (ühisel eesmärgil ka kasutaja panus) suureneb, konto jääk väheneb.
-  // Negatiivne summa võtab kande tagasi ("Võta tagasi"), setX(vanad => ...) nagu kustutaTehing juures
+  // Negatiivne summa võtab kande tagasi ("Võta tagasi") või kannab raha eesmärgilt kontole (väljakanne), setX(vanad => ...) nagu kustutaTehing juures
   function kanna(eesmarkId, kontoId, summa) {
     const kandja = kasutaja.nimi.split(" ")[0];
     setEesmargid(vanad => {
@@ -262,11 +262,13 @@ function EelarveContextProvider({ children }) {
     });
   }
 
-  // Kustutab isikliku eesmärgi: kogutud summa läheb põhikonto jäägile tagasi.
+  // Kustutab eesmärgi. Isiklik: kogutud summa läheb põhikonto jäägile tagasi. Ühine (kasutaja panus on juba 0):
+  // eesmärk kaob kasutaja nimekirjast, kogutud raha jääb teistele liikmetele, kontod ei muutu.
   // Tagastab andmed "Võta tagasi" jaoks: eesmärk, selle koht nimekirjas, konto ja summa
   function kustutaEesmark(eesmark) {
     const pohikonto = kontod.find(konto => konto.pohikonto);
-    const tagasi = { eesmark, indeks: eesmargid.findIndex(e => e.id === eesmark.id), kontoId: pohikonto ? pohikonto.id : null, summa: eesmark.kogutud };
+    const summa = eesmark.liikmed.length > 0 ? 0 : eesmark.kogutud;
+    const tagasi = { eesmark, indeks: eesmargid.findIndex(e => e.id === eesmark.id), kontoId: pohikonto ? pohikonto.id : null, summa };
     setEesmargid(vanad => {
       const uued = vanad.filter(e => e.id !== eesmark.id);
       localStorage.setItem("eesmargid", JSON.stringify(uued));
@@ -285,6 +287,20 @@ function EelarveContextProvider({ children }) {
       return uued;
     });
     muudaKontoJaaki(tagasi.kontoId, -tagasi.summa);
+  }
+
+  // Ühise eesmärgi väljakande taotlus, mis ootab liikmete nõusolekut: taotlus = { summa, konto, kuupaev } või null (tühistamine)
+  function taotleValjakannet(eesmarkId, taotlus) {
+    muudaEesmarki(eesmarkId, { valjakanne: taotlus });
+  }
+
+  // Liikmed nõustusid (demo): taotluse summa läheb valitud kontole (kanne vastupidises suunas), taotlus kustub.
+  // Tagastab taotluse "Võta tagasi" jaoks
+  function kinnitaValjakanne(eesmark) {
+    const taotlus = eesmark.valjakanne;
+    kanna(eesmark.id, taotlus.konto, -taotlus.summa);
+    muudaEesmarki(eesmark.id, { valjakanne: null });
+    return taotlus;
   }
 
   // Muudab konto jääki (positiivne summa juurde, negatiivne maha)
@@ -366,6 +382,8 @@ function EelarveContextProvider({ children }) {
       muudaEesmarki,
       kustutaEesmark,
       taastaEesmark,
+      taotleValjakannet,
+      kinnitaValjakanne,
       alusta,
       salvestaPlaan,
       kasutaja, setKasutaja,

@@ -498,6 +498,29 @@
   box-shadow: none;
 }
 
+/* Ootel väljakande taotlus liikmete akna all: eraldusjoon, silt, tekst ja nupud (kitsal ekraanil murduvad) */
+.eesmark-ootel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.eesmark-ootel p {
+  color: var(--tekst-hall);
+  text-wrap: pretty;
+}
+
+.eesmark-ootel-nupud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 4px;
+}
+
 /* Soovituslik sissemakse: kaks halli ruutu kõrvuti */
 .eesmark-ruudud {
   display: grid;
