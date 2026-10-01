@@ -177,13 +177,14 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Muutmisel jääb plaanitud kuine sissemakse (`plaanitudKuus`) samaks; „Uus soovituslik sissemakse“ on ainult info. Uuel eesmärgil pannakse plaanitud sissemakseks soovitus (ühisel kasutaja osa).
 - Muutmise vormis liikmeid ega kutsutuid eemaldada ei saa (disainis „−“ nupud).
-- Uus ühine eesmärk luuakse ainult kasutajaga liikmena (kasutaja otsus); kutsutud (nimi ja e-post või kontaktidest) lähevad eraldi `kutsutud` nimekirja, mitte liikmeteks olekuga (kasutaja otsus: liikmete arv ja arvutused jäävad õigeks).
+- Uus eesmärk on alati isiklik (`liikmed: []`); kutsutud (nimi ja e-post või kontaktidest) lähevad eraldi `kutsutud` nimekirja (kasutaja otsus). Eesmärk muutub ühiseks alles siis, kui keegi liitub → backend (liitumine lisab `liikmed` hulka kasutaja ja liitunu ning eemaldab ta `kutsutud` nimekirjast).
 - Disainis 2k pole värvivalikut; vormis on see nagu 2z (ka uuel eesmärgil), et saaks valida vaba värvi.
 - Värvimullid on `--id-riba` toonis, vasakule joondatud (kasutaja otsus).
-- Bänneri väli on nagu 2k: pildita katkendjoonega kast „Lisa bänneri pilt“, pildiga eelvaade ning „Vaheta pilt“ / „Eemalda“. Pildita valmis eesmärgil on bänneril muster eesmärgi värvis ja ikooni järgi.
+- Disainis 2k on pildita bänneri asemel katkendjoonega kast „Lisa bänneri pilt“; vormis on eelvaade mustriga nagu valmis eesmärgil ja „Lisa pilt“ (kasutaja otsus).
 - Soovituse fookusaken on eesmärgi värvis (nagu 2k, kus eesmärk on mauve). Uue eesmärgi vaikevärv on järgmine vaba (näidisandmetes Sinine), seega on aken alguses sinakas, roosakaks läheb see Roosa või Mauve valimisel.
 - Tähtajata eesmärgil jääb soovituse aknasse „Tähtaega pole · Kanna siis, kui saad. Kui lisad tähtaja, arvutan kuise summa.“: ilma tähtajata pole kuist summat millegi järgi arvutada, seega numbrit välja ei mõelda.
 - Tähtaeg on tekstiväli (`KuupaevaSisend`): eesti keeles pp.kk.aaaa, inglise keeles pp/kk/aaaa (Euroopa järjekord, mitte USA kk/pp). Kalendrinupp avab brauseri valija peidetud väljast (`showPicker()`); vanemas brauseris, kus seda pole, saab kuupäeva ikka kirjutada.
+- Varem „ainult mina liikmeks“ loodud eesmärgid (liikmeks ainult kasutaja) on nüüd isiklikud („Minu“ all), sest teisi liitunuid pole.
 - „Kolmekesi …“ sõnad on 2–10 inimesele (Kahekesi … Kümnekesi), suurema arvu korral „11 inimese peale on see …“.
 - Üleslaaditud pilt vähendatakse kuni 1200px laiuseks JPEG-iks (~100–200 kB) ja salvestatakse eesmärgi andmetesse (localStorage). Paljude piltide korral võib localStorage (~5 MB) täis saada → backendiga piltide salvestamine serverisse.
 - Vormis on näha 9 ikooni, „+“ avab paneeli kõigi 18-ga. Uusi ikoone saab lisada failist `disain/ikoonipakett/` (`ikoonid.js`, `IKOONID` massiiv `EesmargiVorm.jsx`-is ja tõlge `eesmargivorm.ikoonid`).
@@ -202,10 +203,9 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Backendi pole: kutse (link, e-post, kontaktid) lisab inimese ainult eesmärgi `kutsutud` nimekirja (silt „Kutsutud“); keegi kutset tegelikult ei saa ega liitu → backend (kutse saatmine, liitumine, kutsutu muutub liikmeks).
 - Kontaktid (`kontaktid` näidisandmetes) on näidised; „Pole äpis? … SMS-iga“ on ainult info (kasutaja otsus) → telefoninumbri väli ja SMS backendiga.
-- Kutse vaade `/kutse/:kood` on demo kutsutu vaatest (kasutaja otsus): `/kutse/lissabon` = Sandra vaade (disain 2m), teiste ühiste eesmärkide kood on eesmärgi id. „Liitu“ näitab kinnitust (4c), andmed ei muutu. Isikliku eesmärgi id-ga link → „Kutset ei leitud“.
+- Kutse vaade `/kutse/:kood` on demo kutsutu vaatest (kasutaja otsus): `/kutse/lissabon` = Sandra vaade (disain 2m), teiste ühiste eesmärkide kood on eesmärgi id. „Liitu“ näitab kinnitust (4c), andmed ei muutu. Kutsuda saab ka isiklikule eesmärgile (siis on kutse vaates liikmed „Kertu, sina“).
 - Kutse link on päris aadress (`localhost:5180/kutse/lissabon`), disainis `7.app/k/lissabon-4F2K` → lühike link backendiga.
-- Kutsuda saab ainult ühisele eesmärgile; isikliku eesmärgi menüüs „Kutsu liikmeid“ rida pole (isikliku muutmine ühiseks puudub).
-- Uue ühise eesmärgi plaanitud sissemakse on osa kõigi (kasutaja + kutsutud) peale (2k „Kolmekesi …“), aga kuni kutsutud pole liitunud, arvestab eesmärgi leht ainult liikmeid → staatus võib olla „Graafikust maas“. Lahendub, kui kutsutud liituvad (backend).
+- Uue eesmärgi plaanitud sissemakse on kogu soovituslik summa (kasutaja maksab üksi, kuni keegi liitub). Kui kutsutud liituvad, tuleb plaanitud sissemakse jagada → backend / liitumise voog.
 - Kontaktide valiku päises on pealkiri vasakul tagasi-nupu kõrval (AlumineLeht), disainis 2w keskel.
 - Kutse panuse samm on 10 € (vähemalt 10 €, kõige rohkem kogu osa); disainis sammu pole kirjas.
 

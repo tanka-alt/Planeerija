@@ -6,16 +6,19 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { vormindaSumma } from "../arvutused/yldine";
+import { onYhine } from "../arvutused/eesmargid";
 import Banner from "./Banner";
 import Ikoon from "./Ikoon";
 import Edenemisriba from "./Edenemisriba";
 import LiikmeMull from "./LiikmeMull";
+import Silt from "./Silt";
 import AlumineLeht from "./AlumineLeht";
 import EesmargiPopup from "./EesmargiPopup";
 
-function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma, protsent, tahtaeg, staatus, liikmed, variant = "kaart", kanna }) {
+// kutseid = ootel kutsete arv (kaardil silt "2 kutset ootel")
+function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma, protsent, tahtaeg, staatus, liikmed, kutseid, variant = "kaart", kanna }) {
   const { t, i18n } = useTranslation();
-  const yhine = liikmed.length > 0;
+  const yhine = onYhine({ liikmed });
 
   // Kaardi enda kandmise paneel avatud või kinni
   const [kanneAvatud, setKanneAvatud] = useState(false);
@@ -101,6 +104,7 @@ function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma
               }
               {tahtaegTekst}
             </span>
+            {kutseid > 0 && <Silt variant="hall" ikoon="aeg">{t("eesmark.kutset_ootel", { count: kutseid })}</Silt>}
           </span>
           <span className="eesmargi-protsent">{Math.round(protsent)}%</span>
         </span>

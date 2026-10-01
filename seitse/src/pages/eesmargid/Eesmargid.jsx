@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
-import { eesmargiStaatus } from "../../arvutused/eesmargid";
+import { eesmargiStaatus, onYhine } from "../../arvutused/eesmargid";
 import { protsent } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Nupp from "../../components/Nupp";
@@ -22,14 +22,14 @@ function Eesmargid() {
   const [otsing] = useSearchParams();
   const eesmargid = DEMOREZIIM && otsing.get("olek") === "tyhi" ? [] : andmed.eesmargid;
 
-  // Lülituse valik: "koik", "minu" (isiklikud, liikmeteta) või "yhised" (liikmetega)
+  // Lülituse valik: "koik", "minu" (liitunud liikmeid pole, ka siis, kui kutsed on ootel) või "yhised" (vähemalt üks liitunud liige)
   const [filter, setFilter] = useState("koik");
   const naidatavad = eesmargid.filter(eesmark => {
     if (filter === "minu") {
-      return eesmark.liikmed.length === 0;
+      return !onYhine(eesmark);
     }
     if (filter === "yhised") {
-      return eesmark.liikmed.length > 0;
+      return onYhine(eesmark);
     }
     return true;
   });
@@ -87,6 +87,7 @@ function Eesmargid() {
           tahtaeg={eesmark.tahtaeg}
           staatus={eesmargiStaatus(eesmark, tana)}
           liikmed={eesmark.liikmed}
+          kutseid={(eesmark.kutsutud || []).length}
         />
       )}
 

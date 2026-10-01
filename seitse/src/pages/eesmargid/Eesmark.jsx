@@ -3,7 +3,7 @@ import { useContext, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
-import { kuidTahtajani, plaanitudKokku, eesmargiStaatus, vahepunkt, puudu, soovituslikSissemakse, maxValjakanne, vajabNousolekut } from "../../arvutused/eesmargid";
+import { kuidTahtajani, plaanitudKokku, eesmargiStaatus, vahepunkt, puudu, soovituslikSissemakse, maxValjakanne, vajabNousolekut, onYhine } from "../../arvutused/eesmargid";
 import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Aken from "../../components/Aken";
@@ -54,7 +54,9 @@ function Eesmark() {
   }
 
   // Eesmärgi numbrid (kõik arvutused failist arvutused/eesmargid.js)
-  const yhine = eesmark.liikmed.length > 0;
+  // Ühine = peale kasutaja on veel liitunud liikmeid; kutsutud (ootel kutsed) seda ei muuda
+  const yhine = onYhine(eesmark);
+  const kutsutud = eesmark.kutsutud || [];
   const kandja = kasutaja.nimi.split(" ")[0];
   const kuid = kuidTahtajani(tana, eesmark.tahtaeg);
   // Soovituslik kuine summa täiseuroni üles (sama mis eesmärgi vormis); ühisel ka summa inimese kohta
@@ -215,14 +217,14 @@ function Eesmark() {
         <p className="fookus-vaike">{fookusTekst}</p>
       </FookusAken>
 
-      {/* Ühisel eesmärgil: kes kui palju pani (riba = osa kogutud summast), kutsutud ja "+ Kutsu" */}
-      {yhine &&
+      {/* Ühisel eesmärgil kes kui palju pani (riba = osa kogutud summast); ootel kutsetega ka isiklikul eesmärgil aken "Kutsutud"; päises "+ Kutsu" */}
+      {(yhine || kutsutud.length > 0) &&
         <Aken
-          pealkiri={t("eesmark.kes_pani")}
+          pealkiri={yhine ? t("eesmark.kes_pani") : t("eesmark.kutsutud_pealkiri")}
           tegevus={<Nupp variant="tekst" onClick={() => setKutsuAvatud(true)}><Ikoon nimi="pluss" suurus={16} />{t("eesmark.kutsu")}</Nupp>}
           sakk
         >
-          {eesmark.liikmed.map(liige =>
+          {yhine && eesmark.liikmed.map(liige =>
             <div key={liige.nimi} className={"liikme-rida id-" + liige.varv}>
               <span className="liikme-pilt">
                 {liige.nimi === kandja ? <img src={"/pildid/" + kasutaja.pilt} alt="" /> : liige.nimi.charAt(0)}
@@ -237,7 +239,7 @@ function Eesmark() {
             </div>
           )}
           {/* Kutsutud, kes pole veel liitunud: esitäht, nimi või e-post, silt "Kutsutud" */}
-          {(eesmark.kutsutud || []).map(kutsutu =>
+          {kutsutud.map(kutsutu =>
             <div key={kutsutu.nimi} className={"liikme-rida kutsutu id-" + kutsutu.varv}>
               <span className="liikme-pilt">{kutsutu.nimi.charAt(0).toUpperCase()}</span>
               <div className="liikme-rida-sisu">
@@ -248,7 +250,8 @@ function Eesmark() {
               </div>
             </div>
           )}
-          <p className="vaike">{t("eesmark.riba_selgitus", { summa: vormindaSumma(eesmark.kogutud, keel) })}</p>
+          {yhine && <p className="vaike">{t("eesmark.riba_selgitus", { summa: vormindaSumma(eesmark.kogutud, keel) })}</p>}
+          {!yhine && <p className="vaike">{t("eesmark.kutsutud_selgitus")}</p>}
 
           {/* Ootel väljakande taotlus: silt, selgitus, tühistamine ja demorežiimis liikmete nõusolek */}
           {taotlus &&
@@ -279,7 +282,7 @@ function Eesmark() {
         <Nupp variant="pohi" onClick={() => setKanneAvatud(true)}>{t("eesmark.kanna")}</Nupp>
       </Aken>
 
-      {/* Menüü (2y): muuda, kanna, võta raha välja, ühisel kutsu; eraldi aknas kustuta */}
+      {/* Menüü (2y): muuda, kanna, võta raha välja, kutsu; eraldi aknas kustuta */}
       <AlumineLeht avatud={menyyAvatud} sulge={() => setMenyyAvatud(false)} pealkiri={t("eesmark.pealkiri")}>
         <div className="eesmargi-menyy">
           <NimekirjaRida ikoon="pliiats" nimi={t("eesmark.muuda")} alltekst={t("eesmark.muuda_tekst")} nool to={"/eesmargid/" + eesmark.id + "/muuda"} />
@@ -289,7 +292,7 @@ function Eesmark() {
             ? <NimekirjaRida ikoon="valja" nimi={t("eesmark.valja")} alltekst={valjaTekst} nool onClick={avaValjakanne} />
             : <NimekirjaRida ikoon="valja" nimi={t("eesmark.valja")} alltekst={valjaTekst} />
           }
-          {yhine && <NimekirjaRida ikoon="kutsu" nimi={t("eesmark.kutsu_liikmeid")} alltekst={t("eesmark.kutsu_tekst")} nool onClick={avaKutsu} />}
+          <NimekirjaRida ikoon="kutsu" nimi={t("eesmark.kutsu_liikmeid")} alltekst={t("eesmark.kutsu_tekst")} nool onClick={avaKutsu} />
         </div>
         <div className="eesmargi-menyy kustuta">
           {/* Isiklikku saab kustutada kohe; ühist alles siis, kui kasutaja panus on välja kantud (0) */}
@@ -312,7 +315,7 @@ function Eesmark() {
       </AlumineLeht>
 
       {/* Kutsumine (2l, 2w) */}
-      {yhine && <KutsuPaneel avatud={kutsuAvatud} sulge={() => setKutsuAvatud(false)} eesmark={eesmark} />}
+      <KutsuPaneel avatud={kutsuAvatud} sulge={() => setKutsuAvatud(false)} eesmark={eesmark} />
 
       {/* Kustutamise kinnitus (4b), pöördumatu tegevus: hoiatusikoon */}
       <KinnitusDialoog

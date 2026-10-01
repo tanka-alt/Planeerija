@@ -16,7 +16,7 @@ import Ikoon from "./Ikoon";
 
 function KutsuPaneel({ avatud, sulge, eesmark }) {
   const { t } = useTranslation();
-  const { kutsed, muudaEesmarki } = useContext(EelarveContext);
+  const { kutsed, kasutaja, muudaEesmarki } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Kontaktide valik lahti või kinni; e-posti väli useRef abil
@@ -72,7 +72,7 @@ function KutsuPaneel({ avatud, sulge, eesmark }) {
       return;
     }
 
-    lisaKutsutud([{ nimi: epost, varv: vabaVarv(eesmark.liikmed.concat(kutsutud)) }], [epost]);
+    lisaKutsutud([{ nimi: epost, varv: vabaVarv([{ varv: kasutaja.varv }].concat(eesmark.liikmed, kutsutud)) }], [epost]);
   }
 
   // Kontaktidest valitud: kutsutute hulka täisnimega, teates eesnimed

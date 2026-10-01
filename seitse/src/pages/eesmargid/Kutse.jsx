@@ -22,14 +22,15 @@ function Kutse() {
   const { kood } = useParams();
   const { tana, kasutaja, eesmargid, kutsed } = useContext(EelarveContext);
 
-  // Kutse ja eesmärk: näidiskutse koodi järgi, muidu eesmärgi id järgi; kutsuda saab ainult ühisele eesmärgile
+  // Kutse ja eesmärk: näidiskutse koodi järgi, muidu eesmärgi id järgi (kutsuda saab ka isiklikule eesmärgile, siis on kutsuja teine liige)
   const kutse = kutsed.find(k => k.kood === kood);
   const eesmark = eesmargid.find(e => kutse ? e.id === kutse.eesmark : String(e.id) === kood);
-  const yhine = eesmark && eesmark.liikmed.length > 0;
+  const kutsuja = kasutaja.nimi.split(" ")[0];
 
   // Kutsutu osa ja kuine panus (arvutused/eesmargid.js); panust saab − / + nuppudega muuta
-  const arvutus = yhine ? kutseOsa(eesmark, tana, kutse ? kutse.kutsutu : null) : null;
-  const [panus, setPanus] = useState(arvutus ? arvutus.kuus : 0);
+  const arvutus = eesmark ? kutseOsa(eesmark, tana, kutse ? kutse.kutsutu : null, kutsuja) : null;
+  // Tähtajata eesmärgil (kuus 0) algab panus 10 eurost, nagu nuppude miinimum
+  const [panus, setPanus] = useState(arvutus ? Math.max(arvutus.kuus, 10) : 0);
   const [liitunud, setLiitunud] = useState(false);
 
   // Sulgemine: X üleval viib avalehele
@@ -39,8 +40,8 @@ function Kutse() {
     </div>
   );
 
-  // Vale kood või isiklik eesmärk
-  if (!yhine) {
+  // Vale kood
+  if (!eesmark) {
     return (
       <div className="leht kutse">
         {sulge}
@@ -51,7 +52,6 @@ function Kutse() {
   }
 
   // Kutsuja on eesmärgi looja (kasutaja); tähtaeg "1. mai 2027"
-  const kutsuja = kasutaja.nimi.split(" ")[0];
   let tahtaegTekst = t("eesmark.ilma_tahtajata");
   if (eesmark.tahtaeg) {
     tahtaegTekst = new Date(eesmark.tahtaeg).toLocaleDateString(keel, { day: "numeric", month: "long", year: "numeric" });
@@ -120,7 +120,7 @@ function Kutse() {
         <div className="kutse-osa">
           <p className="fookus-silt">{t("kutse.sinu_osa")}</p>
           <p className="kutse-osa-summa">{vormindaSumma(arvutus.osa, keel)}</p>
-          <p>{t("kutse.ehk", { summa: vormindaSumma(arvutus.kuus, keel) })}</p>
+          {arvutus.kuus > 0 && <p>{t("kutse.ehk", { summa: vormindaSumma(arvutus.kuus, keel) })}</p>}
         </div>
         <div className="kutse-samm">
           <button type="button" className="kutse-samm-nupp id-roosa" aria-label={t("kutse.vahem")} onClick={() => setPanus(muudetudPanus(panus, -10, arvutus.osa))}>

@@ -304,7 +304,11 @@
     "ootel": "Pending",
     "ootel_tekst": "Withdrawal of {{summa}} to {{konto}} is waiting for all members' approval.",
     "tyhista_taotlus": "Cancel request",
-    "nousid_demo": "Members approved (demo)"
+    "nousid_demo": "Members approved (demo)",
+    "kutset_ootel_one": "{{count}} invite pending",
+    "kutset_ootel_other": "{{count}} invites pending",
+    "kutsutud_pealkiri": "Invited",
+    "kutsutud_selgitus": "The goal becomes shared when someone joins."
   },
   "eesmargivorm": {
     "uus_pealkiri": "New goal",
@@ -318,7 +322,6 @@
     "vaheta_pilt": "Change image",
     "sihtsumma": "Target amount",
     "tahtaeg": "Deadline (optional)",
-    "kes_kogub": "Who is saving?",
     "makseid_one": "{{count}} payment on paydays",
     "makseid_other": "{{count}} payments on paydays",
     "pead_korvale": "For this you need to set aside",
@@ -337,8 +340,7 @@
     "sina": "(you)",
     "kutsu_kaasa": "Invite others",
     "kutsu": "Invite",
-    "kutsu_veel": "Invite more",
-    "kutsu_tekst": "Choose who to invite. Invites go out once the goal is created.",
+    "kutsu_tekst": "Save together with family or friends. Invites are sent once the goal is created.",
     "loo": "Create goal",
     "salvesta": "Save changes",
     "loodud": "Goal {{nimi}} created.",
@@ -372,15 +374,12 @@
       "eat": "Food",
       "win": "Trophy"
     },
-    "isiklik": "Personal",
-    "yhine": "Shared",
     "kutsutud_one": "{{count}} invited",
     "kutsutud_other": "{{count}} invited",
     "saavad_kutse_one": "{{nimed}} will get an invite once the goal is created.",
     "saavad_kutse_other": "{{nimed}} will get an invite once the goal is created.",
     "loodud_kutse_one": "Goal {{nimi}} created. Invite sent to {{nimed}}.",
     "loodud_kutse_other": "Goal {{nimi}} created. Invites sent to {{nimed}}.",
-    "lisa_banner": "Add banner image",
     "eemalda": "Remove",
     "epost": "Email",
     "kutsutu_nimi_naide": "e.g. Sandra",
@@ -398,7 +397,13 @@
       "8": "eight",
       "9": "nine",
       "10": "ten"
-    }
+    },
+    "lisa_pilt": "Add image",
+    "kutsu_tekst_muuda": "Save together with family or friends. Invites are sent when you save your changes.",
+    "saavad_kutse_muuda_one": "{{nimed}} is invited. A new invite is sent when you save your changes.",
+    "saavad_kutse_muuda_other": "{{nimed}} are invited. New invites are sent when you save your changes.",
+    "kui_liituvad_one": "If {{nimed}} joins, it's {{summa}} per person.",
+    "kui_liituvad_other": "If {{nimed}} join, it's {{summa}} per person."
   },
   "planeerija": {
     "pealkiri": "Plan",

@@ -5,7 +5,7 @@ import { useContext, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
 import { TeadeContext } from "../context/TeadeContext";
-import { soovitatudKanne, parastKannet, maxValjakanne, vajabNousolekut, parastValjakannet } from "../arvutused/eesmargid";
+import { soovitatudKanne, parastKannet, maxValjakanne, vajabNousolekut, parastValjakannet, onYhine } from "../arvutused/eesmargid";
 import { loeSumma, protsent, vormindaSumma } from "../arvutused/yldine";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
@@ -77,7 +77,7 @@ function EesmargiPopup({ eesmarkId, sulge, valja }) {
       return;
     }
     if (valja && loetud > max) {
-      setViga(t(eesmark.liikmed.length > 0 ? "vead.valja_panus" : "vead.valja_isiklik", { summa: vormindaSumma(max, keel) }));
+      setViga(t(onYhine(eesmark) ? "vead.valja_panus" : "vead.valja_isiklik", { summa: vormindaSumma(max, keel) }));
       return;
     }
     if (!valja && loetud > konto.jaak) {
@@ -117,7 +117,7 @@ function EesmargiPopup({ eesmarkId, sulge, valja }) {
         <span className="rida-tekst">
           <span className="rida-nimi">{eesmark.nimi}</span>
           <span className="rida-alltekst">
-            {(eesmark.liikmed.length > 0 ? t("kanne.yhine") : t("kanne.isiklik")) + " · "
+            {(onYhine(eesmark) ? t("kanne.yhine") : t("kanne.isiklik")) + " · "
               + vormindaSumma(eesmark.kogutud, keel) + " / " + vormindaSumma(eesmark.sihtsumma, keel)}
           </span>
         </span>
@@ -176,7 +176,7 @@ function EesmargiPopup({ eesmarkId, sulge, valja }) {
         </label>
 
         {/* Ühisel eesmärgil: kanne läheb kasutaja panuseks; väljakandel teiste liikmetega on vaja nende nõusolekut */}
-        {!valja && eesmark.liikmed.length > 0 &&
+        {!valja && onYhine(eesmark) &&
           <p className="kanne-markus"><Ikoon nimi="info" suurus={16} />{t("kanne.sinu_panus")}</p>
         }
         {nousolek &&

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { EelarveContext } from "./EelarveContext";
 import naidisandmed from "../andmed/naidisandmed";
-import { parastKannet } from "../arvutused/eesmargid";
+import { parastKannet, onYhine } from "../arvutused/eesmargid";
 import { umarda } from "../arvutused/yldine";
 import { soovitused } from "../arvutused/assistent";
 
@@ -341,7 +341,7 @@ function EelarveContextProvider({ children }) {
   // Tagastab andmed "Võta tagasi" jaoks: eesmärk, selle koht nimekirjas, konto ja summa
   function kustutaEesmark(eesmark) {
     const pohikonto = kontod.find(konto => konto.pohikonto);
-    const summa = eesmark.liikmed.length > 0 ? 0 : eesmark.kogutud;
+    const summa = onYhine(eesmark) ? 0 : eesmark.kogutud;
     const tagasi = { eesmark, indeks: eesmargid.findIndex(e => e.id === eesmark.id), kontoId: pohikonto ? pohikonto.id : null, summa };
     setEesmargid(vanad => {
       const uued = vanad.filter(e => e.id !== eesmark.id);

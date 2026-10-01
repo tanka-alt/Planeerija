@@ -2474,17 +2474,6 @@
   gap: 8px;
 }
 
-/* Pildita (2k): 88px katkendjoonega kast, keskel pildiikoon ja "Lisa bänneri pilt"; kogu kast on nupp */
-.pildi-nupp.vorm-banner-lisa {
-  width: 100%;
-  height: 88px;
-  gap: 10px;
-  border: 1.5px dashed var(--katkendjoon);
-  border-radius: var(--sisendi-raadius);
-  box-shadow: none;
-  color: var(--tekst-tumedaim);
-  font-size: 15px;
-}
 
 /* Sihtsumma ja tähtaeg kõrvuti */
 .vorm-read {

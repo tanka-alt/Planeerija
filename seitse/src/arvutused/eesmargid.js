@@ -154,12 +154,24 @@ export function parastValjakannet(eesmark, summa, kandja) {
   return parastKannet(eesmark, -summa, kandja);
 }
 
-// Kutse (disain 2m): kutsutu osa puuduolevast summast ja kuine panus. Liikmed pärast liitumist = praegused liikmed ilma kutsututa + kutsutu.
+// Kas eesmärk on ühine: peale kasutaja on vähemalt üks liitunud liige (liikmed = liitunud, kasutaja ise on esimene).
+// Ainult kutsutud (eesmark.kutsutud, pole liitunud) ei tee eesmärki ühiseks
+// Kontroll: Lissabon (Kertu, Sandra, Jaan) → true; diivan (0 liiget) → false; ainult Kertu liikmeks → false; isiklik 2 kutsutuga → false
+export function onYhine(eesmark) {
+  return eesmark.liikmed.length > 1;
+}
+
+// Kutse (disain 2m): kutsutu osa puuduolevast summast ja kuine panus. Liikmed pärast liitumist = praegused liikmed ilma kutsututa + kutsutu;
+// isiklikul eesmärgil (liikmeid pole) on teine liige kutsuja ise.
 // Tähtajaga eesmärgil kuus = osa / kuid tähtajani (üles täiseuroni), tähtajata eesmärgil plaanitud summa liikme kohta
 // Kontroll (tana 2026-09-23): Lissabon, kutsutu "Sandra" → teised Kertu, Jaan; 3 liiget, puudu 1440 / 3 = 480, mai 2027 → 8 kuud, 480 / 8 = 60 € kuus
 // Kontroll: Lissabon, kutsutu null (uus inimene) → teised Kertu, Sandra, Jaan; 4 liiget, 1440 / 4 = 360, 360 / 8 = 45 € kuus
-export function kutseOsa(eesmark, tana, kutsutu) {
-  const teised = eesmark.liikmed.filter(liige => liige.nimi !== kutsutu).map(liige => liige.nimi);
+// Kontroll: diivan (isiklik), kutsuja "Kertu" → teised Kertu; 2 liiget, 1440 / 2 = 720, juuni 2027 → 9 kuud, 720 / 9 = 80 € kuus
+export function kutseOsa(eesmark, tana, kutsutu, kutsuja) {
+  let teised = eesmark.liikmed.filter(liige => liige.nimi !== kutsutu).map(liige => liige.nimi);
+  if (teised.length === 0) {
+    teised = [kutsuja];
+  }
   const osa = umarda(puudu(eesmark.sihtsumma, eesmark.kogutud) / (teised.length + 1));
   const kuid = kuidTahtajani(tana, eesmark.tahtaeg);
   let kuus = umarda(eesmark.plaanitudKuus || 0);

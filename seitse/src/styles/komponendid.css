@@ -1287,6 +1287,11 @@
   min-width: 0;
 }
 
+/* "2 kutset ootel": väike silt teksti järgi, mitte üle kogu laiuse */
+.eesmargi-tekst .silt-hall {
+  align-self: flex-start;
+}
+
 .eesmargi-nimi {
   font-size: var(--akna-pealkiri);
   line-height: var(--akna-pealkiri-rida);

@@ -304,7 +304,11 @@
     "ootel": "Ootel",
     "ootel_tekst": "Väljakanne {{summa}} kontole {{konto}} ootab kõigi liikmete nõusolekut.",
     "tyhista_taotlus": "Tühista taotlus",
-    "nousid_demo": "Liikmed nõustusid (demo)"
+    "nousid_demo": "Liikmed nõustusid (demo)",
+    "kutset_ootel_one": "{{count}} kutse ootel",
+    "kutset_ootel_other": "{{count}} kutset ootel",
+    "kutsutud_pealkiri": "Kutsutud",
+    "kutsutud_selgitus": "Eesmärk muutub ühiseks, kui keegi liitub."
   },
   "eesmargivorm": {
     "uus_pealkiri": "Uus eesmärk",
@@ -318,7 +322,6 @@
     "vaheta_pilt": "Vaheta pilt",
     "sihtsumma": "Sihtsumma",
     "tahtaeg": "Tähtaeg (valikuline)",
-    "kes_kogub": "Kes kogub?",
     "makseid_one": "{{count}} makse palgapäeviti",
     "makseid_other": "{{count}} makset palgapäeviti",
     "pead_korvale": "Selleks pead kõrvale panema",
@@ -337,8 +340,7 @@
     "sina": "(sina)",
     "kutsu_kaasa": "Kutsu kaasa",
     "kutsu": "Kutsu",
-    "kutsu_veel": "Kutsu veel",
-    "kutsu_tekst": "Vali, keda kutsuda. Kutse läheb teele, kui eesmärk on loodud.",
+    "kutsu_tekst": "Kogu koos pere või sõpradega. Kutse saadetakse, kui eesmärk on loodud.",
     "loo": "Loo eesmärk",
     "salvesta": "Salvesta muudatused",
     "loodud": "Eesmärk {{nimi}} loodud.",
@@ -372,15 +374,12 @@
       "eat": "Söök",
       "win": "Karikas"
     },
-    "isiklik": "Isiklik",
-    "yhine": "Ühine",
     "kutsutud_one": "{{count}} kutsutud",
     "kutsutud_other": "{{count}} kutsutud",
     "saavad_kutse_one": "{{nimed}} saab kutse, kui eesmärk on loodud.",
     "saavad_kutse_other": "{{nimed}} saavad kutse, kui eesmärk on loodud.",
     "loodud_kutse_one": "Eesmärk {{nimi}} loodud. {{nimed}} sai kutse.",
     "loodud_kutse_other": "Eesmärk {{nimi}} loodud. {{nimed}} said kutse.",
-    "lisa_banner": "Lisa bänneri pilt",
     "eemalda": "Eemalda",
     "epost": "E-post",
     "kutsutu_nimi_naide": "nt Sandra",
@@ -398,7 +397,13 @@
       "8": "Kaheksakesi",
       "9": "Üheksakesi",
       "10": "Kümnekesi"
-    }
+    },
+    "lisa_pilt": "Lisa pilt",
+    "kutsu_tekst_muuda": "Kogu koos pere või sõpradega. Kutse saadetakse, kui salvestad muudatused.",
+    "saavad_kutse_muuda_one": "{{nimed}} on kutsutud. Uus kutse saadetakse, kui salvestad muudatused.",
+    "saavad_kutse_muuda_other": "{{nimed}} on kutsutud. Uued kutsed saadetakse, kui salvestad muudatused.",
+    "kui_liituvad_one": "Kui {{nimed}} liitub, on see {{summa}} inimese kohta.",
+    "kui_liituvad_other": "Kui {{nimed}} liituvad, on see {{summa}} inimese kohta."
   },
   "planeerija": {
     "pealkiri": "Planeeri",
