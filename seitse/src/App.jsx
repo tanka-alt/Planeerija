@@ -10,6 +10,7 @@ import Sisselogimine from "./pages/sisenemine/Sisselogimine";
 import Registreerimine from "./pages/sisenemine/Registreerimine";
 import Alustamine from "./pages/sisenemine/Alustamine";
 import Ylevaade from "./pages/ylevaade/Ylevaade";
+import Pysikulud from "./pages/ylevaade/Pysikulud";
 import Eelarve from "./pages/eelarve/Eelarve";
 import Kategooria from "./pages/eelarve/Kategooria";
 import Suunatud from "./pages/eelarve/Suunatud";
@@ -56,6 +57,7 @@ function App() {
 
         {/* Sisselogitud lehed */}
         <Route path="/" element={<Ylevaade />} />
+        <Route path="/pysikulud" element={<Pysikulud />} />
         <Route path="/eelarve" element={<Eelarve />} />
         <Route path="/eelarve/:kategooria" element={<Kategooria />} />
         <Route path="/eelarve/suunatud/:id" element={<Suunatud />} />

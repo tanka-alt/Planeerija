@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
-import { menyypunktid, tabRibaPeidus } from "./menyypunktid";
+import { menyypunktid, tabRibaPeidus, onAktiivne } from "./menyypunktid";
 import Ikoon from "./Ikoon";
 
 function TabRiba() {
@@ -25,7 +25,7 @@ function TabRiba() {
           key={punkt.aadress}
           to={punkt.aadress}
           end={punkt.aadress === "/"}
-          className={({ isActive }) => "tab-punkt" + (isActive ? " aktiivne" : "") + (punkt.mull ? " tab-punkt-planeeri" : "")}
+          className={({ isActive }) => "tab-punkt" + (onAktiivne(punkt, isActive, pathname) ? " aktiivne" : "") + (punkt.mull ? " tab-punkt-planeeri" : "")}
         >
           {/* Planeeri on mull koos lugemata soovituste täpiga, teised tavaline ikoon */}
           {punkt.mull

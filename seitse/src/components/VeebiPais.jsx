@@ -3,7 +3,7 @@ import { useContext, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
-import { menyypunktid, ilmaMenyyta } from "./menyypunktid";
+import { menyypunktid, ilmaMenyyta, onAktiivne } from "./menyypunktid";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 import Taepiring from "./Taepiring";
@@ -45,7 +45,7 @@ function VeebiPais() {
                 key={punkt.aadress}
                 to={punkt.aadress}
                 end={punkt.aadress === "/"}
-                className={({ isActive }) => "veebi-punkt" + (isActive ? " aktiivne" : "") + (punkt.mull ? " veebi-punkt-planeeri" : "")}
+                className={({ isActive }) => "veebi-punkt" + (onAktiivne(punkt, isActive, pathname) ? " aktiivne" : "") + (punkt.mull ? " veebi-punkt-planeeri" : "")}
               >
                 {punkt.mull
                   ? <span className="veebi-mull">

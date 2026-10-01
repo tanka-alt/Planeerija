@@ -23,7 +23,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## TuhiOlek, lisad
 
 - Disainis vahetuvad tühja oleku täpiringis ikoonid ja täpid käivad ringiratast (nagu "motleb"). Praegu on ring paigal ("oota") ühe ikooniga, nagu kokku lepitud.
-- Ülevaate tühi olek (1b) on tehtud hallina FookusAknana („Alustame ühest kulust“), kui perioodis pole kulusid. Disaini 1b „Sel perioodil“ akna olek ilma püsikuludeta („Palgapäev on 10. kuupäeval. Lisa püsikulud…“ + nupp „Lisa püsikulud“) on veel tegemata → Püsikulude lehe (etapp 2) juures.
+- Ülevaate tühi olek (1b) on tehtud hallina FookusAknana („Alustame ühest kulust“), kui perioodis pole kulusid.
 
 ## Teade, lisad
 
@@ -90,7 +90,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Samm 3: esimese eesmärgi sihtsumma väli on lisatud (kasutaja otsus: vaikesumma, mida saab kohe muuta). Disainis seda pole. Tähtaega ei küsita (tahtaeg null) → eesmärgi muutmise vorm (etapp 2).
 - Samm 4: fookusaknas on RingiMuster (FookusAken), disainis 2f mustrit pole.
 - Onboarding kirjutab üle palga (esimene püsiv tuluallikas), püsikulud ja kategooriate limiidid; tehingud ja olemasolevad eesmärgid jäävad alles. Püsikulude nimed on eesti keeles (nagu näidisandmetes).
-- Liising ja Kindlustus saavad sisse lülitades `maksepaev: null` → maksepäeva saab määrata püsikulude lehel (etapp 2).
+- Liising ja Kindlustus saavad sisse lülitades `maksepaev: null`; püsikulude lehel on neil „Maksepäev määramata“ ja muutmisel tuleb päev valida.
 
 ## Ülevaate leht (Banner)
 
@@ -148,7 +148,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Konto (E2)
 
-- Read Profiil, Turvalisus, Kontod, Kategooriad, Püsikulud, Sissetulek ja palgapäev, Jagamine, Privaatsusrežiim, Teavitused, Privaatsus ja andmed, Ekspordi andmed on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3; Püsikulud E9). Disaini väärtused paremal (3, 6, 835 €, 10., 2, „Sees“) ja nool tulevad koos alamlehtedega.
+- Read Profiil, Turvalisus, Kontod, Kategooriad, Püsikulud, Sissetulek ja palgapäev, Jagamine, Privaatsusrežiim, Teavitused, Privaatsus ja andmed, Ekspordi andmed on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3). Disaini väärtused paremal (3, 6, 10., 2, „Sees“) ja nool tulevad koos alamlehtedega. Püsikulude rida töötab (summa + nool → `/pysikulud`).
 - Bänneri ja profiilipildi pliiatsinupud on keelatud → profiili muutmine (3n, etapp 3).
 - Keele valik on `AlumineLeht` (prompti järgi); disainis on see eraldi leht 3v.
 - Päise kolme punktiga nupp ei tee midagi.
@@ -157,7 +157,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Inglise keel (E2 kontroll)
 
 - Kasutaja andmed jäävad selles keeles, milles need on sisestatud: näidisandmetes eesmärgid (Lissaboni reis, Uus diivan, Puhvrifond), tuluallikad (Palk, Lisatöö), kontod (Palgakonto, Säästukonto) ja tehingute märkmed on eesti keeles. Vaikekategooriad ja onboardingu vaikimisi püsikulud tõlgitakse (`kategooriad.*`, `pysikulud.nimed.*`).
-- Püsikulude lehel (E9) näidata vaikimisi püsikulu nime samamoodi tõlgituna (`t("pysikulud.nimed." + ikoon, nimi)`, va ikoon „muu“).
 - `/naidised` lehe demo navigatsiooni nimed on tõlkimata (arendaja leht).
 
 ## Etapi 2 komponendid (E3)
@@ -205,6 +204,14 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Uue ühise eesmärgi plaanitud sissemakse on osa kõigi (kasutaja + kutsutud) peale (2k „Kolmekesi …“), aga kuni kutsutud pole liitunud, arvestab eesmärgi leht ainult liikmeid → staatus võib olla „Graafikust maas“. Lahendub, kui kutsutud liituvad (backend).
 - Kontaktide valiku päises on pealkiri vasakul tagasi-nupu kõrval (AlumineLeht), disainis 2w keskel.
 - Kutse panuse samm on 10 € (vähemalt 10 €, kõige rohkem kogu osa); disainis sammu pole kirjas.
+
+## Püsikulud (E9)
+
+- Prompt nimetas Ülevaate „lähenevate püsikulude akent“, aga seda pole disainis ega äpis → jäeti ära (kasutaja otsus, disain on õige). Püsikulude lehele viivad Ülevaate 1b „Lisa püsikulud“ ja Konto rida „Püsikulud“.
+- Lisatud püsikulu saab ikooni „muu“ (nagu onboardingus); disainis 3k ikooni valikut pole.
+- Veebi paigutus (8 Veeb Ülevaade, Püsikulud: „< Ülevaade“ ja suur pealkiri vasakul) pole tehtud; veebis on leht 640px veerus keskel tavalise päisega.
+- Püsikulu kustutamine on kohe (Teade + „Võta tagasi“), kinnitusdialoogi pole (disainis kustutamist pole).
+- Ülevaate 1b („Lisa püsikulud“) näidatakse, kui püsikulusid pole; siis pole ka kategooriate ridu (nagu disainis).
 
 ## Planeeri (etapp 2 ja 3)
 

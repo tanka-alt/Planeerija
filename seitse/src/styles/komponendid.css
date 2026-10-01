@@ -34,7 +34,8 @@
    31. VihjeRida
    32. SoovitusKaart
    33. KontaktiValik
-   34. KutsuPaneel */
+   34. KutsuPaneel
+   35. PysikuluVorm */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -3292,4 +3293,49 @@
   border-radius: 50%;
   background: var(--ikoonnupu-laige), var(--id-pind);
   box-shadow: var(--vari-ikoonnupp);
+}
+
+/* ========== 35. PYSIKULUVORM ========== */
+/* Püsikulu lisamine ja muutmine (disain 3k, 3i): nimi, all summa ja maksepäev kõrvuti; muutmisel all "Kustuta püsikulu" */
+.pysikulu-vorm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pysikulu-vorm .aken {
+  gap: 16px;
+}
+
+.pysikulu-vorm-read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* Maksepäeva valik: brauseri nool peidetud, oma nool paremal */
+.pysikulu-vorm select {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--tekst);
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+
+.pysikulu-vorm .sisend-lopp {
+  display: flex;
+  pointer-events: none;
+}
+
+/* Kustutamine: tekstinupp keskel, hoiatuse toonis */
+.pysikulu-vorm > .nupp-tekst {
+  align-self: center;
+  gap: 6px;
+  color: var(--viga);
+  text-decoration: none;
 }

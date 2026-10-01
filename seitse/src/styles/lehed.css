@@ -15,7 +15,8 @@
    12. Suunamise kinnitus
    13. Konto
    14. Eesmärgi vorm ja eesmärkide tühi olek
-   15. Kutse */
+   15. Kutse
+   16. Püsikulud */
 
 /* ========== 1. LEHE RAAM ========== */
 /* Mobiil: sisu 16px servast, akende vahe 12px.
@@ -376,6 +377,18 @@
     grid-template-columns: 1fr 1fr;
     column-gap: 32px;
   }
+}
+
+/* Ilma püsikuludeta (1b): hall tekst ja allajoonitud link */
+.ylevaade-tyhi-tekst {
+  color: var(--tekst-hall);
+  line-height: 22px;
+  text-wrap: pretty;
+}
+
+.ylevaade-periood .aken > .nupp-tekst {
+  align-self: flex-start;
+  height: 44px;
 }
 
 /* ========== 4. NÄIDISTE LEHT ========== */
@@ -992,35 +1005,6 @@
 .alustamine-kokku-summa {
   font-size: 24px;
   line-height: 30px;
-}
-
-/* Oma püsikulu paneel (3i): nimi, all summa ja maksepäev kõrvuti */
-.alustamine-lisa-vorm {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.alustamine-lisa-vorm .aken {
-  gap: 16px;
-}
-
-.alustamine-lisa-read {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
-}
-
-.alustamine-lisa-vorm select {
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  border: none;
-  outline: none;
-  background: none;
-  color: var(--tekst);
-  font: inherit;
-  cursor: pointer;
 }
 
 /* 4. Kokkuvõte: vaba raha fookusaknas, all arvutus joone all */
@@ -2847,6 +2831,66 @@
 
 @media (min-width: 1024px) {
   .kutse {
+    max-width: 640px;
+  }
+}
+
+/* ========== 16. PÜSIKULUD ========== */
+/* Püsikulude leht (disain 3j): fookusaknas kokku kuus ja selgitus paremal all, valges aknas read, all lisa-nupp */
+.pysikulud-kokku {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pysikulud-summa {
+  font-family: var(--font-pealkiri);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: var(--tekst-tumedaim);
+}
+
+.pysikulud-arv {
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+  text-align: right;
+}
+
+.pysikulud-read {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 18px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.pysikulud-read .nimekirja-rida {
+  min-height: 60px;
+}
+
+.pysikulud-read .nimekirja-rida + .nimekirja-rida {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+/* Summa ja nool ühes reas (disain 3j) */
+.pysikulud-read .rida-parem {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.pysikulud-tyhi {
+  padding: 0 6px;
+  text-wrap: pretty;
+}
+
+@media (min-width: 1024px) {
+  .pysikulud {
     max-width: 640px;
   }
 }

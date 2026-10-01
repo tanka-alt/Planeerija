@@ -18,6 +18,8 @@ import Sammunaidik from "../../components/Sammunaidik";
 import ValikKaart from "../../components/ValikKaart";
 import FookusAken from "../../components/FookusAken";
 import AlumineLeht from "../../components/AlumineLeht";
+import PysikuluVorm from "../../components/PysikuluVorm";
+import { pysikuluNimi } from "../../components/pysikuluNimi";
 
 // Eeltäidetud püsikulud (samad mis näidisandmetes), Liising ja Kindlustus alguses väljas
 const algusPysikulud = [
@@ -62,11 +64,6 @@ function Alustamine() {
   const [pysikulud, setPysikulud] = useState(algusPysikulud);
   const [pysikuluViga, setPysikuluViga] = useState("");
   const [lisaAvatud, setLisaAvatud] = useState(false);
-  const nimiRef = useRef();
-  const lisaSummaRef = useRef();
-  const maksepaevRef = useRef();
-  const [nimiViga, setNimiViga] = useState("");
-  const [lisaSummaViga, setLisaSummaViga] = useState("");
 
   // 3. Esimene eesmärk ("" = jätsin vahele) ja selle sihtsumma
   const sihtsummaRef = useRef();
@@ -116,11 +113,6 @@ function Alustamine() {
     mineSammule(2);
   }
 
-  // 2. Püsikulu nimi: vaikimisi püsikulu nimi tõlgitakse (ikooni järgi), kasutaja enda lisatud nimi jääb nagu on
-  function pysikuluNimi(pysikulu) {
-    return pysikulu.ikoon === "muu" ? pysikulu.nimi : t("pysikulud.nimed." + pysikulu.ikoon, pysikulu.nimi);
-  }
-
   // 2. Muudab ühte püsikulu (summa või sees/väljas)
   function muudaPysikulu(id, muutus) {
     setPysikulud(pysikulud.map(pysikulu => pysikulu.id === id ? { ...pysikulu, ...muutus } : pysikulu));
@@ -137,23 +129,10 @@ function Alustamine() {
   }
 
   // 2. Oma püsikulu lisamine paneelist: nimi ja summa kohustuslikud
-  function lisaPysikulu(e) {
-    e.preventDefault();
-    setNimiViga("");
-    setLisaSummaViga("");
-
-    const summa = loeSumma(lisaSummaRef.current.value);
-    if (nimiRef.current.value.trim() === "") {
-      setNimiViga(t("vead.nimi_tyhi"));
-      return;
-    }
-    if (summa === null || summa <= 0) {
-      setLisaSummaViga(t("vead.summa_positiivne"));
-      return;
-    }
-
+  // 2. Oma püsikulu (sama vorm mis püsikulude lehel): ikoon "muu", kohe sees
+  function lisaPysikulu(andmed) {
     const id = Math.max(0, ...pysikulud.map(pysikulu => pysikulu.id)) + 1;
-    setPysikulud(pysikulud.concat({ id, nimi: nimiRef.current.value.trim(), ikoon: "muu", summa, maksepaev: Number(maksepaevRef.current.value), sees: true }));
+    setPysikulud(pysikulud.concat({ ...andmed, id, ikoon: "muu", sees: true }));
     setPysikuluViga("");
     setLisaAvatud(false);
   }
@@ -309,9 +288,9 @@ function Alustamine() {
               {pysikulud.map(pysikulu =>
                 <div key={pysikulu.id} className={pysikulu.sees ? "pysikulu-rida" : "pysikulu-rida valjas"}>
                   <span className="rida-ikoon"><Ikoon nimi={pysikulu.ikoon} suurus={20} /></span>
-                  <span className="pysikulu-nimi">{pysikuluNimi(pysikulu)}</span>
+                  <span className="pysikulu-nimi">{pysikuluNimi(pysikulu, t)}</span>
                   <label className="pysikulu-summa">
-                    <span className="peidetud">{t("alustamine.summa_silt", { nimi: pysikuluNimi(pysikulu) })}</span>
+                    <span className="peidetud">{t("alustamine.summa_silt", { nimi: pysikuluNimi(pysikulu, t) })}</span>
                     <input
                       inputMode="decimal"
                       placeholder="—"
@@ -322,7 +301,7 @@ function Alustamine() {
                     €
                     {pysikulu.sees && <Ikoon nimi="pliiats" suurus={14} />}
                   </label>
-                  <Luliti sees={pysikulu.sees} silt={pysikuluNimi(pysikulu)} muuda={uus => muudaPysikulu(pysikulu.id, { sees: uus })} />
+                  <Luliti sees={pysikulu.sees} silt={pysikuluNimi(pysikulu, t)} muuda={uus => muudaPysikulu(pysikulu.id, { sees: uus })} />
                 </div>
               )}
             </div>
@@ -341,27 +320,9 @@ function Alustamine() {
               <Nupp variant="pohi" onClick={edasiPysikuludest}>{t("alustamine.edasi")}</Nupp>
             </Aken>
 
-            {/* Oma püsikulu lisamine (3i); vorm on olemas ainult avatud ajal, et väljad oleksid tühjad */}
+            {/* Oma püsikulu lisamine (3i, sama vorm mis püsikulude lehel); vorm on olemas ainult avatud ajal, et väljad oleksid tühjad */}
             <AlumineLeht avatud={lisaAvatud} sulge={() => setLisaAvatud(false)} pealkiri={t("pysikulud.lisa")}>
-              {lisaAvatud &&
-                <form className="alustamine-lisa-vorm" onSubmit={lisaPysikulu} noValidate>
-                  <Aken>
-                    <Sisend ref={nimiRef} silt={t("vorm.nimi")} kohatait={t("pysikulud.nimi_naide")} viga={nimiViga} />
-                    <div className="alustamine-lisa-read">
-                      <Sisend ref={lisaSummaRef} silt={t("vorm.summa")} klaviatuur="decimal" lopp="€" viga={lisaSummaViga} />
-                      <label className="sisend">
-                        <span className="sisend-silt">{t("pysikulud.maksepaev")}</span>
-                        <span className="sisend-vali">
-                          <select ref={maksepaevRef} defaultValue={5}>
-                            {paevad.map(paev => <option key={paev} value={paev}>{t("pysikulud.maksepaev_valik", { paev })}</option>)}
-                          </select>
-                        </span>
-                      </label>
-                    </div>
-                  </Aken>
-                  <Nupp variant="pohi" type="submit">{t("pysikulud.lisa")}</Nupp>
-                </form>
-              }
+              {lisaAvatud && <PysikuluVorm salvesta={lisaPysikulu} />}
             </AlumineLeht>
           </>
         }

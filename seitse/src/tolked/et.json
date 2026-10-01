@@ -46,7 +46,8 @@
     "tahtaeg_minevikus": "Tähtaeg peab olema vähemalt järgmises kuus.",
     "valja_isiklik": "Eesmärgil on ainult {{summa}}.",
     "valja_panus": "Sinu panus on {{summa}}.",
-    "juba_kutsutud": "See aadress on juba kutsutud."
+    "juba_kutsutud": "See aadress on juba kutsutud.",
+    "maksepaev_puudub": "Vali maksepäev."
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi",
@@ -111,7 +112,9 @@
     "lisa_esimene_kulu": "Lisa esimene kulu",
     "ava_eelarve": "Ava eelarve",
     "kategooriad": "Kategooriad",
-    "lisa_eesmark": "Lisa eesmärk"
+    "lisa_eesmark": "Lisa eesmärk",
+    "pysikulud_tekst": "Palgapäev on {{paev}}. kuupäeval. Lisa püsikulud, siis arvutame sinu vaba raha.",
+    "lisa_pysikulud": "Lisa püsikulud"
   },
   "eelarve": {
     "pealkiri": "Eelarve",
@@ -541,7 +544,22 @@
       "tellimused": "Tellimused",
       "liising": "Liising",
       "kindlustus": "Kindlustus"
-    }
+    },
+    "pealkiri": "Püsikulud",
+    "kokku_kuus": "Kokku kuus",
+    "arv_one": "{{count}} püsikulu",
+    "arv_other": "{{count}} püsikulu",
+    "arvestatud": "arvestatud vaba raha sisse",
+    "paeval": "{{paev}}. kuupäeval",
+    "paev_maaramata": "Maksepäev määramata",
+    "vali_paev": "Vali päev",
+    "tyhi": "Püsikulusid pole veel. Lisa üür, kommunaalid ja muud igakuised maksed, siis arvutame sinu vaba raha.",
+    "muuda": "Muuda püsikulu",
+    "salvesta": "Salvesta",
+    "kustuta": "Kustuta püsikulu",
+    "lisatud": "Püsikulu lisatud.",
+    "salvestatud": "Muudatused salvestatud.",
+    "kustutatud": "Püsikulu {{nimi}} kustutatud."
   },
   "kategooriad": {
     "toit": "Toit",

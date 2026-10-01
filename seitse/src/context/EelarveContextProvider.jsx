@@ -220,7 +220,48 @@ function EelarveContextProvider({ children }) {
     });
   }
 
-  // Lisab tuluallika ja salvestab; tagastab uue tuluallika id (laekunud tulu tehingu jaoks)
+  // Lisab püsikulu ja salvestab; tagastab uue püsikulu id. Püsikulude muutmine muudab vaba raha kõikjal (kõik lehed loevad sama olekut)
+  function lisaPysikulu(pysikulu) {
+    const id = Math.max(0, ...pysikulud.map(olemasolev => olemasolev.id)) + 1;
+    setPysikulud(vanad => {
+      const uued = vanad.concat({ ...pysikulu, id });
+      localStorage.setItem("pysikulud", JSON.stringify(uued));
+      return uued;
+    });
+    return id;
+  }
+
+  // Muudab püsikulu välju (nimi, summa, maksepäev)
+  function muudaPysikulu(id, muutused) {
+    setPysikulud(vanad => {
+      const uued = vanad.map(pysikulu => pysikulu.id === id ? { ...pysikulu, ...muutused } : pysikulu);
+      localStorage.setItem("pysikulud", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Kustutab püsikulu; tagastab selle ja koha nimekirjas "Võta tagasi" jaoks
+  function kustutaPysikulu(pysikulu) {
+    const tagasi = { pysikulu, indeks: pysikulud.findIndex(p => p.id === pysikulu.id) };
+    setPysikulud(vanad => {
+      const uued = vanad.filter(p => p.id !== pysikulu.id);
+      localStorage.setItem("pysikulud", JSON.stringify(uued));
+      return uued;
+    });
+    return tagasi;
+  }
+
+  // "Võta tagasi" kustutamisele: püsikulu samale kohale tagasi
+  function taastaPysikulu(tagasi) {
+    setPysikulud(vanad => {
+      const uued = vanad.slice();
+      uued.splice(tagasi.indeks, 0, tagasi.pysikulu);
+      localStorage.setItem("pysikulud", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+    // Lisab tuluallika ja salvestab; tagastab uue tuluallika id (laekunud tulu tehingu jaoks)
   function lisaTuluallikas(allikas) {
     const id = Math.max(0, ...tuluallikad.map(olemasolev => olemasolev.id)) + 1;
     const uued = tuluallikad.concat({ ...allikas, id });
@@ -377,6 +418,10 @@ function EelarveContextProvider({ children }) {
       kustutaTehing,
       kanna,
       lisaTuluallikas,
+      lisaPysikulu,
+      muudaPysikulu,
+      kustutaPysikulu,
+      taastaPysikulu,
       suunaTulu,
       lisaEesmark,
       muudaEesmarki,

@@ -1,8 +1,8 @@
 // menyypunktid.js – menüüpunktid ühes kohas, neid kasutavad TabRiba ja VeebiPais
 
-// Aadress, tõlkevõti ja joonikooni nimi. Planeeri on mull
+// Aadress, tõlkevõti ja joonikooni nimi. Planeeri on mull. alamlehed = aadressid, kus see punkt on samuti aktiivne (Püsikulud on Ülevaate all)
 export const menyypunktid = [
-  { aadress: "/", nimi: "menyy.ylevaade", ikoon: "ylevaade" },
+  { aadress: "/", nimi: "menyy.ylevaade", ikoon: "ylevaade", alamlehed: ["/pysikulud"] },
   { aadress: "/eelarve", nimi: "menyy.eelarve", ikoon: "eelarve" },
   { aadress: "/planeeri", nimi: "menyy.planeeri", ikoon: "planeeri", mull: true },
   { aadress: "/eesmargid", nimi: "menyy.eesmargid", ikoon: "eesmargid" },
@@ -19,4 +19,9 @@ export function tabRibaPeidus(pathname) {
     return true;
   }
   return pathname.startsWith("/planeeri/") && !pathname.endsWith("/tulemus");
+}
+
+// Kas menüüpunkt on aktiivne: NavLink ise (isActive) või mõni punkti alamleht
+export function onAktiivne(punkt, isActive, pathname) {
+  return isActive || (punkt.alamlehed || []).some(aadress => pathname.startsWith(aadress));
 }

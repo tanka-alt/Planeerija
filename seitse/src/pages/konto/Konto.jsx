@@ -1,8 +1,10 @@
-// Konto.jsx – profiil ja seaded (disain 2u): pilt, nimi ja e-post, keele valik, logi välja; ülejäänud read on "Tulekul" (etapp 3)
+// Konto.jsx – profiil ja seaded (disain 2u): pilt, nimi ja e-post, keele valik, püsikulud, logi välja; ülejäänud read on "Tulekul" (etapp 3)
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
+import { pysikuludKokku } from "../../arvutused/eelarve";
+import { vormindaSumma } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Nupp from "../../components/Nupp";
 import Silt from "../../components/Silt";
@@ -20,7 +22,7 @@ const keeled = [
 function Konto() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { kasutaja, logiValja } = useContext(EelarveContext);
+  const { kasutaja, pysikulud, logiValja } = useContext(EelarveContext);
 
   // Keele valiku paneel ja väljalogimise kinnitus
   const [keelAvatud, setKeelAvatud] = useState(false);
@@ -84,7 +86,9 @@ function Konto() {
       <div className="konto-read">
         {tulekul("kaart", t("konto.kontod"))}
         {tulekul("silt", t("konto.kategooriad"))}
-        {tulekul("tellimused", t("konto.pysikulud"))}
+        <NimekirjaRida ikoon="tellimused" nimi={t("konto.pysikulud")} nool to="/pysikulud">
+          <span className="konto-vaartus">{vormindaSumma(pysikuludKokku(pysikulud), i18n.language)}</span>
+        </NimekirjaRida>
         {tulekul("raha", t("konto.sissetulek"))}
         {tulekul("kasutajad", t("konto.jagamine"))}
       </div>

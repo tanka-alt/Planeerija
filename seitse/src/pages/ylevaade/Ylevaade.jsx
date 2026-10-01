@@ -33,6 +33,7 @@ function Ylevaade() {
   const tyhi = DEMOREZIIM && otsing.get("olek") === "tyhi";
   const tehingud = tyhi ? [] : andmed.tehingud;
   const eesmargid = tyhi ? [] : andmed.eesmargid;
+  const pysikuludPole = tyhi || andmed.pysikulud.length === 0;
 
   // Tehingu lisamise (kulu või tulu) ja kandmise paneel avatud või kinni
   const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
@@ -106,50 +107,60 @@ function Ylevaade() {
             </FookusAken>
           }
 
-          <Aken
-            pealkiri={t("ylevaade.sel_perioodil")}
-            alapealkiri={perioodTekst}
-            tegevus={<Nupp variant="ikoon" to="/eelarve" silt={t("ylevaade.ava_eelarve")}><Ikoon nimi="nool_yles" suurus={18} /></Nupp>}
-          >
-            {/* Vaba raha: alles, sellest päevarütm, riba */}
-            <FookusAken seeme={1}>
-              <div className="fookus-rida">
-                <div>
-                  <p className="fookus-silt">{t("ylevaade.vaba_raha")}</p>
-                  <p className="summa-l">{vormindaSumma(alles, keel)}</p>
-                </div>
-                <p className="fookus-parem">
-                  {t("ylevaade.alles_summast", { summa: vormindaSumma(vaba, keel) })}<br />
-                  {t("ylevaade.paevas", { summa: vormindaSumma(Math.round(paevarytm(alles, paevi)), keel) })}
-                </p>
-              </div>
-              <Edenemisriba protsent={protsent(alles, vaba)} variant="valge" />
-            </FookusAken>
+          {/* Ilma püsikuludeta (1b): vaba raha ei saa arvutada, tekst ja link püsikulude lehele */}
+          {pysikuludPole &&
+            <Aken pealkiri={t("ylevaade.sel_perioodil")} alapealkiri={perioodTekst}>
+              <p className="ylevaade-tyhi-tekst">{t("ylevaade.pysikulud_tekst", { paev: kasutaja.palgapaev })}</p>
+              <Nupp variant="tekst" to="/pysikulud">{t("ylevaade.lisa_pysikulud")}</Nupp>
+            </Aken>
+          }
 
-            {/* Kategooriad ridadena (veebis kahes veerus); üle plaani rea all assistendi vihje (R1) */}
-            <p className="ylevaade-alapealkiri">{t("ylevaade.kategooriad")}</p>
-            <div className="ylevaade-kategooriad">
-              {kategooriad.map(kategooria => {
-                const kulutatud = kulutatudKategoorias(tehingud, kategooria.id, algus, lopp);
-                const ule = ulePlaani(kulutatud, kategooria.limiit);
-                return (
-                  <Fragment key={kategooria.id}>
-                    <KategooriaRuut
-                      variant="rida"
-                      id={kategooria.id}
-                      ikoon={kategooria.ikoon}
-                      nimi={t("kategooriad." + kategooria.id, kategooria.nimi)}
-                      kulutatud={kulutatud}
-                      limiit={kategooria.limiit}
-                      protsent={protsent(kulutatud, kategooria.limiit)}
-                      ule={ule}
-                    />
-                    {ule > 0 && aktiivsedSoovitused.some(soovitus => soovitus.id === "r1-" + kategooria.id) && <VihjeRida soovitus={"r1-" + kategooria.id} />}
-                  </Fragment>
-                )
-              })}
-            </div>
-          </Aken>
+          {!pysikuludPole &&
+            <Aken
+              pealkiri={t("ylevaade.sel_perioodil")}
+              alapealkiri={perioodTekst}
+              tegevus={<Nupp variant="ikoon" to="/eelarve" silt={t("ylevaade.ava_eelarve")}><Ikoon nimi="nool_yles" suurus={18} /></Nupp>}
+            >
+              {/* Vaba raha: alles, sellest päevarütm, riba */}
+              <FookusAken seeme={1}>
+                <div className="fookus-rida">
+                  <div>
+                    <p className="fookus-silt">{t("ylevaade.vaba_raha")}</p>
+                    <p className="summa-l">{vormindaSumma(alles, keel)}</p>
+                  </div>
+                  <p className="fookus-parem">
+                    {t("ylevaade.alles_summast", { summa: vormindaSumma(vaba, keel) })}<br />
+                    {t("ylevaade.paevas", { summa: vormindaSumma(Math.round(paevarytm(alles, paevi)), keel) })}
+                  </p>
+                </div>
+                <Edenemisriba protsent={protsent(alles, vaba)} variant="valge" />
+              </FookusAken>
+
+              {/* Kategooriad ridadena (veebis kahes veerus); üle plaani rea all assistendi vihje (R1) */}
+              <p className="ylevaade-alapealkiri">{t("ylevaade.kategooriad")}</p>
+              <div className="ylevaade-kategooriad">
+                {kategooriad.map(kategooria => {
+                  const kulutatud = kulutatudKategoorias(tehingud, kategooria.id, algus, lopp);
+                  const ule = ulePlaani(kulutatud, kategooria.limiit);
+                  return (
+                    <Fragment key={kategooria.id}>
+                      <KategooriaRuut
+                        variant="rida"
+                        id={kategooria.id}
+                        ikoon={kategooria.ikoon}
+                        nimi={t("kategooriad." + kategooria.id, kategooria.nimi)}
+                        kulutatud={kulutatud}
+                        limiit={kategooria.limiit}
+                        protsent={protsent(kulutatud, kategooria.limiit)}
+                        ule={ule}
+                      />
+                      {ule > 0 && aktiivsedSoovitused.some(soovitus => soovitus.id === "r1-" + kategooria.id) && <VihjeRida soovitus={"r1-" + kategooria.id} />}
+                    </Fragment>
+                  )
+                })}
+              </div>
+            </Aken>
+          }
         </div>
 
         <div className="ylevaade-eesmargid">

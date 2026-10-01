@@ -46,7 +46,8 @@
     "tahtaeg_minevikus": "The deadline must be next month or later.",
     "valja_isiklik": "The goal only has {{summa}}.",
     "valja_panus": "Your contribution is {{summa}}.",
-    "juba_kutsutud": "This address has already been invited."
+    "juba_kutsutud": "This address has already been invited.",
+    "maksepaev_puudub": "Choose a payment day."
   },
   "sisselogimine": {
     "pealkiri": "Welcome back",
@@ -111,7 +112,9 @@
     "lisa_esimene_kulu": "Add your first expense",
     "ava_eelarve": "Open budget",
     "kategooriad": "Categories",
-    "lisa_eesmark": "Add a goal"
+    "lisa_eesmark": "Add a goal",
+    "pysikulud_tekst": "Payday is on day {{paev}} of the month. Add your fixed costs and we'll work out your free money.",
+    "lisa_pysikulud": "Add fixed costs"
   },
   "eelarve": {
     "pealkiri": "Budget",
@@ -541,7 +544,22 @@
       "tellimused": "Subscriptions",
       "liising": "Car lease",
       "kindlustus": "Insurance"
-    }
+    },
+    "pealkiri": "Fixed costs",
+    "kokku_kuus": "Total per month",
+    "arv_one": "{{count}} fixed cost",
+    "arv_other": "{{count}} fixed costs",
+    "arvestatud": "included in your free money",
+    "paeval": "on day {{paev}}",
+    "paev_maaramata": "No payment day",
+    "vali_paev": "Choose a day",
+    "tyhi": "No fixed costs yet. Add rent, utilities and other monthly payments and we'll work out your free money.",
+    "muuda": "Edit fixed cost",
+    "salvesta": "Save",
+    "kustuta": "Delete fixed cost",
+    "lisatud": "Fixed cost added.",
+    "salvestatud": "Changes saved.",
+    "kustutatud": "Fixed cost {{nimi}} deleted."
   },
   "kategooriad": {
     "toit": "Groceries",

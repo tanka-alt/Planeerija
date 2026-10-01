@@ -37,6 +37,7 @@ const demoLingid = [
   { nimi: "Alustamine 4 · kokkuvõte", aadress: "/alustamine/4", ikoon: "kalender" },
   { nimi: "Ülevaade", aadress: "/", ikoon: "ylevaade" },
   { nimi: "Ülevaade · tühi olek", aadress: "/?olek=tyhi", ikoon: "ylevaade", demo: true },
+  { nimi: "Püsikulud", aadress: "/pysikulud", ikoon: "tellimused" },
   { nimi: "Eelarve", aadress: "/eelarve", ikoon: "eelarve" },
   { nimi: "Eelarve · Tulud (suunamine, tuluallika lisamine)", aadress: "/eelarve?vaade=tulud", ikoon: "palk" },
   { nimi: "Kategooria · Väljas söömine (üle plaani)", aadress: "/eelarve/valjas_soomine", ikoon: "valjas_soomine" },

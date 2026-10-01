@@ -77,6 +77,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] E7 Uus ja muuda eesmärki, isikliku eesmärgi kustutamine (ikoonid, bänner ja pildi üleslaadimine, eesmärkide tühi olek)
 - [x] E7b Väljakanne ja ühise eesmärgi kustutamine (taotlus „Ootel“, demo nõusolek)
 - [x] E8 Kutsumine ja kutse vastuvõtmine (link, e-post, kontaktid äpist, kutsutud vormis ja eesmärgil, Sandra vaade ja liitumise kinnitus)
+- [x] E9 Püsikulud (leht, lisamine/muutmine/kustutamine ühes paneelis, onboardingu sama vorm, Ülevaate 1b ja Konto rida)
 
 ---
 
@@ -85,14 +86,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2
 
 Iga prompti juurde käib: vaata disainist (ekraanide numbrid leiad disain/0 Sisukord.dc.html failist) ja järgi täpselt; kui minu kirjeldus erineb, on disain õige. Kasuta olemasolevaid komponente. Kõik numbrid tulevad arvutused/ funktsioonidest koos kontrollnäidetega. Tekstid tõlkevõtmetega, ka inglise keeles.
-
-#### [ ] E9 Püsikulud
-
-```
-Ehita püsikulude leht /pysikulud (disaini järgi): nimekiri, kokku 835 €, "+ Lisa püsikulu" (AlumineLeht: nimi, summa, maksepäev). Rida avab muutmise samas paneelis, seal ka kustutamine.
-Lingid: Ülevaate tühja oleku "Lisa püsikulud", lähenevate püsikulude aken, onboardingu samm 2 "Lisa oma püsikulu" kasutab sama paneeli.
-Püsikulude muutmisel uueneb vaba raha kõikjal.
-```
 
 #### [ ] E10 Eesmärgi ajutine peatamine (R7)
 
