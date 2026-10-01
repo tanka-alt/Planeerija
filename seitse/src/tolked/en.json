@@ -127,7 +127,8 @@
     "kokku": "Total {{summa}}",
     "ava_paevad": "Open by day",
     "muuda_kategooriaid": "Edit categories",
-    "ule_plaani_tekst": "{{kategooria}} went over plan by {{summa}}."
+    "ule_plaani_tekst": "{{kategooria}} went over plan by {{summa}}.",
+    "paev_kuu": "{{kuu}}/{{paev}}"
   },
   "tulud": {
     "laekunud_kokku": "Received in total",
@@ -177,6 +178,31 @@
     "liikus": "{{summa}} moved to {{eesmark}}",
     "nyyd_kohal": "You are now at {{protsent}}%",
     "tagasi_tuludesse": "Back to income"
+  },
+  "konto": {
+    "pealkiri": "Profile",
+    "muuda_bannerit": "Change banner",
+    "muuda_pilti": "Change profile picture",
+    "ruhm_konto": "Account",
+    "ruhm_vahendid": "Money",
+    "ruhm_rakendus": "App",
+    "ruhm_satted": "Settings",
+    "profiil": "Profile",
+    "turvalisus": "Security",
+    "kontod": "Accounts",
+    "kategooriad": "Categories",
+    "pysikulud": "Fixed costs",
+    "sissetulek": "Income and payday",
+    "jagamine": "Sharing",
+    "privaatsusreziim": "Privacy mode",
+    "peidab_summad": "Hides amounts",
+    "keel": "Language",
+    "teavitused": "Notifications",
+    "privaatsus": "Privacy and data",
+    "ekspordi": "Export data",
+    "valja_pealkiri": "Log out?",
+    "valja_tekst": "You can log back in any time with the same email.",
+    "tyhista": "Cancel"
   },
   "kategooria": {
     "pealkiri": "Category",
@@ -239,7 +265,7 @@
     "vaja_kuus": "Needed per month",
     "plaanis": "Planned",
     "puudu": "To go",
-    "yhine_tekst": "{{puudu}} to go. At this pace you'll get there in {{kuid}} months, by {{paev}} {{kuuks}}.",
+    "yhine_tekst": "{{puudu}} to go. At this pace you'll get there in {{kuid}} months, by {{kuuks}} {{paev}}.",
     "isiklik_tekst": "{{puudu}} to go. To get there by {{kuuks}}, you need {{summa}} a month.",
     "tahtajata_tekst": "{{puudu}} to go. There's no deadline, so add money whenever you can.",
     "kanna": "Add to goal",
@@ -350,7 +376,15 @@
     "lisa": "Add fixed cost",
     "nimi_naide": "e.g. Kindergarten",
     "maksepaev": "Payment day",
-    "maksepaev_valik": "Day {{paev}}"
+    "maksepaev_valik": "Day {{paev}}",
+    "nimed": {
+      "yyr": "Rent",
+      "kommunaalid": "Utilities",
+      "telefon": "Phone and internet",
+      "tellimused": "Subscriptions",
+      "liising": "Car lease",
+      "kindlustus": "Insurance"
+    }
   },
   "kategooriad": {
     "toit": "Groceries",

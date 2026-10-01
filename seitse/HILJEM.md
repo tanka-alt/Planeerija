@@ -76,7 +76,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Backendi pole: parooli ei kontrollita, sobib iga täidetud parool. E-post on eeltäidetud näidiskasutaja e-postiga. Backendiga: päris kontroll ja vale parooli veateade.
 - „Unustasid parooli?“ on keelatud sildiga „Tulekul“ → parooli taastamine (3g, 3h), etapp 3.
-- „Logi välja“ nupp on ajutiselt ainult `/naidised` lehel → Konto lehele (etapp 3) koos väljalogimise kinnitusega (`KinnitusDialoog`).
+- Konto lehe väljalogimise kinnitus (4a) on praegu `AlumineLeht keskel` → `KinnitusDialoog` (E3). `/naidised` lehel jääb „Logi välja“ demo jaoks alles (ilma kinnituseta).
 - Sisselogimine laeb alati Kertu näidisandmed (ka pärast registreerimist): backendi pole, kasutajaid ei eristata. Backendiga: iga kasutaja oma andmed.
 - Sisse logitud kasutaja näeb `/sisselogimine` aadressil ikka vormi (ei suunata Ülevaatele).
 
@@ -100,7 +100,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Ülevaate leht (Banner)
 
-- Ülevaate bänneri pilt `ulevaade-banner.jpg` → asendada `kertu-banner.jpg`-ga (mõlemad on kaustas `public/pildid/`).
+- Ülevaate bänneri pilt `ulevaade-banner.jpg` → asendada `kertu-banner.jpg`-ga (mõlemad on kaustas `public/pildid/`). Sama pilt on ka Konto lehe profiilikaardil (`Konto.jsx`), vahetada mõlemas kohas (kasutaja andmetes bänneri välja pole).
 
 ## Valge riba fookusaknas, lisad
 
@@ -159,10 +159,23 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Näidisandmetes on Lisatöö ühekordne, aga ajaloos laekunud kolm korda (juuni, aug, sept), et „Viimased 6 kuud“ klapiks disainiga.
 - Laekumise kuupäev on brauseri kuupäevaväli (disainis tekst + kalendri ikoon), konto on brauseri `<select>` (disainis nool paremal).
 
+## Konto (E2)
+
+- Read Profiil, Turvalisus, Kontod, Kategooriad, Püsikulud, Sissetulek ja palgapäev, Jagamine, Privaatsusrežiim, Teavitused, Privaatsus ja andmed, Ekspordi andmed on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3; Püsikulud E9). Disaini väärtused paremal (3, 6, 835 €, 10., 2, „Sees“) ja nool tulevad koos alamlehtedega.
+- Bänneri ja profiilipildi pliiatsinupud on keelatud → profiili muutmine (3n, etapp 3).
+- Keele valik on `AlumineLeht` (prompti järgi); disainis on see eraldi leht 3v.
+- Päise kolme punktiga nupp ei tee midagi.
+- Veebi paigutus (8 Veeb Profiil) pole tehtud; veebis on leht 640px veerus keskel.
+
+## Inglise keel (E2 kontroll)
+
+- Kasutaja andmed jäävad selles keeles, milles need on sisestatud: näidisandmetes eesmärgid (Lissaboni reis, Uus diivan, Puhvrifond), tuluallikad (Palk, Lisatöö), kontod (Palgakonto, Säästukonto) ja tehingute märkmed on eesti keeles. Vaikekategooriad ja onboardingu vaikimisi püsikulud tõlgitakse (`kategooriad.*`, `pysikulud.nimed.*`).
+- Püsikulude lehel (E9) näidata vaikimisi püsikulu nime samamoodi tõlgituna (`t("pysikulud.nimed." + ikoon, nimi)`, va ikoon „muu“).
+- `/naidised` lehe demo navigatsiooni nimed on tõlkimata (arendaja leht).
+
 ## Planeeri (etapp 2 ja 3)
 
 - `/planeeri` algusvaates (2n) on etapis 1 ainult teemad (Auto töötab, Reis/Kodu/Muu „Tulekul“). Puudu: „Assistent soovitab“ (R1–R6 kaardid), vaba teksti väli (vestlus, etapp 3), „Minu plaanid“ (Vaata / Võta tagasi), päise assistendi seadete nupp.
-- Menüü link `/konto` viib praegu tühjale lehele, sest route'i pole.
 
 ## VeebiPais
 

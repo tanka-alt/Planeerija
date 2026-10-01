@@ -15,4 +15,10 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false }
 });
 
+// Lehe keel ekraanilugejale (<html lang="et"> või "en"): käivitamisel ja iga kord, kui keel vahetub
+document.documentElement.lang = i18n.language;
+i18n.on("languageChanged", keel => {
+  document.documentElement.lang = keel;
+});
+
 export default i18n

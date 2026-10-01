@@ -127,7 +127,8 @@
     "kokku": "Kokku {{summa}}",
     "ava_paevad": "Ava päevade kaupa",
     "muuda_kategooriaid": "Muuda kategooriaid",
-    "ule_plaani_tekst": "{{kategooria}} läks plaanist üle {{summa}} võrra."
+    "ule_plaani_tekst": "{{kategooria}} läks plaanist üle {{summa}} võrra.",
+    "paev_kuu": "{{paev}}.{{kuu}}"
   },
   "tulud": {
     "laekunud_kokku": "Laekunud kokku",
@@ -177,6 +178,31 @@
     "liikus": "{{summa}} liikus eesmärgile {{eesmark}}",
     "nyyd_kohal": "Nüüd oled {{protsent}}% kohal",
     "tagasi_tuludesse": "Tagasi tuludesse"
+  },
+  "konto": {
+    "pealkiri": "Profiil",
+    "muuda_bannerit": "Muuda bännerit",
+    "muuda_pilti": "Muuda profiilipilti",
+    "ruhm_konto": "Konto",
+    "ruhm_vahendid": "Vahendid",
+    "ruhm_rakendus": "Rakendus",
+    "ruhm_satted": "Sätted",
+    "profiil": "Profiil",
+    "turvalisus": "Turvalisus",
+    "kontod": "Kontod",
+    "kategooriad": "Kategooriad",
+    "pysikulud": "Püsikulud",
+    "sissetulek": "Sissetulek ja palgapäev",
+    "jagamine": "Jagamine",
+    "privaatsusreziim": "Privaatsusrežiim",
+    "peidab_summad": "Peidab summad",
+    "keel": "Keel",
+    "teavitused": "Teavitused",
+    "privaatsus": "Privaatsus ja andmed",
+    "ekspordi": "Ekspordi andmed",
+    "valja_pealkiri": "Logi välja?",
+    "valja_tekst": "Saad igal ajal sama e-postiga tagasi sisse logida.",
+    "tyhista": "Tühista"
   },
   "kategooria": {
     "pealkiri": "Kategooria",
@@ -350,7 +376,15 @@
     "lisa": "Lisa püsikulu",
     "nimi_naide": "nt Lasteaed",
     "maksepaev": "Maksepäev",
-    "maksepaev_valik": "{{paev}}. kuupäev"
+    "maksepaev_valik": "{{paev}}. kuupäev",
+    "nimed": {
+      "yyr": "Üür",
+      "kommunaalid": "Kommunaalid",
+      "telefon": "Telefon ja internet",
+      "tellimused": "Tellimused",
+      "liising": "Liising",
+      "kindlustus": "Kindlustus"
+    }
   },
   "kategooriad": {
     "toit": "Toit",

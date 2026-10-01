@@ -69,6 +69,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2
 
 - [x] E1 Tulud (tulude vaade, tuluallika lisamine, oodatud tulu kinnitamine, lisatulu suunamine)
+- [x] E2 Keele vahetus ja lihtne Konto leht (keel, logi välja, ülejäänud „Tulekul“; inglise keele kontroll)
 
 ---
 
@@ -77,17 +78,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2
 
 Iga prompti juurde käib: vaata disainist (ekraanide numbrid leiad disain/0 Sisukord.dc.html failist) ja järgi täpselt; kui minu kirjeldus erineb, on disain õige. Kasuta olemasolevaid komponente. Kõik numbrid tulevad arvutused/ funktsioonidest koos kontrollnäidetega. Tekstid tõlkevõtmetega, ka inglise keeles.
-
-#### [ ] E2 Keele vahetus ja lihtne Konto leht
-
-```
-Tee lihtne Konto leht (disain/7 Profiil.dc.html), kus on praegu ainult:
-- kasutaja pilt ja nimi;
-- rida "Keel": valik Eesti / English (AlumineLeht linnukesega). Valik vahetab kogu äpi keele kohe ja salvestatakse localStorage'isse. Summad ja kuupäevad vormindatakse valitud keele järgi;
-- "Logi välja".
-Ülejäänud Konto read on etapp 3: näita need disaini järgi, aga sildiga "Tulekul" (lisa HILJEM.md-sse).
-Kontrolli kõik lehed inglise keeles läbi: kas mõni tekst on tõlkimata või läheb nupust/aknast välja. Paranda.
-```
 
 #### [ ] E3 Etapi 2 komponendid
 

@@ -115,6 +115,11 @@ function Alustamine() {
     mineSammule(2);
   }
 
+  // 2. Püsikulu nimi: vaikimisi püsikulu nimi tõlgitakse (ikooni järgi), kasutaja enda lisatud nimi jääb nagu on
+  function pysikuluNimi(pysikulu) {
+    return pysikulu.ikoon === "muu" ? pysikulu.nimi : t("pysikulud.nimed." + pysikulu.ikoon, pysikulu.nimi);
+  }
+
   // 2. Muudab ühte püsikulu (summa või sees/väljas)
   function muudaPysikulu(id, muutus) {
     setPysikulud(pysikulud.map(pysikulu => pysikulu.id === id ? { ...pysikulu, ...muutus } : pysikulu));
@@ -303,9 +308,9 @@ function Alustamine() {
               {pysikulud.map(pysikulu =>
                 <div key={pysikulu.id} className={pysikulu.sees ? "pysikulu-rida" : "pysikulu-rida valjas"}>
                   <span className="rida-ikoon"><Ikoon nimi={pysikulu.ikoon} suurus={20} /></span>
-                  <span className="pysikulu-nimi">{pysikulu.nimi}</span>
+                  <span className="pysikulu-nimi">{pysikuluNimi(pysikulu)}</span>
                   <label className="pysikulu-summa">
-                    <span className="peidetud">{t("alustamine.summa_silt", { nimi: pysikulu.nimi })}</span>
+                    <span className="peidetud">{t("alustamine.summa_silt", { nimi: pysikuluNimi(pysikulu) })}</span>
                     <input
                       inputMode="decimal"
                       placeholder="—"
@@ -316,7 +321,7 @@ function Alustamine() {
                     €
                     {pysikulu.sees && <Ikoon nimi="pliiats" suurus={14} />}
                   </label>
-                  <Luliti sees={pysikulu.sees} silt={pysikulu.nimi} muuda={uus => muudaPysikulu(pysikulu.id, { sees: uus })} />
+                  <Luliti sees={pysikulu.sees} silt={pysikuluNimi(pysikulu)} muuda={uus => muudaPysikulu(pysikulu.id, { sees: uus })} />
                 </div>
               )}
             </div>

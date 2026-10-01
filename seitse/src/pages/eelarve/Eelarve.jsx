@@ -107,8 +107,8 @@ function Eelarve() {
               {viimased.paevad.map((paev, i) => {
                 const kuupaev = new Date(paev.kuupaev);
                 const nadalapaev = kuupaev.toLocaleDateString(keel, { weekday: "long" });
-                // "23.9": päev ja kuu ilma nullideta
-                const paevKuu = Number(paev.kuupaev.slice(8)) + "." + Number(paev.kuupaev.slice(5, 7));
+                // "23.9" (inglise keeles "9/23"): päev ja kuu ilma nullideta, järjekord tõlkest
+                const paevKuu = t("eelarve.paev_kuu", { paev: Number(paev.kuupaev.slice(8)), kuu: Number(paev.kuupaev.slice(5, 7)) });
                 return (
                   <li key={paev.kuupaev} className={i === 0 ? "paev tana" : "paev"}>
                     <span className="paev-nimi">

@@ -18,6 +18,7 @@ import Eesmark from "./pages/eesmargid/Eesmark";
 import Planeeri from "./pages/planeeri/Planeeri";
 import PlaneerijaVoog from "./pages/planeeri/PlaneerijaVoog";
 import Naidised from "./pages/naidised/Naidised";
+import Konto from "./pages/konto/Konto";
 
 function App() {
   const { sisselogitud, kasutaja } = useContext(EelarveContext);
@@ -61,6 +62,7 @@ function App() {
         <Route path="/planeeri" element={<Planeeri />} />
         <Route path="/planeeri/:teema" element={<PlaneerijaVoog />} />
         <Route path="/planeeri/:teema/:samm" element={<PlaneerijaVoog />} />
+        <Route path="/konto" element={<Konto />} />
 
         {/* Komponentide näidised (menüüs linki pole) */}
         <Route path="/naidised" element={<Naidised />} />

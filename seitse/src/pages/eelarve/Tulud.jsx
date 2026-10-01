@@ -260,7 +260,7 @@ function Tulud() {
               ref={kinnitusSummaRef}
               silt={t("vorm.summa")}
               klaviatuur="decimal"
-              vaartus={kinnitatavOlek.summa ? String(kinnitatavOlek.summa).replace(".", ",") : ""}
+              vaartus={kinnitatavOlek.summa ? kinnitatavOlek.summa.toLocaleString(keel, { useGrouping: false }) : ""}
               lopp={<>€<Ikoon nimi="pliiats" suurus={16} /></>}
               viga={kinnitusViga}
             />

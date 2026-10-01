@@ -204,7 +204,9 @@ function vajalikSissemakse(sihtsumma, kogutud, kuid) { ... }
 - Numbritega tekstid muutujatega: `t("ylevaade.paevi_palgapaevani", { paevi: 17 })`, JSON-is `"Palgapäevani {{paevi}} päeva"`. Ainsus ja mitmus i18n abil. **Selgita mõlemat enne esimest kasutamist.**
 - Summad ja kuupäevad vormindatakse keele järgi (`toLocaleString`).
 - Ka kategooriate nimed ja planeerija küsimused on tõlkevõtmetega.
-- Keele valik on Konto → Keel ja salvestatakse localStorage'isse.
+- Keele valik on Konto → Keel (`AlumineLeht`, Eesti / English linnukesega): `i18n.changeLanguage(kood)` vahetab kogu äpi keele kohe ja valik salvestatakse localStorage'isse (võti `"keel"`, i18n.js loeb selle käivitamisel). `<html lang>` muudetakse i18n.js-is (`i18n.on("languageChanged", ...)`).
+- Kuupäev, mille osad pannakse ise kokku, tuleb tõlkest, mitte koodist (nt `t("eelarve.paev_kuu", { paev, kuu })`: „23.9“ / „9/23“). Muidu `toLocaleDateString(keel, ...)`.
+- Kasutaja sisestatud nimed (eesmärgid, tuluallikad, kontod, märkmed) ei tõlgi. Vaikimisi nimed tõlgitakse: kategooriad `t("kategooriad." + id, nimi)`, onboardingu püsikulud `t("pysikulud.nimed." + ikoon, nimi)` (va ikoon „muu“).
 - Ingliskeelsed tõlked tehakse iga lehe lõpus.
 
 ## CSS
@@ -365,7 +367,7 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | Uus / muuda eesmärki | `/eesmargid/uus`, `/eesmargid/:id/muuda` | sama komponent; kutsumise paneel | 2 |
 | Kutse | `/kutse/:kood` | Sandra vaade, liitumise kinnitus | 2 |
 | Püsikulud | `/pysikulud` | lisamise paneel | 2 |
-| Konto | `/konto` | väljalogimise kinnitus | 3 |
+| Konto | `/konto` | disain 2u (E2): Pais „Profiil“, profiilikaart (bänner `ulevaade-banner.jpg`, 84px pilt `"/pildid/" + kasutaja.pilt` või esitäht, keelatud pliiatsid, nimi, e-post), rühmad Konto / Vahendid / Rakendus / Sätted (40px ikoonidega read), „Logi välja“. Töötab ainult Keel (AlumineLeht, Eesti/English) ja Logi välja (kinnitus 4a `AlumineLeht keskel` → `logiValja()` → `/sisselogimine`); teised read „Tulekul“. Veebis 640px veerus | 2–3 |
 | Konto alamlehed | `/konto/profiil`, `/turvalisus`, `/sissetulek`, `/kontod`, `/kategooriad`, `/keel`, `/teavitused`, `/privaatsus` | lisa konto/kaart, kategooria muutmine, kustuta konto | 3 |
 | Vestlus | `/planeeri/vestlus` | mõtleb, viga, internetita, soovituskaart | 3 |
 | Assistendi seaded | `/planeeri/seaded` | | 3 |

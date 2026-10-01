@@ -12,7 +12,8 @@
    9. Planeerija voog
    10. Planeeri
    11. Tulud
-   12. Suunamise kinnitus */
+   12. Suunamise kinnitus
+   13. Konto */
 
 /* ========== 1. LEHE RAAM ========== */
 /* Mobiil: sisu 16px servast, akende vahe 12px.
@@ -2040,6 +2041,199 @@
 
 @media (min-width: 1024px) {
   .suunatud {
+    max-width: 640px;
+  }
+}
+
+/* ========== 13. KONTO ========== */
+/* Profiil (2u): valge kaart, üleval 130px bänner, selle peal 84px ümar pilt, nimi ja e-post keskel */
+.konto-profiil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 18px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+  text-align: center;
+}
+
+.konto-banner {
+  position: relative;
+  align-self: stretch;
+  height: 130px;
+  overflow: hidden;
+  border: 1px solid var(--katkendjoon);
+  border-radius: var(--akna-raadius);
+}
+
+.konto-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.konto-pilt {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin-top: -50px;
+}
+
+.konto-pilt img,
+.konto-taht {
+  width: 84px;
+  height: 84px;
+  border: 4px solid var(--aken);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--katkendjoon);
+  object-fit: cover;
+}
+
+/* Pildita kasutajal esitäht kasutaja värvi pinnal */
+.konto-taht {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--id-pind, var(--taust));
+  font-family: var(--font-pealkiri);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* Muutmise nupud (etapp 3): valged, bänneril paremal üleval, pildil paremal all */
+.konto-muuda {
+  position: absolute;
+  z-index: 1;
+}
+
+.konto-banner .konto-muuda {
+  top: 10px;
+  right: 10px;
+}
+
+.konto-pilt .konto-muuda {
+  right: -6px;
+  bottom: -2px;
+}
+
+.konto-muuda .nupp-ikoon {
+  width: 36px;
+  height: 36px;
+  background: var(--aken);
+}
+
+.konto-pilt .konto-muuda .nupp-ikoon {
+  width: 32px;
+  height: 32px;
+}
+
+.konto-profiil h2 {
+  font-size: 22px;
+  line-height: 27px;
+}
+
+.konto-epost {
+  color: var(--tekst-hall);
+  font-size: 14px;
+}
+
+/* Rühma pealkiri akende vahel */
+.konto-ruhm {
+  padding: 8px 6px 0;
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+}
+
+/* Read valges aknas: 60px, ikoon 40px, vahel eraldusjoon */
+.konto-read {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 18px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.konto-read .nimekirja-rida {
+  min-height: 60px;
+}
+
+.konto-read .nimekirja-rida + .nimekirja-rida,
+.konto-keel + .konto-keel {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.konto-read .rida-ikoon {
+  width: 40px;
+  height: 40px;
+}
+
+.konto-vaartus {
+  color: var(--tekst-hall);
+  font-size: 14px;
+}
+
+/* Paremal väärtus ja nool samal real */
+.konto-read .rida-parem:has(.konto-vaartus) {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Keele valik (3v): nimi vasakul, valitud keelel linnuke paremal */
+.konto-keel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--tekst);
+  font-size: var(--pohitekst);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.konto-keel svg {
+  color: var(--ikoon);
+}
+
+/* Rida on ühes valges aknas üksteise all: rõngas rea sees */
+.konto-keel:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+/* Väljalogimise kinnitus (4a): pealkiri ja tekst keskel, nupud üksteise all */
+.konto-valja {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.konto-valja h2 {
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.konto-valja .vaike {
+  padding: 0 12px 10px;
+}
+
+.konto-valja .nupp-teisene {
+  background: var(--aken);
+}
+
+@media (min-width: 1024px) {
+  .konto {
     max-width: 640px;
   }
 }
