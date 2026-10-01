@@ -28,7 +28,7 @@ function PlaneerijaVoog() {
   const keel = i18n.language;
   const navigate = useNavigate();
   const { teema, samm } = useParams();
-  const { tana, kasutaja, kategooriad, pysikulud, tuluallikad, eesmargid, kontod, salvestaPlaan } = useContext(EelarveContext);
+  const { tana, kasutaja, kategooriad, pysikulud, tuluallikad, eesmargid, kontod, salvestaPlaan, lisaPlaan, votaPlaanTagasi } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Vastused (vaikimisi disaini valikud): summa, aeg, kärbitavad kategooriad, auto kulud, säästud
@@ -125,9 +125,9 @@ function PlaneerijaVoog() {
     mine(5);
   }
 
-  // Kinnitamine: uued limiidid, eesmärk "Auto", säästude korral väiksem säästukonto jääk; endine seis jääb "Võta tagasi" jaoks
+  // Kinnitamine: uued limiidid, eesmärk "Auto", säästude korral väiksem säästukonto jääk.
+  // Plaan läheb Planeeri "Minu plaanid" alla, kus on ka endised summad "Võta tagasi" jaoks
   function kinnita() {
-    const enne = { kategooriad, eesmargid, kontod };
     const uuedKategooriad = kategooriad.map(kategooria => {
       const rida = variant.read.find(r => r.id === kategooria.id);
       return rida ? { ...kategooria, limiit: rida.uus } : kategooria;
@@ -150,14 +150,24 @@ function PlaneerijaVoog() {
       : kontod;
 
     salvestaPlaan({ kategooriad: uuedKategooriad, eesmargid: eesmargid.concat(auto), kontod: uuedKontod });
-    setKinnitus({ enne, variant, eesmarkId: id, saastud: saastudSumma });
+    const plaan = lisaPlaan({
+      tyyp: "auto",
+      kuud: variant.kuud,
+      kuus: variant.kuus,
+      eesmarkId: id,
+      kategooriad: variant.read.map(rida => ({ id: rida.id, praegu: rida.limiit, uus: rida.uus })),
+      saastud: saastudSumma,
+      kontoId: saastuk ? saastuk.id : null,
+      aadress: "/eesmargid/" + id
+    });
+    setKinnitus({ variant, eesmarkId: id, saastud: saastudSumma, plaan });
     mine("kinnitatud");
   }
 
-  // "Võta tagasi": endised limiidid, eesmärgid ja kontod tagasi, teade, tagasi tulemuse juurde
+  // "Võta tagasi": endised limiidid tagasi, eesmärk "Auto" ära, säästud kontole tagasi; teade, tagasi tulemuse juurde
   function votaTagasi() {
     if (kinnitus) {
-      salvestaPlaan(kinnitus.enne);
+      votaPlaanTagasi(kinnitus.plaan);
       setKinnitus(null);
     }
     naitaTeadet(t("planeerija.taastatud"));

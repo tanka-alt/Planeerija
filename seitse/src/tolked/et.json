@@ -366,7 +366,16 @@
     "taastatud": "Endised summad taastatud.",
     "kysi": "Küsi assistendilt",
     "mida_saavutada": "Mida soovid saavutada?",
-    "andmed_kontol": "Sinu andmed jäävad sinu kontole."
+    "andmed_kontol": "Sinu andmed jäävad sinu kontole.",
+    "limiidid_uuendatud_teade": "Limiidid uuendatud.",
+    "sissemakse_teade": "{{eesmark}} saab nüüd {{summa}} kuus.",
+    "plaan_sissemakse": "{{eesmark}} · sissemakse",
+    "plaan_auto": "Auto sissemakse",
+    "plaan_kuus": "{{vana}} → {{uus}} kuus",
+    "minu_plaanid": "Minu plaanid",
+    "plaanid_tyhi": "Siia jäävad kõik plaanid, mille kinnitad.",
+    "vaata": "Vaata",
+    "seaded": "Assistendi seaded"
   },
   "soovitus": {
     "silt": "Soovitus",
@@ -412,7 +421,13 @@
     "vaata_kategooriat": "Vaata kategooriat",
     "selge": "Selge",
     "suuna_kuus": "Suuna {{summa}} kuus",
-    "suuna_soovitatud": "Suuna soovitatud kohta"
+    "suuna_soovitatud": "Suuna soovitatud kohta",
+    "assistent": "Assistent",
+    "assistent_soovitab": "Assistent soovitab",
+    "r6_pealkiri": "Soovitused tulevad paari päeva pärast",
+    "r6_tekst": "Kui oled lisanud mõned kulud, näen, kuhu raha läheb, ja oskan soovitada.",
+    "tostame": "Tõstame raha ümber",
+    "tostame_info": "Kategoorias {{doonor}} on sel perioodil jäänud {{jaak}} puutumata."
   },
   "pysikulud": {
     "lisa": "Lisa püsikulu",

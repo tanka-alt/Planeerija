@@ -12,13 +12,11 @@ import LisaTehing from "./LisaTehing";
 function VeebiPais() {
   const { t, i18n } = useTranslation();
   const { pathname } = useLocation();
-  const { tana } = useContext(EelarveContext);
+  const { tana, lugemata } = useContext(EelarveContext);
 
   // "Lisa kulu" paneel avatud või kinni
   const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
 
-  // Ajutine: lugemata soovituste täpp, hiljem tuleb assistendist
-  const lugemata = true;
 
   // Tänane kuupäev valitud keeles, näiteks "kolmapäev, 23. september"
   const kuupaev = new Date(tana).toLocaleDateString(i18n.language, { weekday: "long", day: "numeric", month: "long" });

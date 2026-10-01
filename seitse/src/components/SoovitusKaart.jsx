@@ -1,7 +1,8 @@
 // SoovitusKaart.jsx – assistendi soovituse kaart (disain 7 Assistent, olekud 1–9). Olek tuleb propsina:
 // "soovitus" (tekst, "Miks?", kaks nuppu), "motleb", "eelvaade" (mis muutub), "kinnitatud", "tagasi_voetud",
 // "vahe_andmeid", "viga", "positiivne" (ainult teade, suletav)
-// pohi / teine: nupud { silt, onClick }; read: eelvaate read [{ nimi, praegu, uus }]; id: ankur (nt "soovitus-r1")
+// pohi / teine: nupud { silt, onClick }; read: eelvaate read [{ nimi, praegu, uus }]; id: ankur (nt "soovitus-r1");
+// pealkiri: valikuline pealkiri logo kõrval (nt R5 kaardil „Assistent“, disain 4f)
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { vormindaSumma } from "../arvutused/yldine";
@@ -10,7 +11,7 @@ import Silt from "./Silt";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 
-function SoovitusKaart({ id, olek = "soovitus", tekst, miks, algMiksAvatud = false, read, kokkuvote, pohi, teine, sulge }) {
+function SoovitusKaart({ id, olek = "soovitus", pealkiri, tekst, miks, algMiksAvatud = false, read, kokkuvote, pohi, teine, sulge }) {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
 
@@ -40,6 +41,7 @@ function SoovitusKaart({ id, olek = "soovitus", tekst, miks, algMiksAvatud = fal
         <Taepiring suurus={28} />
         {(olek === "soovitus" || olek === "kinnitatud") && <Silt variant="soovitus">{t("soovitus.silt")}</Silt>}
         {olek === "eelvaade" && <h3>{t("soovitus.eelvaade")}</h3>}
+        {pealkiri && <h3>{pealkiri}</h3>}
         {olek === "positiivne" && sulge &&
           <span className="soovitus-sulge"><Nupp variant="ikoon" silt={t("yldine.sulge")} onClick={sulge}><Ikoon nimi="sulge" suurus={16} /></Nupp></span>
         }

@@ -366,7 +366,16 @@
     "taastatud": "Previous amounts restored.",
     "kysi": "Ask the assistant",
     "mida_saavutada": "What would you like to achieve?",
-    "andmed_kontol": "Your data stays in your account."
+    "andmed_kontol": "Your data stays in your account.",
+    "limiidid_uuendatud_teade": "Limits updated.",
+    "sissemakse_teade": "{{eesmark}} now gets {{summa}} a month.",
+    "plaan_sissemakse": "{{eesmark}} · contribution",
+    "plaan_auto": "Car down payment",
+    "plaan_kuus": "{{vana}} → {{uus}} a month",
+    "minu_plaanid": "My plans",
+    "plaanid_tyhi": "All the plans you confirm will appear here.",
+    "vaata": "View",
+    "seaded": "Assistant settings"
   },
   "soovitus": {
     "silt": "Suggestion",
@@ -412,7 +421,13 @@
     "vaata_kategooriat": "View category",
     "selge": "Got it",
     "suuna_kuus": "Move {{summa}} a month",
-    "suuna_soovitatud": "Move to the suggested goal"
+    "suuna_soovitatud": "Move to the suggested goal",
+    "assistent": "Assistant",
+    "assistent_soovitab": "Assistant suggests",
+    "r6_pealkiri": "Suggestions will come in a couple of days",
+    "r6_tekst": "Once you have added a few expenses, I can see where your money goes and make suggestions.",
+    "tostame": "Let's move money",
+    "tostame_info": "{{doonor}} has had {{jaak}} untouched this period."
   },
   "pysikulud": {
     "lisa": "Add fixed cost",

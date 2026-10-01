@@ -131,7 +131,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kategooria detailis (2g) on vihjerida hoiatuse all samas aknas → `VihjeRida`.
 - Tuludes (3a) on suunamata lisatulu akna all vihjerida „Assistendil on ettepanek →“ (R4) → `VihjeRida`.
 - Eesmärgi detailis (4p, Uus diivan „veidi maas“) on „Soovituslik sissemakse“ aknas teksti all vihjerida „Assistendil on ettepanek →“ (R3) → `VihjeRida`.
-- `const lugemata = true` failides `TabRiba.jsx` ja `VeebiPais.jsx` → tuleb assistendi soovitustest (lugemata soovitusi on või pole). Siis ka ühte kohta, mitte kahte.
 
 ## Planeerija voog (L8)
 
@@ -140,7 +139,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Säästud: võetakse alati 500 € suurima jäägiga mittepõhikontolt; summat valida ei saa.
 - Variantide kirjeldused on valmistekstid variandi järgi (disainis on need käsitsi kirjutatud konkreetsete kärbete jaoks). AI kiht võiks need hiljem sõnastada.
 - Tulemuse ja variandi päises on disainis kolme punktiga menüünupp → praegu pole (menüüd pole veel).
-- „Võta tagasi“ töötab ainult samas seansis (endine seis on lehe olekus). Kui leht vahepeal uuesti laadida, ei saa tagasi võtta → Planeeri „Minu plaanid“ (etapp 2) peab plaani ajaloo salvestama.
+- Planeerija plaan läheb Planeeri „Minu plaanid“ alla (E5) ja selle saab sealt ka hiljem tagasi võtta. Tagasivõtmine taastab limiidid, mis plaan muutis, eemaldab eesmärgi „Auto“ ja paneb säästud kontole tagasi; kui vahepeal on samu limiite käsitsi muudetud, kirjutatakse need üle.
 - Kinnitamisel ei looda tehingut ega igakuist ülekannet; eesmärk „Auto“ saab plaanitud kuusumma. Päris ülekanded → backend.
 - Otse avatud `/planeeri/auto/kinnitatud` (demo) näitab praegu arvutatud varianti; „Vaata eesmärki“ viib siis eesmärkide lehele.
 - Veebi paigutus (8 Veeb Planeeri) pole tehtud; veebis on voog 640px veerus keskel.
@@ -180,14 +179,19 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Assistendi reeglikiht (E4)
 
-- `soovitused()` on valmis, aga ükski leht seda veel ei kasuta → Planeeri „Assistent soovitab“ (E5) ja vihjeread (E6). Soovituse tekst tuleb lehel teha `t(voti, muutujad)` abil: summad `vormindaSumma()`-ga, kategooriad `t("kategooriad." + id, nimi)`-ga.
+- Planeeri lehel on soovituse tekst tehtud funktsiooniga `tekst()` (`Planeeri.jsx`). Kui vihjeread (E6) või teised lehed vajavad soovituse teksti, tõsta see ühte kohta.
 - R7 (eesmärgi ajutine peatamine) on kirjeldatud ASSISTENT.md-s, kood → E10.
 - Kui soovitus kinnitatakse, kaob see ise (tingimus ei kehti enam). „Minu plaanid“ ajalugu ja tagasivõtmine → E5.
 - R2 „Selge“ ja „Hiljem“ peidavad kaardi kuupäeva järgi; kui kasutaja vahetab seadmes kuupäeva, ei tule kaart varem tagasi (tana tuleb Providerist).
 
 ## Planeeri (etapp 2 ja 3)
 
-- `/planeeri` algusvaates (2n) on etapis 1 ainult teemad (Auto töötab, Reis/Kodu/Muu „Tulekul“). Puudu: „Assistent soovitab“ (R1–R6 kaardid), vaba teksti väli (vestlus, etapp 3), „Minu plaanid“ (Vaata / Võta tagasi), päise assistendi seadete nupp.
+- „Küsi assistendilt“ aknas on disainis vaba teksti väli „Küsi või kirjuta, mida soovid saavutada…“ ja saatmisnupp (vestlus, etapp 3) → praegu tekst „Mida soovid saavutada?“ ja teemad (L8).
+- Päise mutrivõtme nupp (assistendi seaded, 4n) on keelatud → etapp 3. Disainis on täidetud ikoon, praegu sama kujuga joonikoon.
+- R1 eelvaate „Muudan ise“ viib kategooria lehele; limiitide muutmine ise tuleb etapis 3.
+- R4 kinnitamine Planeeris näitab teadet (nagu R1 ja R3), mitte Tulude kinnituslehte 3d.
+- Mitu R1 kaarti võivad pakkuda sama doonorit; pärast ühe kinnitamist arvutatakse teised uuesti.
+- Lugemata täpp: soovitus loetakse nähtuks, kui Planeeri leht on avatud (localStorage `"nahtudSoovitused"`). R6 täppi ei tekita.
 
 ## VeebiPais
 

@@ -48,6 +48,8 @@ export const jooned = {
   lae_alla: "M12 4v11M7 10l5 5 5-5M5 20h14",
   logi_valja: "M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10",
   alla: "M6 9l6 6 6-6",
+  aeg: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2",
+  mutrivoti: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z",
   yles: "M6 15l6-6 6 6",
   toit: "M3 9h18l-2 11H5zM8 9l4-6 4 6",
   valjas_soomine: "M7 3v18M4 3v5a3 3 0 0 0 6 0V3M18 3c-2 2-3 5-3 8h3v10",

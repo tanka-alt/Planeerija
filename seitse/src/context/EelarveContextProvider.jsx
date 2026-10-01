@@ -4,6 +4,7 @@ import { EelarveContext } from "./EelarveContext";
 import naidisandmed from "../andmed/naidisandmed";
 import { parastKannet } from "../arvutused/eesmargid";
 import { umarda } from "../arvutused/yldine";
+import { soovitused } from "../arvutused/assistent";
 
 function EelarveContextProvider({ children }) {
   // Tänane kuupäev kogu äpile. Päris kuupäevale üleminekuks: new Date().toISOString().slice(0, 10)
@@ -31,6 +32,114 @@ function EelarveContextProvider({ children }) {
       const uued = { ...vanad };
       uued[id] = kuni;
       localStorage.setItem("peidetudSoovitused", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Aktiivsed soovitused (arvutused/assistent.js), arvutatakse iga kord, kui andmed muutuvad
+  const aktiivsedSoovitused = soovitused({ kasutaja, kategooriad, tehingud, eesmargid, tuluallikad, pysikulud }, tana, peidetudSoovitused);
+
+  // Nähtud soovitused: kui mõnda aktiivset soovitust pole Planeeri lehel veel nähtud, on Planeeri mullil täpp (R6 ei loe)
+  const [nahtudSoovitused, setNahtudSoovitused] = useState(JSON.parse(localStorage.getItem("nahtudSoovitused")) || []);
+  const lugemata = aktiivsedSoovitused.some(soovitus => soovitus.reegel !== "R6" && !nahtudSoovitused.includes(soovitus.id));
+
+  // Märgib praegused soovitused nähtuks (Planeeri lehel); midagi ei muuda, kui uusi pole
+  function margiSoovitusedNahtuks() {
+    const uued = aktiivsedSoovitused.map(soovitus => soovitus.id).filter(id => !nahtudSoovitused.includes(id));
+    if (uued.length > 0) {
+      const koik = nahtudSoovitused.concat(uued);
+      setNahtudSoovitused(koik);
+      localStorage.setItem("nahtudSoovitused", JSON.stringify(koik));
+    }
+  }
+
+  // Minu plaanid: kinnitatud soovitused ja planeerija plaanid (uuem ees), igaühel andmed "Võta tagasi" jaoks
+  const [plaanid, setPlaanid] = useState(JSON.parse(localStorage.getItem("plaanid")) || []);
+
+  // Lisab plaani nimekirja algusesse; tagastab plaani koos id ja kuupäevaga ("Võta tagasi" kasutab ainult seda objekti)
+  function lisaPlaan(plaan) {
+    const uus = { ...plaan, id: Math.max(0, ...plaanid.map(olemasolev => olemasolev.id)) + 1, kuupaev: tana };
+    setPlaanid(vanad => {
+      const uued = [uus].concat(vanad);
+      localStorage.setItem("plaanid", JSON.stringify(uued));
+      return uued;
+    });
+    return uus;
+  }
+
+  // Muudab kategooriate limiite: [{ id, limiit }]
+  function muudaLimiite(muutused) {
+    setKategooriad(vanad => {
+      const uued = vanad.map(kategooria => {
+        const muutus = muutused.find(m => m.id === kategooria.id);
+        return muutus ? { ...kategooria, limiit: muutus.limiit } : kategooria;
+      });
+      localStorage.setItem("kategooriad", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Muudab eesmärgi plaanitud kuist sissemakset
+  function muudaSissemakset(eesmarkId, summa) {
+    setEesmargid(vanad => {
+      const uued = vanad.map(eesmark => eesmark.id === eesmarkId ? { ...eesmark, plaanitudKuus: summa } : eesmark);
+      localStorage.setItem("eesmargid", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Kinnitab soovituse ja lisab selle "Minu plaanid" alla: R1 uued limiidid, R3 suurem sissemakse, R4 lisatulu suunamine.
+  // Tagastab plaani ("Võta tagasi" jaoks)
+  function rakendaSoovitus(soovitus) {
+    const muudatused = soovitus.muudatused;
+    if (soovitus.reegel === "R1") {
+      muudaLimiite(muudatused.kategooriad.map(k => ({ id: k.id, limiit: k.uus })));
+      return lisaPlaan({ tyyp: "limiidid", kategooriad: muudatused.kategooriad, aadress: "/eelarve" });
+    }
+    if (soovitus.reegel === "R3") {
+      const muutus = muudatused.eesmargid[0];
+      const eesmark = eesmargid.find(el => el.id === muutus.id);
+      muudaSissemakset(muutus.id, muutus.plaanitudKuus.uus);
+      return lisaPlaan({ tyyp: "sissemakse", eesmarkId: muutus.id, nimi: eesmark.nimi, praegu: muutus.plaanitudKuus.praegu,
+        uus: muutus.plaanitudKuus.uus, aadress: "/eesmargid/" + muutus.id });
+    }
+    const tehing = tehingud.find(el => el.id === muudatused.suuna.tehingId);
+    const eesmark = eesmargid.find(el => el.id === muudatused.suuna.eesmarkId);
+    suunaTulu(tehing, muudatused.suuna.eesmarkId);
+    return lisaPlaan({ tyyp: "suunamine", tehingId: tehing.id, konto: tehing.konto, summa: tehing.summa, marge: tehing.marge,
+      eesmarkId: eesmark ? eesmark.id : null, nimi: eesmark ? eesmark.nimi : null,
+      aadress: eesmark ? "/eesmargid/" + eesmark.id : "/eelarve?vaade=tulud" });
+  }
+
+  // Võtab plaani tagasi (endised summad) ja eemaldab selle "Minu plaanid" alt
+  function votaPlaanTagasi(plaan) {
+    if (plaan.tyyp === "limiidid" || plaan.tyyp === "auto") {
+      muudaLimiite(plaan.kategooriad.map(k => ({ id: k.id, limiit: k.praegu })));
+    }
+    if (plaan.tyyp === "sissemakse") {
+      muudaSissemakset(plaan.eesmarkId, plaan.praegu);
+    }
+    if (plaan.tyyp === "suunamine") {
+      suunaTulu({ id: plaan.tehingId, konto: plaan.konto, summa: plaan.summa }, plaan.eesmarkId, true);
+    }
+    // Planeerija plaan: loodud eesmärk ära, säästudest võetud summa tagasi säästukontole
+    if (plaan.tyyp === "auto") {
+      setEesmargid(vanad => {
+        const uued = vanad.filter(eesmark => eesmark.id !== plaan.eesmarkId);
+        localStorage.setItem("eesmargid", JSON.stringify(uued));
+        return uued;
+      });
+      if (plaan.saastud > 0) {
+        setKontod(vanad => {
+          const uued = vanad.map(konto => konto.id === plaan.kontoId ? { ...konto, jaak: umarda(konto.jaak + plaan.saastud) } : konto);
+          localStorage.setItem("kontod", JSON.stringify(uued));
+          return uued;
+        });
+      }
+    }
+    setPlaanid(vanad => {
+      const uued = vanad.filter(el => el.id !== plaan.id);
+      localStorage.setItem("plaanid", JSON.stringify(uued));
       return uued;
     });
   }
@@ -68,6 +177,7 @@ function EelarveContextProvider({ children }) {
     setKaardid(andmed.kaardid);
     setEesmargid(andmed.eesmargid);
     setTehingud(andmed.tehingud);
+    tyhjendaAssistent();
     ["kasutaja", "kategooriad", "pysikulud", "tuluallikad", "kontod", "kaardid", "eesmargid", "tehingud"].forEach(voti => {
       localStorage.setItem(voti, JSON.stringify(andmed[voti]));
     });
@@ -169,8 +279,17 @@ function EelarveContextProvider({ children }) {
     setKaardid(naidisandmed.kaardid);
     setEesmargid(naidisandmed.eesmargid);
     setTehingud(naidisandmed.tehingud);
-    localStorage.removeItem("peidetudSoovitused");
+    tyhjendaAssistent();
+  }
+
+  // Assistendi seis algusesse: peidetud ja nähtud soovitused, Minu plaanid (näidisandmete taastamine, uus konto)
+  function tyhjendaAssistent() {
+    ["peidetudSoovitused", "nahtudSoovitused", "plaanid"].forEach(voti => {
+      localStorage.removeItem(voti);
+    });
     setPeidetudSoovitused({});
+    setNahtudSoovitused([]);
+    setPlaanid([]);
   }
 
   return (
@@ -197,7 +316,14 @@ function EelarveContextProvider({ children }) {
       eesmargid, setEesmargid,
       tehingud, setTehingud,
       peidetudSoovitused,
-      peidaSoovitus
+      peidaSoovitus,
+      aktiivsedSoovitused,
+      lugemata,
+      margiSoovitusedNahtuks,
+      plaanid,
+      lisaPlaan,
+      rakendaSoovitus,
+      votaPlaanTagasi
     }}>
       {children}
     </EelarveContext.Provider>

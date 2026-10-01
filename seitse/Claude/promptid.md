@@ -72,6 +72,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] E2 Keele vahetus ja lihtne Konto leht (keel, logi välja, ülejäänud „Tulekul“; inglise keele kontroll)
 - [x] E3 Etapi 2 komponendid (Silt, KinnitusDialoog, VihjeRida, SoovitusKaart; HoiatusTeade oli olemas)
 - [x] E4 Assistendi reeglikiht (arvutused/assistent.js R1–R6, peidetud soovitused; R7 kirjeldatud ASSISTENT.md-s)
+- [x] E5 Planeeri: assistent soovitab (soovituskaardid, „Tõstame raha ümber“, Minu plaanid, lugemata täpp, R5/R6 demo)
 
 ---
 
@@ -80,21 +81,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2
 
 Iga prompti juurde käib: vaata disainist (ekraanide numbrid leiad disain/0 Sisukord.dc.html failist) ja järgi täpselt; kui minu kirjeldus erineb, on disain õige. Kasuta olemasolevaid komponente. Kõik numbrid tulevad arvutused/ funktsioonidest koos kontrollnäidetega. Tekstid tõlkevõtmetega, ka inglise keeles.
-
-#### [ ] E5 Planeeri: assistent soovitab
-
-```
-Ehita Planeeri algusvaade valmis (disain/7 Planeeri.dc.html ekraan 2n, olekud 7 Assistent failist).
-- Aken "Assistent soovitab": SoovitusKaardid arvutused/assistent.js tulemuse põhjal.
-  - Kaart R1 "Vaatame koos" avab paneeli "Tõstame raha ümber" (disaini 3l): eelvaade Riided 100 → 60, Väljas söömine 150 → 190, "Limiidid kokku jäävad 940 €", "Kinnita" / "Muudan ise". Kinnitus uuendab limiidid, Teade + "Võta tagasi" (3m).
-  - Kaart R3 "Suuna 60 € kuus" suurendab diivani plaanitud sissemakset, kasutamata raha väheneb.
-  - Kaart R4 suunab lisatulu (sama loogika nagu E1).
-  - "Hiljem" peidab kaardi.
-- Aken "Mida soovid saavutada?" jääb nagu L8-s.
-- Aken "Minu plaanid": kõik kinnitatud muudatused (planeerija plaanid ja soovitused) kuupäevaga, igaühel "Vaata" ja "Võta tagasi". Tühi olek disaini järgi.
-- Planeeri mullil (TabRiba ja VeebiPais) on täpp, kui on lugemata soovitusi.
-- Variandid: "kõik korras" (R5), uus kasutaja (R6). Lisa need /naidised demo navigatsiooni.
-```
 
 #### [ ] E6 Vihjeread teistel lehtedel
 

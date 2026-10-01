@@ -1723,6 +1723,151 @@
   color: var(--ikoon-passiivne);
 }
 
+/* Päis: tühi koht vasakul, pealkiri keskel, assistendi seadete nupp paremal (valge) */
+.planeeri-pais {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+}
+
+.planeeri-pais .nupp-ikoon {
+  background: var(--aken);
+  box-shadow: var(--vari-taide);
+}
+
+/* Assistent soovitab: päises logo, pealkiri ja soovituste arv; kaardid akna sees */
+.planeeri-soovitused-pais {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+
+.planeeri-soovitused-pais h3 {
+  flex: 1;
+}
+
+/* Liiga vähe andmeid (4g): hall kast, kella ikoon ja tekst */
+.planeeri-vahe-andmeid {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--taust);
+}
+
+.planeeri-vahe-andmeid .rida-ikoon {
+  width: 40px;
+  height: 40px;
+  background: var(--ikoonnupu-laige), var(--taepiring-hele);
+  color: var(--ikoon);
+}
+
+/* Minu plaanid: read eraldusjoonega, all kaks väikest halli nuppu */
+.planeeri-plaanid {
+  display: flex;
+  flex-direction: column;
+  margin: -8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planeeri-plaanid li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0;
+}
+
+.planeeri-plaanid li + li {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.planeeri-plaan-nupud {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.planeeri-plaan-nupud .nupp-teisene {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: var(--taust);
+  box-shadow: none;
+  font-size: 14px;
+}
+
+.planeeri-plaanid-tyhi {
+  padding: 18px;
+  border: 1.5px dashed var(--katkendjoon);
+  border-radius: 16px;
+  color: var(--tekst-hall);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Tõstame raha ümber (3l): read valges aknas, vana summa läbi kriipsutatud → uus, all info ja nupud */
+.planeeri-tostame {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 18px;
+  border-radius: var(--akna-raadius);
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
+.planeeri-tostame .nimekirja-rida + .nimekirja-rida {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.planeeri-tostame .rida-ikoon {
+  width: 40px;
+  height: 40px;
+}
+
+.planeeri-tostame-summa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--pohitekst);
+  white-space: nowrap;
+}
+
+.planeeri-tostame-summa s {
+  color: var(--ikoon-passiivne);
+}
+
+.planeeri-tostame-summa svg {
+  color: var(--ikoon);
+}
+
+.planeeri-tostame-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 4px;
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: 19px;
+}
+
+.planeeri-tostame-info svg {
+  flex: none;
+  color: var(--ikoon-passiivne);
+}
+
+.planeeri-tostame-nupud {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.planeeri-tostame-nupud .nupp-teisene {
+  background: var(--aken);
+}
+
 /* ========== 11. TULUD ========== */
 /* Laekunud kokku (3a): üleval kuu ja aasta, all paremal summa ja jaotus */
 .tulud-kuu {

@@ -1,17 +1,206 @@
-// Planeeri.jsx – Planeeri algusvaade (2n): etapis 1 ainult "Mida soovid saavutada?" valikud (Auto töötab, teised tulekul)
-// Assistendi soovitused, vaba tekst (vestlus) ja "Minu plaanid" tulevad hiljem (HILJEM.md)
-import { Link } from "react-router-dom";
+// Planeeri.jsx – Planeeri algusvaade (2n): assistendi soovitused, "Küsi assistendilt" teemad (Auto töötab), Minu plaanid.
+// R1 "Vaatame koos" avab paneeli "Tõstame raha ümber" (3l); kinnitamisel Teade + "Võta tagasi" (3m).
+// Demorežiimis ?olek=korras (R5, disain 4f) ja ?olek=uus (R6, disain 4g) – andmeid ei muudeta
+import { useContext, useEffect, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { DEMOREZIIM } from "../../seaded";
+import { EelarveContext } from "../../context/EelarveContext";
+import { TeadeContext } from "../../context/TeadeContext";
+import { soovitused } from "../../arvutused/assistent";
+import { vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
+import Nupp from "../../components/Nupp";
 import Ikoon from "../../components/Ikoon";
 import Silt from "../../components/Silt";
+import Taepiring from "../../components/Taepiring";
+import SoovitusKaart from "../../components/SoovitusKaart";
+import NimekirjaRida from "../../components/NimekirjaRida";
+import AlumineLeht from "../../components/AlumineLeht";
 
 function Planeeri() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const keel = i18n.language;
+  const navigate = useNavigate();
+  const andmed = useContext(EelarveContext);
+  const { tana, kategooriad, aktiivsedSoovitused, plaanid, peidaSoovitus, margiSoovitusedNahtuks, rakendaSoovitus, votaPlaanTagasi } = andmed;
+  const { naitaTeadet } = useContext(TeadeContext);
+
+  // Demorežiimi olekud: "korras" = R1–R4 peidetud (näha R5), "uus" = tehinguid pole (R6, plaane pole)
+  const [otsing] = useSearchParams();
+  const olek = DEMOREZIIM ? otsing.get("olek") : null;
+  let nimekiri = aktiivsedSoovitused;
+  if (olek === "korras") {
+    const koikPeidetud = {};
+    aktiivsedSoovitused.forEach(soovitus => {
+      koikPeidetud[soovitus.id] = "9999-12-31";
+    });
+    nimekiri = soovitused(andmed, tana, koikPeidetud);
+  }
+  if (olek === "uus") {
+    nimekiri = soovitused({ ...andmed, tehingud: [] }, tana);
+  }
+  const naitaPlaanid = olek === "uus" ? [] : plaanid;
+  const esimene = nimekiri[0];
+
+  // R1 soovitus, mille "Tõstame raha ümber" paneel on lahti (null = kinni)
+  const [eelvaade, setEelvaade] = useState(null);
+
+  // Planeeri lehel käimine märgib soovitused nähtuks (Planeeri mulli täpp kaob); funktsioon ise ei muuda midagi, kui uusi pole
+  useEffect(() => {
+    margiSoovitusedNahtuks();
+  });
+
+  // Soovituse tekst tõlkest: summad keele järgi, kategooriad tõlgitud nimega, count jääb arvuks (ainsus/mitmus)
+  function tekst(osa) {
+    if (!osa) {
+      return null;
+    }
+    const muutujad = {};
+    Object.keys(osa.muutujad).forEach(nimi => {
+      const vaartus = osa.muutujad[nimi];
+      if (vaartus !== null && typeof vaartus === "object") {
+        muutujad[nimi] = t("kategooriad." + vaartus.id, vaartus.nimi);
+      } else if (typeof vaartus === "number" && nimi !== "count" && nimi !== "protsent") {
+        muutujad[nimi] = vormindaSumma(vaartus, keel);
+      } else {
+        muutujad[nimi] = vaartus;
+      }
+    });
+    return t(osa.voti, muutujad);
+  }
+
+  // Kinnitab soovituse, teade + "Võta tagasi" (võtab plaani tagasi)
+  function kinnita(soovitus) {
+    const plaan = rakendaSoovitus(soovitus);
+    setEelvaade(null);
+    let teade = t("planeerija.limiidid_uuendatud_teade");
+    if (soovitus.reegel === "R3") {
+      teade = t("planeerija.sissemakse_teade", { eesmark: plaan.nimi, summa: vormindaSumma(plaan.uus, keel) });
+    }
+    if (soovitus.reegel === "R4") {
+      teade = plaan.nimi
+        ? t("teade.kanne_tehtud", { summa: vormindaSumma(plaan.summa, keel), eesmark: plaan.nimi })
+        : t("teade.vaba_rahale", { summa: vormindaSumma(plaan.summa, keel) });
+    }
+    naitaTeadet(teade, () => votaPlaanTagasi(plaan));
+  }
+
+  // Kaardi nupp: eelvaade, kinnitamine, peitmine (Hiljem, Selge, sulge) või teisele lehele
+  function tegevus(soovitus, valik) {
+    if (valik.tyyp === "eelvaade") {
+      setEelvaade(soovitus);
+    } else if (valik.tyyp === "kinnita") {
+      kinnita(soovitus);
+    } else if (valik.peidaKuni) {
+      peidaSoovitus(soovitus.id, valik.peidaKuni);
+    } else if (valik.aadress) {
+      navigate(valik.aadress);
+    }
+  }
+
+  // Nupp kaardile: silt tõlkest (nt "Suuna 60 € kuus") ja vajutus
+  function nupp(soovitus, valik) {
+    return valik ? { silt: tekst({ voti: valik.voti, muutujad: valik.muutujad || {} }), onClick: () => tegevus(soovitus, valik) } : null;
+  }
+
+  // "Võta tagasi" Minu plaanide all
+  function votaTagasi(plaan) {
+    votaPlaanTagasi(plaan);
+    naitaTeadet(t("planeerija.taastatud"));
+  }
+
+  // Plaani rida: nimi ja kirjeldus ("Riided → Väljas söömine", "40 € · 23.09")
+  function kategooriaNimi(id) {
+    const kategooria = kategooriad.find(k => k.id === id);
+    return t("kategooriad." + id, kategooria ? kategooria.nimi : id);
+  }
+  function plaaniNimi(plaan) {
+    if (plaan.tyyp === "limiidid") {
+      return kategooriaNimi(plaan.kategooriad[0].id) + " → " + kategooriaNimi(plaan.kategooriad[1].id);
+    }
+    if (plaan.tyyp === "sissemakse") {
+      return t("planeerija.plaan_sissemakse", { eesmark: plaan.nimi });
+    }
+    if (plaan.tyyp === "suunamine") {
+      return plaan.marge + " → " + (plaan.nimi || t("tulud.vaba_raha"));
+    }
+    return t("planeerija.plaan_auto");
+  }
+  function plaaniKirjeldus(plaan) {
+    const kuupaev = new Date(plaan.kuupaev).toLocaleDateString(keel, { day: "2-digit", month: "2-digit" });
+    if (plaan.tyyp === "limiidid") {
+      return vormindaSumma(plaan.kategooriad[1].uus - plaan.kategooriad[1].praegu, keel) + " · " + kuupaev;
+    }
+    if (plaan.tyyp === "sissemakse") {
+      return t("planeerija.plaan_kuus", { vana: vormindaSumma(plaan.praegu, keel), uus: vormindaSumma(plaan.uus, keel) }) + " · " + kuupaev;
+    }
+    if (plaan.tyyp === "suunamine") {
+      return vormindaSumma(plaan.summa, keel) + " · " + kuupaev;
+    }
+    return t("planeerija.kuud", { count: plaan.kuud }) + " · " + t("yldine.kuus", { summa: vormindaSumma(plaan.kuus, keel) }) + " · " + kuupaev;
+  }
+
+  // R1 eelvaate paneeli read: kategooria ikoon ja nimi, vana summa läbi kriipsutatud → uus
+  const eelvaateRead = eelvaade ? eelvaade.muudatused.kategooriad : [];
 
   return (
     <div className="leht planeeri">
-      <h1 className="planeeri-pealkiri">{t("menyy.planeeri")}</h1>
+      {/* Päis: pealkiri keskel, paremal assistendi seaded (etapp 3) */}
+      <div className="planeeri-pais">
+        <span></span>
+        <h1 className="planeeri-pealkiri">{t("menyy.planeeri")}</h1>
+        <Nupp variant="ikoon" silt={t("planeerija.seaded")} keelatud><Ikoon nimi="mutrivoti" suurus={20} /></Nupp>
+      </div>
+
+      {/* R5: kõik korras (4f) – kaart ise on aken, pealkiri "Assistent" ja sulgemisnupp */}
+      {esimene && esimene.reegel === "R5" &&
+        <SoovitusKaart
+          id={"soovitus-" + esimene.id}
+          olek="positiivne"
+          pealkiri={t("soovitus.assistent")}
+          tekst={tekst(esimene.tekst)}
+          sulge={() => tegevus(esimene, esimene.tegevused[0])}
+        />
+      }
+
+      {/* R6: liiga vähe andmeid (4g) – hall kast kella ikooniga */}
+      {esimene && esimene.reegel === "R6" &&
+        <section className="aken planeeri-soovitused">
+          <div className="planeeri-soovitused-pais">
+            <Taepiring suurus={28} />
+            <h3>{t("soovitus.assistent_soovitab")}</h3>
+          </div>
+          <div className="planeeri-vahe-andmeid">
+            <span className="rida-ikoon"><Ikoon nimi="aeg" suurus={20} /></span>
+            <span className="rida-tekst">
+              <span className="rida-nimi">{t("soovitus.r6_pealkiri")}</span>
+              <span className="rida-alltekst">{t("soovitus.r6_tekst")}</span>
+            </span>
+          </div>
+        </section>
+      }
+
+      {/* R1–R4: "Assistent soovitab", soovituste arv ja kaardid */}
+      {esimene && esimene.reegel !== "R5" && esimene.reegel !== "R6" &&
+        <section className="aken planeeri-soovitused">
+          <div className="planeeri-soovitused-pais">
+            <Taepiring suurus={28} />
+            <h3>{t("soovitus.assistent_soovitab")}</h3>
+            <span className="vaike">{nimekiri.length}</span>
+          </div>
+          {nimekiri.map(soovitus =>
+            <SoovitusKaart
+              key={soovitus.id}
+              id={"soovitus-" + soovitus.id}
+              tekst={tekst(soovitus.tekst)}
+              miks={tekst(soovitus.pohjendus)}
+              pohi={nupp(soovitus, soovitus.tegevused[0])}
+              teine={nupp(soovitus, soovitus.tegevused[1])}
+            />
+          )}
+        </section>
+      }
 
       {/* Küsi assistendilt: teemad; Auto käivitab planeerija voo */}
       <Aken pealkiri={t("planeerija.kysi")}>
@@ -27,6 +216,52 @@ function Planeeri() {
         </div>
         <p className="planeeri-privaatsus"><Ikoon nimi="lukk" suurus={16} />{t("planeerija.andmed_kontol")}</p>
       </Aken>
+
+      {/* Minu plaanid: kinnitatud muudatused, igaühel "Vaata" ja "Võta tagasi"; tühi olek katkendjoonega */}
+      <Aken pealkiri={t("planeerija.minu_plaanid")}>
+        {naitaPlaanid.length === 0
+          ? <p className="planeeri-plaanid-tyhi">{t("planeerija.plaanid_tyhi")}</p>
+          : <ul className="planeeri-plaanid">
+              {naitaPlaanid.map(plaan =>
+                <li key={plaan.id}>
+                  <p className="rida-nimi">{plaaniNimi(plaan)}</p>
+                  <p className="vaike">{plaaniKirjeldus(plaan)}</p>
+                  <div className="planeeri-plaan-nupud">
+                    <Nupp variant="teisene" to={plaan.aadress}>{t("planeerija.vaata")}</Nupp>
+                    <Nupp variant="teisene" onClick={() => votaTagasi(plaan)}>{t("teade.vota_tagasi")}</Nupp>
+                  </div>
+                </li>
+              )}
+            </ul>
+        }
+      </Aken>
+
+      {/* R1 eelvaade (3l): mis muutub, kinnita või muuda ise (kategooria leht) */}
+      <AlumineLeht avatud={eelvaade !== null} sulge={() => setEelvaade(null)} pealkiri={t("soovitus.tostame")}>
+        {eelvaade &&
+          <>
+            <div className="planeeri-tostame">
+              {eelvaateRead.map(rida =>
+                <NimekirjaRida key={rida.id} ikoon={(kategooriad.find(k => k.id === rida.id) || {}).ikoon || "muu"} nimi={kategooriaNimi(rida.id)}>
+                  <span className="planeeri-tostame-summa">
+                    <s>{vormindaSumma(rida.praegu, keel)}</s>
+                    <Ikoon nimi="nool" suurus={16} />
+                    <strong>{vormindaSumma(rida.uus, keel)}</strong>
+                  </span>
+                </NimekirjaRida>
+              )}
+            </div>
+            <p className="planeeri-tostame-info">
+              <Ikoon nimi="info" suurus={18} />
+              {tekst({ voti: "soovitus.tostame_info", muutujad: { doonor: eelvaade.tekst.muutujad.doonor, jaak: eelvaade.tekst.muutujad.jaak } })}
+            </p>
+            <div className="planeeri-tostame-nupud">
+              <Nupp variant="pohi" onClick={() => kinnita(eelvaade)}>{t("soovitus.kinnita")}</Nupp>
+              <Nupp variant="teisene" onClick={() => navigate("/eelarve/" + eelvaade.kategooriaId)}>{t("soovitus.muudan_ise")}</Nupp>
+            </div>
+          </>
+        }
+      </AlumineLeht>
     </div>
   )
 }
