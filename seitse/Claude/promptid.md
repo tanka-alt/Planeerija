@@ -70,6 +70,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 
 - [x] E1 Tulud (tulude vaade, tuluallika lisamine, oodatud tulu kinnitamine, lisatulu suunamine)
 - [x] E2 Keele vahetus ja lihtne Konto leht (keel, logi välja, ülejäänud „Tulekul“; inglise keele kontroll)
+- [x] E3 Etapi 2 komponendid (Silt, KinnitusDialoog, VihjeRida, SoovitusKaart; HoiatusTeade oli olemas)
 
 ---
 
@@ -78,17 +79,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2
 
 Iga prompti juurde käib: vaata disainist (ekraanide numbrid leiad disain/0 Sisukord.dc.html failist) ja järgi täpselt; kui minu kirjeldus erineb, on disain õige. Kasuta olemasolevaid komponente. Kõik numbrid tulevad arvutused/ funktsioonidest koos kontrollnäidetega. Tekstid tõlkevõtmetega, ka inglise keeles.
-
-#### [ ] E3 Etapi 2 komponendid
-
-```
-Tee etapi 2 komponendid CLAUDE.md tabelist, mida veel pole (kontrolli enne, mis on juba olemas, näiteks Silt): Silt, KinnitusDialoog, HoiatusTeade, VihjeRida, SoovitusKaart. Vaata disainist (7 Assistent fail ja kasutuskohad).
-- KinnitusDialoog: pealkiri, tekst, kaks nuppu, pöördumatu tegevuse puhul hoiatusikoon. Kasutab brauseri <dialog> elementi nagu AlumineLeht.
-- HoiatusTeade: pehme hoiatus (fakt), hoiatuse toonid + ikoon.
-- VihjeRida: väike Taepiring (logo) + "Assistendil on ettepanek →", link Planeeri soovituse juurde.
-- SoovitusKaart: kõik ASSISTENT.md olekud (soovitus, "Miks?" avatud, mõtleb, eelvaade, kinnitatud, tagasi võetud, vähe andmeid, viga, positiivne). Olek propsina.
-Pane kõik näited /naidised lehele.
-```
 
 #### [ ] E4 Assistendi reeglikiht (arvutused)
 

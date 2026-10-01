@@ -10,6 +10,7 @@ import { loeSumma, vormindaSumma } from "../../arvutused/yldine";
 import naidisandmed from "../../andmed/naidisandmed";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
+import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import Sisend from "../../components/Sisend";
 import Luliti from "../../components/Luliti";
@@ -384,7 +385,7 @@ function Alustamine() {
               <button type="button" className="valik-lisa" disabled>
                 <Ikoon nimi="pluss" suurus={22} />
                 {t("alustamine.lisa")}
-                <span className="silt-tulekul">{t("yldine.tulekul")}</span>
+                <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
               </button>
             </ValikKaart>
 

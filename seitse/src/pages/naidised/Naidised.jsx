@@ -20,6 +20,11 @@ import Sammunaidik from "../../components/Sammunaidik";
 import ValikKaart from "../../components/ValikKaart";
 import TuhiOlek from "../../components/TuhiOlek";
 import NimekirjaRida from "../../components/NimekirjaRida";
+import Silt from "../../components/Silt";
+import HoiatusTeade from "../../components/HoiatusTeade";
+import KinnitusDialoog from "../../components/KinnitusDialoog";
+import VihjeRida from "../../components/VihjeRida";
+import SoovitusKaart from "../../components/SoovitusKaart";
 import { DEMOREZIIM } from "../../seaded";
 
 // Demo navigatsioon: kõik lehed ja rasked olekud otse aadressiga (arendaja leht, nimed tõlkimata nagu komponentide nimed)
@@ -84,7 +89,10 @@ function Naidised() {
     naitaTeadet(t("naidised.taastatud"));
   }
 
-  // Ajutine: logib välja ja viib sisselogimisele (päris nupp tuleb Konto lehele)
+  // Kinnitusdialoogi näide: null = kinni, "tavaline" või "hoiatus" (hoiatusikooniga)
+  const [kinnitus, setKinnitus] = useState(null);
+
+  // Demo jaoks: logib kohe välja (ilma kinnituseta) ja viib sisselogimisele; päris nupp on Konto lehel
   function logiValjaJaSuuna() {
     logiValja();
     navigate("/sisselogimine");
@@ -155,6 +163,86 @@ function Naidised() {
       <Nupp variant="teisene" onClick={() => naitaTeadet(t("teade.kulu_lisatud"), () => naitaTeadet(t("teade.kulu_eemaldatud")))}>
         {t("teade.naita")}
       </Nupp>
+
+      <h2 className="naidis-pealkiri">Silt</h2>
+      <Aken>
+        <div className="naidis-rida">
+          <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
+          <Silt variant="soovitus">{t("soovitus.silt")}</Silt>
+          <Silt variant="soovitame">{t("planeerija.soovitame")}</Silt>
+          <Silt variant="edu" ikoon="linnuke">{t("tulud.laekunud", { kuupaev: "10.09" })}</Silt>
+          <Silt>{t("tulud.oodatud")}</Silt>
+        </div>
+      </Aken>
+
+      <h2 className="naidis-pealkiri">HoiatusTeade</h2>
+      <Aken>
+        <HoiatusTeade>{t("eelarve.ule_plaani_tekst", { kategooria: t("kategooriad.valjas_soomine"), summa: vormindaSumma(40, i18n.language) })}</HoiatusTeade>
+      </Aken>
+
+      <h2 className="naidis-pealkiri">KinnitusDialoog</h2>
+      <div className="naidis-rida">
+        <Nupp variant="teisene" onClick={() => setKinnitus("tavaline")}>{t("naidised.kinnitus_ava")}</Nupp>
+        <Nupp variant="teisene" onClick={() => setKinnitus("hoiatus")}>{t("naidised.kinnitus_hoiatusega")}</Nupp>
+      </div>
+      <KinnitusDialoog
+        avatud={kinnitus !== null}
+        sulge={() => setKinnitus(null)}
+        pealkiri={t("naidised.kinnitus_pealkiri")}
+        tekst={t("naidised.kinnitus_tekst")}
+        kinnitaSilt={t("naidised.kinnitus_nupp")}
+        kinnita={() => setKinnitus(null)}
+        hoiatus={kinnitus === "hoiatus"}
+      />
+
+      <h2 className="naidis-pealkiri">VihjeRida</h2>
+      <Aken>
+        <VihjeRida soovitus="r1" />
+      </Aken>
+
+      {/* Kõik olekud (disain 7 Assistent 1–9) ja kaardid R3, R4; nupud siin midagi ei tee */}
+      <h2 className="naidis-pealkiri">SoovitusKaart</h2>
+      <SoovitusKaart
+        tekst={t("naidised.r1_tekst")}
+        miks={t("naidised.r1_miks")}
+        pohi={{ silt: t("soovitus.vaatame_koos") }}
+        teine={{ silt: t("soovitus.hiljem") }}
+      />
+      <SoovitusKaart
+        tekst={t("naidised.r1_tekst")}
+        miks={t("naidised.r1_miks")}
+        algMiksAvatud
+        pohi={{ silt: t("soovitus.vaatame_koos") }}
+        teine={{ silt: t("soovitus.hiljem") }}
+      />
+      <SoovitusKaart olek="motleb" />
+      <SoovitusKaart
+        olek="eelvaade"
+        read={[
+          { nimi: t("kategooriad.riided"), praegu: 100, uus: 60 },
+          { nimi: t("kategooriad.valjas_soomine"), praegu: 150, uus: 190 }
+        ]}
+        kokkuvote={t("soovitus.limiidid_kokku", { summa: vormindaSumma(940, i18n.language) })}
+        pohi={{ silt: t("soovitus.kinnita") }}
+        teine={{ silt: t("soovitus.muudan_ise") }}
+      />
+      <SoovitusKaart olek="kinnitatud" tekst={t("naidised.r1_kinnitatud")} teine={{ silt: t("teade.vota_tagasi") }} />
+      <SoovitusKaart olek="tagasi_voetud" tekst={t("soovitus.tagasi_voetud")} />
+      <SoovitusKaart olek="vahe_andmeid" tekst={t("soovitus.vahe_andmeid")} />
+      <SoovitusKaart olek="viga" tekst={t("soovitus.viga")} teine={{ silt: t("soovitus.muudan_ise") }} />
+      <SoovitusKaart olek="positiivne" tekst={t("naidised.r5_tekst")} sulge={() => {}} />
+      <SoovitusKaart
+        tekst={t("naidised.r3_tekst")}
+        miks={t("naidised.r3_miks")}
+        pohi={{ silt: t("naidised.r3_nupp") }}
+        teine={{ silt: t("soovitus.hiljem") }}
+      />
+      <SoovitusKaart
+        tekst={t("naidised.r4_tekst")}
+        miks={t("naidised.r4_miks")}
+        pohi={{ silt: t("naidised.r4_nupp") }}
+        teine={{ silt: t("soovitus.vali_ise") }}
+      />
 
       <h2 className="naidis-pealkiri">TuhiOlek</h2>
       <TuhiOlek

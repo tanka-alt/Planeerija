@@ -8,6 +8,7 @@ import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
+import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import Banner from "../../components/Banner";
 import FookusAken from "../../components/FookusAken";
@@ -171,16 +172,16 @@ function Eesmark() {
       <AlumineLeht avatud={menyyAvatud} sulge={() => setMenyyAvatud(false)} pealkiri={t("eesmark.pealkiri")}>
         <div className="eesmargi-menyy">
           <NimekirjaRida ikoon="pliiats" nimi={t("eesmark.muuda")} alltekst={t("eesmark.muuda_tekst")}>
-            <span className="silt-tulekul">{t("yldine.tulekul")}</span>
+            <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
           </NimekirjaRida>
           <NimekirjaRida ikoon="kanna" nimi={t("eesmark.kanna")} alltekst={t("eesmark.kanna_tekst")} nool onClick={avaKanne} />
           <NimekirjaRida ikoon="kutsu" nimi={t("eesmark.kutsu_liikmeid")} alltekst={t("eesmark.kutsu_tekst")}>
-            <span className="silt-tulekul">{t("yldine.tulekul")}</span>
+            <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
           </NimekirjaRida>
         </div>
         <div className="eesmargi-menyy kustuta">
           <NimekirjaRida ikoon="kustuta" nimi={t("eesmark.kustuta")} alltekst={t("eesmark.kustuta_tekst")}>
-            <span className="silt-tulekul">{t("yldine.tulekul")}</span>
+            <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
           </NimekirjaRida>
         </div>
       </AlumineLeht>

@@ -47,6 +47,8 @@ export const jooned = {
   kilp_linnuke: "M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4",
   lae_alla: "M12 4v11M7 10l5 5 5-5M5 20h14",
   logi_valja: "M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10",
+  alla: "M6 9l6 6 6-6",
+  yles: "M6 15l6-6 6 6",
   toit: "M3 9h18l-2 11H5zM8 9l4-6 4 6",
   valjas_soomine: "M7 3v18M4 3v5a3 3 0 0 0 6 0V3M18 3c-2 2-3 5-3 8h3v10",
   transport: "M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8 21v-3M16 21v-3",

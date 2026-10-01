@@ -14,7 +14,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Kategooria detail (2g): disainis on tehingute all link „Näita varasemaid“ (eelmiste perioodide tehingud) → praegu pole, näidatakse ainult selle perioodi tehinguid.
 - Tehingu ikoon: disainis on tehingutel erinevad ikoonid (nt kohv), andmetes tehingul ikooni pole → praegu kategooria ikoon.
-- Tuluallikate read (3a): 68px kõrged, all eraldusjoon `--eraldusjoon`, summa all roheline silt „Laekunud 10.09“ (`Silt` komponent, `--edu-silt` / `--edu-tekst`, linnukesega) → anda `children` kaudu.
 - Seadete read (Profiil): ikoon 40px (praegu 44px), ainult nimi, paremal `nool`.
 
 ## ValikKaart, lisad (kui jõuame onboardingu ja planeerijani)
@@ -76,7 +75,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Backendi pole: parooli ei kontrollita, sobib iga täidetud parool. E-post on eeltäidetud näidiskasutaja e-postiga. Backendiga: päris kontroll ja vale parooli veateade.
 - „Unustasid parooli?“ on keelatud sildiga „Tulekul“ → parooli taastamine (3g, 3h), etapp 3.
-- Konto lehe väljalogimise kinnitus (4a) on praegu `AlumineLeht keskel` → `KinnitusDialoog` (E3). `/naidised` lehel jääb „Logi välja“ demo jaoks alles (ilma kinnituseta).
+- `/naidised` lehel on „Logi välja“ demo jaoks alles (ilma kinnituseta). Päris väljalogimine on Konto lehel koos `KinnitusDialoog`iga.
 - Sisselogimine laeb alati Kertu näidisandmed (ka pärast registreerimist): backendi pole, kasutajaid ei eristata. Backendiga: iga kasutaja oma andmed.
 - Sisse logitud kasutaja näeb `/sisselogimine` aadressil ikka vormi (ei suunata Ülevaatele).
 
@@ -150,7 +149,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Veebi paigutus (8 Veeb Eelarve, Tulud) pole tehtud, veebis on mobiili paigutus laiemalt (nagu Kulude vaates).
 - Suunamise valikutes on eesmärgi enda illustratsioon eesmärgi värvis; disainis on joonikoonid kategooria toonis. Eesmärgid on andmete järjekorras (Uus diivan, Lissaboni reis, Puhvrifond); disainis on Puhvrifond enne Lissabonit (R4 järjekord: maas olevad, siis Puhvrifond) → assistendi reeglikihiga (E4) järjestada.
-- Oleku silt („Laekunud 10.09“, „Oodatud“, „Kord aastas“) on praegu `span.tulu-olek` → `Silt` komponent (E3).
 - Tuluallikat ei saa muuta ega kustutada ja „Tuluallikas lisatud“ teatel pole „Võta tagasi“ nuppu → Konto → Sissetulek (etapp 3).
 - Tulu lisamine ja kinnitamine ei muuda konto jääki (nagu kulude puhul). Suunamine eesmärgile vähendab konto jääki (sama `kanna()` nagu kandmisel).
 - Vaba raha alla suunatud lisatulu suurendab ainult selle perioodi vaba raha Ülevaates (kasutaja otsus). Planeerija kuine arvestus (kasutamata raha 165 €) ei muutu.
@@ -172,6 +170,13 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kasutaja andmed jäävad selles keeles, milles need on sisestatud: näidisandmetes eesmärgid (Lissaboni reis, Uus diivan, Puhvrifond), tuluallikad (Palk, Lisatöö), kontod (Palgakonto, Säästukonto) ja tehingute märkmed on eesti keeles. Vaikekategooriad ja onboardingu vaikimisi püsikulud tõlgitakse (`kategooriad.*`, `pysikulud.nimed.*`).
 - Püsikulude lehel (E9) näidata vaikimisi püsikulu nime samamoodi tõlgituna (`t("pysikulud.nimed." + ikoon, nimi)`, va ikoon „muu“).
 - `/naidised` lehe demo navigatsiooni nimed on tõlkimata (arendaja leht).
+
+## Etapi 2 komponendid (E3)
+
+- `KinnitusDialoog`i hoiatusikoon (`hoiatus`) on prompti järgi lisatud; disaini kinnitusakendes (4a, 3r, 3z) ikooni pole. Kasutada ainult pöördumatu tegevuse korral (eesmärgi või konto kustutamine).
+- `SoovitusKaart`i näited `/naidised` lehel kasutavad disaini näiteteksti (`naidised.r1_tekst` jt). Päris tekstid ja numbrid tulevad reeglikihist `arvutused/assistent.js` (E4); `soovitus.*` all on üldised tekstid (Mõtlen…, Miks?, Hiljem, liiga vähe andmeid, viga), mida E4 ja E5 kasutavad.
+- Disainis 7 (liiga vähe andmeid) on kaardi päise täpiring heledam; praegu on kõigil olekutel sama logo.
+- Positiivse kaardi (R5) sulgemine ja „Hiljem“ ei tee `/naidised` lehel midagi → E5 (peidab kaardi, `localStorage`).
 
 ## Planeeri (etapp 2 ja 3)
 

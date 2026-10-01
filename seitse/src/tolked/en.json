@@ -19,7 +19,8 @@
     "valitud": "Selected:",
     "lisa_tulu": "Add income",
     "tulekul": "Coming soon",
-    "logi_valja": "Log out"
+    "logi_valja": "Log out",
+    "tyhista": "Cancel"
   },
   "vorm": {
     "nimi": "Name",
@@ -201,8 +202,7 @@
     "privaatsus": "Privacy and data",
     "ekspordi": "Export data",
     "valja_pealkiri": "Log out?",
-    "valja_tekst": "You can log back in any time with the same email.",
-    "tyhista": "Cancel"
+    "valja_tekst": "You can log back in any time with the same email."
   },
   "kategooria": {
     "pealkiri": "Category",
@@ -370,7 +370,23 @@
   },
   "soovitus": {
     "silt": "Suggestion",
-    "vaatame_koos": "Let's look together"
+    "vaatame_koos": "Let's look together",
+    "ettepanek": "The assistant has a suggestion →",
+    "motlen": "Thinking…",
+    "miks": "Why?",
+    "eelvaade": "Preview",
+    "kategooria": "Category",
+    "praegu": "Now",
+    "uus": "New",
+    "vahe": "Change",
+    "hiljem": "Later",
+    "kinnita": "Confirm",
+    "muudan_ise": "I'll change it myself",
+    "vali_ise": "I'll choose",
+    "limiidid_kokku": "Limits stay at {{summa}} in total",
+    "vahe_andmeid": "In a couple of days I can give you suggestions. Until then, add expenses as usual.",
+    "viga": "I couldn't make a suggestion right now. You can also change it yourself.",
+    "tagasi_voetud": "Previous amounts restored."
   },
   "pysikulud": {
     "lisa": "Add fixed cost",
@@ -421,7 +437,22 @@
     "taastatud": "Sample data restored.",
     "demo": "Demo navigation",
     "demo_sees": "Demo mode is on: every address opens directly, no login needed.",
-    "demo_valjas": "Demo mode is off: logged-out users are sent to login, empty states (?olek=tyhi) don’t work."
+    "demo_valjas": "Demo mode is off: logged-out users are sent to login, empty states (?olek=tyhi) don’t work.",
+    "r1_tekst": "Eating out went over plan by €40. Clothes had €100 untouched this period. Shall we move €40 over?",
+    "r1_miks": "€190 of €150 has gone on eating out. No clothes expenses have been added this period and payday is 17 days away. The limits total stays the same.",
+    "r1_kinnitatud": "Limits updated. Clothes €60, Eating out €190.",
+    "r3_tekst": "Uus diivan is slightly behind schedule. To make the deadline you need €160 a month, €100 is planned. You have €165 unused every month. Shall we move €60 of it to the goal?",
+    "r3_nupp": "Move €60 a month",
+    "r4_tekst": "You received €180 extra income. I suggest Uus diivan: it is behind schedule and €180 lowers the monthly need from €160 to €140.",
+    "r4_nupp": "Move to Uus diivan",
+    "r5_tekst": "Over the last 7 days you spent €38 a day on average. That is below your €43 daily pace. Nice going!",
+    "kinnitus_pealkiri": "Delete Lissaboni reis?",
+    "kinnitus_tekst": "The goal and its history will be deleted. Members will be notified.",
+    "kinnitus_nupp": "Delete goal",
+    "kinnitus_ava": "Open confirmation",
+    "kinnitus_hoiatusega": "Open confirmation with warning",
+    "r3_miks": "Uus diivan: €1,560 / €3,000, due June 2027. €1,440 to go in 9 months, so €160 a month is needed. €100 a month is planned.",
+    "r4_miks": "After moving it, €1,740 is saved, €1,260 to go with 9 months left, so €140 a month is needed (now €160)."
   },
   "tehing": {
     "uus": "New transaction",

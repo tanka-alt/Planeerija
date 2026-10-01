@@ -19,7 +19,8 @@
     "valitud": "Valitud:",
     "lisa_tulu": "Lisa tulu",
     "tulekul": "Tulekul",
-    "logi_valja": "Logi välja"
+    "logi_valja": "Logi välja",
+    "tyhista": "Tühista"
   },
   "vorm": {
     "nimi": "Nimi",
@@ -201,8 +202,7 @@
     "privaatsus": "Privaatsus ja andmed",
     "ekspordi": "Ekspordi andmed",
     "valja_pealkiri": "Logi välja?",
-    "valja_tekst": "Saad igal ajal sama e-postiga tagasi sisse logida.",
-    "tyhista": "Tühista"
+    "valja_tekst": "Saad igal ajal sama e-postiga tagasi sisse logida."
   },
   "kategooria": {
     "pealkiri": "Kategooria",
@@ -370,7 +370,23 @@
   },
   "soovitus": {
     "silt": "Soovitus",
-    "vaatame_koos": "Vaatame koos"
+    "vaatame_koos": "Vaatame koos",
+    "ettepanek": "Assistendil on ettepanek →",
+    "motlen": "Mõtlen…",
+    "miks": "Miks?",
+    "eelvaade": "Eelvaade",
+    "kategooria": "Kategooria",
+    "praegu": "Praegu",
+    "uus": "Uus",
+    "vahe": "Vahe",
+    "hiljem": "Hiljem",
+    "kinnita": "Kinnita",
+    "muudan_ise": "Muudan ise",
+    "vali_ise": "Vali ise",
+    "limiidid_kokku": "Limiidid kokku jäävad {{summa}}",
+    "vahe_andmeid": "Paari päeva pärast oskan sulle soovitusi anda. Seni lisa kulusid nagu tavaliselt.",
+    "viga": "Praegu ei saanud soovitust teha. Saad muuta ka ise.",
+    "tagasi_voetud": "Endised summad taastatud."
   },
   "pysikulud": {
     "lisa": "Lisa püsikulu",
@@ -421,7 +437,22 @@
     "taastatud": "Näidisandmed taastatud.",
     "demo": "Demo navigatsioon",
     "demo_sees": "Demorežiim on sees: iga aadress avaneb otse, sisselogimist pole vaja.",
-    "demo_valjas": "Demorežiim on väljas: sisse logimata suunatakse sisselogimisele, tühjad olekud (?olek=tyhi) ei tööta."
+    "demo_valjas": "Demorežiim on väljas: sisse logimata suunatakse sisselogimisele, tühjad olekud (?olek=tyhi) ei tööta.",
+    "r1_tekst": "Väljas söömine läks plaanist üle 40 € võrra. Riided jäi sel perioodil 100 € puutumata. Tõstame 40 € ümber?",
+    "r1_miks": "Väljas söömisel on kulunud 190 € 150 €-st. Riietele pole sel perioodil ühtegi kulu lisatud ja palgapäevani on 17 päeva. Limiitide kogusumma ei muutu.",
+    "r1_kinnitatud": "Limiidid uuendatud. Riided 60 €, Väljas söömine 190 €.",
+    "r3_tekst": "Uus diivan on graafikust veidi maas. Tähtajaks jõudmiseks on vaja 160 € kuus, plaanis on 100 €. Sul jääb iga kuu 165 € kasutamata. Suuname sellest 60 € eesmärgile?",
+    "r3_nupp": "Suuna 60 € kuus",
+    "r4_tekst": "Said 180 € lisatulu. Soovitan Uut diivanit: see on graafikust maas ja 180 € vähendab igakuist vajadust 160 €-lt 140 €-le.",
+    "r4_nupp": "Suuna Uuele diivanile",
+    "r5_tekst": "Viimased 7 päeva kulutasid keskmiselt 38 € päevas. See on alla sinu 43 € päevarütmi. Hästi läheb!",
+    "kinnitus_pealkiri": "Kustutame Lissaboni reisi?",
+    "kinnitus_tekst": "Eesmärk ja selle ajalugu kustutatakse. Liikmed saavad teate.",
+    "kinnitus_nupp": "Kustuta eesmärk",
+    "kinnitus_ava": "Ava kinnitus",
+    "kinnitus_hoiatusega": "Ava kinnitus hoiatusega",
+    "r3_miks": "Uus diivan: 1 560 € / 3 000 €, tähtaeg juuni 2027. Puudu 1 440 €, 9 kuud, seega on vaja 160 € kuus. Plaanis on 100 € kuus.",
+    "r4_miks": "Pärast suunamist on kogutud 1 740 €, puudu 1 260 € ja tähtajani 9 kuud, seega on vaja 140 € kuus (praegu 160 €)."
   },
   "tehing": {
     "uus": "Uus tehing",

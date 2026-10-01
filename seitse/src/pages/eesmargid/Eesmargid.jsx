@@ -8,6 +8,7 @@ import { eesmargiStaatus } from "../../arvutused/eesmargid";
 import { protsent } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Nupp from "../../components/Nupp";
+import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import EesmargiKaart from "../../components/EesmargiKaart";
 import Lulitus from "../../components/Lulitus";
@@ -79,7 +80,7 @@ function Eesmargid() {
       {/* Uue eesmärgi loomine tuleb etapis 2, seni keelatud */}
       <Nupp variant="lisa" keelatud>
         {t("eesmargid.uus")}
-        <span className="silt-tulekul">{t("yldine.tulekul")}</span>
+        <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
       </Nupp>
     </div>
   )

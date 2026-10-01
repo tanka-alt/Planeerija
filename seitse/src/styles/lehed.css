@@ -1514,16 +1514,6 @@
   font-weight: 600;
 }
 
-.silt-soovitame {
-  padding: 3px 9px;
-  border-radius: 10px;
-  background: var(--soovitame);
-  color: var(--tekst-tumedaim);
-  font-size: var(--silt);
-  line-height: var(--silt-rida);
-  font-weight: 700;
-}
-
 .variant-summa {
   flex: none;
   font-size: 20px;
@@ -1786,30 +1776,6 @@
 .tuluallikad + .nupp-lisa {
   height: 48px;
   margin-top: 8px;
-}
-
-/* Oleku silt: laekunud roheline linnukesega, oodatud ja kord aastas hallid */
-.tulu-olek {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border-radius: 10px;
-  background: var(--taust);
-  color: var(--tekst-hall);
-  font-size: var(--silt);
-  line-height: var(--silt-rida);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.tulu-olek.laekunud {
-  background: var(--edu-silt);
-  color: var(--edu-tekst);
-}
-
-.tulu-olek svg {
-  stroke-width: 2.8;
 }
 
 /* Suunamata lisatulu: pealkiri ja valikud kahes veerus */
@@ -2209,27 +2175,6 @@
   outline: 2px solid var(--ikoon);
   outline-offset: -2px;
   border-radius: 12px;
-}
-
-/* Väljalogimise kinnitus (4a): pealkiri ja tekst keskel, nupud üksteise all */
-.konto-valja {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  text-align: center;
-}
-
-.konto-valja h2 {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-.konto-valja .vaike {
-  padding: 0 12px 10px;
-}
-
-.konto-valja .nupp-teisene {
-  background: var(--aken);
 }
 
 @media (min-width: 1024px) {

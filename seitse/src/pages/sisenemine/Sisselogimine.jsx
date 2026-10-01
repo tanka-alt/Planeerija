@@ -6,6 +6,7 @@ import { EelarveContext } from "../../context/EelarveContext";
 import { epostOnOige } from "../../arvutused/yldine";
 import Sisend from "../../components/Sisend";
 import Nupp from "../../components/Nupp";
+import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 
 function Sisselogimine() {
@@ -75,7 +76,7 @@ function Sisselogimine() {
           <div className="sisselogimine-unustasid">
             <Nupp variant="tekst" keelatud>
               {t("sisselogimine.unustasid")}
-              <span className="silt-tulekul">{t("yldine.tulekul")}</span>
+              <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
             </Nupp>
           </div>
 

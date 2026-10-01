@@ -28,7 +28,11 @@
    25. HoiatusTeade
    26. EesmargiPopup
    27. Luliti
-   28. LisaTuluallikas */
+   28. LisaTuluallikas
+   29. Silt
+   30. KinnitusDialoog
+   31. VihjeRida
+   32. SoovitusKaart */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -174,17 +178,6 @@
 
 .nupp:disabled svg {
   color: var(--ikoon-passiivne);
-}
-
-/* "Tulekul" väike pill nupu tekstis (disain 3a) */
-.silt-tulekul {
-  padding: 2px 6px;
-  border-radius: 8px;
-  background: var(--taust);
-  color: var(--tekst-hall);
-  font-size: 10px;
-  line-height: 14px;
-  font-weight: 700;
 }
 
 /* ========== 3. SISEND ========== */
@@ -2688,4 +2681,307 @@
   padding: 14px 16px;
   border-radius: 18px;
   background: var(--taust);
+}
+
+/* ========== 29. SILT ========== */
+/* "Tulekul": väike hall pill nupu või rea tekstis (disain 3a) */
+.silt-tulekul {
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: var(--taust);
+  color: var(--tekst-hall);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+}
+
+/* "Soovitus": assistendi kaardi päises (disain A) */
+.silt-soovitus {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: var(--taust);
+  color: var(--tekst-link);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+/* "Soovitame": planeerija variandi kaardil (roosa) */
+.silt-soovitame {
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: var(--soovitame);
+  color: var(--tekst-tumedaim);
+  font-size: var(--silt);
+  line-height: var(--silt-rida);
+  font-weight: 700;
+}
+
+/* Oleku silt: "edu" roheline (nt "Laekunud 10.09" linnukesega), "hall" (nt "Oodatud", "Kord aastas") */
+.silt-edu,
+.silt-hall {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: var(--silt);
+  line-height: var(--silt-rida);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.silt-edu {
+  background: var(--edu-silt);
+  color: var(--edu-tekst);
+}
+
+.silt-hall {
+  background: var(--taust);
+  color: var(--tekst-hall);
+}
+
+.silt-edu svg {
+  color: var(--edu-tekst);
+  stroke-width: 2.8;
+}
+
+/* ========== 30. KINNITUSDIALOOG ========== */
+/* Hall aken keskel (disain 4a): pealkiri ja tekst keskel, all põhinupp ja valge "Tühista" */
+.alumine-leht.keskel:has(.kinnitus-dialoog) {
+  border-radius: 28px;
+  background: var(--taust);
+}
+
+.alumine-leht.keskel:has(.kinnitus-dialoog) .alumine-leht-sisu {
+  padding: 24px 20px 20px;
+}
+
+.kinnitus-dialoog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kinnitus-dialoog-tekst {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 8px;
+  text-align: center;
+}
+
+/* Hoiatusikoon (pöördumatu tegevus) pealkirja kohal */
+.kinnitus-dialoog-tekst .hoiatus-teade-ikoon {
+  margin-bottom: 6px;
+}
+
+.kinnitus-dialoog h2 {
+  color: var(--tekst-tumedaim);
+  font-family: var(--font-tekst);
+  font-size: 19px;
+  line-height: 25px;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.kinnitus-dialoog p {
+  color: var(--tekst-hall);
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+.kinnitus-dialoog .nupp-teisene {
+  background: var(--aken);
+}
+
+/* ========== 31. VIHJERIDA ========== */
+/* Väike logo ja "Assistendil on ettepanek →" (disain B), puuteala 44px */
+.vihje-rida {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  color: var(--tekst-link);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vihje-rida:hover {
+  color: var(--aktsent);
+}
+
+.vihje-rida:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: -2px;
+}
+
+/* ========== 32. SOOVITUSKAART ========== */
+/* Valge aken (disain 1–9): päises logo ja silt, tekst, "Miks?", nupud */
+.soovitus-kaart {
+  gap: 12px;
+}
+
+.soovitus-pais {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+
+.soovitus-pais h3 {
+  font-size: var(--akna-pealkiri);
+}
+
+/* Positiivse teate sulgemisnupp paremal: ilma taustata, puuteala 44px */
+.soovitus-sulge {
+  margin: -8px -8px -8px auto;
+}
+
+.soovitus-sulge .nupp-ikoon {
+  background: none;
+  box-shadow: none;
+}
+
+.soovitus-sulge svg {
+  color: var(--ikoon-passiivne);
+}
+
+.soovitus-tekst {
+  color: var(--tekst-tumedaim);
+  text-wrap: pretty;
+}
+
+/* "Miks?" ja nool: avab põhjenduse */
+.soovitus-miks {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--tekst-link);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.soovitus-miks svg {
+  color: var(--ikoon);
+}
+
+.soovitus-miks:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.soovitus-pohjendus {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--taust);
+  color: var(--tekst-link);
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+/* Nupud: väiksemad (44px), teine hele hall */
+.soovitus-nupud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.soovitus-nupud .nupp-pohi,
+.soovitus-nupud .nupp-teisene {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  font-size: 15px;
+}
+
+.soovitus-nupud .nupp-teisene {
+  background: var(--taust);
+  box-shadow: none;
+}
+
+/* Mõtleb: laadija ja tekst ühel real */
+.soovitus-kaart.motleb {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.soovitus-kaart.motleb p {
+  color: var(--tekst-hall);
+}
+
+/* Eelvaade: tabel kategooria | praegu | uus | vahe, all kokkuvõte */
+.soovitus-kaart:has(.soovitus-tabel) {
+  gap: 10px;
+}
+
+.soovitus-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.soovitus-tabel th,
+.soovitus-tabel td {
+  padding: 10px 0 10px 8px;
+  border-bottom: 1px solid var(--eraldusjoon);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.soovitus-tabel thead th {
+  padding: 0 0 8px 8px;
+  color: var(--tekst-hall);
+  font-size: var(--silt);
+  font-weight: 600;
+}
+
+.soovitus-tabel th:first-child {
+  width: 40%;
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+.soovitus-tabel tbody th {
+  font-weight: 700;
+}
+
+.soovitus-tabel tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.soovitus-praegu {
+  color: var(--ikoon-passiivne);
+}
+
+.soovitus-uus {
+  font-weight: 700;
+}
+
+.soovitus-kokkuvote {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--taust);
+  color: var(--tekst-link);
+  font-size: var(--vaike);
+  font-weight: 600;
 }

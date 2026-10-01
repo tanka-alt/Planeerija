@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Aken from "../../components/Aken";
 import Ikoon from "../../components/Ikoon";
+import Silt from "../../components/Silt";
 
 function Planeeri() {
   const { t } = useTranslation();
@@ -20,7 +21,7 @@ function Planeeri() {
           {["reis", "kodu", "muu"].map(teema =>
             <span key={teema} className="planeeri-teema keelatud" aria-disabled="true">
               {t("valik." + teema)}
-              <span className="silt-tulekul">{t("yldine.tulekul")}</span>
+              <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
             </span>
           )}
         </div>

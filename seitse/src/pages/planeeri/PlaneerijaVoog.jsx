@@ -11,6 +11,7 @@ import { kasutamataRaha, variandid, soovitatud, parastOstu, saastuKonto, valmisK
 import { loeSumma, vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
+import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import Sisend from "../../components/Sisend";
 import Sammunaidik from "../../components/Sammunaidik";
@@ -401,7 +402,7 @@ function PlaneerijaVoog() {
                 <span className="variant-nimi-plokk">
                   <span className="variant-nimi">
                     {t("planeerija.variant_" + v.nimi)}
-                    {v.nimi === soovitus && <span className="silt-soovitame">{t("planeerija.soovitame")}</span>}
+                    {v.nimi === soovitus && <Silt variant="soovitame">{t("planeerija.soovitame")}</Silt>}
                   </span>
                   <span className="vaike">{t("planeerija.kuud_valmis", { count: v.kuud, kuu: kuuKaandes(v.valmis, "kuud_ines") })}</span>
                 </span>
@@ -449,7 +450,7 @@ function PlaneerijaVoog() {
 
           <FookusAken>
             <p className="planeerija-variandi-silt">
-              {variant.nimi === soovitus && <span className="silt-soovitame">{t("planeerija.soovitame")}</span>}
+              {variant.nimi === soovitus && <Silt variant="soovitame">{t("planeerija.soovitame")}</Silt>}
               {t("planeerija.auto_sissemakse", { summa: vormindaSumma(summa, keel) })}
             </p>
             <div className="planeerija-variandi-numbrid">

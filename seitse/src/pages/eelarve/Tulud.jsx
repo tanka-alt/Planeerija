@@ -11,6 +11,7 @@ import { protsent, vormindaSumma, loeSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import FookusAken from "../../components/FookusAken";
 import Nupp from "../../components/Nupp";
+import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import Sisend from "../../components/Sisend";
 import NimekirjaRida from "../../components/NimekirjaRida";
@@ -166,10 +167,9 @@ function Tulud() {
                 onClick={olek.olek === "oodatud" ? () => setKinnitatav(allikas) : undefined}
               >
                 <span className="rida-summa">{olek.summa ? vormindaSumma(olek.summa, keel) : "—"}</span>
-                <span className={"tulu-olek " + olek.olek}>
-                  {olek.olek === "laekunud" && <Ikoon nimi="linnuke" suurus={12} />}
+                <Silt variant={olek.olek === "laekunud" ? "edu" : "hall"} ikoon={olek.olek === "laekunud" ? "linnuke" : null}>
                   {olekuTekst(olek)}
-                </span>
+                </Silt>
               </NimekirjaRida>
             )
           })}

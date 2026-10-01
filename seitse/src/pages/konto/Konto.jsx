@@ -5,9 +5,11 @@ import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import Pais from "../../components/Pais";
 import Nupp from "../../components/Nupp";
+import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import AlumineLeht from "../../components/AlumineLeht";
+import KinnitusDialoog from "../../components/KinnitusDialoog";
 
 // Keeled, mida saab valida (nimi alati oma keeles)
 const keeled = [
@@ -43,7 +45,7 @@ function Konto() {
   function tulekul(ikoon, nimi, alltekst) {
     return (
       <NimekirjaRida ikoon={ikoon} nimi={nimi} alltekst={alltekst}>
-        <span className="silt-tulekul">{t("yldine.tulekul")}</span>
+        <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
       </NimekirjaRida>
     )
   }
@@ -126,15 +128,15 @@ function Konto() {
         </div>
       </AlumineLeht>
 
-      {/* Väljalogimise kinnitus (4a): väike aken keskel */}
-      <AlumineLeht keskel avatud={valjaAvatud} sulge={() => setValjaAvatud(false)} pealkiri={t("konto.valja_pealkiri")}>
-        <div className="konto-valja">
-          <h2>{t("konto.valja_pealkiri")}</h2>
-          <p className="vaike">{t("konto.valja_tekst")}</p>
-          <Nupp variant="pohi" onClick={logiValjaJaSuuna}>{t("yldine.logi_valja")}</Nupp>
-          <Nupp variant="teisene" onClick={() => setValjaAvatud(false)}>{t("konto.tyhista")}</Nupp>
-        </div>
-      </AlumineLeht>
+      {/* Väljalogimise kinnitus (4a) */}
+      <KinnitusDialoog
+        avatud={valjaAvatud}
+        sulge={() => setValjaAvatud(false)}
+        pealkiri={t("konto.valja_pealkiri")}
+        tekst={t("konto.valja_tekst")}
+        kinnitaSilt={t("yldine.logi_valja")}
+        kinnita={logiValjaJaSuuna}
+      />
     </div>
   )
 }
