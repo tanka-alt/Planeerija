@@ -1,4 +1,4 @@
-// assistent.js – assistendi reeglikiht R1–R6 (ASSISTENT.md): millised soovitused on aktiivsed ja mida kinnitamine muudaks.
+// assistent.js – assistendi reeglikiht R1–R7 (ASSISTENT.md): millised soovitused on aktiivsed ja mida kinnitamine muudaks.
 // Assistent ei arvuta ise: kõik numbrid tulevad eelarve.js, eesmargid.js ja planeerija.js funktsioonidest. Reacti koodi pole.
 //
 // Soovituse kuju:
@@ -6,10 +6,10 @@
 //   muudatused, vihjed, kategooriaId / eesmarkId / tehingId }
 // Muutujates on summad arvudena (vormindatakse lehel keele järgi), count = päevad või kuud (ainsus/mitmus),
 // protsent on arv, kategooriad kujul { id, nimi } (nimi tõlgitakse lehel), eesmärgi nimi tekstina.
-import { umarda, protsent } from "./yldine.js";
+import { umarda, protsent, lisaKuid } from "./yldine.js";
 import { periood, paeviPalgapaevani, paevPerioodis, jargminePalgapaev, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis,
   allesPerioodis, paevarytm, kulutatudKategoorias, viimasedPaevad, limiididKokku, suunamataTulud, suunatudVabaRahasse } from "./eelarve.js";
-import { kuidTahtajani, vajalikSissemakse, plaanitudKokku, staatus, puudu } from "./eesmargid.js";
+import { kuidTahtajani, vajalikSissemakse, plaanitudKokku, staatus, puudu, onYhine, onPeatatud, ajutineLisa, kuinePlaan } from "./eesmargid.js";
 import { kasutamataRaha } from "./planeerija.js";
 
 // Järgmine päev ("Hiljem" peidab soovituse selle päevani)
@@ -105,21 +105,29 @@ function r2(read, paevi, tana, palgapaev) {
 //   kasutamata 165 ≥ 60 → suuna 60 € (plaanitudKuus 100 → 160, kasutamata 165 → 105)
 // Kontroll 2: Lissaboni reis 960 / 2 400, mai 2027 → vajalik 180, plaanis 3 × 60 = 180 → "graafikus", soovitust pole
 // Kontroll 3: kasutamata 40 < puudujääk 60 → suuna 40 €; kasutamata 0 → kaarti pole
+// Kasutamata raha ei kata puudujääki ja leidub doonor → R3 asemel R7 (vt r7). Peatatud eesmärgile R3 ei tule (kasutaja peatas ise)
 function r3(eesmargid, kasutamata, tana) {
   const tulemus = [];
   eesmargid.forEach(eesmark => {
-    if (!eesmark.tahtaeg) {
+    if (!eesmark.tahtaeg || onPeatatud(eesmark, tana)) {
       return;
     }
     const kuid = kuidTahtajani(tana, eesmark.tahtaeg);
     const vajalik = vajalikSissemakse(eesmark.sihtsumma, eesmark.kogutud, kuid);
-    const plaanitud = plaanitudKokku(eesmark);
+    const plaanitud = plaanitudKokku(eesmark, tana);
     const seis = staatus(plaanitud, vajalik);
     if (seis === "graafikus") {
       return;
     }
     const liikmeid = eesmark.liikmed.length > 0 ? eesmark.liikmed.length : 1;
     const osa = Math.ceil((vajalik - plaanitud) / liikmeid);
+    if (kasutamata < osa) {
+      const peatus = r7(eesmark, eesmargid, { kuid, vajalik, plaanitud, seis, kasutamata }, tana);
+      if (peatus) {
+        tulemus.push(peatus);
+        return;
+      }
+    }
     const summa = Math.min(osa, Math.floor(Math.max(kasutamata, 0)));
     if (summa <= 0) {
       return;
@@ -145,6 +153,59 @@ function r3(eesmargid, kasutamata, tana) {
   return tulemus;
 }
 
+// R7 · Eesmärgi ajutine peatamine: R3 eesmärgile (saaja) ei jätku kasutamata rahast (olek = { kuid, vajalik, plaanitud, seis, kasutamata } R3-st).
+// Doonor = teine eesmärk, mis on isiklik (ühiseid ei peatata automaatselt), plaanitudKuus > 0, pole peatatud ega saa ise ajutist lisa, ja on tähtajata või jääb pärast
+// peatust graafikusse (vajalik ülejäänud kuudel ≤ plaanitud). Mitme korral tähtajata ees, siis suurim plaanitudKuus.
+// Lisa = doonori kogu plaanitudKuus. Mahajäämus = puudu − kuid × plaanitud kokku; kuud N = ülesmurd(mahajäämus / lisa), 1–3.
+// Saajal juba ajutine lisa või tähtaeg sel kuul / möödas → R7 pole (null), siis tavaline R3.
+// Kontroll (demo: Toit 445, Puhvrifond 50 → kasutamata 20 < 60): diivan 1 560 / 3 000, 9 kuud, vajalik 160, plaanis 100;
+//   doonor Puhvrifond (tähtajata), lisa 50, mahajäämus 1440 − 900 = 540, 540 / 50 = 10,8 → N = 3, kuni "2026-12-23";
+//   diivan 100 → 150 € kuus (150 / 160 → ikka "veidi_maas"), Puhvrifond 50 → 0
+// Kontroll 2: diivan plaanis 150, kasutamata 0, Puhvrifond 50 → mahajäämus 1440 − 1350 = 90, 90 / 50 = 1,8 → N = 2;
+//   peatuse ajal 200 ≥ 160 "graafikus"
+// Kontroll 3: Lissaboni reis (ühine) pole kunagi doonor; tähtajaga doonor 600 / 1 200, 12 kuud, plaanis 60: N = 3 → 600 / 9 = 66,67 > 60,
+//   pole doonor; plaanis 70 → 66,67 ≤ 70, on doonor
+function r7(saaja, eesmargid, olek, tana) {
+  if (!(olek.kuid > 0) || ajutineLisa(saaja, tana) > 0) {
+    return null;
+  }
+  const mahajaamus = umarda(puudu(saaja.sihtsumma, saaja.kogutud) - olek.kuid * olek.plaanitud);
+  const sobivad = eesmargid
+    .filter(d => d.id !== saaja.id && !onYhine(d) && !onPeatatud(d, tana) && ajutineLisa(d, tana) === 0 && d.plaanitudKuus > 0)
+    .map(d => ({ doonor: d, kuud: Math.min(Math.max(Math.ceil(mahajaamus / d.plaanitudKuus), 1), 3) }))
+    .filter(r => !r.doonor.tahtaeg ||
+      vajalikSissemakse(r.doonor.sihtsumma, r.doonor.kogutud, kuidTahtajani(tana, r.doonor.tahtaeg) - r.kuud) <= r.doonor.plaanitudKuus)
+    .sort((a, b) => (a.doonor.tahtaeg ? 1 : 0) - (b.doonor.tahtaeg ? 1 : 0) || b.doonor.plaanitudKuus - a.doonor.plaanitudKuus);
+  if (sobivad.length === 0) {
+    return null;
+  }
+
+  const { doonor, kuud } = sobivad[0];
+  const summa = umarda(doonor.plaanitudKuus);
+  const kuni = lisaKuid(tana, kuud);
+  const praegu = kuinePlaan(saaja, tana);
+  return {
+    id: "r7-" + saaja.id,
+    reegel: "R7",
+    eesmarkId: saaja.id,
+    vihjed: ["eesmark"],
+    tekst: { voti: "soovitus.r7_tekst_" + olek.seis, muutujad: { eesmark: saaja.nimi, doonor: doonor.nimi, summa, count: kuud } },
+    pohjendus: { voti: doonor.tahtaeg ? "soovitus.r7_pohjendus_tahtajaga" : "soovitus.r7_pohjendus",
+      muutujad: { eesmark: saaja.nimi, vajalik: olek.vajalik, plaanitud: olek.plaanitud, kasutamata: Math.max(olek.kasutamata, 0), doonor: doonor.nimi, count: kuud } },
+    tegevused: [
+      { tyyp: "eelvaade", voti: "soovitus.peata_kuuks", muutujad: { count: kuud } },
+      { tyyp: "hiljem", voti: "soovitus.hiljem", peidaKuni: jargminePaev(tana) }
+    ],
+    muudatused: {
+      kuud,
+      kuni,
+      peata: { eesmarkId: doonor.id, nimi: doonor.nimi, tahtajata: !doonor.tahtaeg, kuus: { praegu: summa, uus: 0 } },
+      saaja: { eesmarkId: saaja.id, nimi: saaja.nimi, kuus: { praegu, uus: umarda(praegu + summa) },
+        staatus: { praegu: olek.seis, uus: staatus(umarda(olek.plaanitud + summa), olek.vajalik) }, lisa: { summa, kuni, doonor: doonor.id } }
+    }
+  };
+}
+
 // R4 · Lisatulu suunamata: iga suunamata tulu kohta üks soovitus. Kuhu:
 // 1) tähtajaga eesmärk, mis on "veidi_maas" või "maas" (kõige rohkem maas olev, s.t väikseim plaanitud / vajalik);
 // 2) muidu tähtajata eesmärk, mis pole täis (esimene); 3) muidu vaba raha.
@@ -165,11 +226,11 @@ function r4(tehingud, eesmargid, tana) {
 
     // 1) Kõige rohkem graafikust maas olev tähtajaga eesmärk
     const maas = eesmargid
-      .filter(eesmark => eesmark.tahtaeg && puudu(eesmark.sihtsumma, eesmark.kogutud) > 0)
+      .filter(eesmark => eesmark.tahtaeg && !onPeatatud(eesmark, tana) && puudu(eesmark.sihtsumma, eesmark.kogutud) > 0)
       .map(eesmark => {
         const kuid = kuidTahtajani(tana, eesmark.tahtaeg);
         const vajalik = vajalikSissemakse(eesmark.sihtsumma, eesmark.kogutud, kuid);
-        return { eesmark, kuid, vajalik, osa: vajalik > 0 ? plaanitudKokku(eesmark) / vajalik : 1 };
+        return { eesmark, kuid, vajalik, osa: vajalik > 0 ? plaanitudKokku(eesmark, tana) / vajalik : 1 };
       })
       .filter(r => r.osa < 1)
       .sort((a, b) => a.osa - b.osa)[0];
@@ -233,7 +294,7 @@ function r5(tehingud, rytm, tana) {
   }];
 }
 
-// Kõik aktiivsed soovitused prioriteedi järjekorras: R1 → R2 → R3 → R4; R5 ainult siis, kui ükski R1–R4 pole nähtav;
+// Kõik aktiivsed soovitused prioriteedi järjekorras: R1 → R2 → R3 (või selle asemel R7) → R4; R5 ainult siis, kui ükski R1–R4 pole nähtav;
 // R6 (liiga vähe andmeid: perioodis alla 3 kulu või perioodi algusest möödunud alla 3 päeva) → ainult R6 kaart.
 // peidetud: { soovituse id: kuupäev, milleni see on peidetud } ("Hiljem", "Selge", sulgemine; loetakse localStorage'ist Provideris)
 // Kontroll näidisandmetest (tana 2026-09-23): R1 Väljas söömine (→ Riided), R3 Uus diivan (60 €), R4 Lisatöö (→ Uus diivan) → 3 soovitust
@@ -254,7 +315,7 @@ export function soovitused(andmed, tana, peidetud = {}) {
   const read = kategooriad.map(kategooria => ({ ...kategooria, kulutatud: kulutatudKategoorias(tehingud, kategooria.id, algus, lopp) }));
   const paevi = paeviPalgapaevani(tana, kasutaja.palgapaev);
   const kuuVaba = vabaRaha(sissetulek(tuluallikad), pysikuludKokku(pysikulud));
-  const kasutamata = kasutamataRaha(kuuVaba, kategooriad, eesmargid);
+  const kasutamata = kasutamataRaha(kuuVaba, kategooriad, eesmargid, tana);
   const alles = allesPerioodis(vabaRaha(sissetulek(tuluallikad) + suunatudVabaRahasse(tehingud, algus, lopp), pysikuludKokku(pysikulud)),
     kulutatudPerioodis(tehingud, algus, lopp));
 

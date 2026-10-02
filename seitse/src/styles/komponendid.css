@@ -1481,6 +1481,21 @@
   font-weight: 700;
 }
 
+/* Peatatud eesmärk (R7): riba, protsent ja pill hallid (äpi enda toon), bänner ja ikoon jäävad eesmärgi värvi */
+.peatatud .riba-taide {
+  background: var(--riba-laige), var(--ikoon-passiivne);
+}
+
+.peatatud .eesmargi-protsent {
+  color: var(--tekst-hall);
+}
+
+.peatatud .eesmargi-pill {
+  gap: 4px;
+  background: var(--hele-rada);
+  color: var(--tekst-hall);
+}
+
 
 /* ========== 18. ALUMINELEHT ========== */
 /* Mobiil: paneel ekraani all kogu laiuses, ülemised nurgad ümarad */

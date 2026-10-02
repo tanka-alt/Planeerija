@@ -1,10 +1,11 @@
-// Eesmark.jsx – ühe eesmärgi detailvaade: bänner, nimi ja sildid, kogutud summa, liikmed, soovituslik sissemakse; menüü, kandmine ja väljakanne
+// Eesmark.jsx – ühe eesmärgi detailvaade: bänner, nimi ja sildid, kogutud summa, liikmed, soovituslik sissemakse; menüü, kandmine ja väljakanne,
+// ajutine peatamine (R7 või käsitsi menüüst) ja "Jätka sissemakseid"
 import { useContext, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
-import { kuidTahtajani, plaanitudKokku, eesmargiStaatus, vahepunkt, puudu, soovituslikSissemakse, maxValjakanne, vajabNousolekut, onYhine } from "../../arvutused/eesmargid";
-import { protsent, vormindaSumma } from "../../arvutused/yldine";
+import { kuidTahtajani, plaanitudKokku, eesmargiStaatus, vahepunkt, puudu, soovituslikSissemakse, maxValjakanne, vajabNousolekut, onYhine, onPeatatud, ajutineLisa } from "../../arvutused/eesmargid";
+import { protsent, vormindaSumma, vormindaKuupaev, lisaKuid } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
@@ -17,6 +18,7 @@ import Edenemisriba from "../../components/Edenemisriba";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import AlumineLeht from "../../components/AlumineLeht";
 import TuhiOlek from "../../components/TuhiOlek";
+import ValikKaart from "../../components/ValikKaart";
 import EesmargiPopup from "../../components/EesmargiPopup";
 import KinnitusDialoog from "../../components/KinnitusDialoog";
 import PildiNupp from "../../components/PildiNupp";
@@ -29,7 +31,8 @@ function Eesmark() {
   const keel = i18n.language;
   const navigate = useNavigate();
   const { id } = useParams();
-  const { tana, kasutaja, eesmargid, kontod, aktiivsedSoovitused, kanna, muudaEesmarki, kustutaEesmark, taastaEesmark, taotleValjakannet, kinnitaValjakanne } = useContext(EelarveContext);
+  const { tana, kasutaja, eesmargid, kontod, aktiivsedSoovitused, kanna, muudaEesmarki, kustutaEesmark, taastaEesmark, taotleValjakannet, kinnitaValjakanne,
+    peataEesmark, jatkaEesmarki, plaanid, lisaPlaan, votaPlaanTagasi } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Menüü, kandmise ja väljakande paneel ning kustutamise kinnitus avatud või kinni
@@ -38,6 +41,10 @@ function Eesmark() {
   const [valjaAvatud, setValjaAvatud] = useState(false);
   const [kutsuAvatud, setKutsuAvatud] = useState(false);
   const [kustutaAvatud, setKustutaAvatud] = useState(false);
+
+  // Käsitsi peatamise paneel ja valitud kuud (1–3)
+  const [peataAvatud, setPeataAvatud] = useState(false);
+  const [peataKuud, setPeataKuud] = useState(1);
 
   // Eesmärk aadressist (id on aadressis tekst, andmetes number)
   const eesmark = eesmargid.find(e => String(e.id) === id);
@@ -64,6 +71,16 @@ function Eesmark() {
   const puuduSumma = puudu(eesmark.sihtsumma, eesmark.kogutud);
   const staatus = eesmargiStaatus(eesmark, tana);
   const { veerandeid, jargmine } = vahepunkt(eesmark.sihtsumma, eesmark.kogutud);
+  // Peatus (R7 või käsitsi): kas sissemaksed on peatatud ja kas teine eesmärk saab seni ajutist lisa (saaja);
+  // või saab see eesmärk ise ajutist lisa teiselt, peatatud eesmärgilt (lisaDoonor)
+  const peatatud = onPeatatud(eesmark, tana);
+  const peatusKuni = peatatud ? vormindaKuupaev(eesmark.peatatudKuni, keel) : "";
+  const saaja = peatatud ? eesmargid.find(e => e.ajutineLisa && e.ajutineLisa.doonor === eesmark.id && ajutineLisa(e, tana) > 0) : null;
+  const lisaSumma = ajutineLisa(eesmark, tana);
+  const lisaDoonor = lisaSumma > 0 ? eesmargid.find(e => e.id === eesmark.ajutineLisa.doonor) : null;
+
+  // Assistendi vihje: selle eesmärgi R3 või R7 soovitus, kui see on aktiivne
+  const vihje = aktiivsedSoovitused.find(soovitus => soovitus.id === "r3-" + eesmark.id || soovitus.id === "r7-" + eesmark.id);
 
   // Väljakanne: kui palju saab välja võtta (ühisel oma panus), kas on vaja liikmete nõusolekut ja ootel taotlus (või null)
   const maxValja = maxValjakanne(eesmark, kandja);
@@ -84,10 +101,13 @@ function Eesmark() {
   if (staatus === "veidi_maas" || staatus === "maas") {
     fookusTekst = t("eesmark.staatus_tekst_" + staatus, { count: kuid });
   }
+  if (peatatud) {
+    fookusTekst = t("eesmark.peatatud_fookus", { kuupaev: peatusKuni });
+  }
 
   // Soovitusliku sissemakse kaks ruutu ja tekst: ühine, isiklik tähtajaga või tähtajata
   let ruudud = [
-    { silt: t("eesmark.plaanis"), summa: plaanitudKokku(eesmark) },
+    { silt: t("eesmark.plaanis"), summa: plaanitudKokku(eesmark, tana) },
     { silt: t("eesmark.puudu"), summa: puuduSumma }
   ];
   let soovitusTekst = t("eesmark.tahtajata_tekst", { puudu: vormindaSumma(puuduSumma, keel) });
@@ -101,7 +121,7 @@ function Eesmark() {
   if (tahtaeg && !yhine) {
     ruudud = [
       { silt: t("eesmark.vaja_kuus"), summa: soovitus.kuus },
-      { silt: t("eesmark.plaanis"), summa: plaanitudKokku(eesmark) }
+      { silt: t("eesmark.plaanis"), summa: plaanitudKokku(eesmark, tana) }
     ];
     soovitusTekst = t("eesmark.isiklik_tekst", { puudu: vormindaSumma(puuduSumma, keel), kuuks: kuuks.charAt(0).toUpperCase() + kuuks.slice(1), summa: vormindaSumma(soovitus.kuus, keel) });
   }
@@ -125,6 +145,39 @@ function Eesmark() {
   function avaValjakanne() {
     setMenyyAvatud(false);
     setValjaAvatud(true);
+  }
+
+  // Menüüst peatamisele: alguses 1 kuu
+  function avaPeata() {
+    setMenyyAvatud(false);
+    setPeataKuud(1);
+    setPeataAvatud(true);
+  }
+
+  // Käsitsi peatamine: sissemaksed pausile valitud kuudeks, vabanev raha jääb kasutamata rahaks; plaan "Minu plaanid" alla,
+  // Teade + "Võta tagasi" (võtab plaani tagasi)
+  function peata() {
+    const kuni = lisaKuid(tana, peataKuud);
+    peataEesmark(eesmark.id, kuni, null);
+    const plaan = lisaPlaan({ tyyp: "peatamine", eesmarkId: eesmark.id, nimi: eesmark.nimi, kuni, saajaId: null, saajaNimi: null,
+      summa: eesmark.plaanitudKuus, aadress: "/eesmargid/" + eesmark.id });
+    setPeataAvatud(false);
+    naitaTeadet(t("planeerija.peatamine_teade", { eesmark: eesmark.nimi, kuupaev: vormindaKuupaev(kuni, keel) }), () => votaPlaanTagasi(plaan));
+  }
+
+  // "Jätka sissemakseid": peatus lõpeb kohe (ka teisele eesmärgile antud lisa); "Võta tagasi" peatab uuesti samade andmetega
+  function jatka() {
+    const plaan = plaanid.find(p => p.tyyp === "peatamine" && p.eesmarkId === eesmark.id);
+    const kuni = eesmark.peatatudKuni;
+    const lisa = saaja ? { eesmarkId: saaja.id, summa: saaja.ajutineLisa.summa } : null;
+    setMenyyAvatud(false);
+    jatkaEesmarki(eesmark.id);
+    naitaTeadet(t("eesmark.jatkub_teade", { eesmark: eesmark.nimi }), () => {
+      peataEesmark(eesmark.id, kuni, lisa);
+      if (plaan) {
+        lisaPlaan(plaan);
+      }
+    });
   }
 
   // Taotluse tühistamine; "Võta tagasi" saadab sama taotluse uuesti
@@ -201,6 +254,7 @@ function Eesmark() {
             {yhine ? t("eesmark.yhine_liikmeid", { count: eesmark.liikmed.length }) : t("eesmark.isiklik")}
           </span>
           <span className="eesmark-silt">{tahtaegTekst}</span>
+          {peatatud && <Silt variant="hall" ikoon="paus">{t("eesmark.peatatud_kuni", { kuupaev: peatusKuni })}</Silt>}
         </div>
       </div>
 
@@ -278,7 +332,23 @@ function Eesmark() {
           )}
         </div>
         <p className="eesmark-selgitus">{soovitusTekst}</p>
-        {aktiivsedSoovitused.some(soovitus => soovitus.id === "r3-" + eesmark.id) && <VihjeRida soovitus={"r3-" + eesmark.id} />}
+        {/* Saab ajutist lisa teiselt, peatatud eesmärgilt (R7) */}
+        {lisaDoonor &&
+          <p className="vaike">{t("eesmark.lisa_info", { kuupaev: vormindaKuupaev(eesmark.ajutineLisa.kuni, keel), summa: vormindaSumma(lisaSumma, keel), doonor: lisaDoonor.nimi })}</p>
+        }
+        {/* Peatatud: silt, mis seni toimub, ja "Jätka sissemakseid" */}
+        {peatatud &&
+          <div className="eesmark-peatus">
+            <Silt variant="hall" ikoon="paus">{t("eesmark.peatatud_kuni", { kuupaev: peatusKuni })}</Silt>
+            <p>
+              {saaja
+                ? t("eesmark.peatatud_info_saaja", { saaja: saaja.nimi, summa: vormindaSumma(saaja.ajutineLisa.summa, keel), kuupaev: peatusKuni })
+                : t("eesmark.peatatud_info", { kuupaev: peatusKuni })}
+            </p>
+            <Nupp variant="teisene" onClick={jatka}>{t("eesmark.jatka")}</Nupp>
+          </div>
+        }
+        {vihje && <VihjeRida soovitus={vihje.id} />}
         <Nupp variant="pohi" onClick={() => setKanneAvatud(true)}>{t("eesmark.kanna")}</Nupp>
       </Aken>
 
@@ -287,6 +357,10 @@ function Eesmark() {
         <div className="eesmargi-menyy">
           <NimekirjaRida ikoon="pliiats" nimi={t("eesmark.muuda")} alltekst={t("eesmark.muuda_tekst")} nool to={"/eesmargid/" + eesmark.id + "/muuda"} />
           <NimekirjaRida ikoon="kanna" nimi={t("eesmark.kanna")} alltekst={t("eesmark.kanna_tekst")} nool onClick={avaKanne} />
+          {/* Peatatud: jätka; muidu peata ajutiselt (ei saa vajutada, kui kuist sissemakset pole plaanis) */}
+          {peatatud && <NimekirjaRida ikoon="paus" nimi={t("eesmark.jatka")} alltekst={t("eesmark.peatatud_kuni", { kuupaev: peatusKuni })} nool onClick={jatka} />}
+          {!peatatud && eesmark.plaanitudKuus > 0 && <NimekirjaRida ikoon="paus" nimi={t("eesmark.peata")} alltekst={t("eesmark.peata_tekst")} nool onClick={avaPeata} />}
+          {!peatatud && !(eesmark.plaanitudKuus > 0) && <NimekirjaRida ikoon="paus" nimi={t("eesmark.peata")} alltekst={t("eesmark.peata_tyhi")} />}
           {/* Väljakanne: ei saa vajutada, kui kasutaja raha eesmärgil pole või taotlus on juba ootel */}
           {maxValja > 0 && !taotlus
             ? <NimekirjaRida ikoon="valja" nimi={t("eesmark.valja")} alltekst={valjaTekst} nool onClick={avaValjakanne} />
@@ -312,6 +386,29 @@ function Eesmark() {
       {/* Väljakande paneel: sama sisu väljakande kujul */}
       <AlumineLeht avatud={valjaAvatud} sulge={() => setValjaAvatud(false)} pealkiri={t("eesmark.valja")}>
         {valjaAvatud && <EesmargiPopup eesmarkId={eesmark.id} sulge={() => setValjaAvatud(false)} valja />}
+      </AlumineLeht>
+
+      {/* Käsitsi peatamine: 1, 2 või 3 kuud, mis jääb vahele ja milleni */}
+      <AlumineLeht avatud={peataAvatud} sulge={() => setPeataAvatud(false)} pealkiri={t("eesmark.peata")}>
+        {peataAvatud &&
+          <>
+            <Aken>
+              <div className="sisend">
+                <span className="sisend-silt" aria-hidden="true">{t("eesmark.peata_kui_kaua")}</span>
+                <ValikKaart
+                  nimi="peata-kuud"
+                  silt={t("eesmark.peata_kui_kaua")}
+                  variant="kiip"
+                  valikud={[1, 2, 3].map(kuud => ({ vaartus: kuud, silt: t("planeerija.kuud", { count: kuud }) }))}
+                  valitud={peataKuud}
+                  muuda={setPeataKuud}
+                />
+              </div>
+              <p className="vaike">{t("eesmark.peata_info", { summa: vormindaSumma(eesmark.plaanitudKuus, keel), kuupaev: vormindaKuupaev(lisaKuid(tana, peataKuud), keel) })}</p>
+            </Aken>
+            <Nupp variant="pohi" onClick={peata}>{t("soovitus.peata_kuuks", { count: peataKuud })}</Nupp>
+          </>
+        }
       </AlumineLeht>
 
       {/* Kutsumine (2l, 2w) */}

@@ -38,21 +38,48 @@ export function vajalikSissemakse(sihtsumma, kogutud, kuid) {
   return umarda(puudu / kuid);
 }
 
-// Plaanitud kuine sissemakse kokku: ühisel eesmärgil iga liikme osa korda liikmete arv
-// Kontroll: diivan (isiklik) 100 → 100, Lissabon 60 × 3 liiget → 180, Puhvrifond 0 → 0
-export function plaanitudKokku(eesmark) {
-  const liikmeid = (eesmark.liikmed || []).length;
-  return umarda((eesmark.plaanitudKuus || 0) * (liikmeid > 0 ? liikmeid : 1));
+// Kas eesmärgi sissemaksed on praegu peatatud (R7): peatatudKuni on tänasest hilisem. Peatus lõpeb ise, kui see päev käes
+// Kontroll: peatatudKuni "2026-12-23", tana "2026-09-23" → true; tana "2026-12-23" → false; peatatudKuni null → false
+export function onPeatatud(eesmark, tana) {
+  return Boolean(eesmark.peatatudKuni && eesmark.peatatudKuni > tana);
 }
 
-// Eesmärgi staatus tänase päeva järgi (ühendab kuidTahtajani, vajalikSissemakse, plaanitudKokku ja staatus)
-// Kontroll näidisandmetest (tana 2026-09-23): diivan → "veidi_maas", Lissabon → "graafikus", Puhvrifond (tähtajata) → null
+// Peatatud eesmärgilt ajutiselt juurde tulev kuine summa (R7): ajutineLisa = { summa, kuni, doonor } kehtib kuni kuupäevani
+// Kontroll: { summa: 50, kuni: "2026-12-23" }, tana "2026-09-23" → 50; tana "2026-12-23" → 0; ajutineLisa null → 0
+export function ajutineLisa(eesmark, tana) {
+  const lisa = eesmark.ajutineLisa;
+  return lisa && lisa.kuni > tana ? umarda(lisa.summa) : 0;
+}
+
+// Kasutaja enda kuine sissemakse praegu: plaanitud (peatatud eesmärgil 0) + ajutine lisa
+// Kontroll: diivan 100 → 100; diivan + lisa 50 → 150; Puhvrifond 50 peatatud → 0; Lissabon (Kertu osa) 60 → 60
+export function kuinePlaan(eesmark, tana) {
+  const plaanitud = onPeatatud(eesmark, tana) ? 0 : (eesmark.plaanitudKuus || 0);
+  return umarda(plaanitud + ajutineLisa(eesmark, tana));
+}
+
+// Plaanitud kuine sissemakse kokku: ühisel eesmärgil iga liikme osa korda maksjate arv. Peatus peatab ainult kasutaja osa
+// (isiklikul kogu summa, ühisel maksavad teised edasi). Ajutine lisa (R7) on ainult kasutaja raha, seda liikmete arvuga ei korrutata
+// Kontroll: diivan (isiklik) 100 → 100, Lissabon 60 × 3 liiget → 180, Puhvrifond 0 → 0; diivan + lisa 50 → 150; Lissabon + lisa 50 → 230;
+//   diivan peatatud → 0; Lissabon peatatud → 60 × 2 = 120
+export function plaanitudKokku(eesmark, tana) {
+  const liikmeid = (eesmark.liikmed || []).length;
+  const maksjaid = (liikmeid > 0 ? liikmeid : 1) - (onPeatatud(eesmark, tana) ? 1 : 0);
+  return umarda((eesmark.plaanitudKuus || 0) * maksjaid + ajutineLisa(eesmark, tana));
+}
+
+// Eesmärgi staatus tänase päeva järgi (ühendab kuidTahtajani, vajalikSissemakse, plaanitudKokku ja staatus); peatatud eesmärgil "peatatud"
+// Kontroll näidisandmetest (tana 2026-09-23): diivan → "veidi_maas", Lissabon → "graafikus", Puhvrifond (tähtajata) → null;
+//   Puhvrifond peatatudKuni "2026-12-23" → "peatatud"
 export function eesmargiStaatus(eesmark, tana) {
+  if (onPeatatud(eesmark, tana)) {
+    return "peatatud";
+  }
   if (!eesmark.tahtaeg) {
     return null;
   }
   const kuid = kuidTahtajani(tana, eesmark.tahtaeg);
-  return staatus(plaanitudKokku(eesmark), vajalikSissemakse(eesmark.sihtsumma, eesmark.kogutud, kuid));
+  return staatus(plaanitudKokku(eesmark, tana), vajalikSissemakse(eesmark.sihtsumma, eesmark.kogutud, kuid));
 }
 
 // Eesmärgi staatus: plaanitud ≥ 100% vajalikust "graafikus", 50–99% "veidi_maas", alla 50% "maas" (ASSISTENT.md R3)

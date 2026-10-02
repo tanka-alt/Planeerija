@@ -1,11 +1,12 @@
 // EesmargiKaart.jsx – eesmärgi kaart nimekirjas (bänner, ikoon, nimi, tähtaeg või liikmed, protsent, riba, kokkuvõte)
 // või kompaktne rida. Kaardil on kokkuvõtte kõrval "+" (kandmise paneel) ja nool (detaili leht), kogu kaart viib detailile.
 // Rida: ilma "kanna" propsita on kogu rida link detailile (Ülevaade); "kanna" funktsiooniga on real "+" ja nool
-// (kandmise paneeli nimekiri: "+" ja kogu rida vahetavad sama paneeli sisu, nool viib detailile)
+// (kandmise paneeli nimekiri: "+" ja kogu rida vahetavad sama paneeli sisu, nool viib detailile).
+// Peatatud eesmärk (peatatudKuni, R7): hall riba ja protsent, kaardil silt pausi ikooniga "Peatatud kuni 23.12.2026"
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { vormindaSumma } from "../arvutused/yldine";
+import { vormindaSumma, vormindaKuupaev } from "../arvutused/yldine";
 import { onYhine } from "../arvutused/eesmargid";
 import Banner from "./Banner";
 import Ikoon from "./Ikoon";
@@ -15,10 +16,11 @@ import Silt from "./Silt";
 import AlumineLeht from "./AlumineLeht";
 import EesmargiPopup from "./EesmargiPopup";
 
-// kutseid = ootel kutsete arv (kaardil silt "2 kutset ootel")
-function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma, protsent, tahtaeg, staatus, liikmed, kutseid, variant = "kaart", kanna }) {
+// kutseid = ootel kutsete arv (kaardil silt "2 kutset ootel"); peatatudKuni = kuupäev, kui sissemaksed on praegu peatatud, muidu null
+function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma, protsent, tahtaeg, staatus, liikmed, kutseid, peatatudKuni, variant = "kaart", kanna }) {
   const { t, i18n } = useTranslation();
   const yhine = onYhine({ liikmed });
+  const klass = "id-" + varv + (peatatudKuni ? " peatatud" : "");
 
   // Kaardi enda kandmise paneel avatud või kinni
   const [kanneAvatud, setKanneAvatud] = useState(false);
@@ -66,7 +68,10 @@ function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma
         <span className="eesmargi-rida-sisu">
           <span className="eesmargi-rida-ylal">
             <span className="eesmargi-rida-nimi">{nimi}</span>
-            <span className="eesmargi-pill">{Math.round(protsent)}%</span>
+            <span className="eesmargi-pill">
+              {peatatudKuni && <Ikoon nimi="paus" suurus={12} />}
+              {Math.round(protsent)}%
+            </span>
           </span>
           <Edenemisriba protsent={protsent} variant="tume" />
           {kanna ? kokkuvote : <span className="eesmargi-kokkuvote">{osad.join(" · ")}</span>}
@@ -76,16 +81,16 @@ function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma
 
     // Kandmise paneeli nimekirjas: nupud "+" ja nool; "+" katab CSS-iga (::after) kogu rea, nii on kogu rida klikitav
     if (kanna) {
-      return <div className={"eesmargi-rida valik id-" + varv}>{sisu}</div>
+      return <div className={"eesmargi-rida valik " + klass}>{sisu}</div>
     }
 
     // Ülevaates: kogu rida on link detailile
-    return <Link to={"/eesmargid/" + id} className={"eesmargi-rida id-" + varv}>{sisu}</Link>
+    return <Link to={"/eesmargid/" + id} className={"eesmargi-rida " + klass}>{sisu}</Link>
   }
 
   // Kaart: noolelink katab CSS-iga (::after) kogu kaardi, nii on kogu kaart klikitav ja "+" nupp pole lingi sees
   return (
-    <article className={"eesmargi-kaart id-" + varv}>
+    <article className={"eesmargi-kaart " + klass}>
       <Banner pilt={pilt} asetus={asetus} varv={varv} seeme={ikoon} />
 
       <span className="eesmargi-sisu">
@@ -105,6 +110,7 @@ function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma
               {tahtaegTekst}
             </span>
             {kutseid > 0 && <Silt variant="hall" ikoon="aeg">{t("eesmark.kutset_ootel", { count: kutseid })}</Silt>}
+            {peatatudKuni && <Silt variant="hall" ikoon="paus">{t("eesmark.peatatud_kuni", { kuupaev: vormindaKuupaev(peatatudKuni, i18n.language) })}</Silt>}
           </span>
           <span className="eesmargi-protsent">{Math.round(protsent)}%</span>
         </span>

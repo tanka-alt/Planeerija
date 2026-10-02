@@ -92,3 +92,13 @@ export function vormindaKuupaev(iso, keel) {
   const [aasta, kuu, paev] = iso.split("-");
   return keel === "en" ? paev + "/" + kuu + "/" + aasta : paev + "." + kuu + "." + aasta;
 }
+
+// Kuupäev N kalendrikuud hiljem (eesmärgi peatus): päev jääb samaks, aga mitte üle 28 (igas kuus olemas)
+// Kontroll: ("2026-09-23", 3) → "2026-12-23", ("2026-11-30", 3) → "2027-02-28", ("2026-09-23", 0) → "2026-09-23"
+export function lisaKuid(kuupaev, kuid) {
+  const [aasta, kuu, paev] = kuupaev.split("-").map(Number);
+  const koos = aasta * 12 + (kuu - 1) + kuid;
+  const uusKuu = koos % 12 + 1;
+  const uusPaev = Math.min(paev, 28);
+  return Math.floor(koos / 12) + "-" + (uusKuu < 10 ? "0" : "") + uusKuu + "-" + (uusPaev < 10 ? "0" : "") + uusPaev;
+}

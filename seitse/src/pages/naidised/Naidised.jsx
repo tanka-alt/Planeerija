@@ -25,6 +25,7 @@ import HoiatusTeade from "../../components/HoiatusTeade";
 import KinnitusDialoog from "../../components/KinnitusDialoog";
 import VihjeRida from "../../components/VihjeRida";
 import SoovitusKaart from "../../components/SoovitusKaart";
+import EesmargiKaart from "../../components/EesmargiKaart";
 import { DEMOREZIIM } from "../../seaded";
 
 // Demo navigatsioon: kõik lehed ja rasked olekud otse aadressiga (arendaja leht, nimed tõlkimata nagu komponentide nimed)
@@ -54,6 +55,7 @@ const demoLingid = [
   { nimi: "Planeeri · Planeerija soovitab (R1, R3, R4)", aadress: "/planeeri", ikoon: "planeeri" },
   { nimi: "Planeeri · kõik korras (R5)", aadress: "/planeeri?olek=korras", ikoon: "planeeri", demo: true },
   { nimi: "Planeeri · uus kasutaja (R6)", aadress: "/planeeri?olek=uus", ikoon: "planeeri", demo: true },
+  { nimi: "Planeeri · eesmärgi peatamine (R7, enne laadi R7 stsenaarium)", aadress: "/planeeri#soovitus-r7-1", ikoon: "paus" },
   { nimi: "Planeerija · Auto, küsimus 1", aadress: "/planeeri/auto/1", ikoon: "planeeri" },
   { nimi: "Planeerija · mõtleb", aadress: "/planeeri/auto/motleb", ikoon: "planeeri" },
   { nimi: "Planeerija · tulemus (3 varianti)", aadress: "/planeeri/auto/tulemus", ikoon: "planeeri" },
@@ -64,7 +66,7 @@ const demoLingid = [
 function Naidised() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { taastaNaidisandmed, sisselogitud, logiValja } = useContext(EelarveContext);
+  const { taastaNaidisandmed, sisselogitud, logiValja, muudaEesmarki, muudaKategooriat } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Lissaboni reisi vahepunkt (sihtsumma 2400, kogutud 960)
@@ -95,6 +97,13 @@ function Naidised() {
     naitaTeadet(t("naidised.taastatud"));
   }
 
+  // R7 demo: Puhvrifondi sissemakse 50 € ja Toidu limiit 445 € → kasutamata raha 20 € < diivani puudujääk 60 € (ASSISTENT.md R7)
+  function laadiR7() {
+    muudaEesmarki(3, { plaanitudKuus: 50 });
+    muudaKategooriat("toit", { limiit: 445 });
+    naitaTeadet(t("naidised.r7_laaditud"));
+  }
+
   // Kinnitusdialoogi näide: null = kinni, "tavaline" või "hoiatus" (hoiatusikooniga)
   const [kinnitus, setKinnitus] = useState(null);
 
@@ -109,6 +118,24 @@ function Naidised() {
       <h1>{t("naidised.pealkiri")}</h1>
       <Nupp variant="teisene" onClick={taasta}>{t("naidised.taasta")}</Nupp>
       {sisselogitud && <Nupp variant="pohi" onClick={logiValjaJaSuuna}>{t("yldine.logi_valja")}</Nupp>}
+
+      {/* R7 stsenaarium: muudab andmeid nii, et Planeeri lehel tuleb eesmärgi peatamise soovitus */}
+      <Nupp variant="teisene" onClick={laadiR7}>{t("naidised.r7_nupp")}</Nupp>
+      <p className="vaike">{t("naidised.r7_tekst")}</p>
+
+      {/* Peatatud eesmärgi kujundus (R7, disaini pole): kõigepealt tavaline kaart, siis peatatud kaart ja rida */}
+      <h2 className="naidis-pealkiri">EesmargiKaart · peatatud</h2>
+      <p className="vaike">{t("naidised.peatatud_tekst")}</p>
+      <EesmargiKaart id={3} nimi="Puhvrifond" ikoon="cover" varv="mauve" pilt={null} kogutud={800} sihtsumma={2000} protsent={40}
+        tahtaeg={null} staatus={null} liikmed={[]} />
+      <EesmargiKaart id={3} nimi="Puhvrifond" ikoon="cover" varv="mauve" pilt={null} kogutud={800} sihtsumma={2000} protsent={40}
+        tahtaeg={null} staatus="peatatud" liikmed={[]} peatatudKuni="2026-12-23" />
+      <Aken pealkiri={t("ylevaade.eesmargid")}>
+        <EesmargiKaart id={3} nimi="Puhvrifond" ikoon="cover" varv="mauve" kogutud={800} sihtsumma={2000} protsent={40}
+          tahtaeg={null} staatus={null} liikmed={[]} variant="rida" />
+        <EesmargiKaart id={3} nimi="Puhvrifond" ikoon="cover" varv="mauve" kogutud={800} sihtsumma={2000} protsent={40}
+          tahtaeg={null} staatus="peatatud" liikmed={[]} peatatudKuni="2026-12-23" variant="rida" />
+      </Aken>
 
       {/* Demo navigatsioon: iga leht ja olek ühe klõpsuga (tühjad olekud töötavad ainult demorežiimis, vt seaded.js) */}
       <h2 className="naidis-pealkiri">{t("naidised.demo")}</h2>

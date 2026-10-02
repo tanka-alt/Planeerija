@@ -169,7 +169,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Assistendi reeglikiht (E4)
 
 - Planeeri lehel on soovituse tekst tehtud funktsiooniga `tekst()` (`Planeeri.jsx`). Kui vihjeread (E6) või teised lehed vajavad soovituse teksti, tõsta see ühte kohta.
-- R7 (eesmärgi ajutine peatamine) on kirjeldatud ASSISTENT.md-s, kood → E10.
 - Kui soovitus kinnitatakse, kaob see ise (tingimus ei kehti enam). „Minu plaanid“ ajalugu ja tagasivõtmine → E5.
 - R2 „Selge“ ja „Hiljem“ peidavad kaardi kuupäeva järgi; kui kasutaja vahetab seadmes kuupäeva, ei tule kaart varem tagasi (tana tuleb Providerist).
 
@@ -224,6 +223,16 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Prompt nimetas Eelarve lisamisnuppu tekstinupuks; disainis 1c on see väike katkendjoonega pill „+ Lisa kategooria“ → tehtud disaini järgi.
 - „Sissetulek ja palgapäev“ (Eelarve menüü ja Konto) on „Tulekul“ → disain 3p (etapp 3).
 - Planeeri R1 eelvaade „Muudan ise“ ei vii enam kategooria lehele, vaid avab limiidi paneeli samal lehel.
+
+## Eesmärgi ajutine peatamine (E10, R7)
+
+- Peatatud eesmärgi välimus (hall riba, protsent ja pill, silt pausi ikooniga) on ise välja pakutud, disaini pole; kinnitatud `/naidised` lehel.
+- Plaanitud sissemaksed pole päris ülekanded: peatuse ajal ega pärast seda ei kasva kogutud summa ise. Seepärast võib eesmärk demos pärast peatuse lõppu olla „maas“ → backend (igakuised ülekanded).
+- Ühise eesmärgi enda osa peatamist teised liikmed ei näe → backend (teavitus liikmetele).
+- R7 eelvaate paneelis on eesmärkide ridadel joonikoonid (`kanna`, `paus`), mitte eesmärgi illustratsioon: `NimekirjaRida` oskab ainult joonikooni.
+- Kui ajutist lisa saavat eesmärki ise käsitsi peatada, jääb lisa kehtima (see raha arvestatakse ikka sellele eesmärgile).
+- Peatuse plaan jääb „Minu plaanid“ alla ka pärast peatuse lõppu; „Võta tagasi“ ei muuda siis midagi.
+- `/naidised` nupp „Laadi R7 stsenaarium“ muudab andmeid (Puhvrifond 50 € kuus, Toidu limiit 445 €); tagasi „Taasta näidisandmed“.
 
 ## Planeeri (etapp 2 ja 3)
 

@@ -1,5 +1,6 @@
 // Planeeri.jsx – Planeeri algusvaade (2n): assistendi soovitused, "Küsi assistendilt" teemad (Auto töötab), Minu plaanid.
-// R1 "Vaatame koos" avab paneeli "Tõstame raha ümber" (3l); kinnitamisel Teade + "Võta tagasi" (3m).
+// R1 "Vaatame koos" avab paneeli "Tõstame raha ümber" (3l), R7 "Peata 3 kuuks" sama kujuga paneeli "Peatame ajutiselt";
+// kinnitamisel Teade + "Võta tagasi" (3m).
 // Demorežiimis ?olek=korras (R5, disain 4f) ja ?olek=uus (R6, disain 4g) – andmeid ei muudeta
 import { useContext, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -9,7 +10,7 @@ import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
 import { soovitused } from "../../arvutused/assistent";
-import { vormindaSumma } from "../../arvutused/yldine";
+import { vormindaSumma, vormindaKuupaev } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
 import Ikoon from "../../components/Ikoon";
@@ -47,6 +48,9 @@ function Planeeri() {
 
   // R1 soovitus, mille "Tõstame raha ümber" paneel on lahti (null = kinni)
   const [eelvaade, setEelvaade] = useState(null);
+
+  // R7 soovitus, mille "Peatame ajutiselt" paneel on lahti (null = kinni)
+  const [peatus, setPeatus] = useState(null);
 
   // "Muudan ise": limiidi paneel selle kategooria jaoks (id või null = kinni)
   const [limiitId, setLimiitId] = useState(null);
@@ -89,6 +93,7 @@ function Planeeri() {
   function kinnita(soovitus) {
     const plaan = rakendaSoovitus(soovitus);
     setEelvaade(null);
+    setPeatus(null);
     let teade = t("planeerija.limiidid_uuendatud_teade");
     if (soovitus.reegel === "R3") {
       teade = t("planeerija.sissemakse_teade", { eesmark: plaan.nimi, summa: vormindaSumma(plaan.uus, keel) });
@@ -98,12 +103,17 @@ function Planeeri() {
         ? t("teade.kanne_tehtud", { summa: vormindaSumma(plaan.summa, keel), eesmark: plaan.nimi })
         : t("teade.vaba_rahale", { summa: vormindaSumma(plaan.summa, keel) });
     }
+    if (soovitus.reegel === "R7") {
+      teade = t("planeerija.peatamine_teade", { eesmark: plaan.nimi, kuupaev: vormindaKuupaev(plaan.kuni, keel) });
+    }
     naitaTeadet(teade, () => votaPlaanTagasi(plaan));
   }
 
   // Kaardi nupp: eelvaade, kinnitamine, peitmine (Hiljem, Selge, sulge) või teisele lehele
   function tegevus(soovitus, valik) {
-    if (valik.tyyp === "eelvaade") {
+    if (valik.tyyp === "eelvaade" && soovitus.reegel === "R7") {
+      setPeatus(soovitus);
+    } else if (valik.tyyp === "eelvaade") {
       setEelvaade(soovitus);
     } else if (valik.tyyp === "kinnita") {
       kinnita(soovitus);
@@ -155,6 +165,9 @@ function Planeeri() {
     if (plaan.tyyp === "suunamine") {
       return plaan.marge + " → " + (plaan.nimi || t("tulud.vaba_raha"));
     }
+    if (plaan.tyyp === "peatamine") {
+      return t("planeerija.plaan_peatamine", { eesmark: plaan.nimi });
+    }
     return t("planeerija.plaan_auto");
   }
   function plaaniKirjeldus(plaan) {
@@ -168,11 +181,26 @@ function Planeeri() {
     if (plaan.tyyp === "suunamine") {
       return vormindaSumma(plaan.summa, keel) + " · " + kuupaev;
     }
+    if (plaan.tyyp === "peatamine") {
+      return t("planeerija.plaan_kuni", { kuupaev: vormindaKuupaev(plaan.kuni, keel) }) + " · " + kuupaev;
+    }
     return t("planeerija.kuud", { count: plaan.kuud }) + " · " + t("yldine.kuus", { summa: vormindaSumma(plaan.kuus, keel) }) + " · " + kuupaev;
   }
 
   // R1 eelvaate paneeli read: kategooria ikoon ja nimi, vana summa läbi kriipsutatud → uus
   const eelvaateRead = eelvaade ? eelvaade.muudatused.kategooriad : [];
+
+  // R7 eelvaate read: maas olev eesmärk saab lisa (kuni kuupäevani, uus staatus), teise eesmärgi kuine sissemakse on 0
+  let peatuseRead = [];
+  if (peatus) {
+    const { saaja, peata, kuni } = peatus.muudatused;
+    const kuniTekst = vormindaKuupaev(kuni, keel);
+    peatuseRead = [
+      { id: saaja.eesmarkId, ikoon: "kanna", nimi: saaja.nimi, kuus: saaja.kuus,
+        alltekst: t("soovitus.kuni", { kuupaev: kuniTekst }) + " · " + t("eesmark.staatus_" + saaja.staatus.uus) },
+      { id: peata.eesmarkId, ikoon: "paus", nimi: peata.nimi, kuus: peata.kuus, alltekst: t("eesmark.peatatud_kuni", { kuupaev: kuniTekst }) }
+    ];
+  }
 
   return (
     <div className="leht planeeri">
@@ -269,6 +297,35 @@ function Planeeri() {
       {/* "Muudan ise": sama limiidi paneel mis kategooria lehel */}
       <AlumineLeht avatud={Boolean(limiidiKategooria)} sulge={() => setLimiitId(null)} pealkiri={t("kategooria.muuda_limiiti")}>
         {limiidiKategooria && <KategooriaVorm key={limiitId} kategooria={limiidiKategooria} ainultLimiit salvesta={salvestaLimiit} />}
+      </AlumineLeht>
+
+      {/* R7 eelvaade (sama kuju mis 3l): mõlema eesmärgi uus kuine summa, kinnita või tühista */}
+      <AlumineLeht avatud={peatus !== null} sulge={() => setPeatus(null)} pealkiri={t("soovitus.peatame")}>
+        {peatus &&
+          <>
+            <div className="planeeri-tostame">
+              {peatuseRead.map(rida =>
+                <NimekirjaRida key={rida.id} ikoon={rida.ikoon} nimi={rida.nimi} alltekst={rida.alltekst}>
+                  <span className="planeeri-tostame-summa">
+                    <s>{vormindaSumma(rida.kuus.praegu, keel)}</s>
+                    <Ikoon nimi="nool" suurus={16} />
+                    <strong>{vormindaSumma(rida.kuus.uus, keel)}</strong>
+                  </span>
+                </NimekirjaRida>
+              )}
+            </div>
+            <p className="planeeri-tostame-info">
+              <Ikoon nimi="info" suurus={18} />
+              {peatus.muudatused.peata.tahtajata
+                ? t("soovitus.peata_info", { doonor: peatus.muudatused.peata.nimi, count: peatus.muudatused.kuud })
+                : t("soovitus.peata_info_tahtajaga", { doonor: peatus.muudatused.peata.nimi })}
+            </p>
+            <div className="planeeri-tostame-nupud">
+              <Nupp variant="pohi" onClick={() => kinnita(peatus)}>{t("soovitus.kinnita")}</Nupp>
+              <Nupp variant="teisene" onClick={() => setPeatus(null)}>{t("yldine.tyhista")}</Nupp>
+            </div>
+          </>
+        }
       </AlumineLeht>
 
       {/* R1 eelvaade (3l): mis muutub, kinnita või muuda ise (kategooria leht) */}

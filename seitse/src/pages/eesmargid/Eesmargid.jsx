@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
-import { eesmargiStaatus, onYhine } from "../../arvutused/eesmargid";
+import { eesmargiStaatus, onYhine, onPeatatud } from "../../arvutused/eesmargid";
 import { protsent } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Nupp from "../../components/Nupp";
@@ -86,6 +86,7 @@ function Eesmargid() {
           protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)}
           tahtaeg={eesmark.tahtaeg}
           staatus={eesmargiStaatus(eesmark, tana)}
+          peatatudKuni={onPeatatud(eesmark, tana) ? eesmark.peatatudKuni : null}
           liikmed={eesmark.liikmed}
           kutseid={(eesmark.kutsutud || []).length}
         />

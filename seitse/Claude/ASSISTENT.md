@@ -8,7 +8,7 @@
 
 Assistent ehitatakse kahes kihis:
 
-1. **Reeglikiht** (MVP, töötab alati): reeglid R1–R6 allpool. Kõik soovitused tulevad siit, ka ilma internetita.
+1. **Reeglikiht** (MVP, töötab alati): reeglid R1–R7 allpool. Kõik soovitused tulevad siit, ka ilma internetita.
 2. **AI kiht** (lisa, pärast backendi): sõnastab reeglikihi soovitused loomulikumalt ja vastab planeerija vabale tekstile. AI saab ainult koondnumbreid (kategooriate summad, eesmärkide seis), mitte tehingute märkeid ega nimesid. AI päring käib alati läbi backendi. API-võti ei ole kunagi front-endi koodis.
 
 ## Kus assistent elab
@@ -53,16 +53,16 @@ Teistel ekraanidel on ainult fakt ("40 € üle plaani", "veidi maas") ja väike
 
 ## Prioriteet
 
-Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvatakse ainult siis, kui ükski R1–R4 ei kehti (ka siis, kui need on „Hiljem“ abil peidetud). R6 korral näidatakse ainult R6 kaarti. Vihjerida teistel ekraanidel viitab alati sellele ekraanile kuuluvale soovitusele. R7 kaart (kui see on ehitatud) tuleb R3 kaardi asemel.
+Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvatakse ainult siis, kui ükski R1–R4 ei kehti (ka siis, kui need on „Hiljem“ abil peidetud). R6 korral näidatakse ainult R6 kaarti. Vihjerida teistel ekraanidel viitab alati sellele ekraanile kuuluvale soovitusele. R7 kaart tuleb R3 kaardi asemel.
 
 ## Kood (`arvutused/assistent.js`)
 
 - `soovitused(andmed, tana, peidetud)` tagastab aktiivsed soovitused prioriteedi järjekorras. `andmed` = { kasutaja, kategooriad, tehingud, eesmargid, tuluallikad, pysikulud }; `peidetud` = { soovituse id: kuupäev, milleni see on peidetud } (Provider loeb selle localStorage'ist, võti `"peidetudSoovitused"`, funktsioon `peidaSoovitus(id, kuni)`).
 - Soovituse kuju: `{ id, reegel, tekst: { voti, muutujad }, pohjendus: { voti, muutujad }, tegevused, muudatused, vihjed, kategooriaId / eesmarkId / tehingId }`.
-  - `id`: `"r1-valjas_soomine"`, `"r2-toit"`, `"r3-1"` (eesmärgi id), `"r4-15"` (tehingu id), `"r5"`, `"r6"`. Vihjerida viib aadressile `/planeeri#soovitus-` + id.
+  - `id`: `"r1-valjas_soomine"`, `"r2-toit"`, `"r3-1"` (eesmärgi id), `"r4-15"` (tehingu id), `"r5"`, `"r6"`, `"r7-1"` (maas oleva eesmärgi id). Vihjerida viib aadressile `/planeeri#soovitus-` + id.
   - Muutujates on summad arvudena (leht vormindab keele järgi), `count` on päevad või kuud (ainsus/mitmus), `protsent` arv, kategooriad kujul `{ id, nimi }` (vaikekategooria nimi tõlgitakse lehel), eesmärgi nimi tekstina.
   - `tegevused`: `{ tyyp, voti, muutujad, peidaKuni, aadress }`; `tyyp` on "eelvaade", "kinnita", "hiljem", "selge", "vaata", "vali_ise" või "sulge".
-  - `muudatused`: mida kinnitamine teeb. R1: `{ kategooriad: [{ id, nimi, praegu, uus }], limiididKokku }`; R3: `{ eesmargid: [{ id, plaanitudKuus: { praegu, uus } }], kasutamata: { praegu, uus } }`; R4: `{ suuna: { tehingId, summa, eesmarkId }, eesmark }` (eesmarkId null = vaba raha).
+  - `muudatused`: mida kinnitamine teeb. R1: `{ kategooriad: [{ id, nimi, praegu, uus }], limiididKokku }`; R3: `{ eesmargid: [{ id, plaanitudKuus: { praegu, uus } }], kasutamata: { praegu, uus } }`; R4: `{ suuna: { tehingId, summa, eesmarkId }, eesmark }` (eesmarkId null = vaba raha); R7: `{ kuud, kuni, peata: { eesmarkId, nimi, tahtajata, kuus: { praegu, uus } }, saaja: { eesmarkId, nimi, kuus, staatus: { praegu, uus }, lisa: { summa, kuni, doonor } } }`.
 - „Hiljem“ peidab järgmise päevani (`jargminePaev(tana)`), R2 „Selge“ perioodi lõpuni (järgmise palgapäevani), R5 sulgemine järgmise päevani.
 - Tekstides on eesmärgi ja kategooria nimi alati nimetavas käändes (eesti keeles ei saa nimest käändeid tuletada): „Kategoorias Väljas söömine…“, „…eesmärgile Uus diivan…“.
 
@@ -106,7 +106,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
   - "maas": alla 50%.
   - Tähtajata eesmärgil staatust pole.
 - **Soovitus:** puudujääk = vajalik − plaanitud. Kui kasutamata raha ≥ puudujääk, pakutakse suunata puudujääk kasutamata rahast.
-  - Kui kasutamata raha < puudujääk, pakutakse nii palju, kui kasutamata raha on (täiseurodeks allapoole); kui kasutamata raha on 0 või vähem, kaarti ei tule (siis R7, kui see on ehitatud).
+  - Kui kasutamata raha < puudujääk, pakutakse nii palju, kui kasutamata raha on (täiseurodeks allapoole); kui kasutamata raha on 0 või vähem, kaarti ei tule. Kui kasutamata raha ei kata puudujääki ja leidub doonor, tuleb R3 asemel R7.
   - Ühisel eesmärgil pakutakse kasutajale ainult tema osa puudujäägist (puudujääk / liikmete arv), sest `plaanitudKuus` on inimese osa.
   - Pakkumine ümardatakse üles täiseuroni (nagu planeerija kuusumma).
   - Mitu maas olevat eesmärki → iga eesmärk eraldi kaart.
@@ -145,15 +145,23 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Tegevused:** puuduvad.
 - **Kontrollnäide:** uus kasutaja (tehinguid pole) → ainult R6; 11.09 (perioodi 2. päev) → ainult R6.
 
-### R7 · Eesmärgi ajutine peatamine (prioriteedi nihe) — kirjeldatud, koodi veel pole (prompt E10)
-- **Tingimus:** R3 eesmärk on maas ja kasutamata raha ei kata puudujääki täielikult. Leidub teine eesmärk (doonor), mis on isiklik (ühiseid ei peatata kunagi automaatselt), mille plaanitud kuine sissemakse > 0 ja mis on kas tähtajata või jääb pärast peatamist ikka graafikusse.
-- **Pakkumine:** peata doonori sissemaksed N kuuks (N = vajalik kuude arv, max 3) ja suuna vabanev summa maas olevale eesmärgile. R7 kaart näidatakse R3 kaardi asemel.
-- **Tekst (nimed nimetavas):** „Eesmärk Uus diivan on graafikust maas ja kasutamata rahast ei jätku. Kui peatad eesmärgi Puhvrifond sissemaksed 2 kuuks, saab Uus diivan 50 € kuus juurde. Puhvrifondi täitumine lükkub 2 kuud edasi.“
-- **Tegevused:** „Peata 2 kuuks“ · „Hiljem“. Eelvaade näitab mõlema eesmärgi uut seisu.
-- **Andmed:** eesmärgil väli `peatatudKuni` (kuupäev või `null`). Peatatud eesmärgil silt „Peatatud kuni …“, detailis nupp „Jätka sissemakseid“. Peatus lõpeb automaatselt. Tagasivõtmine „Minu plaanide“ kaudu.
-- **Käsitsi:** eesmärgi menüüsse rida „Peata ajutiselt“.
-- **Demo:** `/naidised` lehele stsenaarium, kus R7 käivitub (näiteks Puhvrifondi plaanitud sissemakse 50 € ja kasutamata raha 20 €).
-- **Kujundus:** disaini pole. Kasutada olemasolevaid komponente (SoovitusKaart, „Tõstame raha ümber“ eelvaate paneel, Silt, Nupp, eesmärgi menüü, Teade). Peatatud eesmärgi kaardi välimus pakkuda disainisüsteemi põhjal (näiteks hall riba ja pausi ikooniga silt) ja näidata seda `/naidised` lehel enne, kui see kõikjale läheb.
+### R7 · Eesmärgi ajutine peatamine (prioriteedi nihe)
+- **Vihje:** eesmärgi detail (nagu R3). **Kaart:** Planeeri, R3 kaardi asemel.
+- **Tingimus:** eesmärgil (saaja) on R3 tingimus ("veidi maas" või "maas"), kasutamata raha < kasutaja osa puudujäägist ja leidub doonor. Doonorita jääb tavaline R3 (osaline pakkumine) või kaarti pole. Saajal, kellel on juba ajutine lisa või kelle tähtaeg on sel kuul / möödas, R7 ei teki.
+- **Doonor:** teine eesmärk, mis on isiklik (ühiseid ei peatata kunagi automaatselt), `plaanitudKuus` > 0, pole peatatud ega saa ise ajutist lisa ning on tähtajata või jääb pärast N kuu pausi graafikusse (vajalik ülejäänud kuudel ≤ plaanitud). Mitme korral tähtajata ees, siis suurim `plaanitudKuus`.
+- **Arvutus:**
+  1. lisa L = doonori kogu `plaanitudKuus` (kogu vabanev summa läheb saajale);
+  2. mahajäämus G = puudu − kuid tähtajani × plaanitud kokku;
+  3. N = ülesmurd(G / L), vähemalt 1, kõige rohkem 3;
+  4. doonor `peatatudKuni` = täna + N kuud (`lisaKuid()`), saaja `ajutineLisa` = { summa: L, kuni, doonor }.
+- **Tekst (nimed nimetavas):** „Eesmärk {saaja} on graafikust (veidi) maas ja kasutamata rahast ei jätku. Kui peatad eesmärgi {doonor} sissemaksed {N} kuuks, saab {saaja} {L} kuus juurde. Eesmärgi {doonor} täitumine lükkub {N} kuud edasi.“ (Promptis „Puhvrifondi täitumine“: omastavat käänet nimest ei tuletata.)
+- **Põhjendus:** „{saaja}: vaja on {vajalik} kuus, plaanis {plaanitud}, kasutamata raha {kasutamata}. {doonor} on tähtajata, seega {N} kuu paus ei sea ühtegi tähtaega ohtu.“ (tähtajaga doonor: „… jääb ka pärast {N} kuu pausi graafikusse.“)
+- **Tegevused:** „Peata {N} kuuks“ (eelvaade: paneel „Peatame ajutiselt“ sama kujuga nagu „Tõstame raha ümber“, read saaja kuus praegu → uus, kuni, uus staatus ja doonor praegu → 0, „Peatatud kuni …“; „Kinnita“ / „Tühista“) · „Hiljem“.
+- **Andmed:** doonoril `peatatudKuni`, saajal `ajutineLisa`. Peatatud eesmärgi staatus on „peatatud“; R3 ja R4 (reegel 1) jätavad peatatud eesmärgi vahele. Peatus lõpeb ise. Tagasivõtmine „Minu plaanid“ (plaan „peatamine“) või eesmärgi detailis „Jätka sissemakseid“ (`jatkaEesmarki()`).
+- **Käsitsi:** eesmärgi menüüs „Peata ajutiselt“ (1, 2 või 3 kuud, ka ühise eesmärgi enda osa: teised liikmed maksavad edasi, plaanitud kokku Lissabon 60 × 2 = 120); vabanev raha jääb kasutamata rahaks.
+- **Kontrollnäide (demo `/naidised` „Laadi R7 stsenaarium“: Puhvrifond 50 €, Toidu limiit 445 €):** kasutamata 1265 − 1035 − 210 = 20 < 60. Doonor Puhvrifond, L = 50, G = 1440 − 9 × 100 = 540, 540 / 50 = 10,8 → N = 3, kuni 23.12.2026. Pärast: diivan 150 € kuus (150 / 160 ikka veidi maas), Puhvrifond 0 €, kasutamata 20 €; järgmisena pakub R3 10 €.
+- **Kontrollnäide 2:** diivan plaanis 150, kasutamata 0, Puhvrifond 50 → G = 90, N = 2; peatuse ajal 200 ≥ 160 graafikus; pärast (3000 − 1960) / 7 = 148,6 ≤ 150.
+- **Kontrollnäide 3:** Lissaboni reis (ühine) pole kunagi doonor. Tähtajaga doonor 600 / 1 200, 12 kuud, plaanis 60: N = 3 → 600 / 9 = 66,67 > 60, pole doonor; plaanis 70 → on doonor.
 
 ## Olekud (kehtivad igale soovitusele)
 

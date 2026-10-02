@@ -2,6 +2,7 @@
 // Reeglid on kirjas ka failis Claude/ASSISTENT.md ("Planeerija · Auto")
 import { umarda } from "./yldine.js";
 import { limiididKokku } from "./eelarve.js";
+import { kuinePlaan } from "./eesmargid.js";
 
 // Variandid: kuud ja nimi (tõlkevõti planeerija.variant_kiire jne)
 export const VARIANDID = [
@@ -17,12 +18,13 @@ export const MIN_OSA = 0.4;
 export const SAASTUDEST = 500;
 
 // Kasutamata raha kuus = vaba raha − kategooriate limiidid − kasutaja enda plaanitud sissemaksed (ASSISTENT.md).
-// Ühisel eesmärgil on plaanitudKuus kasutaja osa (teised liikmed maksavad oma eelarvest), seega mitte × liikmete arv
-// Kontroll: 1265 − 940 − (100 + 60 + 0) = 165
-export function kasutamataRaha(vabaRaha, kategooriad, eesmargid) {
+// Ühisel eesmärgil on plaanitudKuus kasutaja osa (teised liikmed maksavad oma eelarvest), seega mitte × liikmete arv.
+// Peatatud eesmärk annab 0, ajutine lisa (R7) tuleb juurde (kuinePlaan)
+// Kontroll: 1265 − 940 − (100 + 60 + 0) = 165; demo R7 (Toit 445, Puhvrifond 50): 1265 − 1035 − (100 + 60 + 50) = 20
+export function kasutamataRaha(vabaRaha, kategooriad, eesmargid, tana) {
   let plaanitud = 0;
   eesmargid.forEach(eesmark => {
-    plaanitud = plaanitud + (eesmark.plaanitudKuus || 0);
+    plaanitud = plaanitud + kuinePlaan(eesmark, tana);
   });
   return umarda((vabaRaha || 0) - limiididKokku(kategooriad) - plaanitud);
 }

@@ -21,7 +21,7 @@ const NAHTAVAID = 4;
 function KategooriaVorm({ kategooria, ainultLimiit, salvesta }) {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
-  const { kategooriad, tuluallikad, pysikulud, eesmargid } = useContext(EelarveContext);
+  const { tana, kategooriad, tuluallikad, pysikulud, eesmargid } = useContext(EelarveContext);
 
   // Nimi useRef abil; ikoon ja limiit olekus (eelvaade muutub kirjutamise ajal)
   const nimiRef = useRef();
@@ -34,7 +34,7 @@ function KategooriaVorm({ kategooria, ainultLimiit, salvesta }) {
 
   // Kasutamata raha praegu ja pärast (arvutused: vaba raha − limiidid − enda sissemaksed eesmärkidele)
   const vaba = vabaRaha(sissetulek(tuluallikad), pysikuludKokku(pysikulud));
-  const kasutamata = kasutamataRaha(vaba, kategooriad, eesmargid);
+  const kasutamata = kasutamataRaha(vaba, kategooriad, eesmargid, tana);
   const limiit = loeSumma(limiitTekst);
   const moju = limiidiMoju(vaba, kategooriad, kasutamata, kategooria ? kategooria.id : null, limiit > 0 ? limiit : 0);
 

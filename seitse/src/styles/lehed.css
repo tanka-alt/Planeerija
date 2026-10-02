@@ -533,7 +533,8 @@
 }
 
 /* Ootel väljakande taotlus liikmete akna all: eraldusjoon, silt, tekst ja nupud (kitsal ekraanil murduvad) */
-.eesmark-ootel {
+.eesmark-ootel,
+.eesmark-peatus {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -542,7 +543,8 @@
   border-top: 1px solid var(--eraldusjoon);
 }
 
-.eesmark-ootel p {
+.eesmark-ootel p,
+.eesmark-peatus p {
   color: var(--tekst-hall);
   text-wrap: pretty;
 }

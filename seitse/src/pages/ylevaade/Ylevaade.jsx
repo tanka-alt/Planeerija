@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
 import { periood, paeviPalgapaevani, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis, allesPerioodis, paevarytm, kulutatudKategoorias, ulePlaani, suunatudVabaRahasse } from "../../arvutused/eelarve";
-import { eesmargiStaatus } from "../../arvutused/eesmargid";
+import { eesmargiStaatus, onPeatatud } from "../../arvutused/eesmargid";
 import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
@@ -182,6 +182,7 @@ function Ylevaade() {
                 sihtsumma={eesmark.sihtsumma}
                 protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)}
                 staatus={eesmargiStaatus(eesmark, tana)}
+                peatatudKuni={onPeatatud(eesmark, tana) ? eesmark.peatatudKuni : null}
                 liikmed={eesmark.liikmed}
               />
             )}
@@ -221,6 +222,7 @@ function Ylevaade() {
                 sihtsumma={eesmark.sihtsumma}
                 protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)}
                 staatus={eesmargiStaatus(eesmark, tana)}
+                peatatudKuni={onPeatatud(eesmark, tana) ? eesmark.peatatudKuni : null}
                 liikmed={eesmark.liikmed}
                 kanna={() => setKanneEesmark(eesmark.id)}
               />

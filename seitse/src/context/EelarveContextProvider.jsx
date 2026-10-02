@@ -88,10 +88,57 @@ function EelarveContextProvider({ children }) {
     });
   }
 
-  // Kinnitab soovituse ja lisab selle "Minu plaanid" alla: R1 uued limiidid, R3 suurem sissemakse, R4 lisatulu suunamine.
-  // Tagastab plaani ("Võta tagasi" jaoks)
+  // Peatab eesmärgi sissemaksed kuni kuupäevani (R7 või käsitsi). saaja = { eesmarkId, summa }: see eesmärk saab sama ajani
+  // ajutise lisa (ajutineLisa), või null (käsitsi peatamine, vabanev raha jääb kasutamata rahaks). Peatus lõpeb ise (kuupäev)
+  function peataEesmark(eesmarkId, kuni, saaja) {
+    setEesmargid(vanad => {
+      const uued = vanad.map(eesmark => {
+        if (eesmark.id === eesmarkId) {
+          return { ...eesmark, peatatudKuni: kuni };
+        }
+        if (saaja && eesmark.id === saaja.eesmarkId) {
+          return { ...eesmark, ajutineLisa: { summa: saaja.summa, kuni, doonor: eesmarkId } };
+        }
+        return eesmark;
+      });
+      localStorage.setItem("eesmargid", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Lõpetab peatuse kohe ("Jätka sissemakseid", "Võta tagasi"): peatus ja selle eesmärgi antud ajutine lisa kaovad,
+  // samuti peatuse plaan "Minu plaanid" alt
+  function jatkaEesmarki(eesmarkId) {
+    setEesmargid(vanad => {
+      const uued = vanad.map(eesmark => {
+        if (eesmark.id === eesmarkId) {
+          return { ...eesmark, peatatudKuni: null };
+        }
+        if (eesmark.ajutineLisa && eesmark.ajutineLisa.doonor === eesmarkId) {
+          return { ...eesmark, ajutineLisa: null };
+        }
+        return eesmark;
+      });
+      localStorage.setItem("eesmargid", JSON.stringify(uued));
+      return uued;
+    });
+    setPlaanid(vanad => {
+      const uued = vanad.filter(plaan => !(plaan.tyyp === "peatamine" && plaan.eesmarkId === eesmarkId));
+      localStorage.setItem("plaanid", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Kinnitab soovituse ja lisab selle "Minu plaanid" alla: R1 uued limiidid, R3 suurem sissemakse, R4 lisatulu suunamine,
+  // R7 eesmärgi peatamine koos ajutise lisaga teisele eesmärgile. Tagastab plaani ("Võta tagasi" jaoks)
   function rakendaSoovitus(soovitus) {
     const muudatused = soovitus.muudatused;
+    if (soovitus.reegel === "R7") {
+      const { peata, saaja, kuni } = muudatused;
+      peataEesmark(peata.eesmarkId, kuni, { eesmarkId: saaja.eesmarkId, summa: saaja.lisa.summa });
+      return lisaPlaan({ tyyp: "peatamine", eesmarkId: peata.eesmarkId, nimi: peata.nimi, kuni, saajaId: saaja.eesmarkId,
+        saajaNimi: saaja.nimi, summa: saaja.lisa.summa, aadress: "/eesmargid/" + peata.eesmarkId });
+    }
     if (soovitus.reegel === "R1") {
       muudaLimiite(muudatused.kategooriad.map(k => ({ id: k.id, limiit: k.uus })));
       return lisaPlaan({ tyyp: "limiidid", kategooriad: muudatused.kategooriad, aadress: "/eelarve" });
@@ -121,6 +168,9 @@ function EelarveContextProvider({ children }) {
     }
     if (plaan.tyyp === "suunamine") {
       suunaTulu({ id: plaan.tehingId, konto: plaan.konto, summa: plaan.summa }, plaan.eesmarkId, true);
+    }
+    if (plaan.tyyp === "peatamine") {
+      jatkaEesmarki(plaan.eesmarkId);
     }
     // Planeerija plaan: loodud eesmärk ära, säästudest võetud summa tagasi säästukontole
     if (plaan.tyyp === "auto") {
@@ -465,6 +515,8 @@ function EelarveContextProvider({ children }) {
       taastaEesmark,
       taotleValjakannet,
       kinnitaValjakanne,
+      peataEesmark,
+      jatkaEesmarki,
       alusta,
       salvestaPlaan,
       kasutaja, setKasutaja,

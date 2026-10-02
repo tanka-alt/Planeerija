@@ -79,6 +79,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] E8 Kutsumine ja kutse vastuvõtmine (link, e-post, kontaktid äpist, kutsutud vormis ja eesmärgil, Sandra vaade ja liitumise kinnitus)
 - [x] E9 Püsikulud (leht, lisamine/muutmine/kustutamine ühes paneelis, onboardingu sama vorm, Ülevaate 1b ja Konto rida)
 - [x] E9b Nuppude ja tekstide parandused (Eelarve menüü, kategooriate leht ja lisamine, „Muuda limiiti“, Tulude ja Eesmärkide päisenupud, tekstinupud ilma allajoonimiseta, „Planeerija“, Ülevaate vihjerida ära)
+- [x] E10 Eesmärgi ajutine peatamine (R7 Planeeris R3 asemel, käsitsi peatamine ja „Jätka sissemakseid“, peatatud kaart, demo /naidised lehel)
 
 ---
 
@@ -88,20 +89,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 
 Iga prompti juurde käib: vaata disainist (ekraanide numbrid leiad disain/0 Sisukord.dc.html failist) ja järgi täpselt; kui minu kirjeldus erineb, on disain õige. Kasuta olemasolevaid komponente. Kõik numbrid tulevad arvutused/ funktsioonidest koos kontrollnäidetega. Tekstid tõlkevõtmetega, ka inglise keeles.
 
-#### [ ] E10 Eesmärgi ajutine peatamine (R7)
-
-```
-Ehita reegel R7 ASSISTENT.md järgi ("R7 · Eesmärgi ajutine peatamine (prioriteedi nihe)").
-- Tingimus: R3 eesmärk on maas ja kasutamata raha ei kata puudujääki täielikult. Leidub teine eesmärk (doonor), mis on isiklik (ühiseid ei peatata kunagi automaatselt), mille plaanitud kuine sissemakse > 0 ja mis on kas tähtajata või jääb pärast peatamist ikka graafikusse.
-- Pakkumine: peata doonori sissemaksed N kuuks (N = vajalik kuude arv, max 3) ja suuna vabanev summa maas olevale eesmärgile. R7 kaart näidatakse R3 kaardi asemel.
-- Tekst (nimed nimetavas): "Eesmärk Uus diivan on graafikust maas ja kasutamata rahast ei jätku. Kui peatad eesmärgi Puhvrifond sissemaksed 2 kuuks, saab Uus diivan 50 € kuus juurde. Puhvrifondi täitumine lükkub 2 kuud edasi."
-- Tegevused: "Peata 2 kuuks" / "Hiljem". Eelvaade näitab mõlema eesmärgi uut seisu.
-- Andmed: eesmärgil väli peatatudKuni (kuupäev või null). Peatatud eesmärgil silt "Peatatud kuni …", detailis nupp "Jätka sissemakseid". Peatus lõpeb automaatselt. Tagasivõtmine "Minu plaanide" kaudu.
-- Käsitsi: eesmärgi menüüsse rida "Peata ajutiselt".
-- Demo: /naidised lehele stsenaarium, kus R7 käivitub (näiteks Puhvrifondi plaanitud sissemakse 50 € ja kasutamata raha 20 €).
-Disaini selle jaoks pole: kasuta olemasolevaid komponente (SoovitusKaart, "Tõstame raha ümber" eelvaate paneel, Silt, Nupp, eesmärgi menüü, Teade). Peatatud eesmärgi kaardi välimuse paku ise välja disainisüsteemi põhjal (näiteks hall riba ja pausi ikooniga silt) ja näita seda /naidised lehel enne, kui see kõikjale läheb.
-Arvutused arvutused/assistent.js-i (ja vajadusel eesmargid.js-i) koos kontrollnäidetega. Kood kirjuta alles siis, kui oled mulle reegli ja kontrollnäited lühidalt üle kinnitanud.
-```
+Tegemata prompte praegu pole.
 
 ### Etapp 3
 

@@ -53,7 +53,7 @@ function PlaneerijaVoog() {
 
   // Numbrid (kõik arvutused failidest arvutused/eelarve.js ja planeerija.js)
   const vaba = vabaRaha(sissetulek(tuluallikad), pysikuludKokku(pysikulud));
-  const kasutamata = kasutamataRaha(vaba, kategooriad, eesmargid);
+  const kasutamata = kasutamataRaha(vaba, kategooriad, eesmargid, tana);
   const saastuk = saastuKonto(kontod);
   const saastudLubatud = saastuk !== null && saastuk.jaak >= SAASTUDEST;
   const saastudSumma = saastud === "jah" && saastudLubatud ? SAASTUDEST : 0;
