@@ -14,9 +14,10 @@ import Sisend from "./Sisend";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 
-// Kategooriate joonikoonid (failist assets/ikoonid.js); vormis on korraga näha 4, "+" näitab kõiki
-const IKOONID = ["toit", "valjas_soomine", "transport", "meelelahutus", "riided", "muu", "yyr", "liising", "telefon", "kviitung", "silt", "raha"];
-const NAHTAVAID = 4;
+// Kategooriate joonikoonid (failist assets/ikoonid.js); vormis on näha üks rida, rea lõpus "+" näitab kõiki.
+// "muu" (kolm täppi) pole valikus, aga vaikekategooria "Muu" näitab seda edasi
+const IKOONID = ["toit", "valjas_soomine", "transport", "meelelahutus", "riided", "yyr", "aed", "remont", "majapidamine", "tehnika", "moobel",
+  "haridus", "tervis", "lemmikloomad", "sport", "kingitus", "liising", "telefon", "kviitung", "silt", "raha"];
 
 function KategooriaVorm({ kategooria, ainultLimiit, salvesta }) {
   const { t, i18n } = useTranslation();
@@ -38,14 +39,10 @@ function KategooriaVorm({ kategooria, ainultLimiit, salvesta }) {
   const limiit = loeSumma(limiitTekst);
   const moju = limiidiMoju(vaba, kategooriad, kasutamata, kategooria ? kategooria.id : null, limiit > 0 ? limiit : 0);
 
-  // Nähtavad ikoonid: esimesed 4; kui valitud ikoon on kaugemal, on see viimase asemel
-  let nahtavad = IKOONID.slice(0, NAHTAVAID);
-  if (!nahtavad.includes(ikoon)) {
-    nahtavad[NAHTAVAID - 1] = ikoon;
-  }
-  if (koikIkoonid) {
-    nahtavad = IKOONID;
-  }
+  // Ikoonide järjekord: muudetava kategooria algne ikoon esimesena (siis on see kinnises reas näha), siis teised.
+  // Kinnises olekus näitab CSS ainult esimest rida (teised read on peidus), lõpus "+"
+  const algIkoon = kategooria ? kategooria.ikoon : IKOONID[0];
+  const valikud = [algIkoon].concat(IKOONID.filter(valik => valik !== algIkoon));
 
   // Kontrollib välju ja annab andmed lehele
   function kinnita(e) {
@@ -82,16 +79,18 @@ function KategooriaVorm({ kategooria, ainultLimiit, salvesta }) {
           <>
             <Sisend ref={nimiRef} silt={t("vorm.nimi")} vaartus={nimi} kohatait={t("kategooriad_leht.nimi_naide")} viga={nimiViga} />
 
-            {/* Ikoon: 52px ringid, valitul õhuke tume rõngas sees, teised kahvatumad; "+" näitab kõiki */}
+            {/* Ikoon: 52px ringid, valitul õhuke tume rõngas sees, teised kahvatumad; üks rida, lõpus "+" näitab kõiki */}
             <div className="sisend">
               <span className="sisend-silt">{t("kategooriad_leht.ikoon")}</span>
-              <div className="kategooriavorm-ikoonid" role="group" aria-label={t("kategooriad_leht.ikoon")}>
-                {nahtavad.map(valik =>
-                  <button key={valik} type="button" className={valik === ikoon ? "kategooriavorm-ikoon valitud" : "kategooriavorm-ikoon"} aria-pressed={valik === ikoon}
-                    aria-label={t("kategooriad_leht.ikoonid." + valik)} onClick={() => setIkoon(valik)}>
-                    <Ikoon nimi={valik} suurus={22} />
-                  </button>
-                )}
+              <div className={koikIkoonid ? "kategooriavorm-ikoonid" : "kategooriavorm-ikoonid kinni"} role="group" aria-label={t("kategooriad_leht.ikoon")}>
+                <div className="kategooriavorm-ikoonid-rida">
+                  {valikud.map(valik =>
+                    <button key={valik} type="button" className={valik === ikoon ? "kategooriavorm-ikoon valitud" : "kategooriavorm-ikoon"} aria-pressed={valik === ikoon}
+                      aria-label={t("kategooriad_leht.ikoonid." + valik, valik)} onClick={() => setIkoon(valik)}>
+                      <Ikoon nimi={valik} suurus={22} />
+                    </button>
+                  )}
+                </div>
                 {!koikIkoonid &&
                   <button type="button" className="kategooriavorm-ikoon lisa" aria-label={t("kategooriad_leht.koik_ikoonid")} onClick={() => setKoikIkoonid(true)}>
                     <Ikoon nimi="pluss" suurus={20} />

@@ -857,7 +857,17 @@
       "telefon": "Telefon",
       "kviitung": "Arve",
       "silt": "Silt",
-      "raha": "Raha"
+      "raha": "Raha",
+      "aed": "Aed",
+      "remont": "Remont",
+      "majapidamine": "Majapidamine",
+      "tehnika": "Tehnika",
+      "moobel": "Mööbel",
+      "haridus": "Haridus",
+      "tervis": "Tervis",
+      "lemmikloomad": "Lemmikloomad",
+      "sport": "Sport",
+      "kingitus": "Kingitus"
     }
   },
   "kuupaev": {
@@ -876,5 +886,10 @@
     "maas": "Jääd graafikust maha: tähtajaks jõudmiseks kanna kuus {{vajalik}}, praegu on plaanis {{plaanis}}. Eesmärgini on vaja veel koguda {{puudu}}.",
     "tahtajata": "Tähtaega pole, kanna siis, kui saad. Eesmärgini on vaja veel koguda {{puudu}}.",
     "peatatud": "Sissemaksed on peatatud. Eesmärgini on vaja veel koguda {{puudu}}."
+  },
+  "tehingud": {
+    "pealkiri": "Kulud",
+    "tyhi": "Kulusid veel pole.",
+    "vaata_veel": "Vaata veel"
   }
 }

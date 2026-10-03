@@ -38,7 +38,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Eelarve leht (L2)
 
-- „Viimased 7 päeva“ akna ↗ nupp ja päise kolme punktiga nupp ei tee praegu midagi.
 - „Kategooriad“ pliiatsinupp ei tee praegu midagi → kategooriate ja limiitide muutmine (etapp 3).
 - Fookusaknas on disainis „Viis kategooriat kuuest“ sõnadega, praegu numbritega („5 kategooriat 6-st“), sest arvud tulevad andmetest.
 - Veebi paigutus (disain 8 Veeb Eelarve) pole veel tehtud, veebis on praegu mobiili paigutus laiemalt.
@@ -274,3 +273,9 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kannete nimekiri näitab kõiki kandeid (Lissabonil 15 rida); kui neid on palju, võiks tulla „Näita kõiki“ nagu Tuludes.
 - Ühise eesmärgi teiste liikmete kanded on ainult näidisandmetes; päris kanded teistelt liikmetelt → backend.
 - „Soovituslik kuumakse“ aken (pärast esimest kannet) on kasutaja soovil; disainis on alati „Soovituslik sissemakse“. Nupp avab kandmise paneeli valitud summaga (konto ja eelvaade sealt), otse ei kanta. Ühisel eesmärgil on soovitus kasutaja osa (60 €), graafiku staatus aga kogu eesmärgi järgi.
+
+## Eelarve (T5)
+
+- Tehingute lehte (`/tehingud`) disainis pole; tehtud kategooria lehe päevade akende järgi (kasutaja valik). Seal on ainult kulud (nagu „Viimased 7 päeva“), tulud on Tulude vaates.
+- Ikoonivaliku kinnises reas on peidetud read ikkagi Tab-klahviga läbitavad (fookus läheb nähtamatule nupule). Kui vaja, peita need ka klaviatuurilt (näiteks mõõta, mitu mahub ritta).
+- Uued kategooriaikoonid on joonistatud Lucide ikoonide järgi (ISC litsents); litsentsi märge README-sse koos teiste ikoonidega.

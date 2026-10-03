@@ -857,7 +857,17 @@
       "telefon": "Phone",
       "kviitung": "Bill",
       "silt": "Tag",
-      "raha": "Money"
+      "raha": "Money",
+      "aed": "Garden",
+      "remont": "Repairs",
+      "majapidamine": "Household",
+      "tehnika": "Electronics",
+      "moobel": "Furniture",
+      "haridus": "Education",
+      "tervis": "Health",
+      "lemmikloomad": "Pets",
+      "sport": "Sport",
+      "kingitus": "Gifts"
     }
   },
   "kuupaev": {
@@ -876,5 +886,10 @@
     "maas": "You're falling behind: to reach the deadline, add {{vajalik}} a month (currently {{plaanis}} is planned). {{puudu}} is still needed to reach the goal.",
     "tahtajata": "No deadline, add money whenever you can. {{puudu}} is still needed to reach the goal.",
     "peatatud": "Payments are paused. {{puudu}} is still needed to reach the goal."
+  },
+  "tehingud": {
+    "pealkiri": "Expenses",
+    "tyhi": "No expenses yet.",
+    "vaata_veel": "Show more"
   }
 }

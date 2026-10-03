@@ -3,7 +3,7 @@
 // Aadress, tõlkevõti ja joonikooni nimi. Planeeri on mull. alamlehed = aadressid, kus see punkt on samuti aktiivne (Püsikulud on Ülevaate all)
 export const menyypunktid = [
   { aadress: "/", nimi: "menyy.ylevaade", ikoon: "ylevaade", alamlehed: ["/pysikulud"] },
-  { aadress: "/eelarve", nimi: "menyy.eelarve", ikoon: "eelarve" },
+  { aadress: "/eelarve", nimi: "menyy.eelarve", ikoon: "eelarve", alamlehed: ["/tehingud"] },
   { aadress: "/planeeri", nimi: "menyy.planeeri", ikoon: "planeeri", mull: true },
   { aadress: "/eesmargid", nimi: "menyy.eesmargid", ikoon: "eesmargid" },
   { aadress: "/konto", nimi: "menyy.konto", ikoon: "konto", alamlehed: ["/kategooriad"] }

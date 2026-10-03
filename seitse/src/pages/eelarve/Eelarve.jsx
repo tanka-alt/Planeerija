@@ -1,6 +1,6 @@
 // Eelarve.jsx – perioodi kulud: kokkuvõte, viimased 7 päeva, kategooriad ("+ Lisa kategooria"), üle plaani hoiatus; päise menüü.
 // Tulude vaade failis Tulud.jsx
-import { Fragment, useContext, useState } from "react";
+import { useContext, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
@@ -117,11 +117,11 @@ function Eelarve() {
             </p>
           </FookusAken>
 
-          {/* Viimased 7 päeva: iga päeva kulu ribana, pikim riba on suurim päev */}
+          {/* Viimased 7 päeva: iga päeva kulu ribana, pikim riba on suurim päev; ↗ viib kõigi kulude lehele (/tehingud) */}
           <Aken
             pealkiri={t("eelarve.viimased_paevad", { count: viimased.paevad.length })}
             alapealkiri={t("eelarve.kokku", { summa: vormindaSumma(Math.round(viimased.kokku), keel) })}
-            tegevus={<Nupp variant="ikoon" silt={t("eelarve.ava_paevad")}><Ikoon nimi="nool_yles" suurus={18} /></Nupp>}
+            tegevus={<Nupp variant="ikoon" silt={t("eelarve.ava_paevad")} to="/tehingud"><Ikoon nimi="nool_yles" suurus={18} /></Nupp>}
           >
             <ul className="paevad">
               {viimased.paevad.map((paev, i) => {
@@ -165,19 +165,15 @@ function Eelarve() {
             )}
           </div>
 
-          {/* Üle plaani: fakt ja assistendi vihje (kui selle kategooria R1 soovitus on aktiivne) */}
-          {ulePlaanis.length > 0 &&
-            <Aken>
-              {ulePlaanis.map(rida =>
-                <Fragment key={rida.id}>
-                  <HoiatusTeade>
-                    {t("eelarve.ule_plaani_tekst", { kategooria: rida.nimi, summa: vormindaSumma(rida.ule, keel) })}
-                  </HoiatusTeade>
-                  {aktiivsedSoovitused.some(soovitus => soovitus.id === "r1-" + rida.id) && <VihjeRida soovitus={"r1-" + rida.id} />}
-                </Fragment>
-              )}
+          {/* Üle plaani: iga kategooria oma aknas, fakt ja assistendi vihje (kui selle kategooria R1 soovitus on aktiivne) */}
+          {ulePlaanis.map(rida =>
+            <Aken key={rida.id}>
+              <HoiatusTeade>
+                {t("eelarve.ule_plaani_tekst", { kategooria: rida.nimi, summa: vormindaSumma(rida.ule, keel) })}
+              </HoiatusTeade>
+              {aktiivsedSoovitused.some(soovitus => soovitus.id === "r1-" + rida.id) && <VihjeRida soovitus={"r1-" + rida.id} />}
             </Aken>
-          }
+          )}
         </>
       }
 

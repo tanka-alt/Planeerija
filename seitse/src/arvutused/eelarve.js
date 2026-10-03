@@ -128,6 +128,24 @@ export function tehingudPaevaKaupa(tehingud, kategooriaId, perioodiAlgus, perioo
   return paevad;
 }
 
+// Kõik kulud päevade kaupa, uuem ees: esimesed "arv" kulu päevadesse rühmitatuna; päeva summa on selle päeva kõik kulud
+// (ka need, mis pole veel näha). kokku = kulusid kokku (kas "Vaata veel" on vaja)
+// Kontroll näidisandmetest, arv 10: päevad 23.09 (27), 22.09 (22), 21.09 (41), 20.09 (17), 19.09 (67), 18.09 (55, näha 1 tehing 2-st); kokku 24
+export function kuludPaevaKaupa(tehingud, arv) {
+  const kulud = (tehingud || []).filter(tehing => tehing.tyyp === "kulu").sort(uuemEnne);
+  const paevad = [];
+  kulud.slice(0, arv).forEach(tehing => {
+    let paev = paevad.find(p => p.kuupaev === tehing.kuupaev);
+    if (!paev) {
+      const kokku = kulud.filter(k => k.kuupaev === tehing.kuupaev).reduce((summa, k) => summa + (k.summa || 0), 0);
+      paev = { kuupaev: tehing.kuupaev, kokku: umarda(kokku), tehingud: [] };
+      paevad.push(paev);
+    }
+    paev.tehingud.push(tehing);
+  });
+  return { paevad, kokku: kulud.length };
+}
+
 // Kategooriate limiidid kokku ("Plaanis 940 € kuus")
 // Kontroll näidisandmetest: 350 + 150 + 120 + 120 + 100 + 100 → 940
 export function limiididKokku(kategooriad) {

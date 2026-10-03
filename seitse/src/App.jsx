@@ -14,6 +14,7 @@ import Pysikulud from "./pages/ylevaade/Pysikulud";
 import Eelarve from "./pages/eelarve/Eelarve";
 import Kategooria from "./pages/eelarve/Kategooria";
 import Suunatud from "./pages/eelarve/Suunatud";
+import Tehingud from "./pages/eelarve/Tehingud";
 import Eesmargid from "./pages/eesmargid/Eesmargid";
 import Eesmark from "./pages/eesmargid/Eesmark";
 import EesmargiVorm from "./pages/eesmargid/EesmargiVorm";
@@ -62,6 +63,7 @@ function App() {
         <Route path="/eelarve" element={<Eelarve />} />
         <Route path="/eelarve/:kategooria" element={<Kategooria />} />
         <Route path="/eelarve/suunatud/:id" element={<Suunatud />} />
+        <Route path="/tehingud" element={<Tehingud />} />
         <Route path="/eesmargid" element={<Eesmargid />} />
         <Route path="/eesmargid/uus" element={<EesmargiVorm />} />
         <Route path="/eesmargid/:id" element={<Eesmark />} />

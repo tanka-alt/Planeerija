@@ -84,6 +84,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] T2 Kalender (oma komponent, nädal esmaspäevast, eesmärgi tähtaeg AlumineLehes, näide /naidised lehel)
 - [x] T3 Tehingud (Tuludes „Muu tulu“ rida ja „Näita kõiki“ laekumised, 40% / käsitsi osa suunamine, demorežiim külmutab „täna“, tehingu ja tuluallika kuupäev Kalendriga)
 - [x] T4 Kanna eesmärki (soovitus üles täiseurole, kogu „Kust“ rida klikitav, ülempiir puuduolev summa + teade, kannete nimekiri „Kanna eesmärki“ all (ühisel „Kes kui palju pani“), näidisandmete ja vanade andmete kanded, ühise eesmärgi liikmete mullid ja liikme aken, pärast esimest kannet „Soovituslik kuumakse“ aken)
+- [x] T5 Eelarve (kulude leht /tehingud päevade kaupa ja „Vaata veel“, iga üle plaani kategooria oma aknas, ikoonivalik üks rida + „+“, 10 uut joonikooni, „…“ valikust ära)
 
 ---
 
@@ -92,23 +93,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2: testiparandused (T1–T6)
 
 > Iga prompti juures: ära too sisse midagi, mida siin pole. Kui disain (`disain/`) ja prompt lähevad lahku või pole kindel, küsi enne lühidalt. Uued tekstid i18n-i (et + en).
-
----
-
-### [ ] T5 – Eelarve
-
-1. **"Viimased 7 päeva"** ploki parem ülemine link viib uuele lehele (näiteks `/tehingud`):
-   - sama loend pikemalt, uuemad ees
-   - all nupp "Vaata veel", mis näitab järgmised 10
-   - kui `disain/`-is on selline ekraan, järgi seda; muidu kasuta olemasolevaid komponente
-   - lehel on tagasinupp
-2. **Planeerija hoiatused:** iga hüüumärgiga kategooria saab oma vihjerea oma lahtris, mitte kõik ühes lahtris.
-3. **"Lisa kategooria" ikoonivalik:**
-   - näha on üks rida ikoone ja selle lõpus "+", mis avab kogu ikoonivaliku
-   - "…" ikoon eemalda valikust
-   - lisa joonikoonid (Lucide stiilis, nagu teised): aed, ehitus/remont, majapidamine, tehnika, mööbel, haridus; lisaks tervis, lemmikloomad, sport, kingitused
-
-**Kontroll:** link avab tehingute lehe ja "Vaata veel" lisab ridu. Kahel ületatud kategoorial on kaks eraldi vihjerida. Lisa kategooria → üks rida + "+" → kõik ikoonid, "…" pole valikus.
 
 ---
 

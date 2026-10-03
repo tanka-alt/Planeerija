@@ -3462,11 +3462,28 @@ button.tehingu-rida:focus {
   gap: 16px;
 }
 
+/* Ikoonid: rida murdub; kinnises olekus on näha ainult esimene rida (64px = ring 52 + 6px fookuse ruumi üles ja alla),
+   "+" on rea lõpus eraldi */
 .kategooriavorm-ikoonid {
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 10px;
   padding: 6px 0 2px;
+}
+
+.kategooriavorm-ikoonid-rida {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.kategooriavorm-ikoonid.kinni .kategooriavorm-ikoonid-rida {
+  height: 64px;
+  margin: -6px;
+  padding: 6px;
+  overflow: hidden;
 }
 
 .kategooriavorm-ikoon {
