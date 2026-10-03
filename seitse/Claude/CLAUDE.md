@@ -39,12 +39,21 @@ Loe see fail enne iga ülesannet läbi ja järgi seda. Assistendi reeglid on era
 - **Demorežiim külmutab aja:** `tana` on demorežiimis alati 23.09.2026 (näidisandmete päev), et esitluse numbrid (periood, päevad palgapäevani, vaba raha) klapiksid alati disainiga ja uued tehingud langeksid samasse perioodi; päris režiimis on `tana` arvuti tänane kuupäev (Provider).
 - **AI API-võti ei ole kunagi front-endi koodis.** AI päringud käivad läbi serveri (`server/` kaust, vt "Assistendi server").
 
+## API
+
+- Kulud ja tulud tulevad mockAPI-st (`API_AADRESS` failis `src/seaded.js`, `/kulud` ja `/tulud`, ainult lugemine). Kõik muu (kasutaja Kertu, kategooriad, eesmärgid, kontod, tuluallikad, püsikulud) on kohalikest näidisandmetest.
+- `src/api/andmed.js`: `laeKulud()` ja `laeTulud()` (`fetch` + `async/await`, `response.ok` kontroll, 5 s aegumine `AbortController`iga), `teisendaTehingud()` teeb API kirjetest äpi tehingud (vt „Andmete kuju“).
+- Millal: esimesel avamisel, kui localStorage'is tehinguid pole, ja `/naidised` „Taasta näidisandmed“ (sisselogimine paneb kohalikud näidisandmed). Mõlemad päringud korraga (`Promise.all`) Provideri `laeApist()`-is; tulemus läheb olekusse ja localStorage'isse (võti `"tehingud"`). Laadimise ajal (`laeb`) on kogu ekraani peal laadija (`Taepiring ikoon="chat" ring="motleb"`, App.jsx).
+- Vea korral (pole internetti, vastus pole ok, 5 s möödas): Teade „Andmeid ei õnnestunud laadida, kasutan kohalikke näidisandmeid.“ ja tehingud on `naidisandmed.tehingud` (localStorage'isse ei salvestata, järgmisel avamisel proovitakse uuesti). Numbrid on mõlemal juhul samad.
+- `TeadeContextProvider` on `EelarveContextProvider`ist väljaspool (main.jsx), et andmete Provider saaks teadet näidata.
+
 ## Kaustastruktuur
 
 ```
 src/
   main.jsx               käivitus: BrowserRouter + Provider + i18n
-  seaded.js              äpi seaded (DEMOREZIIM)
+  seaded.js              äpi seaded (DEMOREZIIM, API_AADRESS)
+  api/andmed.js          kulude ja tulude lugemine mockAPI-st ja teisendus äpi tehinguteks
   App.jsx                kõik Route'id + TabRiba/VeebiPais
   i18n.js                i18n seadistus
   tolked/et.json         eesti tekstid (põhi- ja varukeel)
@@ -157,6 +166,7 @@ tana: "2026-09-23"                                                              
   liikmed: [{ nimi: "Kertu", varv: "roosa", panus: 420 }, { nimi: "Sandra", varv: "mauve", panus: 320 }, { nimi: "Jaan", varv: "eukalypt", panus: 220 }] } // eesmärk
 ```
 - Kategooria `ikoon` on joonikooni nimi failist `assets/ikoonid.js` (vaikekategooriatel sama mis `id`). Vaikekategooria nimi tõlgitakse (`t("kategooriad." + id, nimi)`), enda lisatud kategoorial on nimi andmetes.
+- API-st tulnud tehing (`teisendaTehingud()`): kulu `{ id: API id, summa, tyyp: "kulu", kategooria, konto: põhikonto, kuupaev, marge: kirjeldus }` (kategooriat, mida äpis pole, ei võeta: `console.warn`); tulu `{ id: suurim kulu id + API id, summa, tyyp: "tulu", kategooria: null, tuluallikas: allika id nime järgi (puudub = null, „Muu tulu“), konto: allika konto, kuupaev, marge: allikas }`, ette arvestamata tulul, mis laekus selle perioodi sees, `suunatud: false`.
 - Kasutaja lisatud tehingu `id` = suurim olemasolev id + 1 (`lisaTehing()` Provideris). Märketa tehingul on `marge: ""`. Kirjutatud summa loetakse numbriks `loeSumma()` abil (`arvutused/yldine.js`: „24,50“ → 24.5, tühi või vale → `null`).
 - Eesmärgi kanded: `kanded: [{ id: 1, kuupaev: "2026-09-10", summa: 60, liige: "Kertu" }]` (väljakandel summa miinusega). Provideri `kanna()` lisab kande (`uuedKanded()`, `arvutused/eesmargid.js`; „Võta tagasi“ = täpselt vastupidine summa kustutab viimase kande), nii et kannete summa = `kogutud`. Uus eesmärk saab `kanded: []` (`lisaEesmark()`). Varem salvestatud eesmärgil, millel `kanded` puudub, teeb Provider laadimisel kanded kogutud summast (`jaotaKanneteks()`: iga liikme panus või isiklikul kogutud summa 6 viimase kuu peale täiseurodes). Näidisandmetes: diivan 6 × 260 = 1560, Lissabon 960 (Kertu 420, Sandra 320, Jaan 220), Puhvrifond 133 × 5 + 135 = 800.
 - Tähtajata eesmärgil on `tahtaeg: null`. Isiklikul eesmärgil on `liikmed: []`. **Ühine ei ole valik, vaid tulemus:** eesmärk on ühine, kui peale kasutaja on vähemalt üks liitunud liige (`onYhine(eesmark)` = `liikmed.length > 1`, `arvutused/eesmargid.js`). Liikme olek: `liikmed` = liitunud (kasutaja ise esimene), `kutsutud` = kutsutud, pole liitunud (eraldi nimekiri, kasutaja otsus). Ainult kutsutud ei tee eesmärki ühiseks. Kõik kohad, kus ühisust on vaja (eesmärgi leht, kaart, filter, kandmine, väljakanne, kustutamine), kasutavad `onYhine()`. Pildita eesmärgil on `pilt: null` (bänneril muster eesmärgi värvis, mustri kuju tuleb ikoonist: `<Banner seeme={eesmark.ikoon} />`).

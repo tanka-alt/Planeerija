@@ -896,5 +896,9 @@
   "palgapaev": {
     "eelmised": "Eelmised päevad",
     "jargmised": "Järgmised päevad"
+  },
+  "api": {
+    "laeb": "Laen andmeid…",
+    "viga": "Andmeid ei õnnestunud laadida, kasutan kohalikke näidisandmeid."
   }
 }

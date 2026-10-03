@@ -1,6 +1,9 @@
 // EelarveContextProvider.jsx – hoiab kõiki eelarve andmeid ühes kohas ja jagab neid lehtedele
-import { useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { EelarveContext } from "./EelarveContext";
+import { TeadeContext } from "./TeadeContext";
+import { laeKulud, laeTulud, teisendaTehingud } from "../api/andmed";
 import naidisandmed from "../andmed/naidisandmed";
 import { parastKannet, onYhine, uuedKanded, jaotaKanneteks } from "../arvutused/eesmargid";
 import { umarda, isoKuupaev } from "../arvutused/yldine";
@@ -8,6 +11,9 @@ import { soovitused } from "../arvutused/assistent";
 import { DEMOREZIIM } from "../seaded";
 
 function EelarveContextProvider({ children }) {
+  const { t } = useTranslation();
+  const { naitaTeadet } = useContext(TeadeContext);
+
   // Tänane kuupäev kogu äpile (ka uue tehingu ja tulu kuupäev). Demorežiimis külmutatud näidisandmete päev (23.09.2026),
   // et esitluse numbrid klapiksid alati disainiga; muidu päris tänane kuupäev arvuti kella järgi
   const nyyd = new Date();
@@ -24,6 +30,41 @@ function EelarveContextProvider({ children }) {
   const [eesmargid, setEesmargid] = useState((JSON.parse(localStorage.getItem("eesmargid")) || naidisandmed.eesmargid)
     .map(eesmark => eesmark.kanded ? eesmark : { ...eesmark, kanded: jaotaKanneteks(eesmark, tana, kasutaja.nimi.split(" ")[0]) }));
   const [tehingud, setTehingud] = useState(JSON.parse(localStorage.getItem("tehingud")) || naidisandmed.tehingud);
+
+  // Kulud ja tulud tulevad mockAPI-st (src/api/andmed.js): esimesel avamisel, kui salvestatud tehinguid pole, ja
+  // "Taasta näidisandmed" juures. laeb = laadija ekraanil. Seni ja vea korral on tehingud kohalikest näidisandmetest
+  const [laeb, setLaeb] = useState(localStorage.getItem("tehingud") === null);
+  const apiAlustatud = useRef(false);
+
+  // Mõlemad päringud korraga, teisendus äpi tehinguteks ja salvestamine; vea korral teade ja kohalikud näidisandmed.
+  // alus = andmed, mille järgi teisendatakse (kategooriad, tuluallikad, kontod, kasutaja)
+  function laeApist(alus) {
+    Promise.all([laeKulud(), laeTulud()])
+      .then(([kulud, tulud]) => {
+        const pohikonto = alus.kontod.find(konto => konto.pohikonto) || alus.kontod[0];
+        const uued = teisendaTehingud(kulud, tulud, {
+          kategooriad: alus.kategooriad, tuluallikad: alus.tuluallikad, kontoId: pohikonto ? pohikonto.id : null, tana, palgapaev: alus.kasutaja.palgapaev
+        });
+        setTehingud(uued);
+        localStorage.setItem("tehingud", JSON.stringify(uued));
+      })
+      .catch(viga => {
+        console.warn("Andmeid ei õnnestunud API-st laadida:", viga);
+        setTehingud(naidisandmed.tehingud);
+        naitaTeadet(t("api.viga"));
+      })
+      .finally(() => setLaeb(false));
+  }
+
+  // Esimene avamine: kui salvestatud tehinguid pole, laetakse need API-st (ainult üks kord, ka StrictMode'i topeltkäivitusel)
+  useEffect(() => {
+    if (laeb && !apiAlustatud.current) {
+      apiAlustatud.current = true;
+      laeApist({ kategooriad, tuluallikad, kontod, kasutaja });
+    }
+    // Ainult avamisel: hilisemad muudatused ei tohi uut laadimist käivitada
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Kas kasutaja on sisse logitud (näidis: backendi veel pole, hoitakse localStorage'is)
   const [sisselogitud, setSisselogitud] = useState(JSON.parse(localStorage.getItem("sisselogitud")) || false);
@@ -201,7 +242,7 @@ function EelarveContextProvider({ children }) {
 
   // Sisselogimine (näidis): laeb Kertu andmed. Väljalogimisel andmed jäävad alles
   function logiSisse() {
-    taastaNaidisandmed();
+    lahtestaNaidisandmed();
     setSisselogitud(true);
     localStorage.setItem("sisselogitud", JSON.stringify(true));
   }
@@ -500,8 +541,8 @@ function EelarveContextProvider({ children }) {
     localStorage.setItem("eesmargid", JSON.stringify(andmed.eesmargid));
   }
 
-  // Kustutab salvestatud andmed ja laadib Kertu näidisandmed uuesti (keele valik jääb alles)
-  function taastaNaidisandmed() {
+  // Kustutab salvestatud andmed ja paneb Kertu kohalikud näidisandmed (keele valik jääb alles); sisselogimisel
+  function lahtestaNaidisandmed() {
     ["kasutaja", "kategooriad", "pysikulud", "tuluallikad", "kontod", "kaardid", "eesmargid", "tehingud"].forEach(voti => {
       localStorage.removeItem(voti);
     });
@@ -514,6 +555,13 @@ function EelarveContextProvider({ children }) {
     setEesmargid(naidisandmed.eesmargid);
     setTehingud(naidisandmed.tehingud);
     tyhjendaAssistent();
+  }
+
+  // "Taasta näidisandmed" (/naidised): kohalikud näidisandmed ja kulud ning tulud uuesti API-st
+  function taastaNaidisandmed() {
+    lahtestaNaidisandmed();
+    setLaeb(true);
+    laeApist(naidisandmed);
   }
 
   // Assistendi seis algusesse: peidetud ja nähtud soovitused, Minu plaanid (näidisandmete taastamine, uus konto)
@@ -530,6 +578,7 @@ function EelarveContextProvider({ children }) {
     <EelarveContext.Provider value={{
       tana,
       taastaNaidisandmed,
+      laeb,
       sisselogitud,
       logiSisse,
       logiValja,

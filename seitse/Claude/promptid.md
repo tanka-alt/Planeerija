@@ -87,6 +87,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] T5 Eelarve (kulude leht /tehingud päevade kaupa ja „Vaata veel“, iga üle plaani kategooria oma aknas, ikoonivalik üks rida + „+“, 10 uut joonikooni, „…“ valikust ära)
 - [x] T6 Konto ja tulud (Kontost Kategooriad, Püsikulud ja Sissetulek ära; Eelarve menüüs „Tulud ja palgapäev“: palgapäev, tuluallikate muutmine, „+ Lisa tulu“; PalgapaevaValik komponent)
 - [x] **Etapp 2 testiparandused valmis**
+- [x] T7 Kulud ja tulud API-st (mockAPI: `src/api/andmed.js`, teisendus, laadimine esimesel avamisel ja „Taasta näidisandmed“, laadija, vea korral kohalikud andmed)
 
 ---
 

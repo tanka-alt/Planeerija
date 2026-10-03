@@ -1,11 +1,13 @@
 // App.jsx – kõik lehed ja nende aadressid (Route'id) ning menüü
 import { useContext } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { EelarveContext } from "./context/EelarveContext";
 import { DEMOREZIIM } from "./seaded";
 import TabRiba from "./components/TabRiba";
 import VeebiPais from "./components/VeebiPais";
 import Teade from "./components/Teade";
+import Taepiring from "./components/Taepiring";
 import Sisselogimine from "./pages/sisenemine/Sisselogimine";
 import Registreerimine from "./pages/sisenemine/Registreerimine";
 import Alustamine from "./pages/sisenemine/Alustamine";
@@ -26,7 +28,8 @@ import Konto from "./pages/konto/Konto";
 import Kategooriad from "./pages/eelarve/Kategooriad";
 
 function App() {
-  const { sisselogitud, kasutaja } = useContext(EelarveContext);
+  const { t } = useTranslation();
+  const { sisselogitud, kasutaja, laeb } = useContext(EelarveContext);
   const { pathname } = useLocation();
 
   // Lehed, mis on avatud ka sisse logimata
@@ -84,6 +87,14 @@ function App() {
 
       {/* Kinnitusteated (naitaTeadet igalt lehelt) */}
       <Teade />
+
+      {/* Andmed tulevad API-st: laadija (ring, keskel chat ikoon) kogu ekraani peal */}
+      {laeb &&
+        <div className="laadija-kate" role="status">
+          <Taepiring suurus={96} ikoon="chat" ring="motleb" />
+          <span className="peidetud">{t("api.laeb")}</span>
+        </div>
+      }
     </>
   )
 }

@@ -40,7 +40,8 @@
    37. KuupaevaSisend
    38. KutsutuVorm
    39. Kalender
-   40. PalgapaevaValik */
+   40. PalgapaevaValik
+   41. Laadija (API) */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -3772,4 +3773,16 @@ button.tehingu-rida:focus {
 .palgapaev:focus-visible {
   outline: 2px solid var(--ikoon);
   outline-offset: -2px;
+}
+
+/* ========== 41. LAADIJA (API) ========== */
+/* Kogu ekraani kate, kui kulud ja tulud tulevad API-st: hele läbipaistev taust, keskel mõtlev Taepiring */
+.laadija-kate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--klaas);
+  backdrop-filter: blur(4px);
 }

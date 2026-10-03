@@ -896,5 +896,9 @@
   "palgapaev": {
     "eelmised": "Previous days",
     "jargmised": "Next days"
+  },
+  "api": {
+    "laeb": "Loading data…",
+    "viga": "Couldn't load data, using local sample data."
   }
 }

@@ -276,3 +276,11 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - „Tulud ja palgapäev“ (disain 3p) on tehtud olemasolevatest osadest (palgapäeva valik onboardingust, tuluallika vorm Tuludest); disaini järgi eraldi lehte pole.
 - Palgapäev muutub kohe (ka käimasolev periood), mitte „järgmisest perioodist“, nagu K2 prompt kirjutab.
 - Kord aastas tuluallika muutmisel on laekumise kuupäev selle kuu 1. päev (päeva andmetes pole).
+
+## API (T7)
+
+- Andmete kirjutamine API-sse (POST/PUT), praegu ainult lugemine: uued, muudetud ja kustutatud tehingud on ainult localStorage'is.
+- API kirjetel pole kontot: kõik kulud on põhikontol (kohalikes näidisandmetes olid Pagariäri ja Kohv kaasa Sularahal). Numbrid ei muutu, sest tehing konto jääki ei muuda.
+- Kulude ja tulude id-d API-s kattuvad (mõlemad 1, 2, …); äpis saab tulu id suurim kulu id + API id (25–34).
+- Sisselogimine paneb kohalikud näidisandmed (API-st ei laeta); API-st tulevad need järgmisel avamisel, sest tehingud pole siis salvestatud.
+- Vea teade on olemasolev `Teade` (rohelise linnukesega); eraldi vea välimust pole.

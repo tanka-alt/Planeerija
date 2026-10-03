@@ -14,11 +14,11 @@ import "./styles/lehed.css";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <EelarveContextProvider>
-        <TeadeContextProvider>
+      <TeadeContextProvider>
+        <EelarveContextProvider>
           <App />
-        </TeadeContextProvider>
-      </EelarveContextProvider>
+        </EelarveContextProvider>
+      </TeadeContextProvider>
     </BrowserRouter>
   </StrictMode>,
 )
