@@ -900,5 +900,15 @@
   "api": {
     "laeb": "Laen andmeid…",
     "viga": "Andmeid ei õnnestunud laadida, kasutan kohalikke näidisandmeid."
+  },
+  "seaded": {
+    "pealkiri": "Planeerija seaded",
+    "naita_soovitusi": "Näita soovitusi",
+    "ai": "AI sõnastus ja vestlus",
+    "ai_tekst": "Väljas olekus töötavad soovitused ja planeerija edasi.",
+    "naeb_pealkiri": "Mida Planeerija näeb",
+    "naeb_tekst": "Kategooriate summad, eesmärkide seis ja palgapäev. Planeerija ei näe tehingute märkeid ega jaga sinu andmeid.",
+    "lahtesta": "Lähtesta peidetud soovitused",
+    "lahtestatud": "Peidetud soovitused on tagasi."
   }
 }

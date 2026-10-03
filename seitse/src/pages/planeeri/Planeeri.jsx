@@ -26,7 +26,7 @@ function Planeeri() {
   const keel = i18n.language;
   const navigate = useNavigate();
   const andmed = useContext(EelarveContext);
-  const { tana, kategooriad, aktiivsedSoovitused, plaanid, peidaSoovitus, margiSoovitusedNahtuks, rakendaSoovitus, votaPlaanTagasi, muudaKategooriat } = andmed;
+  const { tana, kategooriad, aktiivsedSoovitused, plaanid, peidaSoovitus, margiSoovitusedNahtuks, rakendaSoovitus, votaPlaanTagasi, muudaKategooriat, planeerijaSeaded } = andmed;
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Demorežiimi olekud: "korras" = R1–R4 peidetud (näha R5), "uus" = tehinguid pole (R6, plaane pole)
@@ -42,6 +42,10 @@ function Planeeri() {
   }
   if (olek === "uus") {
     nimekiri = soovitused({ ...andmed, tehingud: [] }, tana);
+  }
+  // Planeerija seadetes soovitused välja lülitatud: soovituste akent pole (ka demo olekutes)
+  if (!planeerijaSeaded.naitaSoovitusi) {
+    nimekiri = [];
   }
   const naitaPlaanid = olek === "uus" ? [] : plaanid;
   const esimene = nimekiri[0];
@@ -204,11 +208,11 @@ function Planeeri() {
 
   return (
     <div className="leht planeeri">
-      {/* Päis: pealkiri keskel, paremal assistendi seaded (etapp 3) */}
+      {/* Päis: pealkiri keskel, paremal Planeerija seaded (mutrivõti) */}
       <div className="planeeri-pais">
         <span></span>
         <h1 className="planeeri-pealkiri">{t("menyy.planeeri")}</h1>
-        <Nupp variant="ikoon" silt={t("planeerija.seaded")} keelatud><Ikoon nimi="mutrivoti" suurus={20} /></Nupp>
+        <Nupp variant="ikoon" silt={t("planeerija.seaded")} to="/planeeri/seaded"><Ikoon nimi="mutrivoti" suurus={20} /></Nupp>
       </div>
 
       {/* R5: kõik korras (4f) – kaart ise on aken, pealkiri "Assistent" ja sulgemisnupp */}

@@ -82,8 +82,27 @@ function EelarveContextProvider({ children }) {
     });
   }
 
-  // Aktiivsed soovitused (arvutused/assistent.js), arvutatakse iga kord, kui andmed muutuvad
-  const aktiivsedSoovitused = soovitused({ kasutaja, kategooriad, tehingud, eesmargid, tuluallikad, pysikulud }, tana, peidetudSoovitused);
+  // "Hiljem" alla peidetud soovitused tagasi (Planeerija seaded)
+  function lahtestaPeidetud() {
+    setPeidetudSoovitused({});
+    localStorage.removeItem("peidetudSoovitused");
+  }
+
+  // Planeerija seaded (K1): { naitaSoovitusi }; localStorage võti "planeerijaSeaded"
+  const [planeerijaSeaded, setPlaneerijaSeaded] = useState(JSON.parse(localStorage.getItem("planeerijaSeaded")) || { naitaSoovitusi: true });
+  function muudaPlaneerijaSeadeid(muutused) {
+    setPlaneerijaSeaded(vanad => {
+      const uued = { ...vanad, ...muutused };
+      localStorage.setItem("planeerijaSeaded", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Aktiivsed soovitused (arvutused/assistent.js), arvutatakse iga kord, kui andmed muutuvad. Kui soovitused on seadetes
+  // välja lülitatud, on nimekiri tühi: Planeeri soovituste aken, vihjeread ja mulli täpp kaovad (staatused jäävad)
+  const aktiivsedSoovitused = planeerijaSeaded.naitaSoovitusi
+    ? soovitused({ kasutaja, kategooriad, tehingud, eesmargid, tuluallikad, pysikulud }, tana, peidetudSoovitused)
+    : [];
 
   // Nähtud soovitused: kui mõnda aktiivset soovitust pole Planeeri lehel veel nähtud, on Planeeri mullil täpp (R6 ei loe)
   const [nahtudSoovitused, setNahtudSoovitused] = useState(JSON.parse(localStorage.getItem("nahtudSoovitused")) || []);
@@ -617,6 +636,9 @@ function EelarveContextProvider({ children }) {
       tehingud, setTehingud,
       peidetudSoovitused,
       peidaSoovitus,
+      lahtestaPeidetud,
+      planeerijaSeaded,
+      muudaPlaneerijaSeadeid,
       aktiivsedSoovitused,
       lugemata,
       margiSoovitusedNahtuks,

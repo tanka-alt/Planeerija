@@ -900,5 +900,15 @@
   "api": {
     "laeb": "Loading data…",
     "viga": "Couldn't load data, using local sample data."
+  },
+  "seaded": {
+    "pealkiri": "Planner settings",
+    "naita_soovitusi": "Show suggestions",
+    "ai": "AI wording and chat",
+    "ai_tekst": "When off, suggestions and the planner still work.",
+    "naeb_pealkiri": "What the Planner sees",
+    "naeb_tekst": "Category totals, goal progress and payday. The Planner doesn't see transaction notes or share your data.",
+    "lahtesta": "Reset hidden suggestions",
+    "lahtestatud": "Hidden suggestions are back."
   }
 }

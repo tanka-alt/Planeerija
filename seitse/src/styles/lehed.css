@@ -439,6 +439,48 @@
   gap: 8px;
 }
 
+/* Planeerija seaded (4n): lülitite read aknas, "Mida Planeerija näeb" silma ikooniga, all tekstinupp */
+.seaded-read {
+  display: flex;
+  flex-direction: column;
+  margin: -14px 0;
+}
+
+.seaded-rida {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 0;
+}
+
+.seaded-rida + .seaded-rida {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.seaded-naeb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ikoon);
+}
+
+.seaded-naeb h3 {
+  color: var(--tekst);
+  font-size: var(--akna-pealkiri);
+}
+
+.seaded-naeb-tekst {
+  color: var(--tekst-hall);
+  font-size: 14px;
+  line-height: 21px;
+  text-wrap: pretty;
+}
+
+.planeerija-seaded > .nupp-tekst {
+  align-self: center;
+}
+
 /* Kuumakse aken: valik (soovitus / muu) ja Planeerija kommentaar väikese logoga */
 .kuumakse-osa {
   display: flex;

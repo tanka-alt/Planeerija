@@ -226,7 +226,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Planeeri
 
 - „Küsi Planeerijalt“ aknas on disainis vaba teksti väli „Küsi või kirjuta, mida soovid saavutada…“ ja saatmisnupp (vestlus, etapp 3) → praegu tekst „Mida soovid saavutada?“ ja teemad (L8).
-- Päise mutrivõtme nupp (assistendi seaded, 4n) on keelatud → etapp 3. Disainis on täidetud ikoon, praegu sama kujuga joonikoon.
+- Päise mutrivõtme nupp (Planeerija seaded, 4n): disainis on täidetud ikoon, praegu sama kujuga joonikoon.
 - R4 kinnitamine Planeeris näitab teadet (nagu R1 ja R3), mitte Tulude kinnituslehte 3d.
 - Mitu R1 kaarti võivad pakkuda sama doonorit; pärast ühe kinnitamist arvutatakse teised uuesti.
 - Lugemata täpp: soovitus loetakse nähtuks, kui Planeeri leht on avatud (localStorage `"nahtudSoovitused"`). R6 täppi ei tekita.
@@ -284,3 +284,9 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kulude ja tulude id-d API-s kattuvad (mõlemad 1, 2, …); äpis saab tulu id suurim kulu id + API id (25–34).
 - Sisselogimine paneb kohalikud näidisandmed (API-st ei laeta); API-st tulevad need järgmisel avamisel, sest tehingud pole siis salvestatud.
 - Vea teade on olemasolev `Teade` (rohelise linnukesega); eraldi vea välimust pole.
+
+## Planeerija seaded (K1)
+
+- Lüliti „AI sõnastus ja vestlus“ asemel on Silt „Tulekul“ → vestlus ja server (K6).
+- Disainis on seadete all ka „Kustuta vestluste ajalugu“; vestlust veel pole → K6.
+- Kui soovitused on välja lülitatud, on Planeeri lehel soovituste koht tühi (eraldi teksti „Soovitused on välja lülitatud“ pole).

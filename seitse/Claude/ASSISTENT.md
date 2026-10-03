@@ -25,9 +25,10 @@ Assistent ehitatakse kahes kihis:
 
 ### Planeerija seaded (Planeeri päise ikoonist, K1)
 - Lüliti "Näita soovitusi" (reeglikiht).
-- Lüliti "AI sõnastus ja vestlus" (AI kiht). Väljas olekus töötavad soovitused ja planeerija edasi, vestlus on peidetud.
+- Lüliti "AI sõnastus ja vestlus" (AI kiht). Väljas olekus töötavad soovitused ja planeerija edasi, vestlus on peidetud. Praegu „Tulekul“ (K6).
 - Aken "Mida Planeerija näeb": kategooriate summad, eesmärkide seis ja palgapäev. Tehingute märkeid ja nimesid ei näe.
-- "Lähtesta peidetud soovitused" ja "Kustuta vestluste ajalugu".
+- "Lähtesta peidetud soovitused" (töötab) ja "Kustuta vestluste ajalugu" (tuleb vestlusega, K6).
+- Seaded on localStorage'is (võti `"planeerijaSeaded"`).
 
 ### Vihjed teistel ekraanidel
 Teistel ekraanidel on ainult fakt ("40 € üle plaani", "veidi maas") ja väike vihjerida täpiringiga "Planeerijal on ettepanek →", mis avab Planeeri õige soovituse juures (Eelarve: iga üle plaani kategooria oma aknas hoiatuse all; kategooria detail; Tulud suunamata lisatulu akna all; eesmärgi detail „Soovituslik sissemakse“ / „Soovituslik kuumakse“ aknas). Planeeri mullil on väike täpp, kui on lugemata soovitusi.

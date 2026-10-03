@@ -89,6 +89,10 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] **Etapp 2 testiparandused valmis**
 - [x] T7 Kulud ja tulud API-st (mockAPI: `src/api/andmed.js`, teisendus, laadimine esimesel avamisel ja „Taasta näidisandmed“, laadija, vea korral kohalikud andmed)
 
+### Etapp 3
+
+- [x] K1 Planeerija seaded (/planeeri/seaded: „Näita soovitusi“, AI „Tulekul“, „Mida Planeerija näeb“, „Lähtesta peidetud soovitused“; localStorage)
+
 ---
 
 ## Tegemata
@@ -98,16 +102,48 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 Tehakse ainult siis, kui etapp 2 (sh E9b) on valmis ja testitud. Järjekord on tähtsuse järgi: kui aeg saab otsa, jääb lõpp ära.
 Iga prompti juurde käib: vaata disainist (ekraanid leiad disain/0 Sisukord.dc.html failist); kasutaja viimased soovid kehtivad disaini ees; kui midagi on ebaselge, küsi enne. Kasutajale on assistent alati "Planeerija". Kasuta olemasolevaid komponente.
 
-### [ ] K1 Planeerija seaded
+## [ ] K6a Planeerija vestlus ja server (lokaalselt)
 
 ```
-Tee Planeerija seadete leht (Planeeri päise mutrivõtme nupp, disain/7 Planeeri.dc.html seadete ekraan). Praegu keelatud nupp hakkab tööle.
-- Lüliti "Näita soovitusi": väljas olekus kaob Planeeris aken "Planeerija soovitab", vihjeread ja mulli täpp. Staatused ("graafikus", "veidi maas") jäävad.
-- Lüliti "AI sõnastus ja vestlus": sildiga "Tulekul" (vajab serverit, vt K6).
-- Aken "Mida Planeerija näeb": kategooriate summad, eesmärkide seis ja palgapäev. Tehingute märkeid ega nimesid ei näe.
-- Tekstinupp "Lähtesta peidetud soovitused": toob "Hiljem" alla peidetud soovitused tagasi. Teade.
-Seaded salvestatakse localStorage'isse.
+Täna töötab kõik minu arvutis (localhost). Renderit veel ei kasutata, see tuleb K6b-s.
+
+Enne alustamist: küsi minult Gemini API võtit ja ütle täpselt, kust ma selle saan ja kuhu panen (.env). Võtit ei kirjutata kunagi koodi ega GitHubi.
+
+Server (kaust seitse/server/):
+- Aluseks minu repo github.com/tanka-alt/vinylhub-agent (Node + Express + Gemini, tööriistade tsükkel). server.js ja agent.js jäävad peaaegu samaks.
+- systemPrompt.js: Planeerija on eesti keeles, soe ja lühike; vastab ainult tööriistadelt saadud numbrite põhjal; ei anna investeerimisnõu; ei muuda midagi ilma kasutaja kinnituseta; teemavälise küsimuse korral suunab viisakalt tagasi.
+- tools.js: tööriistad kasutavad src/arvutused/ funktsioone (näiteks vaata_eelarvet, vaata_eesmarke, simuleeri_ostu(summa)). Planeerija ei arvuta ise. Kontrolli, et arvutused/ failid on puhas JS ilma brauseri sõltuvusteta ja et server saab neid importida ka siis, kui Renderi Root Directory on `seitse`. Kui midagi tuleb selleks muuta, ütle enne.
+- Front-end saadab serverile ainult koondnumbrid (kategooriate summad, eesmärkide seis, palgapäev), mitte tehinguid ega märkmeid.
+- .env.example, .env on .gitignore'is, CORS lubab localhosti (Verceli aadress lisatakse K6b-s), /health route.
+- Serveri aadress front-endis tuleb keskkonnamuutujast (näiteks VITE_PLANEERIJA_URL), mitte koodist.
+- Serverikood kommenteeritakse eesti keeles.
+
+Vestluse leht (/planeeri/vestlus, disain/7 Planeeri.dc.html vestluse ekraan):
+- Planeeri "Küsi Planeerijalt" väljale tuleb vaba teksti sisestus, saatmine avab vestluse.
+- Sõnumid, Planeerija vastus Taepiringiga, kiirvastuse nupud, sisestusväli.
+- Olekud: mõtleb (Taepiring, chat ikoon), viga, internetita ("Vabas vormis küsimused vajavad internetti. Soovitused ja planeerija töötavad edasi.").
+- Kui vastus tähendab muudatust, tuleb vestlusesse SoovitusKaart koos eelvaatega.
+- Planeerija seadete (K1) lüliti "AI sõnastus ja vestlus" hakkab tööle, silt "Tulekul" kaob. Väljas olekus vestlust pole.
+
+Kokkuvõttes: kuidas server ja front-end korraga käivitada (kaks käsku) ning 5 lihtsa reaga, kuidas küsimus liigub (front-end → server → Gemini → tööriist → arvutused → vastus).
+
+Test: "Kas saan endale lubada 300 € telefoni?" → vastus põhineb numbritel 725 €, 17 päeva, 425 €, 25 € päevas.
 ```
+
+### [ ] K6b Server Renderisse
+
+```
+Server töötab lokaalselt (K6a). Nüüd paneme selle internetti.
+- Kirjuta mulle samm-sammult juhend (lühike, üks samm korraga):
+  1. Render: uus Web Service repost tanka-alt/7-Front-end, Root Directory, build ja start käsk, keskkonnamuutuja GEMINI võti.
+  2. Vercel: keskkonnamuutuja VITE_PLANEERIJA_URL = Renderi aadress, uus deploy.
+  3. UptimeRobot: monitor /health aadressile (et server ei jääks magama).
+- Lisa CORS-i minu Verceli aadress.
+- CLAUDE.md: lõik "Server" (kus asub, kuidas käivitada, keskkonnamuutujad, aga mitte võtme väärtus).
+
+Test Verceli lehel telefonis ja arvutis: "Kas saan endale lubada 300 € telefoni?" → sama vastus nagu lokaalselt.
+
+
 
 ### [ ] K2 Konto: profiil ja privaatsusrežiim
 
@@ -143,27 +179,4 @@ Konto ülejäänud alamlehed (disain/7 Profiil.dc.html).
 - Turvalisus (disain/7 Profiil.dc.html): "Muuda parooli" (vana, uus, kordus; kontrollid), lüliti "Ava äpp PIN-koodi või biomeetriaga" (ainult seadistus), aken "Aktiivsed seadmed" näidisandmetega (see telefon, arvuti), tekstinupp "Logi välja kõigist seadmetest" + KinnitusDialoog.
 - Parooli taastamine (/parool, disain/7 Sisenemine.dc.html): e-posti väli, "Saada link"; teine olek Taepiringiga (ümbrik): "Saatsime lingi aadressile …". Sisselogimise "Unustasid parooli?" ei ole enam "Tulekul".
 Backendi pole: kõik on näidis, päris paroole ei salvestata. Ütle seda vajadusel lehel endal väikese tekstiga demorežiimis.
-```
-
-### [ ] K6 Planeerija vestlus ja server
-
-```
-See prompt vajab minult eeltööd: Gemini API võti ja Renderi konto. Enne alustamist küsi neid minult ja ütle täpselt, mida pean tegema. Võtit ei kirjutata kunagi koodi ega GitHubi.
-
-Server (kaust server/ projekti juurkaustas):
-- Aluseks minu repo github.com/tanka-alt/vinylhub-agent (Node + Express + Gemini, tööriistade tsükkel). server.js ja agent.js jäävad peaaegu samaks.
-- systemPrompt.js: Planeerija on eesti keeles, soe ja lühike; vastab ainult tööriistadelt saadud numbrite põhjal; ei anna investeerimisnõu; ei muuda midagi ilma kasutaja kinnituseta; teemavälise küsimuse korral suunab viisakalt tagasi.
-- tools.js: tööriistad kasutavad src/arvutused/ funktsioone (näiteks vaata_eelarvet, vaata_eesmarke, simuleeri_ostu(summa)). Planeerija ei arvuta ise.
-- Front-end saadab serverile ainult koondnumbrid (kategooriate summad, eesmärkide seis, palgapäev), mitte tehinguid ega märkmeid.
-- .env.example, .env on .gitignore'is, CORS lubab ainult minu Verceli aadressi ja localhosti, /health route.
-- Serverikood kommenteeritakse samamoodi eesti keeles.
-- Kirjuta mulle juhend: kuidas server Renderisse panna ja UptimeRobot /health aadressile seadistada.
-
-Vestluse leht (/planeeri/vestlus, disain/7 Planeeri.dc.html vestluse ekraan):
-- Planeeri "Küsi Planeerijalt" väljale tuleb vaba teksti sisestus, saatmine avab vestluse.
-- Sõnumid, Planeerija vastus Taepiringiga, kiirvastuse nupud, sisestusväli.
-- Olekud: mõtleb (Taepiring, chat ikoon), viga, internetita ("Vabas vormis küsimused vajavad internetti. Soovitused ja planeerija töötavad edasi.").
-- Kui vastus tähendab muudatust, tuleb vestlusesse SoovitusKaart koos eelvaatega.
-- Planeerija seadete lüliti "AI sõnastus ja vestlus" hakkab tööle (väljas olekus vestlust pole).
-Testi näidisküsimusega "Kas saan endale lubada 300 € telefoni?" → vastus põhineb numbritel 725 €, 17 päeva, 425 €, 25 € päevas.
 ```

@@ -23,6 +23,7 @@ import EesmargiVorm from "./pages/eesmargid/EesmargiVorm";
 import Kutse from "./pages/eesmargid/Kutse";
 import Planeeri from "./pages/planeeri/Planeeri";
 import PlaneerijaVoog from "./pages/planeeri/PlaneerijaVoog";
+import PlaneerijaSeaded from "./pages/planeeri/PlaneerijaSeaded";
 import Naidised from "./pages/naidised/Naidised";
 import Konto from "./pages/konto/Konto";
 import Kategooriad from "./pages/eelarve/Kategooriad";
@@ -73,6 +74,7 @@ function App() {
         <Route path="/eesmargid/:id/muuda" element={<EesmargiVorm key="muuda" />} />
         <Route path="/kutse/:kood" element={<Kutse />} />
         <Route path="/planeeri" element={<Planeeri />} />
+        <Route path="/planeeri/seaded" element={<PlaneerijaSeaded />} />
         <Route path="/planeeri/:teema" element={<PlaneerijaVoog />} />
         <Route path="/planeeri/:teema/:samm" element={<PlaneerijaVoog />} />
         <Route path="/konto" element={<Konto />} />
