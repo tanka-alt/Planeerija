@@ -599,6 +599,22 @@
   padding: 8px 0;
 }
 
+/* Seadete rida, mis viib teisele lehele (Plaanide ajalugu): kogu rida on link, paremal nool */
+.seaded-link {
+  color: var(--tekst);
+  text-decoration: none;
+}
+
+.seaded-link .rida-tekst {
+  flex: 1;
+}
+
+.seaded-link:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
 .seaded-rida + .seaded-rida {
   border-top: 1px solid var(--eraldusjoon);
 }
@@ -631,6 +647,11 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+/* Kommentaarita (soovituse kast on lehel) on nupp kohe valikute all: rohkem õhku vahele */
+.kuumakse-osa + .nupp-pohi {
+  margin-top: 12px;
 }
 
 .kuumakse-kommentaar {
@@ -2024,7 +2045,7 @@
   color: var(--ikoon);
 }
 
-/* Minu plaanid (Ülevaate lõpus, MinuPlaanid.jsx): read eraldusjoonega, all kaks väikest halli nuppu */
+/* Plaanide ajalugu (Plaanid.jsx): read eraldusjoonega, all kaks väikest halli nuppu */
 .planeeri-plaanid {
   display: flex;
   flex-direction: column;

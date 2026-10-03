@@ -118,12 +118,12 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Planeerija voog (L8)
 
-- Kategooriate kärbete jaotus erineb disaini numbritest (kasutaja otsus: reegel B, piir 60%, vt ASSISTENT.md). Kogusummad klapivad, välja arvatud Tasakaalus 334 € (disainis 333 €, ümardus üles). Kiire on vaikevastustega (3 kategooriat) keelatud; disainis on see lubatud.
+- Kategooriate kärbete jaotus erineb disaini numbritest (kasutaja otsus: reegel B, piir 60%, vt PlaneerijaReeglid.md). Kogusummad klapivad, välja arvatud Tasakaalus 334 € (disainis 333 €, ümardus üles). Kiire on vaikevastustega (3 kategooriat) keelatud; disainis on see lubatud.
 - Küsimust 1/5 (sissemakse summa) ja 5/5 (säästud) disainis pole; tehtud samas stiilis nagu teised küsimused.
 - Säästud: võetakse alati 500 € suurima jäägiga mittepõhikontolt; summat valida ei saa.
 - Variantide kirjeldused on valmistekstid variandi järgi (disainis on need käsitsi kirjutatud konkreetsete kärbete jaoks). AI kiht võiks need hiljem sõnastada.
 - Tulemuse ja variandi päises on disainis kolme punktiga menüünupp → praegu pole (menüüd pole veel).
-- Planeerija plaan läheb „Minu plaanid“ alla (Ülevaate lõpus) ja selle saab sealt ka hiljem tagasi võtta. Tagasivõtmine taastab limiidid, mis plaan muutis, eemaldab eesmärgi „Auto“ ja paneb säästud kontole tagasi; kui vahepeal on samu limiite käsitsi muudetud, kirjutatakse need üle.
+- Planeerija plaan läheb plaanide ajalukku (Planeerija seaded → „Plaanide ajalugu“) ja selle saab sealt ka hiljem tagasi võtta. Tagasivõtmine taastab limiidid, mis plaan muutis, eemaldab eesmärgi „Auto“ ja paneb säästud kontole tagasi; kui vahepeal on samu limiite käsitsi muudetud, kirjutatakse need üle.
 - Kinnitamisel ei looda tehingut ega igakuist ülekannet; eesmärk „Auto“ saab plaanitud kuusumma. Päris ülekanded → backend.
 - Otse avatud `/planeeri/auto/kinnitatud` (demo) näitab praegu arvutatud varianti; „Vaata eesmärki“ viib siis eesmärkide lehele.
 - Veebi paigutus (8 Veeb Planeeri) pole tehtud; veebis on voog 640px veerus keskel.
@@ -220,7 +220,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Ühise eesmärgi enda osa peatamist teised liikmed ei näe → backend (teavitus liikmetele).
 - R7 eelvaate paneelis on eesmärkide ridadel joonikoonid (`kanna`, `paus`), mitte eesmärgi illustratsioon: `NimekirjaRida` oskab ainult joonikooni.
 - Kui ajutist lisa saavat eesmärki ise käsitsi peatada, jääb lisa kehtima (see raha arvestatakse ikka sellele eesmärgile).
-- Peatuse plaan jääb „Minu plaanid“ alla ka pärast peatuse lõppu; „Võta tagasi“ ei muuda siis midagi.
+- Peatuse plaan jääb plaanide ajalukku ka pärast peatuse lõppu; „Võta tagasi“ ei muuda siis midagi.
 - `/naidised` nupp „Laadi R7 stsenaarium“ muudab andmeid (Puhvrifond 50 € kuus, Toidu limiit 445 €); tagasi „Taasta näidisandmed“.
 
 ## Planeeri
@@ -295,8 +295,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kiirvastused pakub mudel ise; mõni neist võib olla asi, mida äpp ei oska (nt „Tuleta palgapäeval meelde“) → nupp saadab selle lihtsalt küsimusena.
 - Vestluse eelvaate tabeli päises on alati „Kategooria“, ka R3, R4 ja R7 korral, kus read on eesmärgid (SoovitusKaart on tehtud limiitide jaoks).
 - Vestlus pakub muudatusi ainult reeglikihi tüüpidest (R1, R3, R4, R7 aktiivsete soovituste hulgast ja R8 ost). Kui soovitused on Planeerija seadetes välja lülitatud, ei paku vestlus R1–R7 muudatusi (R8 ost töötab).
-- R8 kärbete kaart on arvutatud küsimise hetkel; kui limiidid vahepeal muutuvad, rakendab „Kinnita“ ikka kaardil olnud uued limiidid.
-- „Kärbime limiite … ost“ plaan „Minu plaanid“ all näitab kategooriate nimesid, mitte vana → uus summasid.
+- Vanad R8 kärbetega plaanid („Ost 300 €: limiidid väiksemaks“) näitavad ajaloos kategooriate nimesid, mitte vana → uus summasid; uusi selliseid plaane enam ei teki.
 - Gemini vastuse aeg oli testides 1–19 s (keskmiselt ≈ 8 s), brauseris 300 € küsimus ≈ 17 s; front-endi 20 s piir on lähedal. Kui aegumisi tuleb, tõsta piir (`kysiPlaneerijalt`) või vali kiirem mudel.
 - Kiirvastused on vastuse viimasel real (`NUPUD: …`); kui mudel selle unustab, tulevad vaikimisi nupud.
 - Vastus on ainult eesti keeles (ka inglise keele valikuga).
@@ -305,3 +304,10 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Planeeri lehel on üks juhuslik soovitus, aga lehe avamine märgib nähtuks kõik aktiivsed soovitused (mulli täpp kaob).
 - Teemad (Auto, Reis, Kodu, Muu) on ainult siis, kui AI on seadetes väljas; AI sees olles pääseb Auto voogu ainult /naidised lehe demo navigatsioonist.
 - Soovituse kasti vihjerida vestluses: Planeerija sõnum tuleb äpist (mitte serverist), seega Gemini ei tea selle sõnumi sisu; järgmine küsimus läheb serverisse koos aktiivsete soovitustega.
+- R8 ostukaart on arvutatud küsimise hetkel; kui eelarve vahepeal muutub, loob „Kinnita“ ikka kaardil olnud eesmärgi.
+- R8 ost võtab kohe kõik suunamata lisatulud (kuni ostu summani); kasutaja ei saa vestluses valida, et lisatulu jääks teisele eesmärgile.
+- Osaline ootele panek (`ajutineVahendus`) muudab ainult arvutusi ja kuumakset; eesmärgi lehel eraldi teksti „sissemakse vähendatud kuni …“ pole (peatus on näha).
+- R8 plaani „Võta tagasi“ kustutab eesmärgi; kui kasutaja on vahepeal sinna ise raha kandnud, läheb see koos eesmärgiga (nagu Auto plaanil).
+- „Muuda“ arvutab ümber ainult ostu-eesmärgi plaani (R8). Auto ja korrektuuride (R1, R3, R4, R7) puhul pakub Planeerija ainult tagasivõtmist.
+- Plaani muutmise nupud („N kuuga“) on kuu võrra kiiremini või aeglasemalt; muud aega saab kasutaja kirjutada ise.
+- Suure ostu nupp „Tee sellest eesmärk“ avab alati Auto voo (teised teemad on „Tulekul“); voo tekstid räägivad autost ka siis, kui ost on muu asi.

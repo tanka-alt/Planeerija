@@ -20,8 +20,11 @@ export function soovituseTekst(osa, t, vormindaSumma, keel, nimiIdJargi) {
   return t(osa.voti, muutujad);
 }
 
-// Teade pärast kinnitamist (rakendaSoovitus tagastab plaani): R1 ja R8 limiidid, R3 sissemakse, R4 suunamine, R7 peatamine
+// Teade pärast kinnitamist (rakendaSoovitus tagastab plaani): R1 limiidid, R3 sissemakse, R4 suunamine, R7 peatamine, R8 uus või muudetud eesmärk
 export function kinnituseTeade(soovitus, plaan, t, vormindaSumma, vormindaKuupaev, keel) {
+  if (soovitus.reegel === "R8") {
+    return t(plaan.eelmine ? "planeerija.ost_muudetud_teade" : "planeerija.ost_teade", { eesmark: plaan.nimi });
+  }
   if (soovitus.reegel === "R3") {
     return t("planeerija.sissemakse_teade", { eesmark: plaan.nimi, summa: vormindaSumma(plaan.uus, keel) });
   }
@@ -36,7 +39,7 @@ export function kinnituseTeade(soovitus, plaan, t, vormindaSumma, vormindaKuupae
   return t("planeerija.limiidid_uuendatud_teade");
 }
 
-// Eelvaate read [{ nimi, praegu, uus }] soovituse muudatustest (vestluse kaardil): R1 ja R8 limiidid, R3 kuine sissemakse,
+// Eelvaate read [{ nimi, praegu, uus }] soovituse muudatustest (vestluse kaardil): R1 limiidid, R3 kuine sissemakse,
 // R4 eesmärgi kogutud summa, R7 mõlema eesmärgi kuine summa. Vaba raha alla suunamisel (R4) ridu pole
 export function eelvaateRead(soovitus, nimiIdJargi, eesmargid) {
   const muudatused = soovitus.muudatused;
@@ -44,7 +47,7 @@ export function eelvaateRead(soovitus, nimiIdJargi, eesmargid) {
     const eesmark = eesmargid.find(el => el.id === id);
     return eesmark ? eesmark.nimi : "";
   };
-  if (soovitus.reegel === "R1" || soovitus.reegel === "R8") {
+  if (soovitus.reegel === "R1") {
     return muudatused.kategooriad.map(rida => ({ nimi: nimiIdJargi(rida.id), praegu: rida.praegu, uus: rida.uus }));
   }
   if (soovitus.reegel === "R3") {

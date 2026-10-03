@@ -528,12 +528,17 @@
     "peatamine_teade": "Eesmärgi {{eesmark}} sissemaksed on peatatud kuni {{kuupaev}}.",
     "plaan_auto": "Auto sissemakse",
     "plaan_kuus": "{{vana}} → {{uus}} kuus",
-    "minu_plaanid": "Minu plaanid",
     "plaanid_tyhi": "Siia jäävad kõik plaanid, mille kinnitad.",
     "vaata": "Vaata",
     "seaded": "Planeerija seaded",
     "kysi_valja": "Küsi või kirjuta, mida soovid saavutada…",
-    "plaan_ost": "Ost {{summa}}: limiidid väiksemaks"
+    "plaan_ost": "Ost {{summa}}: limiidid väiksemaks",
+    "ajalugu": "Plaanide ajalugu",
+    "muuda": "Muuda",
+    "muuda_kusimus": "Tahan muuta plaani „{{plaan}}“.",
+    "plaan_ostueesmark": "Uus eesmärk: {{eesmark}}",
+    "ost_teade": "Eesmärk {{eesmark}} loodud.",
+    "ost_muudetud_teade": "Plaan {{eesmark}} muudetud."
   },
   "soovitus": {
     "silt": "Soovitus",
@@ -702,8 +707,9 @@
     "r3_miks": "Uus diivan: 1 560 € / 3 000 €, tähtaeg juuni 2027. Puudu 1 440 €, 9 kuud, seega on vaja 160 € kuus. Plaanis on 100 € kuus.",
     "r4_miks": "Pärast suunamist on kogutud 1 740 €, puudu 1 260 € ja tähtajani 9 kuud, seega on vaja 140 € kuus (praegu 160 €).",
     "vestlus_kusimus": "Kas saan endale lubada 300 € telefoni?",
-    "vestlus_vastus": "Saad küll: sul on alles 725 € ja palgapäevani 17 päeva. Pärast 300 € ostu jääb 425 €, ehk umbes 25 € päevas praeguse 43 € asemel. Plaanitud kulutusteks jääks siis 15 € puudu, seega soovitan neid veidi kärpida.",
-    "vestlus_kinnita": "Näidis: päris vestluses muutuksid siin limiidid."
+    "vestlus_vastus": "Teen sellest eesmärgi „Telefon“ (300 €). Lisatulust läheb kohe 180 €. Ülejäänud 120 € kogud 1 kuuga, 120 € kuus, nii on raha koos oktoobriks 2026. Kuumakse mahub sinu püsivasse vabasse rahasse (125 € kuus), nii jõuad seda ka järgmistel kuudel maksta.",
+    "vestlus_kinnita": "Näidis: päris vestluses tekiks siin eesmärk Telefon.",
+    "vestlus_kuu": "oktoober 2026"
   },
   "tehing": {
     "uus": "Uus tehing",
@@ -914,7 +920,10 @@
     "naeb_pealkiri": "Mida Planeerija näeb",
     "naeb_tekst": "Kategooriate summad, eesmärkide seis ja palgapäev. Planeerija ei näe tehingute märkeid ega jaga sinu andmeid.",
     "lahtesta": "Lähtesta peidetud soovitused",
-    "lahtestatud": "Peidetud soovitused on tagasi."
+    "lahtestatud": "Peidetud soovitused on tagasi.",
+    "ajalugu_tekst_one": "{{count}} plaan",
+    "ajalugu_tekst_other": "{{count}} plaani",
+    "ajalugu_tekst_zero": "Plaane veel pole"
   },
   "vestlus": {
     "pealkiri": "Planeerija",
@@ -924,11 +933,17 @@
     "kirjuta": "Kirjuta sõnum…",
     "saada": "Saada",
     "kinnitatud": "Muudatus tehtud.",
-    "r8_kaart": "Kärbime limiite {{puudu}} võrra, et {{summa}} ost mahuks eelarvesse.",
-    "r8_kokkuvote": "Limiidid kokku {{vana}} → {{uus}}. Pärast ostu jätkub raha kõigi plaanitud kulutusteks.",
+    "r8_kaart": "Uus eesmärk {{nimi}}: {{summa}}, tähtaeg {{kuupaev}}.",
+    "r8_kokkuvote": "Lisatulust läheb kohe {{kohe}}. Kuumakse mahub püsivasse vabasse rahasse ({{kasutamata}} kuus).",
     "tervitus": "Tere, {{nimi}}! Olen Planeerija. Küsi oma eelarve, ostude või eesmärkide kohta ja vastan sinu enda numbrite põhjal.",
     "nupp_ost": "Kas saan lubada 300 € ostu?",
     "nupp_eesmargid": "Kuidas mu eesmärgid graafikus on?",
-    "nupp_lisatulu": "Kuhu suunata lisatulu?"
+    "nupp_lisatulu": "Kuhu suunata lisatulu?",
+    "r8_kaart_kohe": "Uus eesmärk {{nimi}}: {{summa}}, lisatulust kohe täis.",
+    "r8_kaart_muuda": "Eesmärk {{nimi}}: {{kuus}} kuus, tähtaeg {{kuupaev}}.",
+    "r8_kokkuvote_kuu": "Kuumakse mahub püsivasse vabasse rahasse ({{kasutamata}} kuus).",
+    "r8_rida": "{{nimi}} (kuus)",
+    "tagasi_kaart": "Võtame plaani „{{plaan}}“ tagasi? Endised summad taastatakse.",
+    "r8_vaba_jaab": "Vabaks jääb ainult {{summa}} kuus."
   }
 }

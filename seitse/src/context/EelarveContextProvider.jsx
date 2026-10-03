@@ -5,7 +5,7 @@ import { EelarveContext } from "./EelarveContext";
 import { TeadeContext } from "./TeadeContext";
 import { laeKulud, laeTulud, teisendaTehingud } from "../api/andmed";
 import naidisandmed from "../andmed/naidisandmed";
-import { parastKannet, onYhine, uuedKanded, jaotaKanneteks } from "../arvutused/eesmargid";
+import { parastKannet, onYhine, uuedKanded, jaotaKanneteks, vabaVarv } from "../arvutused/eesmargid";
 import { umarda, isoKuupaev } from "../arvutused/yldine";
 import { soovitused } from "../arvutused/assistent";
 import { DEMOREZIIM } from "../seaded";
@@ -118,7 +118,7 @@ function EelarveContextProvider({ children }) {
     }
   }
 
-  // Minu plaanid: kinnitatud soovitused ja planeerija plaanid (uuem ees), igaühel andmed "Võta tagasi" jaoks
+  // Plaanide ajalugu: kinnitatud soovitused ja planeerija plaanid (uuem ees), igaühel andmed "Võta tagasi" jaoks
   const [plaanid, setPlaanid] = useState(JSON.parse(localStorage.getItem("plaanid")) || []);
 
   // Lisab plaani nimekirja algusesse; tagastab plaani koos id ja kuupäevaga ("Võta tagasi" kasutab ainult seda objekti)
@@ -130,6 +130,16 @@ function EelarveContextProvider({ children }) {
       return uued;
     });
     return uus;
+  }
+
+  // Asendab plaani sama id-ga (R8 plaani muutmine ja selle tagasivõtmine); tagastab plaani
+  function asendaPlaan(plaan) {
+    setPlaanid(vanad => {
+      const uued = vanad.map(vana => vana.id === plaan.id ? plaan : vana);
+      localStorage.setItem("plaanid", JSON.stringify(uued));
+      return uued;
+    });
+    return plaan;
   }
 
   // Muudab kategooriate limiite: [{ id, limiit }]
@@ -172,7 +182,7 @@ function EelarveContextProvider({ children }) {
   }
 
   // Lõpetab peatuse kohe ("Jätka sissemakseid", "Võta tagasi"): peatus ja selle eesmärgi antud ajutine lisa kaovad,
-  // samuti peatuse plaan "Minu plaanid" alt
+  // samuti peatuse plaan plaanide ajaloost
   function jatkaEesmarki(eesmarkId) {
     setEesmargid(vanad => {
       const uued = vanad.map(eesmark => {
@@ -194,8 +204,58 @@ function EelarveContextProvider({ children }) {
     });
   }
 
-  // Kinnitab soovituse ja lisab selle "Minu plaanid" alla: R1 uued limiidid, R3 suurem sissemakse, R4 lisatulu suunamine,
-  // R7 eesmärgi peatamine koos ajutise lisaga teisele eesmärgile, R8 (vestluse ost) kärbitud limiidid. Tagastab plaani ("Võta tagasi" jaoks)
+  // R8 ost: eesmärgid ootele või ootelt tagasi. read = [{ eesmarkId, praegu, uus, kuni }]: uus 0 → peatus kuni kuupäevani,
+  // muidu ajutine vähendus (praegu − uus) kuni kuupäevani; tagasi = true eemaldab need
+  function panOotele(read, tagasi) {
+    if (read.length === 0) {
+      return;
+    }
+    setEesmargid(vanad => {
+      const uued = vanad.map(eesmark => {
+        const rida = read.find(r => r.eesmarkId === eesmark.id);
+        if (!rida) {
+          return eesmark;
+        }
+        if (tagasi) {
+          return { ...eesmark, peatatudKuni: rida.uus === 0 ? null : eesmark.peatatudKuni, ajutineVahendus: null };
+        }
+        return rida.uus === 0
+          ? { ...eesmark, peatatudKuni: rida.kuni }
+          : { ...eesmark, ajutineVahendus: { summa: umarda(rida.praegu - rida.uus), kuni: rida.kuni } };
+      });
+      localStorage.setItem("eesmargid", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // R8 ost (vestlusest, PlaneerijaReeglid.md): uus eesmärk (sihtsumma = ostu summa, kuumakse, tähtaeg = valmimise kuu),
+  // suunamata lisatulu kohe sinna, vajadusel teised eesmärgid ootele. Plaani muutmisel (m.plaanId): sama eesmärgi uus kuumakse
+  // ja tähtaeg, endised ootele pandud tagasi ja uued ootele; plaan jätab eelmise kuju meelde ("Võta tagasi" taastab selle)
+  function rakendaOst(m) {
+    const vana = m.plaanId ? plaanid.find(plaan => plaan.id === m.plaanId) : null;
+    if (vana) {
+      panOotele(vana.ootele, true);
+      muudaEesmarki(vana.eesmarkId, { plaanitudKuus: m.kuus, tahtaeg: m.tahtaeg });
+      panOotele(m.ootele, false);
+      return asendaPlaan({ ...vana, kuus: m.kuus, kuud: m.kuud, tahtaeg: m.tahtaeg, ootele: m.ootele, eelmine: vana });
+    }
+    const id = lisaEesmark({ nimi: m.nimi, ikoon: "buy", varv: vabaVarv(eesmargid), pilt: null, sihtsumma: m.summa, kogutud: 0,
+      tahtaeg: m.tahtaeg, plaanitudKuus: m.kuus, liikmed: [] });
+    const kohe = [];
+    m.kohetehingud.forEach(rida => {
+      const tehing = tehingud.find(el => el.id === rida.tehingId && !el.suunatud);
+      if (tehing) {
+        suunaTulu(tehing, id, false, rida.summa);
+        kohe.push({ tehingId: tehing.id, konto: tehing.konto, summa: rida.summa });
+      }
+    });
+    panOotele(m.ootele, false);
+    return lisaPlaan({ tyyp: "ost", eesmarkId: id, nimi: m.nimi, summa: m.summa, tehingud: kohe, kuus: m.kuus, kuud: m.kuud,
+      tahtaeg: m.tahtaeg, ootele: m.ootele, aadress: "/eesmargid/" + id });
+  }
+
+  // Kinnitab soovituse ja lisab selle plaanide ajalukku: R1 uued limiidid, R3 suurem sissemakse, R4 lisatulu suunamine,
+  // R7 eesmärgi peatamine koos ajutise lisaga teisele eesmärgile, R8 (vestluse ost) uus eesmärk. Tagastab plaani ("Võta tagasi" jaoks)
   function rakendaSoovitus(soovitus) {
     const muudatused = soovitus.muudatused;
     if (soovitus.reegel === "R7") {
@@ -205,8 +265,7 @@ function EelarveContextProvider({ children }) {
         saajaNimi: saaja.nimi, summa: saaja.lisa.summa, aadress: "/eesmargid/" + peata.eesmarkId });
     }
     if (soovitus.reegel === "R8") {
-      muudaLimiite(muudatused.kategooriad.map(k => ({ id: k.id, limiit: k.uus })));
-      return lisaPlaan({ tyyp: "limiidid", ost: muudatused.summa, kategooriad: muudatused.kategooriad, aadress: "/eelarve" });
+      return rakendaOst(muudatused);
     }
     if (soovitus.reegel === "R1") {
       muudaLimiite(muudatused.kategooriad.map(k => ({ id: k.id, limiit: k.uus })));
@@ -227,8 +286,20 @@ function EelarveContextProvider({ children }) {
       aadress: eesmark ? "/eesmargid/" + eesmark.id : "/eelarve?vaade=tulud" });
   }
 
-  // Võtab plaani tagasi (endised summad) ja eemaldab selle "Minu plaanid" alt
+  // Võtab plaani tagasi (endised summad) ja eemaldab selle plaanide ajaloost.
+  // Muudetud R8 plaan (eelmine olemas) läheb tagasi eelmisele kujule; muidu R8: lisatulu tagasi suunamata, ootel eesmärgid tagasi, eesmärk ära
   function votaPlaanTagasi(plaan) {
+    if (plaan.tyyp === "ost" && plaan.eelmine) {
+      panOotele(plaan.ootele, true);
+      muudaEesmarki(plaan.eesmarkId, { plaanitudKuus: plaan.eelmine.kuus, tahtaeg: plaan.eelmine.tahtaeg });
+      panOotele(plaan.eelmine.ootele, false);
+      asendaPlaan(plaan.eelmine);
+      return;
+    }
+    if (plaan.tyyp === "ost") {
+      plaan.tehingud.forEach(rida => suunaTulu({ id: rida.tehingId, konto: rida.konto, summa: rida.summa }, plaan.eesmarkId, true));
+      panOotele(plaan.ootele, true);
+    }
     if (plaan.tyyp === "limiidid" || plaan.tyyp === "auto") {
       muudaLimiite(plaan.kategooriad.map(k => ({ id: k.id, limiit: k.praegu })));
     }
@@ -241,8 +312,8 @@ function EelarveContextProvider({ children }) {
     if (plaan.tyyp === "peatamine") {
       jatkaEesmarki(plaan.eesmarkId);
     }
-    // Planeerija plaan: loodud eesmärk ära, säästudest võetud summa tagasi säästukontole
-    if (plaan.tyyp === "auto") {
+    // Planeerija plaan ja R8 ost: loodud eesmärk ära; Auto: säästudest võetud summa tagasi säästukontole
+    if (plaan.tyyp === "auto" || plaan.tyyp === "ost") {
       setEesmargid(vanad => {
         const uued = vanad.filter(eesmark => eesmark.id !== plaan.eesmarkId);
         localStorage.setItem("eesmargid", JSON.stringify(uued));
@@ -587,7 +658,7 @@ function EelarveContextProvider({ children }) {
     laeApist(naidisandmed);
   }
 
-  // Assistendi seis algusesse: peidetud ja nähtud soovitused, Minu plaanid (näidisandmete taastamine, uus konto)
+  // Assistendi seis algusesse: peidetud ja nähtud soovitused, plaanide ajalugu (näidisandmete taastamine, uus konto)
   function tyhjendaAssistent() {
     ["peidetudSoovitused", "nahtudSoovitused", "plaanid"].forEach(voti => {
       localStorage.removeItem(voti);

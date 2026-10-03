@@ -1,4 +1,4 @@
-// assistent.js – assistendi reeglikiht R1–R7 (ASSISTENT.md): millised soovitused on aktiivsed ja mida kinnitamine muudaks.
+// assistent.js – assistendi reeglikiht R1–R7 (Claude/PlaneerijaReeglid.md): millised soovitused on aktiivsed ja mida kinnitamine muudaks.
 // Assistent ei arvuta ise: kõik numbrid tulevad eelarve.js, eesmargid.js ja planeerija.js funktsioonidest. Reacti koodi pole.
 //
 // Soovituse kuju:

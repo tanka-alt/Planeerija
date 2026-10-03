@@ -103,7 +103,7 @@ function Naidised() {
     naitaTeadet(t("naidised.taastatud"));
   }
 
-  // R7 demo: Puhvrifondi sissemakse 50 € ja Toidu limiit 445 € → kasutamata raha 20 € < diivani puudujääk 60 € (ASSISTENT.md R7)
+  // R7 demo: Puhvrifondi sissemakse 50 € ja Toidu limiit 445 € → kasutamata raha 20 € < diivani puudujääk 60 € (PlaneerijaReeglid.md R7)
   function laadiR7() {
     muudaEesmarki(3, { plaanitudKuus: 50 });
     muudaKategooriat("toit", { limiit: 445 });
@@ -250,9 +250,9 @@ function Naidised() {
         <VestluseSonum sonum={{ kes: "planeerija", tekst: t("naidised.vestlus_vastus"), kiirvastused: [t("vestlus.nupp_eesmargid"), t("vestlus.nupp_lisatulu")] }} vali={() => {}}>
           <SoovitusKaart
             olek="eelvaade"
-            tekst={t("vestlus.r8_kaart", { puudu: "15 €", summa: "300 €" })}
-            read={[{ nimi: t("kategooriad.meelelahutus"), praegu: 120, uus: 113 }, { nimi: t("kategooriad.riided"), praegu: 100, uus: 92 }]}
-            kokkuvote={t("vestlus.r8_kokkuvote", { vana: "940 €", uus: "925 €" })}
+            tekst={t("vestlus.r8_kaart", { nimi: "Telefon", summa: "300 €", kuupaev: t("naidised.vestlus_kuu") })}
+            read={[{ nimi: t("vestlus.r8_rida", { nimi: "Telefon" }), praegu: 0, uus: 120 }]}
+            kokkuvote={t("vestlus.r8_kokkuvote", { kohe: "180 €", kasutamata: "125 €" })}
             pohi={{ silt: t("soovitus.kinnita"), onClick: () => naitaTeadet(t("naidised.vestlus_kinnita")) }}
             teine={{ silt: t("soovitus.hiljem"), onClick: () => {} }}
           />

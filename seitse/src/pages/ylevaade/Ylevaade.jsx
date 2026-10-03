@@ -1,4 +1,4 @@
-// Ylevaade.jsx – avaleht: tervitus, bänner, kiirtegevused, sel perioodil (vaba raha ja kategooriad), eesmärgid, lõpus Minu plaanid
+// Ylevaade.jsx – avaleht: tervitus, bänner, kiirtegevused, sel perioodil (vaba raha ja kategooriad), eesmärgid
 import { useContext, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -20,7 +20,6 @@ import EesmargiKaart from "../../components/EesmargiKaart";
 import LisaTehing from "../../components/LisaTehing";
 import AlumineLeht from "../../components/AlumineLeht";
 import EesmargiPopup from "../../components/EesmargiPopup";
-import MinuPlaanid from "../../components/MinuPlaanid";
 
 function Ylevaade() {
   const { t, i18n } = useTranslation();
@@ -190,9 +189,6 @@ function Ylevaade() {
           </Aken>
         </div>
       </div>
-
-      {/* Minu plaanid: Planeeri tabis kinnitatud plaanid ("Vaata", "Võta tagasi"); tühjas olekus plaane pole */}
-      <MinuPlaanid plaanid={tyhi ? [] : andmed.plaanid} />
 
       {/* Tehingu lisamise paneel (avaneb "Lisa kulu" nupust) */}
       <LisaTehing avatud={lisaKuluAvatud} sulge={() => setLisaKuluAvatud(false)} />

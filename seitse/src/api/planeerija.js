@@ -1,18 +1,22 @@
 // planeerija.js – vestlus Planeerija serveriga (server/, K6a): koondnumbrid ja küsimus serverisse, vastus tagasi
 import { PLANEERIJA_URL } from "../seaded";
-import { periood, paeviPalgapaevani, sissetulek, suunatudVabaRahasse, pysikuludKokku, kulutatudPerioodis, kulutatudKategoorias } from "../arvutused/eelarve";
+import { periood, paeviPalgapaevani, sissetulek, suunatudVabaRahasse, pysikuludKokku, kulutatudPerioodis, kulutatudKategoorias, suunamataTulud } from "../arvutused/eelarve";
 
-// Koondnumbrid serverile: perioodi summad, kategooriate summad, eesmärkide seis, palgapäev ja reeglikihi aktiivsed soovitused
-// (id, reegel, tekst). Tehinguid, märkmeid ega liikmete nimesid ei saadeta.
-// andmed = Provideri andmed, nimi(kategooria) = kategooria nimi ekraanil, tekst(soovitus) = soovituse tekst ekraanil
-export function planeerijaKokkuvote(andmed, nimi, tekst) {
-  const { tana, kasutaja, kategooriad, tehingud, tuluallikad, pysikulud, eesmargid, aktiivsedSoovitused } = andmed;
+// Koondnumbrid serverile: perioodi summad, püsiv sissetulek (ainult ette arvestatud tuluallikad, R8), suunamata lisatulude summad,
+// kategooriate summad, eesmärkide seis, palgapäev, reeglikihi aktiivsed soovitused (id, reegel, tekst) ja plaanide ajalugu.
+// Tehinguid, märkmeid ega liikmete nimesid ei saadeta.
+// andmed = Provideri andmed, nimi(kategooria) = kategooria nimi ekraanil, tekst(soovitus) = soovituse tekst ekraanil,
+// plaaniTekst(plaan) = { nimi, kirjeldus } ekraanil
+export function planeerijaKokkuvote(andmed, nimi, tekst, plaaniTekst) {
+  const { tana, kasutaja, kategooriad, tehingud, tuluallikad, pysikulud, eesmargid, aktiivsedSoovitused, plaanid } = andmed;
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
   return {
     tana,
     palgapaev: kasutaja.palgapaev,
     paevi: paeviPalgapaevani(tana, kasutaja.palgapaev),
     sissetulek: sissetulek(tuluallikad) + suunatudVabaRahasse(tehingud, algus, lopp),
+    pysivSissetulek: sissetulek(tuluallikad),
+    lisatulud: suunamataTulud(tehingud).map(tehing => ({ tehingId: tehing.id, summa: tehing.summa })),
     pysikulud: pysikuludKokku(pysikulud),
     kulutatud: kulutatudPerioodis(tehingud, algus, lopp),
     kategooriad: kategooriad.map(kategooria => ({
@@ -23,15 +27,25 @@ export function planeerijaKokkuvote(andmed, nimi, tekst) {
       kaitstud: kategooria.kaitstud
     })),
     eesmargid: eesmargid.map(eesmark => ({
+      id: eesmark.id,
       nimi: eesmark.nimi,
       sihtsumma: eesmark.sihtsumma,
       kogutud: eesmark.kogutud,
       tahtaeg: eesmark.tahtaeg,
       plaanitudKuus: eesmark.plaanitudKuus,
       liikmeid: eesmark.liikmed.length,
-      peatatudKuni: eesmark.peatatudKuni || null
+      peatatudKuni: eesmark.peatatudKuni || null,
+      ajutineLisa: eesmark.ajutineLisa || null,
+      ajutineVahendus: eesmark.ajutineVahendus || null
     })),
-    soovitused: aktiivsedSoovitused.map(soovitus => ({ id: soovitus.id, reegel: soovitus.reegel, tekst: tekst(soovitus) }))
+    soovitused: aktiivsedSoovitused.map(soovitus => ({ id: soovitus.id, reegel: soovitus.reegel, tekst: tekst(soovitus) })),
+    plaanid: plaanid.map(plaan => ({
+      id: plaan.id,
+      tyyp: plaan.tyyp,
+      ...plaaniTekst(plaan),
+      ...(plaan.tyyp === "ost" ? { eesmarkId: plaan.eesmarkId, eesmark: plaan.nimi, kuud: plaan.kuud, kuus: plaan.kuus,
+        ootele: plaan.ootele.map(rida => ({ eesmarkId: rida.eesmarkId, nimi: rida.nimi })) } : {})
+    }))
   };
 }
 

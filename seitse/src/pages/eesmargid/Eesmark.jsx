@@ -332,7 +332,7 @@ function Eesmark() {
       {/* Enne esimest kannet (kogutud 0): soovituslik sissemakse (kaks ruutu, selgitus); pärast seda Kuumakse
           (soovitus või muu summa, Planeerija kommentaar). Mõlemas R7 info, peatus, assistendi vihje ja kandmise nupp */}
       {eesmark.kogutud > 0
-        ? <Kuumakse eesmark={eesmark} kanna={kannaSumma}>{lisad}</Kuumakse>
+        ? <Kuumakse eesmark={eesmark} kanna={kannaSumma} soovitusegaLehel={Boolean(vihje)}>{lisad}</Kuumakse>
         : <Aken pealkiri={t("eesmark.soovituslik")}>
             <div className="eesmark-ruudud">
               {ruudud.map(ruut =>

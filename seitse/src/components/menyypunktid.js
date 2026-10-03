@@ -12,13 +12,13 @@ export const menyypunktid = [
 // Lehed, kus menüüd ei näidata (aadress algab nendega, nt /alustamine/2); kutse vaade on kutsutu vaade (disain 2m)
 export const ilmaMenyyta = ["/sisselogimine", "/registreerimine", "/alustamine", "/kutse"];
 
-// Mobiili menüü (TabRiba) on peidus ka planeerija voos (küsimused, mõtleb, variant, kinnitatud; näha tulemuse ja Planeerija seadete juures)
+// Mobiili menüü (TabRiba) on peidus ka planeerija voos (küsimused, mõtleb, variant, kinnitatud; näha tulemuse, Planeerija seadete ja plaanide ajaloo juures)
 // ja lisatulu suunamise kinnitusel (/eelarve/suunatud/15)
 export function tabRibaPeidus(pathname) {
   if (ilmaMenyyta.some(aadress => pathname.startsWith(aadress)) || pathname.startsWith("/eelarve/suunatud/")) {
     return true;
   }
-  return pathname.startsWith("/planeeri/") && !pathname.endsWith("/tulemus") && pathname !== "/planeeri/seaded";
+  return pathname.startsWith("/planeeri/") && !pathname.endsWith("/tulemus") && pathname !== "/planeeri/seaded" && pathname !== "/planeeri/plaanid";
 }
 
 // Kas menüüpunkt on aktiivne: NavLink ise (isActive) või mõni punkti alamleht

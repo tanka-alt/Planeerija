@@ -7,7 +7,7 @@ Kui prompt on pikk, kasuta alati lõplikku versiooni (koos parandustega).
 > Vaata disainist ja järgi täpselt; kui minu kirjeldus erineb disainist, on disain õige.
 
 1. Loe promptid.md läbi ja võta esimene prompt, mis on märgitud [ ] (tegemata).
-2. Tee see täpselt nagu promptis kirjas. Järgi CLAUDE.md ja ASSISTENT.md reegleid. Kui prompt ja disain lähevad lahku, on disain õige.
+2. Tee see täpselt nagu promptis kirjas. Järgi CLAUDE.md, ASSISTENT.md ja PlaneerijaReeglid.md reegleid. Kui prompt ja disain lähevad lahku, on disain õige.
 3. Kui valmis:
    - kontrolli, et npm run lint ja npm run build läbivad vigadeta;
    - vaata HILJEM.md läbi: tee vahetused, mis selle komponendi valmimisega võimalikuks said, ja kustuta tehtud read; lisa uued ajutised lahendused;
@@ -93,6 +93,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 
 - [x] K1 Planeerija seaded (/planeeri/seaded: „Näita soovitusi“, AI „Tulekul“, „Mida Planeerija näeb“, „Lähtesta peidetud soovitused“; localStorage)
 - [x] K6a Planeerija vestlus ja server lokaalselt (server/: Express + Gemini, tööriistad arvutused/ kaudu; /planeeri/vestlus; reeglikihi muudatused R1, R3, R4, R7 ja uus R8 „Ost“; turvavõrk; TESTID_PLANEERIJA.md 15/15)
+- [x] K6a lisa: Planeerija plaanid (R8 ost → eesmärk püsivast rahast, lisatulu kohe, eesmärkide prioriteet ja ootele panek; plaanide ajalugu /planeeri/plaanid seadetest, „Muuda“ vestluses; reeglid eraldi failis PlaneerijaReeglid.md)
 
 ---
 

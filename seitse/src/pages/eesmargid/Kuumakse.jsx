@@ -1,6 +1,7 @@
 // Kuumakse.jsx – eesmärgi lehe aken pärast esimest kannet (kogutud > 0): soovituslik kuumakse või muu summa,
 // Planeerija kommentaar (graafikus või kui palju on vaja) ja nupp, mis avab kandmise paneeli valitud summaga.
-// Enne esimest kannet on lehel "Soovituslik sissemakse". kanna(summa) = ava kandmise paneel; children = peatus, ajutine lisa, vihjerida
+// Enne esimest kannet on lehel "Soovituslik sissemakse". kanna(summa) = ava kandmise paneel; children = peatus, ajutine lisa, vihjerida.
+// soovitusegaLehel = lehel on Planeerija soovituse kast (R3, R7): siis graafikust maas kommentaari pole (sama sisu on soovituses)
 import { useContext, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
@@ -11,7 +12,7 @@ import Sisend from "../../components/Sisend";
 import Nupp from "../../components/Nupp";
 import Taepiring from "../../components/Taepiring";
 
-function Kuumakse({ eesmark, kanna, children }) {
+function Kuumakse({ eesmark, kanna, soovitusegaLehel, children }) {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const { tana } = useContext(EelarveContext);
@@ -25,12 +26,12 @@ function Kuumakse({ eesmark, kanna, children }) {
   const [viga, setViga] = useState("");
   const muuRef = useRef();
 
-  // Planeerija kommentaar: graafikus, graafikust maas (kui palju kuus vaja), tähtajata, peatatud või eesmärk täis
+  // Planeerija kommentaar: graafikus, graafikust maas (kui palju kuus vaja; soovituse kasti korral pole), tähtajata, peatatud või eesmärk täis
   const staatus = eesmargiStaatus(eesmark, tana);
   const puuduTekst = vormindaSumma(puuduSumma, keel);
   let kommentaar = t("kuumakse.graafikus", { puudu: puuduTekst });
   if (staatus === "veidi_maas" || staatus === "maas") {
-    kommentaar = t("kuumakse.maas", { vajalik: vormindaSumma(soovitus, keel), plaanis: vormindaSumma(kuinePlaan(eesmark, tana), keel), puudu: puuduTekst });
+    kommentaar = soovitusegaLehel ? null : t("kuumakse.maas", { vajalik: vormindaSumma(soovitus, keel), plaanis: vormindaSumma(kuinePlaan(eesmark, tana), keel), puudu: puuduTekst });
   }
   if (staatus === null) {
     kommentaar = t("kuumakse.tahtajata", { puudu: puuduTekst });
@@ -77,10 +78,12 @@ function Kuumakse({ eesmark, kanna, children }) {
       </div>
 
       {/* Planeerija kommentaar väikese logoga */}
-      <p className="kuumakse-kommentaar">
-        <Taepiring suurus={20} />
-        <span>{kommentaar}</span>
-      </p>
+      {kommentaar &&
+        <p className="kuumakse-kommentaar">
+          <Taepiring suurus={20} />
+          <span>{kommentaar}</span>
+        </p>
+      }
 
       {children}
 

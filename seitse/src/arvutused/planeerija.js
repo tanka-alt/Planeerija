@@ -1,7 +1,7 @@
 // planeerija.js – planeerija (Auto) arvutused: kasutamata raha, kuine summa, kärbete jaotus, variandid (Reacti koodi pole)
 // Reeglid on kirjas ka failis Claude/ASSISTENT.md ("Planeerija · Auto")
 import { umarda } from "./yldine.js";
-import { limiididKokku, paevarytm } from "./eelarve.js";
+import { limiididKokku } from "./eelarve.js";
 import { kuinePlaan } from "./eesmargid.js";
 
 // Variandid: kuud ja nimi (tõlkevõti planeerija.variant_kiire jne)
@@ -14,13 +14,13 @@ export const VARIANDID = [
 // Ükski kategooria ei lange alla 40% algsest limiidist (kärbe kuni 60%)
 export const MIN_OSA = 0.4;
 
-// Auto voo vaikevalik küsimuses 3/5 ("Millest oleksid nõus vähem kulutama?"); sama valikust kärbib ka R8 (ost)
+// Auto voo vaikevalik küsimuses 3/5 ("Millest oleksid nõus vähem kulutama?")
 export const VAIKEVALIK = ["valjas_soomine", "meelelahutus", "riided"];
 
 // Säästudest võetav summa, kui kasutaja vastab küsimusele 5/5 "Jah"
 export const SAASTUDEST = 500;
 
-// Kasutamata raha kuus = vaba raha − kategooriate limiidid − kasutaja enda plaanitud sissemaksed (ASSISTENT.md).
+// Kasutamata raha kuus = vaba raha − kategooriate limiidid − kasutaja enda plaanitud sissemaksed (PlaneerijaReeglid.md, „Mõisted“).
 // Ühisel eesmärgil on plaanitudKuus kasutaja osa (teised liikmed maksavad oma eelarvest), seega mitte × liikmete arv.
 // Peatatud eesmärk annab 0, ajutine lisa (R7) tuleb juurde (kuinePlaan)
 // Kontroll: 1265 − 940 − (100 + 60 + 0) = 165; demo R7 (Toit 445, Puhvrifond 50): 1265 − 1035 − (100 + 60 + 50) = 20
@@ -153,50 +153,109 @@ export function saastuKonto(kontod) {
   return parim;
 }
 
-// R8 · Ost (vestluses, ASSISTENT.md): kas kasutaja saab lubada ostu X €.
-// alles = vaba raha − kulutatud (nagu Ülevaates); kategooriad = [{ id, nimi, limiit, kulutatud, kaitstud }].
-// Puutumata = limiit − kulutatud (mitte alla 0); mõistlik = pärast ostu jätkub raha kõigi kategooriate plaanitud kulutusteks.
-// Tulemus: "vale_summa" (X ≤ 0), "ei_jatku" (X > alles), "jah" (alles − X ≥ puutumata kokku), "karbetega" (puudu kärbitakse
-// Auto voo reegliga jaotaKarped() vaikevalikust, ainult puutumata osast, max 60%), "ei_soovita" (kärbe üle 60% või pole kärbitavat).
-// Kontroll (alles 725, 17 päeva, puutumata kokku 440, kärbitav Meelelahutus 80 + Riided 100):
-//   300 → "karbetega", pärast 425, ≈ 25 € päevas (praegu 43), puudu 15: Meelelahutus 120 → 113, Riided 100 → 92
-//   100 → "jah" (625); 350 → "karbetega" (puudu 65: 91 / 64); 400 → "ei_soovita" (puudu 115 = 64%); 800 → "ei_jatku"
-export function ost(summa, alles, paevi, kategooriad) {
-  const allesParast = umarda((alles || 0) - (summa || 0));
-  const puutumata = kategooria => Math.max(umarda(kategooria.limiit - kategooria.kulutatud), 0);
-  let puutumataKokku = 0;
+// R8: kui ostu kuumakse võtab vähemalt 90% püsivast kasutamata rahast, hoiatab Planeerija, et vabaks jääb vähe
+export const VABA_HOIATUS = 0.9;
+
+// Püsiv kasutamata raha kuus (R8): vaba raha ainult püsivast tulust − kategooriad − eesmärkide sissemaksed.
+// Kategooria, mis on juba üle limiidi, läheb arvesse tegeliku kuluga (nii palju kulub päriselt). Ühekordne lisatulu siia ei lähe
+// Kontroll (Kertu): 1265 − (940 + 40 Väljas söömise ületus) − (100 + 60 + 0) = 125
+export function pysivKasutamata(vabaRaha, kategooriad, eesmargid, tana) {
+  let kategooriadKokku = 0;
   kategooriad.forEach(kategooria => {
-    puutumataKokku = puutumataKokku + puutumata(kategooria);
+    kategooriadKokku = kategooriadKokku + Math.max(kategooria.limiit || 0, kategooria.kulutatud || 0);
   });
-  const tulemus = {
-    tulemus: "jah",
-    allesParast,
-    paevasPraegu: Math.round(paevarytm(alles, paevi)),
-    paevasParast: Math.round(paevarytm(allesParast, paevi)),
-    puutumataKokku: umarda(puutumataKokku),
-    puudu: 0,
-    read: []
-  };
+  let sissemaksed = 0;
+  eesmargid.forEach(eesmark => {
+    sissemaksed = sissemaksed + kuinePlaan(eesmark, tana);
+  });
+  return umarda((vabaRaha || 0) - kategooriadKokku - sissemaksed);
+}
+
+// R8 · Ost (vestluses, PlaneerijaReeglid.md): ostust saab eesmärk, mille kuumakse mahub püsivasse vabasse rahasse.
+// soov = { summa, kuud (soovitud aeg, võib puududa), ootele (eesmärkide nimed, mida võib ootele panna, vähem tähtis ees) };
+// seis = { vabaRaha (ainult püsiv tulu − püsikulud), kategooriad [{ limiit, kulutatud }], eesmargid, lisatulud [{ tehingId, summa }], tana }.
+// Suunamata lisatulu läheb eesmärgile kohe (ühe korra), ülejäänu (jääk) kogutakse kuumaksetega.
+// Tulemus: "vale_summa"; "kohe" (lisatulu katab kogu ostu); "eesmark" (kuumakse mahub, vajadusel eesmärgid ootel);
+// "kogu_vaba" (kuumakse mahub, aga võtab kogu püsiva kasutamata raha: teistele eesmärkidele ei jääks midagi);
+// "kusi_prioriteeti" (soovitud ajaga ei mahu, küsi, mida ootele panna); "ei_jatku_ajaga" (ka ootele panemisega ei mahu);
+// "pole_vaba" (püsivat vaba raha ega sissemakseid, mida ootele panna, pole).
+// vabaJaab = püsiv kasutamata − kuumakse; vahaVaba = "eesmark" ilma ooteta, mille kuumakse on vähemalt 90% kasutamata rahast (VABA_HOIATUS).
+// Ootele: vähem tähtis eesmärk ootele terve sissemaksega (peatus), viimane ainult puuduva summa võrra (ajutine vähendus); kuni = valmimise kuu.
+// Kontroll (Kertu: püsiv kasutamata 125, lisatulu 180):
+//   300 → "eesmark": kohe 180, jääk 120, 1 kuu, 120 € kuus, valmis 2026-10-01; vabaks jääb 5 € (120 ≥ 112,5) → vahaVaba
+//   1000 → "eesmark": kohe 180, jääk 820, 7 kuud, 118 € kuus, valmis 2027-04-01; vabaks jääb 7 € → vahaVaba
+//   300, 2 kuud → "eesmark": 60 € kuus, vabaks jääb 65 € (hoiatust pole)
+//   1000, 3 kuud → "kusi_prioriteeti": 274 € kuus, puudu 149, kiireim 7 kuud
+//   1000, 3 kuud, ootele ["Uus diivan", "Lissaboni reis"] → "eesmark": diivan 100 → 0, Lissabon 60 → 11, kuni 2026-12-01
+//   1000, 3 kuud, ootele ["Uus diivan"] → "ei_jatku_ajaga": puudu 49, kiireim ootega 4 kuud
+//   10 000 auto → "kogu_vaba": kohe 180, jääk 9 820, 79 kuud, 125 € kuus (= kogu kasutamata), valmis 2033-04-01
+//   150 → "kohe" (lisatulust 150); 0 → "vale_summa"
+export function ost(soov, seis) {
+  const summa = umarda(soov.summa || 0);
   if (!(summa > 0)) {
-    return { ...tulemus, tulemus: "vale_summa" };
+    return { tulemus: "vale_summa", summa };
   }
-  if (summa > alles) {
-    return { ...tulemus, tulemus: "ei_jatku" };
-  }
-  if (allesParast >= puutumataKokku) {
-    return tulemus;
+  const kasutamata = pysivKasutamata(seis.vabaRaha, seis.kategooriad, seis.eesmargid, seis.tana);
+
+  // Lisatulu kohe: suunamata tulud järjest, viimasest ainult nii palju, kui vaja
+  const kohetehingud = [];
+  let kohe = 0;
+  (seis.lisatulud || []).forEach(tulu => {
+    const osa = Math.min(tulu.summa, summa - kohe);
+    if (osa > 0) {
+      kohetehingud.push({ tehingId: tulu.tehingId, summa: umarda(osa) });
+      kohe = umarda(kohe + osa);
+    }
+  });
+  const jaak = umarda(summa - kohe);
+  const tulemus = { summa, kohe, kohetehingud, jaak, kasutamata, kuud: 0, kuus: 0, tahtaeg: null, ootele: [], puudu: 0, kiireim: null, kandidaadid: [] };
+  if (jaak === 0) {
+    return { ...tulemus, tulemus: "kohe" };
   }
 
-  // Puudu kärbitakse vaikevalikust, ainult puutumata osast (ületatud kategooria jääb välja)
-  const puudu = Math.ceil(umarda(puutumataKokku - allesParast));
-  const karbitavad = kategooriad.filter(kategooria => VAIKEVALIK.includes(kategooria.id) && !kategooria.kaitstud && puutumata(kategooria) > 0);
-  const jaotus = jaotaKarped(karbitavad.map(kategooria => ({ id: kategooria.id, limiit: puutumata(kategooria) })), puudu);
-  if (karbitavad.length === 0 || !jaotus.lubatud) {
-    return { ...tulemus, tulemus: "ei_soovita", puudu };
-  }
-  const read = jaotus.read.map(rida => {
-    const kategooria = kategooriad.find(k => k.id === rida.id);
-    return { id: kategooria.id, nimi: kategooria.nimi, praegu: kategooria.limiit, uus: umarda(kategooria.limiit - rida.vahe) };
+  // Eesmärgid, mille sissemakset saab ootele panna (kasutaja osa üle 0)
+  const kandidaadid = seis.eesmargid
+    .filter(eesmark => kuinePlaan(eesmark, seis.tana) > 0)
+    .map(eesmark => ({ eesmarkId: eesmark.id, nimi: eesmark.nimi, kuus: kuinePlaan(eesmark, seis.tana) }));
+  const kiireim = kasutamata > 0 ? Math.ceil(umarda(jaak / kasutamata)) : null;
+  const ootele = (soov.ootele || []).map(nimi => kandidaadid.find(k => k.nimi === nimi)).filter(Boolean);
+  let vabaneb = 0;
+  ootele.forEach(k => {
+    vabaneb = vabaneb + k.kuus;
   });
-  return { ...tulemus, tulemus: "karbetega", puudu, read };
+
+  // Aeg: soovitud kuud; muidu kiireim püsivast rahast; püsivat raha pole → ootele pandud eesmärkidest vabanevaga
+  let kuud = soov.kuud > 0 ? Math.round(soov.kuud) : kiireim;
+  if (!kuud && ootele.length > 0 && Math.max(kasutamata, 0) + vabaneb > 0) {
+    kuud = Math.ceil(umarda(jaak / (Math.max(kasutamata, 0) + vabaneb)));
+  }
+  if (!kuud) {
+    return kandidaadid.length > 0 ? { ...tulemus, tulemus: "kusi_prioriteeti", kandidaadid } : { ...tulemus, tulemus: "pole_vaba" };
+  }
+  const kuus = kuuSumma(jaak, kuud);
+  const tahtaeg = valmisKuu(seis.tana, kuud);
+  const puudu = Math.max(umarda(kuus - Math.max(kasutamata, 0)), 0);
+  const valmis = { ...tulemus, kuud, kuus, tahtaeg, kiireim, kandidaadid };
+  if (puudu === 0) {
+    const vabaJaab = umarda(kasutamata - kuus);
+    return { ...valmis, tulemus: kuus >= kasutamata ? "kogu_vaba" : "eesmark", vabaJaab, vahaVaba: vabaJaab > 0 && kuus >= kasutamata * VABA_HOIATUS };
+  }
+  if (ootele.length === 0) {
+    return { ...valmis, tulemus: kandidaadid.length > 0 ? "kusi_prioriteeti" : "ei_jatku_ajaga", puudu };
+  }
+
+  // Ootele: järjest, kuni puudu on kaetud (viimane ainult puuduva summa võrra)
+  let jaanud = puudu;
+  const read = [];
+  ootele.forEach(k => {
+    if (jaanud > 0) {
+      const vahem = Math.min(k.kuus, jaanud);
+      read.push({ eesmarkId: k.eesmarkId, nimi: k.nimi, praegu: k.kuus, uus: umarda(k.kuus - vahem), kuni: tahtaeg });
+      jaanud = umarda(jaanud - vahem);
+    }
+  });
+  if (jaanud > 0) {
+    return { ...valmis, tulemus: "ei_jatku_ajaga", puudu: jaanud, kiireimOotega: Math.ceil(umarda(jaak / (Math.max(kasutamata, 0) + vabaneb))) };
+  }
+  return { ...valmis, tulemus: "eesmark", puudu, ootele: read };
 }

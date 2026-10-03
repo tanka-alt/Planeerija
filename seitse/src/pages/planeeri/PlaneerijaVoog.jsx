@@ -1,7 +1,7 @@
 // PlaneerijaVoog.jsx – planeerija Auto voog: küsimused 1–5, mõtleb, tulemus (3 varianti), variandi detail, kinnitatud
 // Iga samm on oma aadressil (/planeeri/auto/1 … /kinnitatud) ja otse avatav; vastuste vaikeväärtused = disaini numbrid
 import { useContext, useEffect, useRef, useState } from "react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
 import { EelarveContext } from "../../context/EelarveContext";
@@ -32,9 +32,10 @@ function PlaneerijaVoog() {
   const { tana, kasutaja, kategooriad, pysikulud, tuluallikad, eesmargid, kontod, salvestaPlaan, lisaPlaan, votaPlaanTagasi } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
-  // Vastused (vaikimisi disaini valikud): summa, aeg, kärbitavad kategooriad, auto kulud, säästud
+  // Vastused (vaikimisi disaini valikud): summa (vestluse "Tee sellest eesmärk" nupust ostu summa), aeg, kärbitavad kategooriad, auto kulud, säästud
   const summaRef = useRef();
-  const [summa, setSumma] = useState(3000);
+  const { state } = useLocation();
+  const [summa, setSumma] = useState(state && state.summa > 0 ? state.summa : 3000);
   const [summaViga, setSummaViga] = useState("");
   const [aeg, setAeg] = useState("9");
   const [valitud, setValitud] = useState(VAIKEVALIK);
