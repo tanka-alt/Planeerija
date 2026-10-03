@@ -438,6 +438,64 @@
   gap: 8px;
 }
 
+/* Kuumakse aken: valik (soovitus / muu) ja Planeerija kommentaar väikese logoga */
+.kuumakse-osa {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kuumakse-kommentaar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 0;
+  color: var(--tekst);
+  font-size: var(--pohitekst);
+  line-height: var(--pohitekst-rida);
+}
+
+.kuumakse-kommentaar > :first-child {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* Ühise eesmärgi liikmete mullid sildireas: iga mull on nupp (avab liikme andmed), mullid kattuvad */
+.eesmark-liikmed {
+  align-items: center;
+}
+
+.eesmark-liige-nupp {
+  display: flex;
+  padding: 4px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.eesmark-liige-nupp + .eesmark-liige-nupp {
+  margin-left: -14px;
+}
+
+.eesmark-liige-nupp:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: -2px;
+}
+
+/* Liikme andmete aken: pilt või esitäht ja nimi */
+.liikme-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.liikme-info-nimi {
+  font-size: var(--akna-pealkiri);
+  line-height: var(--akna-pealkiri-rida);
+  font-weight: 600;
+}
+
 /* Silt: valge; isiklik/ühine eesmärgi värvi pinnal */
 .eesmark-silt {
   padding: 5px 10px;

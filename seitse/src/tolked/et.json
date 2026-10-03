@@ -290,7 +290,6 @@
     "kes_pani": "Kes kui palju pani",
     "kutsu": "Kutsu",
     "sina": "{{nimi}} (sina)",
-    "riba_selgitus": "Riba näitab osa ühisest {{summa}}-st.",
     "soovituslik": "Soovituslik sissemakse",
     "kokku_kuus": "Kokku kuus",
     "igayhelt": "Igaühelt",
@@ -328,8 +327,14 @@
     "nousid_demo": "Liikmed nõustusid (demo)",
     "kutset_ootel_one": "{{count}} kutse ootel",
     "kutset_ootel_other": "{{count}} kutset ootel",
-    "kutsutud_pealkiri": "Kutsutud",
-    "kutsutud_selgitus": "Eesmärk muutub ühiseks, kui keegi liitub."
+    "kutsutud_selgitus": "Eesmärk muutub ühiseks, kui keegi liitub.",
+    "kanded": "Kanded",
+    "kandeid_pole": "Kandeid veel pole",
+    "vaata_liiget": "Vaata liiget {{nimi}}",
+    "liige_osa": "{{protsent}}% kogutud summast",
+    "liige_panus": "Panus",
+    "liige_kandeid": "Kandeid",
+    "liige_viimane": "Viimane kanne {{kuupaev}} · {{summa}}"
   },
   "eesmargivorm": {
     "uus_pealkiri": "Uus eesmärk",
@@ -722,7 +727,8 @@
     "parast_valja": "Pärast väljakannet",
     "valja_summa": "Võta välja {{summa}}",
     "saada_taotlus": "Saada taotlus",
-    "nousolek": "Saad välja võtta ainult oma panuse. Raha liigub, kui kõik liikmed on nõus."
+    "nousolek": "Saad välja võtta ainult oma panuse. Raha liigub, kui kõik liikmed on nõus.",
+    "piiratud": "Eesmärgini on puudu {{summa}}. Summa muudeti {{summa}}-ks."
   },
   "kuuks": {
     "1": "jaanuariks",
@@ -860,5 +866,15 @@
     "ava_kalender": "Ava kalender",
     "eelmine_kuu": "Eelmine kuu",
     "jargmine_kuu": "Järgmine kuu"
+  },
+  "kuumakse": {
+    "pealkiri": "Soovituslik kuumakse",
+    "soovitus": "soovitus kuus",
+    "muu": "Muu",
+    "sisesta_ise": "sisesta ise",
+    "graafikus": "Oled graafikus. Eesmärgini on vaja veel koguda {{puudu}}.",
+    "maas": "Jääd graafikust maha: tähtajaks jõudmiseks kanna kuus {{vajalik}}, praegu on plaanis {{plaanis}}. Eesmärgini on vaja veel koguda {{puudu}}.",
+    "tahtajata": "Tähtaega pole, kanna siis, kui saad. Eesmärgini on vaja veel koguda {{puudu}}.",
+    "peatatud": "Sissemaksed on peatatud. Eesmärgini on vaja veel koguda {{puudu}}."
   }
 }

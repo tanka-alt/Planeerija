@@ -290,7 +290,6 @@
     "kes_pani": "Who put in how much",
     "kutsu": "Invite",
     "sina": "{{nimi}} (you)",
-    "riba_selgitus": "The bar shows each share of the {{summa}} saved together.",
     "soovituslik": "Suggested contribution",
     "kokku_kuus": "Total per month",
     "igayhelt": "From each",
@@ -328,8 +327,14 @@
     "nousid_demo": "Members approved (demo)",
     "kutset_ootel_one": "{{count}} invite pending",
     "kutset_ootel_other": "{{count}} invites pending",
-    "kutsutud_pealkiri": "Invited",
-    "kutsutud_selgitus": "The goal becomes shared when someone joins."
+    "kutsutud_selgitus": "The goal becomes shared when someone joins.",
+    "kanded": "Contributions",
+    "kandeid_pole": "No contributions yet",
+    "vaata_liiget": "View member {{nimi}}",
+    "liige_osa": "{{protsent}}% of the total saved",
+    "liige_panus": "Contributed",
+    "liige_kandeid": "Contributions",
+    "liige_viimane": "Last contribution {{kuupaev}} · {{summa}}"
   },
   "eesmargivorm": {
     "uus_pealkiri": "New goal",
@@ -722,7 +727,8 @@
     "parast_valja": "After the withdrawal",
     "valja_summa": "Withdraw {{summa}}",
     "saada_taotlus": "Send request",
-    "nousolek": "You can only withdraw your own contribution. The money moves once all members approve."
+    "nousolek": "You can only withdraw your own contribution. The money moves once all members approve.",
+    "piiratud": "Only {{summa}} is left to reach the goal. The amount was changed to {{summa}}."
   },
   "kuuks": {
     "1": "January",
@@ -860,5 +866,15 @@
     "ava_kalender": "Open calendar",
     "eelmine_kuu": "Previous month",
     "jargmine_kuu": "Next month"
+  },
+  "kuumakse": {
+    "pealkiri": "Suggested monthly payment",
+    "soovitus": "suggested monthly",
+    "muu": "Other",
+    "sisesta_ise": "enter amount",
+    "graafikus": "You're on track. {{puudu}} is still needed to reach the goal.",
+    "maas": "You're falling behind: to reach the deadline, add {{vajalik}} a month (currently {{plaanis}} is planned). {{puudu}} is still needed to reach the goal.",
+    "tahtajata": "No deadline, add money whenever you can. {{puudu}} is still needed to reach the goal.",
+    "peatatud": "Payments are paused. {{puudu}} is still needed to reach the goal."
   }
 }

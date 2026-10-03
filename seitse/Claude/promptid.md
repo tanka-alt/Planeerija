@@ -83,6 +83,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] T1 Sisestuslahtrid (summa kohatäide kaob fookuses, märke lahtri rõngas ikoonist eemal)
 - [x] T2 Kalender (oma komponent, nädal esmaspäevast, eesmärgi tähtaeg AlumineLehes, näide /naidised lehel)
 - [x] T3 Tehingud (Tuludes „Muu tulu“ rida ja „Näita kõiki“ laekumised, 40% / käsitsi osa suunamine, demorežiim külmutab „täna“, tehingu ja tuluallika kuupäev Kalendriga)
+- [x] T4 Kanna eesmärki (soovitus üles täiseurole, kogu „Kust“ rida klikitav, ülempiir puuduolev summa + teade, kannete nimekiri „Kanna eesmärki“ all (ühisel „Kes kui palju pani“), näidisandmete ja vanade andmete kanded, ühise eesmärgi liikmete mullid ja liikme aken, pärast esimest kannet „Soovituslik kuumakse“ aken)
 
 ---
 
@@ -91,25 +92,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2: testiparandused (T1–T6)
 
 > Iga prompti juures: ära too sisse midagi, mida siin pole. Kui disain (`disain/`) ja prompt lähevad lahku või pole kindel, küsi enne lühidalt. Uued tekstid i18n-i (et + en).
-
----
-
-### [ ] T4 – Kanna eesmärki
-
-1. **Soovituslik summa** ümardub üles täiseurole (meie reegel: eesmärk peab täituma). Näiteks 93,33 → 94. Arvutus käib `arvutused/` funktsioonis. Lisa kontrollnäide 93,33 → 94.
-2. **"Kust" rida:** kogu rida on klikitav (ka summa, nool ja täpp), mitte ainult siseosa.
-3. **Ülempiir:** summa ei saa olla suurem kui eesmärgist puudu olev osa (eesmärk miinus kogutud, et jõuda 100%-ni).
-   - Kui kasutaja sisestab rohkem, muutub summa automaatselt maksimumiks ja lahtri alla tuleb lühike teade, näiteks: "Eesmärgini on puudu 300 €. Summa muudeti 300 €-ks."
-   - Kontrollnäide: puudu 300 €, sisestus 400 € → 300 €.
-4. **Kannete nimekiri** eesmärgi detailvaates, kohe "Kanna eesmärki" nupu all:
-   - iga rida: kuupäev (pp.kk.aaaa), summa, mitu % eesmärk edasi liikus; ühise eesmärgi puhul ka kandja nimi
-   - uuemad ees; kui kandeid pole: "Kandeid veel pole"
-   - kasuta olemasolevat loendirea stiili, uut stiili ära tee
-   - kui andmetes kandeid pole, lisa eesmärgile nimekiri `kanded: [{ id, kuupaev, summa, liige }]`
-   - lisa näidisandmetesse kanded nii, et nende summa = praegu kogutud summa (Uus diivan 52%, Lissaboni reis 40%). Lissaboni kanded jaguvad liikmete vahel.
-   - uuenda CLAUDE.md andmete kuju
-
-**Kontroll:** Uus diivan → Kanna eesmärki: soovitus on täiseurodes, kogu "Kust" rida töötab, liiga suur summa taandub ja tuleb teade, uus kanne ilmub nimekirja esimeseks.
 
 ---
 

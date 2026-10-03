@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { EelarveContext } from "./EelarveContext";
 import naidisandmed from "../andmed/naidisandmed";
-import { parastKannet, onYhine } from "../arvutused/eesmargid";
+import { parastKannet, onYhine, uuedKanded, jaotaKanneteks } from "../arvutused/eesmargid";
 import { umarda, isoKuupaev } from "../arvutused/yldine";
 import { soovitused } from "../arvutused/assistent";
 import { DEMOREZIIM } from "../seaded";
@@ -20,7 +20,9 @@ function EelarveContextProvider({ children }) {
   const [tuluallikad, setTuluallikad] = useState(JSON.parse(localStorage.getItem("tuluallikad")) || naidisandmed.tuluallikad);
   const [kontod, setKontod] = useState(JSON.parse(localStorage.getItem("kontod")) || naidisandmed.kontod);
   const [kaardid, setKaardid] = useState(JSON.parse(localStorage.getItem("kaardid")) || naidisandmed.kaardid);
-  const [eesmargid, setEesmargid] = useState(JSON.parse(localStorage.getItem("eesmargid")) || naidisandmed.eesmargid);
+  // Eesmärgid; kui varem salvestatud eesmärgil kandeid pole, tehakse need kogutud summast (jaotaKanneteks)
+  const [eesmargid, setEesmargid] = useState((JSON.parse(localStorage.getItem("eesmargid")) || naidisandmed.eesmargid)
+    .map(eesmark => eesmark.kanded ? eesmark : { ...eesmark, kanded: jaotaKanneteks(eesmark, tana, kasutaja.nimi.split(" ")[0]) }));
   const [tehingud, setTehingud] = useState(JSON.parse(localStorage.getItem("tehingud")) || naidisandmed.tehingud);
 
   // Kas kasutaja on sisse logitud (näidis: backendi veel pole, hoitakse localStorage'is)
@@ -258,11 +260,12 @@ function EelarveContextProvider({ children }) {
   }
 
   // Kannab summa kontolt eesmärgile: eesmärgi kogutud (ühisel eesmärgil ka kasutaja panus) suureneb, konto jääk väheneb.
-  // Negatiivne summa võtab kande tagasi ("Võta tagasi") või kannab raha eesmärgilt kontole (väljakanne), setX(vanad => ...) nagu kustutaTehing juures
+  // Negatiivne summa võtab kande tagasi ("Võta tagasi") või kannab raha eesmärgilt kontole (väljakanne), setX(vanad => ...) nagu kustutaTehing juures.
+  // Kanne läheb ka eesmärgi kannete nimekirja (uuedKanded: "Võta tagasi" kustutab viimase kande)
   function kanna(eesmarkId, kontoId, summa) {
     const kandja = kasutaja.nimi.split(" ")[0];
     setEesmargid(vanad => {
-      const uued = vanad.map(eesmark => eesmark.id === eesmarkId ? parastKannet(eesmark, summa, kandja) : eesmark);
+      const uued = vanad.map(eesmark => eesmark.id === eesmarkId ? { ...parastKannet(eesmark, summa, kandja), kanded: uuedKanded(eesmark.kanded, summa, kandja, tana) } : eesmark);
       localStorage.setItem("eesmargid", JSON.stringify(uued));
       return uued;
     });
@@ -380,7 +383,7 @@ function EelarveContextProvider({ children }) {
   function lisaEesmark(eesmark) {
     const id = Math.max(0, ...eesmargid.map(olemasolev => olemasolev.id)) + 1;
     setEesmargid(vanad => {
-      const uued = vanad.concat({ ...eesmark, id });
+      const uued = vanad.concat({ kanded: [], ...eesmark, id });
       localStorage.setItem("eesmargid", JSON.stringify(uued));
       return uued;
     });

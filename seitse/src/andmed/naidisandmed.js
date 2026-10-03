@@ -51,15 +51,35 @@ const kaardid = [
   { id: 2, tyyp: "krediit", numbrid: "3390", konto: "palgakonto", limiit: 1000 }
 ];
 
-// Eesmärgid, plaanitud sissemaksed kokku 160 € (100 + Kertu osa 60 + 0)
+// Eesmärgid, plaanitud sissemaksed kokku 160 € (100 + Kertu osa 60 + 0); kannete summa = kogutud (Lissabonil liikmete panuste järgi)
 const eesmargid = [
   { id: 1, nimi: "Uus diivan", ikoon: "home", varv: "roosa", pilt: null, sihtsumma: 3000, kogutud: 1560,
-    tahtaeg: "2027-06-01", plaanitudKuus: 100, liikmed: [] },
+    tahtaeg: "2027-06-01", plaanitudKuus: 100, liikmed: [],
+    kanded: [
+      { id: 1, kuupaev: "2026-04-10", summa: 260, liige: "Kertu" }, { id: 2, kuupaev: "2026-05-10", summa: 260, liige: "Kertu" },
+      { id: 3, kuupaev: "2026-06-10", summa: 260, liige: "Kertu" }, { id: 4, kuupaev: "2026-07-10", summa: 260, liige: "Kertu" },
+      { id: 5, kuupaev: "2026-08-10", summa: 260, liige: "Kertu" }, { id: 6, kuupaev: "2026-09-10", summa: 260, liige: "Kertu" }
+    ] },
   { id: 2, nimi: "Lissaboni reis", ikoon: "fly", varv: "eukalypt", pilt: "lissabon.jpg", sihtsumma: 2400, kogutud: 960,
     tahtaeg: "2027-05-01", plaanitudKuus: 60,
-    liikmed: [{ nimi: "Kertu", varv: "roosa", panus: 420 }, { nimi: "Sandra", varv: "mauve", panus: 320 }, { nimi: "Jaan", varv: "eukalypt", panus: 220 }] },
+    liikmed: [{ nimi: "Kertu", varv: "roosa", panus: 420 }, { nimi: "Sandra", varv: "mauve", panus: 320 }, { nimi: "Jaan", varv: "eukalypt", panus: 220 }],
+    kanded: [
+      { id: 1, kuupaev: "2026-03-10", summa: 60, liige: "Kertu" }, { id: 2, kuupaev: "2026-03-12", summa: 80, liige: "Sandra" },
+      { id: 3, kuupaev: "2026-03-15", summa: 60, liige: "Jaan" }, { id: 4, kuupaev: "2026-04-10", summa: 60, liige: "Kertu" },
+      { id: 5, kuupaev: "2026-05-10", summa: 60, liige: "Kertu" }, { id: 6, kuupaev: "2026-05-12", summa: 80, liige: "Sandra" },
+      { id: 7, kuupaev: "2026-05-15", summa: 60, liige: "Jaan" }, { id: 8, kuupaev: "2026-06-10", summa: 60, liige: "Kertu" },
+      { id: 9, kuupaev: "2026-07-10", summa: 60, liige: "Kertu" }, { id: 10, kuupaev: "2026-07-12", summa: 80, liige: "Sandra" },
+      { id: 11, kuupaev: "2026-07-15", summa: 50, liige: "Jaan" }, { id: 12, kuupaev: "2026-08-10", summa: 60, liige: "Kertu" },
+      { id: 13, kuupaev: "2026-09-10", summa: 60, liige: "Kertu" }, { id: 14, kuupaev: "2026-09-12", summa: 80, liige: "Sandra" },
+      { id: 15, kuupaev: "2026-09-15", summa: 50, liige: "Jaan" }
+    ] },
   { id: 3, nimi: "Puhvrifond", ikoon: "cover", varv: "mauve", pilt: null, sihtsumma: 2000, kogutud: 800,
-    tahtaeg: null, plaanitudKuus: 0, liikmed: [] }
+    tahtaeg: null, plaanitudKuus: 0, liikmed: [],
+    kanded: [
+      { id: 1, kuupaev: "2026-04-20", summa: 133, liige: "Kertu" }, { id: 2, kuupaev: "2026-05-20", summa: 133, liige: "Kertu" },
+      { id: 3, kuupaev: "2026-06-20", summa: 133, liige: "Kertu" }, { id: 4, kuupaev: "2026-07-20", summa: 133, liige: "Kertu" },
+      { id: 5, kuupaev: "2026-08-20", summa: 133, liige: "Kertu" }, { id: 6, kuupaev: "2026-09-20", summa: 135, liige: "Kertu" }
+    ] }
 ];
 
 // Tehingud perioodis: kulud kokku 540 €, viimased 7 päeva (17.–23.09) kokku 263 €

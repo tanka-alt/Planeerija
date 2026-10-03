@@ -265,3 +265,12 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - R4 soovitus (Planeeri) suunab endiselt kogu tulu, mitte 40%.
 - Päris režiimis (`DEMOREZIIM = false`) loetakse `tana` arvuti kellast iga kord, kui Provider uuesti joonistab; kui äpp on üle südaöö lahti, uueneb kuupäev alles järgmise muudatusega.
 - Tehingu kuupäeva saab valida ainult kalendrist (disainis „Täna“ + nool), kirjutada seda ei saa.
+
+## Kanna eesmärki (T4)
+
+- Enne kannete nimekirja salvestatud eesmärkidel teeb Provider kanded kogutud summast (6 kuud, täiseurod), nii et need on näidis, mitte päris ajalugu. Kanded salvestatakse localStorage'isse alles järgmise eesmärgi muudatusega; seni arvutatakse need iga laadimisel uuesti samamoodi.
+- „Kes kui palju pani“ liikmete ribad asendusid kasutaja soovil kannete nimekirjaga (kandja nimi igal real); liikme kokkuvõte (panus, osa, kandeid) on sildirea mullidest avanevas aknas (disainis seda akent pole).
+- „Võta tagasi“ kustutab viimase kande, kui uus kanne on täpselt vastupidine. Kui kasutaja kannab 100 € ja võtab kohe 100 € välja, kaob esimene kanne (kahte rida ei teki); kogutud summa on mõlemal juhul õige.
+- Kannete nimekiri näitab kõiki kandeid (Lissabonil 15 rida); kui neid on palju, võiks tulla „Näita kõiki“ nagu Tuludes.
+- Ühise eesmärgi teiste liikmete kanded on ainult näidisandmetes; päris kanded teistelt liikmetelt → backend.
+- „Soovituslik kuumakse“ aken (pärast esimest kannet) on kasutaja soovil; disainis on alati „Soovituslik sissemakse“. Nupp avab kandmise paneeli valitud summaga (konto ja eelvaade sealt), otse ei kanta. Ühisel eesmärgil on soovitus kasutaja osa (60 €), graafiku staatus aga kogu eesmärgi järgi.

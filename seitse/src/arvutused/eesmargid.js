@@ -1,5 +1,5 @@
 // eesmargid.js – eesmärkide arvutused (Reacti koodi pole)
-import { umarda } from "./yldine.js";
+import { umarda, lisaKuid } from "./yldine.js";
 
 // Mitu veerandit sihtsummast on koos ja mis on järgmine vahepunkt
 // Valem: veerandeid = täisosa(kogutud / sihtsumma * 4), 0–4; järgmine = sihtsumma * (veerandeid + 1) / 4
@@ -114,14 +114,53 @@ export function liikmeOsa(vajalik, liikmeid) {
   return umarda((vajalik || 0) / liikmeid);
 }
 
-// Soovitatud kanne: ühisel eesmärgil kasutaja osa, isiklikul vajalik sissemakse, tähtajata eesmärgil plaanitud summa
+// Soovitatud kanne: ühisel eesmärgil kasutaja osa, isiklikul vajalik sissemakse, tähtajata eesmärgil plaanitud summa.
+// Ümardub ÜLES täiseurole (eesmärk peab täituma), aga mitte üle puuduoleva summa
 // Kontroll (tana 2026-09-23): Lissabon (2400 − 960) / 8 / 3 = 60, diivan (3000 − 1560) / 9 = 160, Puhvrifond 0
+// Kontroll: puudu 280, 3 kuud → 93,33 → 94; puudu 50, tähtaeg sel kuul → 50
 export function soovitatudKanne(eesmark, tana) {
+  const puuduSumma = puudu(eesmark.sihtsumma, eesmark.kogutud);
   if (!eesmark.tahtaeg) {
-    return umarda(eesmark.plaanitudKuus || 0);
+    return Math.min(Math.ceil(umarda(eesmark.plaanitudKuus || 0)), puuduSumma);
   }
   const vajalik = vajalikSissemakse(eesmark.sihtsumma, eesmark.kogutud, kuidTahtajani(tana, eesmark.tahtaeg));
-  return liikmeOsa(vajalik, eesmark.liikmed.length);
+  return Math.min(Math.ceil(liikmeOsa(vajalik, eesmark.liikmed.length)), puuduSumma);
+}
+
+// Kanded olemasolevale kogutud summale, kui eesmärgil kandeid veel pole (enne kannete nimekirja salvestatud andmed):
+// iga liikme panus (isiklikul kogu kogutud summa kasutajalt) jagatakse 6 viimase kuu peale täiseurodes, ülejääk viimasesse.
+// Kanded on vanem ees, id järjekorras; kannete summa = kogutud
+// Kontroll: diivan 1560, tana "2026-09-23" → 6 × 260 (23.03–23.08); Puhvrifond 800 → 133 × 5 + 135; kogutud 0 → []
+export function jaotaKanneteks(eesmark, tana, kandja) {
+  const kuid = 6;
+  const panused = eesmark.liikmed.length > 0 ? eesmark.liikmed : [{ nimi: kandja, panus: eesmark.kogutud }];
+  const kanded = [];
+  panused.forEach(liige => {
+    const osa = Math.floor((liige.panus || 0) / kuid);
+    for (let i = 0; i < kuid; i++) {
+      const summa = i < kuid - 1 ? osa : umarda((liige.panus || 0) - osa * (kuid - 1));
+      if (summa > 0) {
+        kanded.push({ kuupaev: lisaKuid(tana, i - kuid), summa, liige: liige.nimi });
+      }
+    }
+  });
+  return kanded
+    .sort((a, b) => a.kuupaev < b.kuupaev ? -1 : 1)
+    .map((kanne, i) => ({ id: i + 1, ...kanne }));
+}
+
+// Kannete nimekiri pärast kannet: uus kanne { id, kuupaev, summa, liige } lõppu (väljakandel summa miinusega).
+// Kui viimane kanne on täpselt vastupidine (sama summa miinusega, "Võta tagasi"), kustutatakse see uue lisamise asemel.
+// Kannete summa on alati võrdne kogutud summaga
+// Kontroll: [] + 60 (Kertu, "2026-09-23") → [{ id: 1, kuupaev: "2026-09-23", summa: 60, liige: "Kertu" }]; selle järel −60 → []
+export function uuedKanded(kanded, summa, liige, tana) {
+  const vanad = kanded || [];
+  const viimane = vanad[vanad.length - 1];
+  if (viimane && viimane.summa === -summa) {
+    return vanad.slice(0, -1);
+  }
+  const id = Math.max(0, ...vanad.map(kanne => kanne.id)) + 1;
+  return vanad.concat({ id, kuupaev: tana, summa, liige });
 }
 
 // Eesmärk pärast kannet: kogutud suureneb, ühisel eesmärgil suureneb ka kandja panus. Negatiivne summa võtab kande tagasi
