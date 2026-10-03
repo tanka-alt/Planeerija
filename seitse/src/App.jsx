@@ -23,7 +23,7 @@ import Planeeri from "./pages/planeeri/Planeeri";
 import PlaneerijaVoog from "./pages/planeeri/PlaneerijaVoog";
 import Naidised from "./pages/naidised/Naidised";
 import Konto from "./pages/konto/Konto";
-import Kategooriad from "./pages/konto/Kategooriad";
+import Kategooriad from "./pages/eelarve/Kategooriad";
 
 function App() {
   const { sisselogitud, kasutaja } = useContext(EelarveContext);

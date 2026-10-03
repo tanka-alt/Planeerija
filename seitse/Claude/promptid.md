@@ -108,12 +108,11 @@ Tee Planeerija seadete leht (Planeeri päise mutrivõtme nupp, disain/7 Planeeri
 Seaded salvestatakse localStorage'isse.
 ```
 
-### [ ] K2 Konto: profiil, sissetulek ja privaatsusrežiim
+### [ ] K2 Konto: profiil ja privaatsusrežiim
 
 ```
 Konto lehe esimesed alamlehed (disain/7 Profiil.dc.html). Vastavad read Konto lehel ei ole enam "Tulekul".
 - Profiil: pilt, nimi, e-post, bänneri pildi vahetus Ülevaate jaoks. "Salvesta" + Teade.
-- Sissetulek ja palgapäev: netosissetulek ja palgapäev nagu onboardingus. Märkus "Muudatus kehtib järgmisest perioodist." Vaba raha arvutus uueneb. Ka Eelarve "…" menüü rida "Sissetulek ja palgapäev" viib siia.
 - Privaatsusrežiim (lüliti Konto lehel): kõik summad kogu äpis asenduvad "•••" märkidega, protsendid ja ribad jäävad. Ülevaates väike silt "Summad peidetud". Summade vormindus käib vormindaSumma kaudu, nii et muudatus on ühes kohas.
 ```
 
@@ -127,7 +126,7 @@ Kontode leht (disain/7 Profiil.dc.html ekraan 2x jt).
 - Kontrollid: viimased numbrid täpselt 4 numbrit; põhikonto saab olla ainult üks.
 ```
 
-### [ ] K4 Konto: teavitused, keel, privaatsus ja andmed
+### [ ] K4 Konto: teavitused, privaatsus ja andmed
 
 ```
 Konto ülejäänud alamlehed (disain/7 Profiil.dc.html).
@@ -135,7 +134,6 @@ Konto ülejäänud alamlehed (disain/7 Profiil.dc.html).
 - Privaatsus ja andmed:
   - "Ekspordi andmed": periood (see periood / 3 kuud / kõik), "Laadi alla" teeb päris CSV-faili tehingutest (kuupäev, summa, tüüp, kategooria, konto, märge).
   - "Kustuta konto": KinnitusDialoog "Kõik sinu andmed kustutatakse jäädavalt. Ühistest eesmärkidest lahkud automaatselt." Kinnitus tühjendab localStorage'i ja viib sisselogimisele.
-- Logi välja: KinnitusDialoog enne väljalogimist.
 ```
 
 ### [ ] K5 Turvalisus ja parooli taastamine

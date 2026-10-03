@@ -16,21 +16,21 @@ Assistent ehitatakse kahes kihis:
 **Kogu AI süsteem elab Planeeri all:** mobiilis tabiriba keskmine mull, veebis ülemise menüü keskmine punkt. Mujal äpis AI funktsioone ei ole, ainult vihjed, mis viivad Planeeri.
 
 ### Planeeri ülesehitus (ülalt alla)
-1. **Päis:** pealkiri "Planeeri", paremal assistendi seadete ikoon.
-2. **Assistent soovitab:** kõik aktiivsed soovitused (R1–R6) kaartidena prioriteedi järjekorras.
-3. **Küsi assistendilt:** üks sisestusväli ("Küsi või kirjuta, mida soovid saavutada…") ja selle all kiirvalikud Auto, Reis, Kodu, Muu.
+1. **Päis:** pealkiri "Planeeri", paremal Planeerija seadete ikoon (mutrivõti; praegu keelatud, seaded tulevad K1-ga).
+2. **Planeerija soovitab:** kõik aktiivsed soovitused (R1–R6) kaartidena prioriteedi järjekorras.
+3. **Küsi Planeerijalt:** disainis üks sisestusväli ("Küsi või kirjuta, mida soovid saavutada…") ja selle all kiirvalikud Auto, Reis, Kodu, Muu. Praegu on vaba teksti asemel tekst „Mida soovid saavutada?“ ja teemad (Auto töötab, Reis/Kodu/Muu „Tulekul“); vaba tekst tuleb vestlusega (K6).
    - Kiirvalik käivitab planeerija voo (küsimused → variandid → kinnitus).
    - Vaba tekst avab vestluse (AI kiht).
 4. **Minu plaanid:** kinnitatud plaanide ja muudatuste ajalugu (näiteks "Auto sissemakse · 9 kuud · 23.09" ja "Riided → Väljas söömine 40 € · 23.09"). Igaühe juures on "Vaata" ja "Võta tagasi".
 
-### Assistendi seaded (Planeeri päise ikoonist)
+### Planeerija seaded (Planeeri päise ikoonist, K1)
 - Lüliti "Näita soovitusi" (reeglikiht).
 - Lüliti "AI sõnastus ja vestlus" (AI kiht). Väljas olekus töötavad soovitused ja planeerija edasi, vestlus on peidetud.
-- Aken "Mida assistent näeb": kategooriate summad, eesmärkide seis ja palgapäev. Tehingute märkeid ja nimesid ei näe.
+- Aken "Mida Planeerija näeb": kategooriate summad, eesmärkide seis ja palgapäev. Tehingute märkeid ja nimesid ei näe.
 - "Lähtesta peidetud soovitused" ja "Kustuta vestluste ajalugu".
 
 ### Vihjed teistel ekraanidel
-Teistel ekraanidel on ainult fakt ("40 € üle plaani", "veidi maas") ja väike vihjerida täpiringiga "Planeerijal on ettepanek →", mis avab Planeeri õige soovituse juures (Eelarve hoiatuse all, kategooria detail, Tulud, eesmärgi detail). Planeeri mullil on väike täpp, kui on lugemata soovitusi.
+Teistel ekraanidel on ainult fakt ("40 € üle plaani", "veidi maas") ja väike vihjerida täpiringiga "Planeerijal on ettepanek →", mis avab Planeeri õige soovituse juures (Eelarve: iga üle plaani kategooria oma aknas hoiatuse all; kategooria detail; Tulud suunamata lisatulu akna all; eesmärgi detail „Soovituslik sissemakse“ / „Soovituslik kuumakse“ aknas). Planeeri mullil on väike täpp, kui on lugemata soovitusi.
 Ülevaates vihjerida pole (E9b): veebis lõhkus see kategooriate ruudustiku. Ülevaates jääb ainult kategooria enda hoiatus ("40 € üle plaani"), ettepanekust annab teada Planeeri mulli täpp.
 
 ### Vestlus (AI kiht)
@@ -76,7 +76,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 ## Reeglid
 
 ### R1 · Limiit ületatud
-- **Vihje:** Eelarve, kategooria detail, Ülevaade. **Kaart:** Planeeri.
+- **Vihje:** Eelarve, kategooria detail (Ülevaates ainult kategooria hoiatus, vihjerida pole). **Kaart:** Planeeri.
 - **Tingimus:** kategoorias kulutatud > limiit.
 - **Arvutus:**
   1. ületus = kulutatud − limiit;
@@ -127,7 +127,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Tekst (1):** „Said {summa} € lisatulu. Soovitan suunata selle eesmärgile {eesmärk}: see on graafikust maas ja vähendab igakuist vajadust {vana} €-lt {uus} €-le.“
 - **Tekst (2):** „Said {summa} € lisatulu. Tähtajaga eesmärgid on graafikus. Soovitan suunata selle eesmärgile {eesmärk}: kogutud kasvab {vana} €-lt {uus} €-le.“
 - **Tekst (3):** „Said {summa} € lisatulu. Kõik eesmärgid on graafikus või täis, seega soovitan lisada selle selle perioodi vabale rahale.“
-- **Tegevused:** Suuna soovitatud kohta · Vali ise (Tulude suunamise aken)
+- **Tegevused:** Suuna soovitatud kohta (kogu tulu) · Vali ise (Tulude suunamise aken: 40% või „Muu“ summa, ülejäänu jääb suunamata)
 - **Kontrollnäide 2:** kui Uus diivan on graafikus → Puhvrifond 800 → 980 €; kui ka Puhvrifond on täis → vaba raha.
 - **Kontrollnäide:** 180 € → Uus diivan (veidi maas). Pärast suunamist kogutud 1 740 €, puudu 1 260 €, 9 kuud, vajalik 140 € kuus (enne 160 €). Eesmärk 58%.
 
@@ -139,7 +139,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Kontrollnäide:** 263 € / 7 = 37,57, ehk 38 € päevas. Päevarütm 725 / 17 = 42,65, ehk 43 €. 38 < 43, seega teade kuvatakse.
 
 ### R6 · Liiga vähe andmeid
-- **Kaart:** Planeeri aknas "Assistent soovitab". Vihjeid teistel ekraanidel pole.
+- **Kaart:** Planeeri aknas "Planeerija soovitab". Vihjeid teistel ekraanidel pole.
 - **Tingimus:** perioodis on alla 3 kulu või perioodi algusest on möödunud alla 3 päeva (päev perioodis ≤ 3).
 - **Tekst:** "Paari päeva pärast oskan sulle soovitusi anda. Seni lisa kulusid nagu tavaliselt."
 - **Tegevused:** puuduvad.
@@ -173,7 +173,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 6. **Hiljem:** kaart kaob ja tuleb tagasi järgmisel päeval.
 7. **Liiga vähe andmeid:** R6.
 8. **Viga:** "Praegu ei saanud soovitust teha. Saad muuta ka ise." koos nupuga käsitsi muutmiseks.
-9. **Soovitused välja lülitatud:** Planeeri vaates pole akent "Assistent soovitab", vihjeread ja mulli märk kaovad. Planeerija, vestlus, arvutused ja staatused ("graafikus") jäävad alles.
+9. **Soovitused välja lülitatud:** Planeeri vaates pole akent "Planeerija soovitab", vihjeread ja mulli märk kaovad. Planeerija, vestlus, arvutused ja staatused ("graafikus") jäävad alles.
 10. **AI välja lülitatud:** vestlus on peidetud, soovitused kasutavad reeglikihi valmistekste.
 
 ## Planeerija · Auto (arvutused failis `arvutused/planeerija.js`)

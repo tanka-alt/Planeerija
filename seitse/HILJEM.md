@@ -14,11 +14,10 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Kategooria detail (2g): disainis on tehingute all link „Näita varasemaid“ (eelmiste perioodide tehingud) → praegu pole, näidatakse ainult selle perioodi tehinguid.
 - Tehingu ikoon: disainis on tehingutel erinevad ikoonid (nt kohv), andmetes tehingul ikooni pole → praegu kategooria ikoon.
-- Seadete read (Profiil): ikoon 40px (praegu 44px), ainult nimi, paremal `nool`.
 
 ## ValikKaart, lisad (kui jõuame onboardingu ja planeerijani)
 
-- Onboardingu eesmärgi valikus (2e) on neljas ruut „Lisa“ keelatud sildiga „Tulekul“ → oma eesmärgi lisamine koos uue eesmärgi vormiga (etapp 2).
+- Onboardingu eesmärgi valikus (2e) on neljas ruut „Lisa“ keelatud sildiga „Tulekul“. Uue eesmärgi vorm on olemas (`/eesmargid/uus`), aga onboardingust seda ei avata.
 
 ## TuhiOlek, lisad
 
@@ -38,26 +37,23 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Eelarve leht (L2)
 
-- „Kategooriad“ pliiatsinupp ei tee praegu midagi → kategooriate ja limiitide muutmine (etapp 3).
 - Fookusaknas on disainis „Viis kategooriat kuuest“ sõnadega, praegu numbritega („5 kategooriat 6-st“), sest arvud tulevad andmetest.
 - Veebi paigutus (disain 8 Veeb Eelarve) pole veel tehtud, veebis on praegu mobiili paigutus laiemalt.
 
 ## Kategooria detail (L3)
 
-- Kokkuvõtte pliiatsinupp („Muuda limiiti“) ei tee praegu midagi → limiidi muutmine (etapp 3).
-- Päises on disaini kolme punkti asemel „+“ (kasutaja otsus). Kui kolme punkti menüü tuleb (etapp 3), leida sellele koht.
+- Päises on disaini kolme punkti asemel „+“ (kasutaja otsus). Kui kolme punkti menüü tuleb, leida sellele koht.
 - Ühe päeva tehingud on järjekorras uuem id ees; disainis on 23.09 „Lõunasöök“ enne „Kohv kaasa“ (andmetes kellaaega pole).
 - Veebi paigutus (8 Veeb Eelarve, Kategooria detail) pole veel tehtud.
 
 ## Eesmärkide leht (L4)
 
-- Päise kolme punktiga nupp ei tee praegu midagi.
 - Eesmärkide tühja oleku (2j) täpiringis on disainis lõkke ikoon („burn“); praegu ostukorv (`buy`), sest lõkke illustratsiooni pole `ikoonid.js`-is.
 - Veebi paigutus (8 Veeb Eesmargid) pole veel tehtud.
 
 ## Eesmärgi detail ja kandmine (L5)
 
-- Tähtajata eesmärgi (Puhvrifond) detaili disainis pole: praegu ruudud „Plaanis“ / „Puudu“ ja tekst „Tähtaega pole, kanna siis, kui saad.“ Soovitatud kanne on siis plaanitud summa (Puhvrifondil 0 → soovituse nuppu pole).
+- Tähtajata eesmärgi (Puhvrifond) detaili disainis pole: enne esimest kannet ruudud „Plaanis“ / „Puudu“ ja tekst „Tähtaega pole, kanna siis, kui saad.“; pärast seda „Soovituslik kuumakse“ aknas ainult „Muu“ (plaanitud 0 → soovitust pole).
 - Kasutaja leitakse ühise eesmärgi liikmete seast eesnime järgi (`kasutaja.nimi` esimene sõna = `liige.nimi`) → backendiga saab liige kasutaja id.
 - Kanne muudab ainult eesmärgi kogutud summat (ja kasutaja panust) ning konto jääki. Tehingute nimekirja kannet ei lisata ja eelarve numbrid ei muutu.
 - Kandmise paneelis (`EesmargiPopup`) on konto valik brauseri `<select>` (nagu tehingu lisamisel). Hiljem võib teha oma valiku paneeli.
@@ -85,7 +81,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Palgapäeva saab valida 1–28. 29–31 pole igas kuus olemas ja `periood()` ei oska neid veel („kuu viimane päev“) → kui vaja, lisada see valik ja arvutus.
 - Samm 1: „Miks palgapäev loeb?“ aken on disainis ainult veaolekus (2c), aga näidatakse alati (sama samm, kasulik info).
-- Samm 3: esimese eesmärgi sihtsumma väli on lisatud (kasutaja otsus: vaikesumma, mida saab kohe muuta). Disainis seda pole. Tähtaega ei küsita (tahtaeg null) → eesmärgi muutmise vorm (etapp 2).
+- Samm 3: esimese eesmärgi sihtsumma väli on lisatud (kasutaja otsus: vaikesumma, mida saab kohe muuta). Disainis seda pole. Tähtaega ei küsita (tahtaeg null); selle saab lisada eesmärgi muutmise vormis.
 - Samm 4: fookusaknas on RingiMuster (FookusAken), disainis 2f mustrit pole.
 - Onboarding kirjutab üle palga (esimene püsiv tuluallikas), püsikulud ja kategooriate limiidid; tehingud ja olemasolevad eesmärgid jäävad alles. Püsikulude nimed on eesti keeles (nagu näidisandmetes).
 - Liising ja Kindlustus saavad sisse lülitades `maksepaev: null`; püsikulude lehel on neil „Maksepäev määramata“ ja muutmisel tuleb päev valida.
@@ -135,7 +131,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Tulud (E1)
 
 - Veebi paigutus (8 Veeb Eelarve, Tulud) pole tehtud, veebis on mobiili paigutus laiemalt (nagu Kulude vaates).
-- Suunamise valikutes on eesmärgi enda illustratsioon eesmärgi värvis; disainis on joonikoonid kategooria toonis. Eesmärgid on andmete järjekorras (Uus diivan, Lissaboni reis, Puhvrifond); disainis on Puhvrifond enne Lissabonit (R4 järjekord: maas olevad, siis Puhvrifond) → assistendi reeglikihiga (E4) järjestada.
+- Suunamise valikutes on eesmärgi enda illustratsioon eesmärgi värvis; disainis on joonikoonid kategooria toonis. Eesmärgid on andmete järjekorras (Uus diivan, Lissaboni reis, Puhvrifond); disainis on Puhvrifond enne Lissabonit (R4 järjekord: maas olevad, siis Puhvrifond) → kui vaja, järjestada nagu R4.
 - Tuluallikat saab muuta (Eelarve → „…“ → Tulud ja palgapäev), aga mitte kustutada; „Tuluallikas lisatud“ teatel pole „Võta tagasi“ nuppu.
 - Tulu lisamine ja kinnitamine ei muuda konto jääki (nagu kulude puhul). Suunamine eesmärgile vähendab konto jääki (sama `kanna()` nagu kandmisel).
 - Vaba raha alla suunatud lisatulu suurendab ainult selle perioodi vaba raha Ülevaates (kasutaja otsus). Planeerija kuine arvestus (kasutamata raha 165 €) ei muutu.
@@ -146,7 +142,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Konto (E2)
 
-- Read Profiil, Turvalisus, Kontod, Jagamine, Privaatsusrežiim, Teavitused, Privaatsus ja andmed, Ekspordi andmed on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3). Disaini väärtused paremal (3, 10., 2, „Sees“) ja nool tulevad koos alamlehtedega. Kategooriate, püsikulude ning sissetuleku ja palgapäeva ridu Kontol pole (T6, need on Eelarve menüüs).
+- Read Profiil, Turvalisus, Kontod, Jagamine, Privaatsusrežiim, Teavitused, Privaatsus ja andmed, Ekspordi andmed on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3). Disaini väärtused paremal (3, 10., 2, „Sees“) ja nool tulevad koos alamlehtedega. Kategooriate, püsikulude ning sissetuleku ja palgapäeva ridu Kontol pole (T6): kategooriad ning tulud ja palgapäev on Eelarve „…“ menüüs, püsikulud Eelarve lehel kategooriate all.
 - Bänneri ja profiilipildi pliiatsinupud on keelatud → profiili muutmine (3n, etapp 3).
 - Keele valik on `AlumineLeht` (prompti järgi); disainis on see eraldi leht 3v.
 - Päise kolme punktiga nupp ei tee midagi.
@@ -162,12 +158,9 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - `KinnitusDialoog`i hoiatusikoon (`hoiatus`) on prompti järgi lisatud; disaini kinnitusakendes (4a, 3r, 3z) ikooni pole. Kasutada ainult pöördumatu tegevuse korral (eesmärgi või konto kustutamine).
 - `SoovitusKaart`i näited `/naidised` lehel kasutavad disaini näiteteksti (`naidised.r1_tekst` jt). Päris tekstid ja numbrid tulevad reeglikihist `arvutused/assistent.js` (E4); `soovitus.*` all on üldised tekstid (Mõtlen…, Miks?, Hiljem, liiga vähe andmeid, viga), mida E4 ja E5 kasutavad.
 - Disainis 7 (liiga vähe andmeid) on kaardi päise täpiring heledam; praegu on kõigil olekutel sama logo.
-- Positiivse kaardi (R5) sulgemine ja „Hiljem“ ei tee `/naidised` lehel midagi → E5 (peidab kaardi, `localStorage`).
 
 ## Assistendi reeglikiht (E4)
 
-- Planeeri lehel on soovituse tekst tehtud funktsiooniga `tekst()` (`Planeeri.jsx`). Kui vihjeread (E6) või teised lehed vajavad soovituse teksti, tõsta see ühte kohta.
-- Kui soovitus kinnitatakse, kaob see ise (tingimus ei kehti enam). „Minu plaanid“ ajalugu ja tagasivõtmine → E5.
 - R2 „Selge“ ja „Hiljem“ peidavad kaardi kuupäeva järgi; kui kasutaja vahetab seadmes kuupäeva, ei tule kaart varem tagasi (tana tuleb Providerist).
 
 ## Uus ja muuda eesmärki (E7)
@@ -208,7 +201,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Püsikulud (E9)
 
-- Prompt nimetas Ülevaate „lähenevate püsikulude akent“, aga seda pole disainis ega äpis → jäeti ära (kasutaja otsus, disain on õige). Püsikulude lehele viivad Ülevaate 1b „Lisa püsikulud“ ja Konto rida „Püsikulud“.
+- Prompt nimetas Ülevaate „lähenevate püsikulude akent“, aga seda pole disainis ega äpis → jäeti ära (kasutaja otsus, disain on õige). Püsikulude leht (`/pysikulud`) avaneb Ülevaate 1b „Lisa püsikulud“ lingist; sama nimekiri on Eelarve lehel kategooriate all.
 - Lisamise paneelis on ikooni valik (arve + 6 püsikulude ikooni disainist 2d); disainis 3k ikooni valikut pole, välimus on nimekirja rea ikooni järgi. Varem lisatud „muu“ ikooniga püsikulud näitavad kolme täppi, kuni neid muudetakse (siis vaikimisi arve).
 - Veebi paigutus (8 Veeb Ülevaade, Püsikulud: „< Ülevaade“ ja suur pealkiri vasakul) pole tehtud; veebis on leht 640px veerus keskel tavalise päisega.
 - Püsikulu kustutamine on kohe (Teade + „Võta tagasi“), kinnitusdialoogi pole (disainis kustutamist pole).
@@ -219,7 +212,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kategooriate lehte (3t) ja muutmist (3u) saab kasutada, aga kategooriat kustutada ei saa (disainis pole). Kustutamine vajab otsust, mis saab selle kategooria tehingutest → etapp 3.
 - 3u disainis on valitud ikoonil väline rõngas (`0 0 0 3px #fff, 0 0 0 4.5px`); siin on meie reegel: õhuke tume rõngas sees, lisavarju pole.
 - Prompt nimetas Eelarve lisamisnuppu tekstinupuks; disainis 1c on see väike katkendjoonega pill „+ Lisa kategooria“ → tehtud disaini järgi.
-- Planeeri R1 eelvaade „Muudan ise“ ei vii enam kategooria lehele, vaid avab limiidi paneeli samal lehel.
 
 ## Eesmärgi ajutine peatamine (E10, R7)
 
@@ -231,11 +223,10 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Peatuse plaan jääb „Minu plaanid“ alla ka pärast peatuse lõppu; „Võta tagasi“ ei muuda siis midagi.
 - `/naidised` nupp „Laadi R7 stsenaarium“ muudab andmeid (Puhvrifond 50 € kuus, Toidu limiit 445 €); tagasi „Taasta näidisandmed“.
 
-## Planeeri (etapp 2 ja 3)
+## Planeeri
 
-- „Küsi assistendilt“ aknas on disainis vaba teksti väli „Küsi või kirjuta, mida soovid saavutada…“ ja saatmisnupp (vestlus, etapp 3) → praegu tekst „Mida soovid saavutada?“ ja teemad (L8).
+- „Küsi Planeerijalt“ aknas on disainis vaba teksti väli „Küsi või kirjuta, mida soovid saavutada…“ ja saatmisnupp (vestlus, etapp 3) → praegu tekst „Mida soovid saavutada?“ ja teemad (L8).
 - Päise mutrivõtme nupp (assistendi seaded, 4n) on keelatud → etapp 3. Disainis on täidetud ikoon, praegu sama kujuga joonikoon.
-- R1 eelvaate „Muudan ise“ viib kategooria lehele; limiitide muutmine ise tuleb etapis 3.
 - R4 kinnitamine Planeeris näitab teadet (nagu R1 ja R3), mitte Tulude kinnituslehte 3d.
 - Mitu R1 kaarti võivad pakkuda sama doonorit; pärast ühe kinnitamist arvutatakse teised uuesti.
 - Lugemata täpp: soovitus loetakse nähtuks, kui Planeeri leht on avatud (localStorage `"nahtudSoovitused"`). R6 täppi ei tekita.
