@@ -259,7 +259,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Tehingud (T3)
 
-- Viga „Lisa tulu ei jõua Tuludesse“: andmeallikas oli sama (Provideri `tehingud`) ja „Laekunud kokku“ kasvas, aga tuluallikata „Muu tulu“ polnud kusagil näha. Nüüd on tuluallikate all rida „Muu tulu“ ja allika all „Näita kõiki“, kui laekumisi on vähemalt 2 (kasutaja otsus; disainis neid pole). Tulude lehel on kõik uuem ees (kasutaja soov): tuluallikate read viimase laekumise järgi (disainis on Palk esimene), laekumised ja suunamata aken (uusim suunamata tulu; järgmine tuleb pärast selle suunamist). R4 soovitus Planeeris võtab endiselt vanima (suunamata tulude valik võeti kasutaja soovil ära).
+- Viga „Lisa tulu ei jõua Tuludesse“: andmeallikas oli sama (Provideri `tehingud`) ja „Laekunud kokku“ kasvas, aga tuluallikata „Muu tulu“ polnud kusagil näha. Nüüd on tuluallikate all rida „Muu tulu“ ja allika all „Näita kõiki“, kui laekumisi on vähemalt 2 (kasutaja otsus; disainis neid pole). Tulude lehel on kõik uuem ees (kasutaja soov): tuluallikate read: püsivad (palk) alati esimesena, siis viimase laekumise järgi; „Püsiv“ on hall silt (disainis tekst „Püsiv · …“), laekumised ja suunamata aken (uusim suunamata tulu; järgmine tuleb pärast selle suunamist). R4 soovitus Planeeris võtab endiselt vanima (suunamata tulude valik võeti kasutaja soovil ära).
 - Suunamise 40% (`SUUNA_OSA`) on kasutaja reegel; ülejäänu jääb uue suunamata tehinguna.
 - „Võta tagasi“ pärast osa suunamist teeb suunatud osa jälle suunamata, aga ei liida seda ülejäänuga kokku (jääb kaks suunamata tulu, summa kokku sama).
 - R4 soovitus (Planeeri) suunab endiselt kogu tulu, mitte 40%.

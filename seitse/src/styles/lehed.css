@@ -1945,6 +1945,13 @@
   min-height: 68px;
 }
 
+/* Püsiva tuluallika hall silt "Püsiv" allteksti ees */
+.tuluallikad .rida-alltekst .silt-hall {
+  margin: 2px 6px 2px 0;
+  padding: 1px 8px;
+  background: var(--hele-rada);
+}
+
 /* Iga tuluallikas: rida, "Näita kõiki" ja lahti olles laekumised; vahel eraldusjoon */
 .tuluallikas + .tuluallikas {
   border-top: 1px solid var(--eraldusjoon);

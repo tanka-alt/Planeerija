@@ -58,19 +58,22 @@ function Tulud() {
     return new Date(kuupaev).toLocaleDateString(keel, { day: "numeric", month: kuu });
   }
 
-  // Tuluallika rea alltekst: "Püsiv · iga kuu 10. kuupäeval", "Ebaregulaarne · ei arvestata ette", "Kord aastas · aprillis"
+  // Tuluallika rea alltekst: püsival hall silt "Püsiv" + "iga kuu 10. kuupäeval"; "Ebaregulaarne · ei arvestata ette", "Kord aastas · aprillis"
   function alltekst(allikas) {
     if (allikas.sagedus === "aasta") {
       return t("tulud.sagedus_aasta") + " · " + t("kuud_ines." + allikas.kuu);
     }
-    const tyyp = t("tulud." + allikas.tyyp);
+    let tekst = allikas.arvestaEtte ? t("tulud.arvestatakse_ette") : t("tulud.ei_arvestata_ette");
     if (allikas.sagedus === "kuu") {
-      return tyyp + " · " + t("tulud.iga_kuu", { paev: allikas.paev });
+      tekst = t("tulud.iga_kuu", { paev: allikas.paev });
     }
     if (allikas.sagedus === "kaks_nadalat") {
-      return tyyp + " · " + t("tulud.iga_2_nadalat");
+      tekst = t("tulud.iga_2_nadalat");
     }
-    return tyyp + " · " + (allikas.arvestaEtte ? t("tulud.arvestatakse_ette") : t("tulud.ei_arvestata_ette"));
+    if (allikas.tyyp === "pysiv") {
+      return <><Silt variant="hall">{t("tulud.pysiv")}</Silt>{tekst}</>;
+    }
+    return t("tulud." + allikas.tyyp) + " · " + tekst;
   }
 
   // Ikoon tüübi järgi: püsiv = kohver, kord aastas = kviitung, muu lisatulu = säde
@@ -98,13 +101,19 @@ function Tulud() {
   }
 
   // Tuluallikad ekraanile: igal oma laekumised perioodis; tuluallikata tulud ("Muu tulu") eraldi reana, kui neid on.
-  // Uuem ees: viimati laekunud allikas üleval; laekumiseta allikad (oodatud, kord aastas) nende all, hiljem lisatud ees
+  // Järjekord: kõigepealt püsivad (palk), siis uuem ees: viimati laekunud allikas üleval; laekumiseta allikad
+  // (oodatud, kord aastas) nende all, hiljem lisatud ees
   const read = tuluallikad.map(allikas => ({ voti: allikas.id, allikas, laekumised: laekumisedPerioodis(tehingud, allikas.id, algus, lopp) }));
   const muuTulud = laekumisedPerioodis(tehingud, null, algus, lopp);
   if (muuTulud.length > 0) {
     read.push({ voti: "muu", allikas: null, laekumised: muuTulud });
   }
   read.sort((a, b) => {
+    const aPysiv = a.allikas !== null && a.allikas.tyyp === "pysiv";
+    const bPysiv = b.allikas !== null && b.allikas.tyyp === "pysiv";
+    if (aPysiv !== bPysiv) {
+      return aPysiv ? -1 : 1;
+    }
     if (a.laekumised.length > 0 && b.laekumised.length > 0) {
       return uuemEnne(a.laekumised[0], b.laekumised[0]);
     }
