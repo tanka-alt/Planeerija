@@ -8,7 +8,7 @@
 
 Assistent ehitatakse kahes kihis:
 
-1. **Reeglikiht** (MVP, töötab alati): reeglid R1–R7 allpool. Kõik soovitused tulevad siit, ka ilma internetita.
+1. **Reeglikiht** (MVP, töötab alati): reeglid R1–R8 allpool (R8 ainult vestluses). Kõik soovitused tulevad siit, ka ilma internetita.
 2. **AI kiht** (lisa, pärast backendi): sõnastab reeglikihi soovitused loomulikumalt ja vastab planeerija vabale tekstile. AI saab ainult koondnumbreid (kategooriate summad, eesmärkide seis), mitte tehingute märkeid ega nimesid. AI päring käib alati läbi backendi. API-võti ei ole kunagi front-endi koodis.
 
 ## Kus assistent elab
@@ -37,6 +37,7 @@ Teistel ekraanidel on ainult fakt ("40 € üle plaani", "veidi maas") ja väike
 ### Vestlus (AI kiht)
 - Kasutaja küsib vabas vormis, näiteks "Kas saan endale lubada 300 € telefoni?".
 - Assistent vastab ainult `arvutused/` funktsioonide numbrite põhjal. Kui vastus nõuaks arvutust, mida süsteemis pole, ütleb ta seda ausalt.
+- Ostu küsimusele vastab R8 („Ost“). Muudatusi pakub vestlus ainult reeglikihi tüüpidena (R1, R3, R4, R7, R8) ja need rakendatakse sama funktsiooniga nagu Planeeri soovitused (`rakendaSoovitus()`).
 - Kui vastus tähendab muudatust eelarves, näitab assistent vestluses soovituskaarti koos eelvaatega. Midagi ei muutu ilma kinnituseta.
 - Teemaväliste küsimuste korral suunab ta viisakalt tagasi eelarve ja eesmärkide juurde. Investeerimisnõu ta ei anna.
 - Ilma internetita: "Vabas vormis küsimused vajavad internetti. Soovitused ja planeerija töötavad edasi."
@@ -163,6 +164,74 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Kontrollnäide (demo `/naidised` „Laadi R7 stsenaarium“: Puhvrifond 50 €, Toidu limiit 445 €):** kasutamata 1265 − 1035 − 210 = 20 < 60. Doonor Puhvrifond, L = 50, G = 1440 − 9 × 100 = 540, 540 / 50 = 10,8 → N = 3, kuni 23.12.2026. Pärast: diivan 150 € kuus (150 / 160 ikka veidi maas), Puhvrifond 0 €, kasutamata 20 €; järgmisena pakub R3 10 €.
 - **Kontrollnäide 2:** diivan plaanis 150, kasutamata 0, Puhvrifond 50 → G = 90, N = 2; peatuse ajal 200 ≥ 160 graafikus; pärast (3000 − 1960) / 7 = 148,6 ≤ 150.
 - **Kontrollnäide 3:** Lissaboni reis (ühine) pole kunagi doonor. Tähtajaga doonor 600 / 1 200, 12 kuud, plaanis 60: N = 3 → 600 / 9 = 66,67 > 60, pole doonor; plaanis 70 → on doonor.
+
+### R8 · Ost (vestluses)
+- **Kus:** ainult vestluses, kui kasutaja küsib, kas ta saab lubada ostu X € (näiteks „Kas saan endale lubada 300 € telefoni?“). Planeeri kaarti ega vihjet pole. Vestlus kasutab R8-t, oma arvutusloogikat serveris ega vestluses pole.
+- **Sisend:** ostu summa X; **alles** = vaba raha − kulutatud (sama mis Ülevaates, 725 €); päevi palgapäevani (17); kategooriad (limiit, kulutatud).
+- **Mõisted:**
+  - päevaraha praegu = `paevarytm(alles, päevi)`, päevaraha pärast ostu = `paevarytm(alles − X, päevi)`;
+  - **puutumata** = limiit − kulutatud (mitte alla 0); **puutumata kokku** = kõigi kategooriate puutumata (ka Toit), ehk raha, mida perioodi lõpuni on veel plaanis kulutada.
+- **Päevaraha on mõistlik**, kui pärast ostu jätkub raha kõigi kategooriate plaanitud kulutusteks: alles − X ≥ puutumata kokku (päevaraha pärast ostu ≥ puutumata kokku / päevi).
+- **Tulemus (järjekorras):**
+  1. **„ei_jatku“:** X > alles. Ostu ei saa sellest perioodist teha; Planeerija pakub osta pärast palgapäeva. Muudatust pole.
+  2. **„jah“:** alles − X ≥ puutumata kokku. Vastus „jah“, muudatust pole.
+  3. **„karbetega“:** muidu **puudu** = puutumata kokku − (alles − X), ülespoole täiseuroni. Puudu kärbitakse **sama reegliga nagu Auto voos** (`jaotaKarped()`, `MIN_OSA`): kategooriate valik on sama, mis Auto voo küsimuses 3/5 (kõik mittekaitstud kategooriad; Toit ja püsikulud on lukus), vestluses on valitud kõik; kärbitakse ainult puutumata osa (juba kulutatud raha ei saa ostuks vabastada), seega kategooria, kus puutumata on 0 (näiteks üle limiidi Väljas söömine), jääb välja. Igast sama protsent, täiseurodeks; ükski kategooria ei kaota üle 60% oma puutumata rahast. Uus limiit = limiit − kärbe. Planeerija pakub **konkreetse kärpe SoovitusKaardina** (eelvaade: kategooria, limiit vana → uus, vahe; Kinnita · Hiljem); kinnitamine rakendab muudatuse `muudaLimiite()` kaudu.
+  4. **„ei_soovita“:** kärbe läheks üle 60% (`jaotaKarped` → `lubatud: false`). Planeerija ütleb, et praegu see ost eelarvesse ei mahu, ja pakub osta pärast palgapäeva. Muudatust pole.
+- **Arvutus:** uus funktsioon `ost(summa, alles, paevi, kategooriad)` failis `arvutused/planeerija.js` (kasutab `paevarytm()`, `jaotaKarped()`, `MIN_OSA`; uut kärpimise loogikat pole). Tagastab `{ tulemus, allesParast, paevasPraegu, paevasParast, puutumataKokku, puudu, read: [{ id, nimi, praegu, uus }] }`.
+- **Kinnitamine:** `rakendaSoovitus()` reegliga R8 → `muudaLimiite()`, plaan „limiidid“ („Minu plaanid“, „Võta tagasi“ nagu R1).
+- **Tekst („jah“):** „Jah. Sul on alles {alles} € ja palgapäevani {päevi} päeva. Pärast {X} € ostu jääb {pärast} €, ehk umbes {päevas pärast} € päevas praeguse {päevas praegu} € asemel.“
+- **Tekst („karbetega“):** „Saad küll: sul on alles {alles} € ja palgapäevani {päevi} päeva. Pärast {X} € ostu jääb {pärast} €, ehk umbes {päevas pärast} € päevas praeguse {päevas praegu} € asemel. Plaanitud kulutusteks jääks siis {puudu} € puudu, seega soovitan neid veidi kärpida.“ Kaart: tekst „Kärbime limiite {puudu} € võrra, et {X} € ost mahuks eelarvesse.“, tabel ridadest, kokkuvõte „Limiidid kokku {vana} € → {uus} €. Pärast ostu jätkub raha kõigi plaanitud kulutusteks.“, tegevused **Kinnita** · **Hiljem**.
+- **Tekst („ei_soovita“ / „ei_jatku“):** „Praegu see ost eelarvesse ei mahu: pärast {X} € ostu jääks {pärast} € ({päevas pärast} € päevas). Mugavam oleks osta pärast palgapäeva ({palgapäev}).“ Muudatust pole.
+- AI kiht võib vastuse sõnastada loomulikumalt, aga numbrid ja kaart tulevad alati R8-st.
+- **Kontrollnäited** (näidisandmed, tana 23.09.2026: alles 725 €, 17 päeva, päevaraha praegu 725 / 17 ≈ 43 €; puutumata Toit 140, Väljas söömine 0, Transport 55, Meelelahutus 80, Riided 100, Muu 65 → kokku 440; kärbitav 300):
+  - **100 €:** 625 ≥ 440 → „jah“, pärast 625 €, ≈ 37 € päevas.
+  - **300 € telefon:** 725 − 300 = 425 €, 425 / 17 ≈ 25 € päevas (praegu 43 €). 425 < 440 → „karbetega“, puudu 15 € (5% kärbitavast): Transport −3 (120 → 117), Meelelahutus −4 (120 → 116), Riided −5 (100 → 95), Muu −3 (100 → 97).
+  - **400 €:** 325 €, ≈ 19 € päevas; puudu 115 € (38%): Transport −21 (→ 99), Meelelahutus −31 (→ 89), Riided −38 (→ 62), Muu −25 (→ 75).
+  - **600 €:** 125 €, ≈ 7 € päevas; puudu 315 € > 300 € kärbitavat (üle 60%) → „ei_soovita“.
+  - **800 €:** 800 > 725 → „ei_jatku“.
+- **Kontrollnäide (vestlus, 300 € telefon), täpne vastus ja kaart:**
+  - Vestluse mull: „Saad küll: sul on alles 725 € ja palgapäevani 17 päeva. Pärast 300 € ostu jääb 425 €, ehk umbes 25 € päevas praeguse 43 € asemel. Plaanitud kulutusteks jääks siis 15 € puudu, seega soovitan neid veidi kärpida.“
+  - SoovitusKaart (eelvaade): „Kärbime limiite 15 € võrra, et 300 € ost mahuks eelarvesse.“
+
+    | Kategooria | Praegu | Uus | Vahe |
+    |---|---|---|---|
+    | Transport | 120 € | 117 € | −3 € |
+    | Meelelahutus | 120 € | 116 € | −4 € |
+    | Riided | 100 € | 95 € | −5 € |
+    | Muu | 100 € | 97 € | −3 € |
+
+    Kokkuvõte: „Limiidid kokku 940 € → 925 €. Pärast ostu jätkub raha kõigi plaanitud kulutusteks.“ Nupud: **Kinnita** · **Hiljem**.
+  - **Kinnita:** `rakendaSoovitus()` (R8) → `muudaLimiite([{ id: "transport", limiit: 117 }, { id: "meelelahutus", limiit: 116 }, { id: "riided", limiit: 95 }, { id: "muu", limiit: 97 }])`, plaan „limiidid“ „Minu plaanid“ alla; Teade „Limiidid uuendatud.“ + „Võta tagasi“ (`votaPlaanTagasi()` taastab 120 / 120 / 100 / 100). **Hiljem:** kaart kaob, limiidid ei muutu.
+  - Kontroll: 3 + 4 + 5 + 3 = 15; iga kategooria kaotab ≈ 5% oma puutumata rahast (≤ 60%); uute limiitidega puutumata kokku 425 € = alles pärast ostu 425 €.
+
+## Vestlus: tüüpilised küsimused ja reeglid
+
+| Kasutaja küsimus (näide) | Reegel | Mida Planeerija teeb |
+|---|---|---|
+| „Kas saan endale lubada 300 € telefoni?“ | **R8** | jah / kärbetega (limiitide eelvaade) / ei soovita / ei jätku |
+| „Väljas söömine läks üle, mis nüüd?“ | **R1** | pakub raha ümbertõstmist doonorkategooriast (eelvaade, Kinnita) |
+| „Kas mõni kategooria hakkab otsa saama?“ | **R2** | ütleb, millise kategooria limiidist on vähe alles (muudatust pole) |
+| „Kas jõuan diivaniga õigeks ajaks?“ / „Miks diivan on veidi maas?“ | **R3** | staatus ja ettepanek suurendada kuist sissemakset kasutamata rahast |
+| „Sain lisatööst 180 €, kuhu see panna?“ | **R4** | soovitab eesmärki või vaba raha (suunamine, Kinnita) |
+| „Kas saaksin diivanile rohkem panna, kui Puhvrifond ootab?“ | **R7** | ajutine peatamine (eelvaade, Kinnita) |
+| „Kuidas mul läheb?“ | **R5** (või R1–R4, kui midagi on viltu) | positiivne tagasiside või esimene aktiivne soovitus |
+| „Mida soovitad?“ (uus kasutaja) | **R6** | ütleb, et vajab paari päeva andmeid |
+| „Palju ma päevas kulutada võin?“ / „Palju mul alles on?“ | info (reeglit pole vaja) | `vaata_eelarvet`: alles, päevi, € päevas |
+| „Kuidas eesmärkidel läheb?“ | info (R3 staatused) | `vaata_eesmarke`: protsent, puudu, staatus |
+
+**Pole kaetud** (Planeerija ütleb ausalt, et seda ta ei oska, ja suunab äpi õigesse kohta):
+
+| Kasutaja küsimus (näide) | Miks pole kaetud / kuhu suunata |
+|---|---|
+| „Tahan 9 kuuga autoks 3 000 € koguda“ | Planeerija Auto voog on eraldi (`/planeeri/auto/1`), vestluses seda läbi ei tehta |
+| „Millal ma diivani kätte saan, kui panen 200 € kuus?“ | „kuid sissemakse järgi“ arvutust pole (`vajalikSissemakse` on vastupidi) |
+| „Palju mul kuus kasutamata raha jääb?“ | `kasutamataRaha()` on olemas, aga ühtegi vestluse tööriista ega reeglit pole |
+| „Muuda Toidu limiit 400 €-ks“ / „Lisa kulu 20 €“ | vestlus ei tee käsitsi muudatusi ega lisa tehinguid (Eelarve, „Lisa kulu“) |
+| „Kuhu mu raha läks? Mis oli suurim kulu?“ | tehinguid serverisse ei saadeta (privaatsus) → Eelarve, Kulud |
+| „Võta Lissabonist raha välja“ | väljakanne on eesmärgi menüüs (ühisel nõusolekuga), reeglit pole |
+| „Tuleta palgapäeval meelde“ | teavitusi pole (K4 on ainult seadistus) |
+| Laen, krediit, investeerimine, aktsiad | investeerimisnõu Planeerija ei anna |
+| Teemaväline (ilm, retseptid jne) | viisakalt tagasi eelarve ja eesmärkide juurde |
 
 ## Olekud (kehtivad igale soovitusele)
 

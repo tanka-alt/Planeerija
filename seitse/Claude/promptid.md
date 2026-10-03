@@ -102,7 +102,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 Tehakse ainult siis, kui etapp 2 (sh E9b) on valmis ja testitud. Järjekord on tähtsuse järgi: kui aeg saab otsa, jääb lõpp ära.
 Iga prompti juurde käib: vaata disainist (ekraanid leiad disain/0 Sisukord.dc.html failist); kasutaja viimased soovid kehtivad disaini ees; kui midagi on ebaselge, küsi enne. Kasutajale on assistent alati "Planeerija". Kasuta olemasolevaid komponente.
 
-## [ ] K6a Planeerija vestlus ja server (lokaalselt)
+### [ ] K6a Planeerija vestlus ja server (lokaalselt)
 
 ```
 Täna töötab kõik minu arvutis (localhost). Renderit veel ei kasutata, see tuleb K6b-s.

@@ -531,7 +531,8 @@
     "minu_plaanid": "Minu plaanid",
     "plaanid_tyhi": "Siia jäävad kõik plaanid, mille kinnitad.",
     "vaata": "Vaata",
-    "seaded": "Planeerija seaded"
+    "seaded": "Planeerija seaded",
+    "kysi_valja": "Küsi või kirjuta, mida soovid saavutada…"
   },
   "soovitus": {
     "silt": "Soovitus",
@@ -910,5 +911,16 @@
     "naeb_tekst": "Kategooriate summad, eesmärkide seis ja palgapäev. Planeerija ei näe tehingute märkeid ega jaga sinu andmeid.",
     "lahtesta": "Lähtesta peidetud soovitused",
     "lahtestatud": "Peidetud soovitused on tagasi."
+  },
+  "vestlus": {
+    "pealkiri": "Planeerija",
+    "tyhi": "Küsi oma eelarve või eesmärkide kohta, näiteks „Kas saan endale lubada 300 € telefoni?“",
+    "viga": "Vastust ei õnnestunud koostada. Proovi uuesti.",
+    "proovi": "Proovi uuesti",
+    "internetita": "Vabas vormis küsimused vajavad internetti. Soovitused ja planeerija töötavad edasi.",
+    "kirjuta": "Kirjuta sõnum…",
+    "saada": "Saada",
+    "kinnitatud": "Muudatus tehtud.",
+    "limiit_muudetud": "{{kategooria}} limiit on nüüd {{summa}}."
   }
 }

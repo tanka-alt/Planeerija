@@ -225,7 +225,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Planeeri
 
-- „Küsi Planeerijalt“ aknas on disainis vaba teksti väli „Küsi või kirjuta, mida soovid saavutada…“ ja saatmisnupp (vestlus, etapp 3) → praegu tekst „Mida soovid saavutada?“ ja teemad (L8).
 - Päise mutrivõtme nupp (Planeerija seaded, 4n): disainis on täidetud ikoon, praegu sama kujuga joonikoon.
 - R4 kinnitamine Planeeris näitab teadet (nagu R1 ja R3), mitte Tulude kinnituslehte 3d.
 - Mitu R1 kaarti võivad pakkuda sama doonorit; pärast ühe kinnitamist arvutatakse teised uuesti.
@@ -287,6 +286,14 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Planeerija seaded (K1)
 
-- Lüliti „AI sõnastus ja vestlus“ asemel on Silt „Tulekul“ → vestlus ja server (K6).
-- Disainis on seadete all ka „Kustuta vestluste ajalugu“; vestlust veel pole → K6.
+- Disainis on seadete all ka „Kustuta vestluste ajalugu“: praegu pole (vestlus on sessionStorage'is ja kaob brauseri sulgemisel).
 - Kui soovitused on välja lülitatud, on Planeeri lehel soovituste koht tühi (eraldi teksti „Soovitused on välja lülitatud“ pole).
+
+## Planeerija vestlus ja server (K6a)
+
+- Vestluse mälu on serveri mälus (`Map`): serveri taaskäivitusel (ja Renderis magama jäämisel) Planeerija unustab varasema vestluse; front-endi sõnumid jäävad (sessionStorage).
+- Kiirvastused pakub mudel ise; mõni neist võib olla asi, mida äpp ei oska (nt „Tuleta palgapäeval meelde“) → nupp saadab selle lihtsalt küsimusena.
+- Muudatuse eelvaate tabeli päises on „Kategooria“, ka ridadel „Vaba raha pärast ostu“ ja „Päevas“ (SoovitusKaart on tehtud limiitide jaoks).
+- Muudatus on ainult kategooria limiit (`paku_limiidi_muutust`); teisi muudatusi (eesmärgi sissemakse jm) Planeerija vestluses veel pakkuda ei oska.
+- Vastus on ainult eesti keeles (ka inglise keele valikuga).
+- `GEMINI_MODEL` on sama mis vinylhub-agentis (`gemini-3.1-flash-lite`); kui Gemini annab „model not found“, vali kehtiv nimi.

@@ -88,8 +88,8 @@ function EelarveContextProvider({ children }) {
     localStorage.removeItem("peidetudSoovitused");
   }
 
-  // Planeerija seaded (K1): { naitaSoovitusi }; localStorage võti "planeerijaSeaded"
-  const [planeerijaSeaded, setPlaneerijaSeaded] = useState(JSON.parse(localStorage.getItem("planeerijaSeaded")) || { naitaSoovitusi: true });
+  // Planeerija seaded (K1, K6a): { naitaSoovitusi, ai } (ai = AI sõnastus ja vestlus); localStorage võti "planeerijaSeaded"
+  const [planeerijaSeaded, setPlaneerijaSeaded] = useState({ naitaSoovitusi: true, ai: true, ...JSON.parse(localStorage.getItem("planeerijaSeaded")) });
   function muudaPlaneerijaSeadeid(muutused) {
     setPlaneerijaSeaded(vanad => {
       const uued = { ...vanad, ...muutused };

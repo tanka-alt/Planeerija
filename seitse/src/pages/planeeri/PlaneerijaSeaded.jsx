@@ -1,5 +1,5 @@
 // PlaneerijaSeaded.jsx – Planeerija seaded /planeeri/seaded (disain 4n, Planeeri päise mutrivõtmest): "Näita soovitusi" (lüliti),
-// "AI sõnastus ja vestlus" ("Tulekul", vajab serverit), "Mida Planeerija näeb", "Lähtesta peidetud soovitused".
+// "AI sõnastus ja vestlus" (lüliti: väljas = vestlust pole, K6a), "Mida Planeerija näeb", "Lähtesta peidetud soovitused".
 // Seaded salvestab Provider localStorage'isse (võti "planeerijaSeaded")
 import { useContext } from "react";
 import { useTranslation } from "react-i18next";
@@ -10,7 +10,6 @@ import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
 import Ikoon from "../../components/Ikoon";
 import Luliti from "../../components/Luliti";
-import Silt from "../../components/Silt";
 
 function PlaneerijaSeaded() {
   const { t } = useTranslation();
@@ -27,7 +26,7 @@ function PlaneerijaSeaded() {
     <div className="leht planeerija-seaded">
       <Pais pealkiri={t("seaded.pealkiri")} />
 
-      {/* Lülitid: soovitused sees/väljas; AI sõnastus ja vestlus tuleb serveriga (K6) */}
+      {/* Lülitid: soovitused sees/väljas; AI sõnastus ja vestlus sees/väljas (väljas olekus vestlust pole) */}
       <Aken>
         <div className="seaded-read">
           <div className="seaded-rida">
@@ -41,7 +40,7 @@ function PlaneerijaSeaded() {
               <span className="rida-nimi">{t("seaded.ai")}</span>
               <span className="rida-alltekst">{t("seaded.ai_tekst")}</span>
             </span>
-            <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
+            <Luliti sees={planeerijaSeaded.ai} muuda={uus => muudaPlaneerijaSeadeid({ ai: uus })} silt={t("seaded.ai")} />
           </div>
         </div>
       </Aken>

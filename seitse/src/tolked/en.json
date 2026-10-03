@@ -531,7 +531,8 @@
     "minu_plaanid": "My plans",
     "plaanid_tyhi": "All the plans you confirm will appear here.",
     "vaata": "View",
-    "seaded": "Planner settings"
+    "seaded": "Planner settings",
+    "kysi_valja": "Ask or write what you want to achieve…"
   },
   "soovitus": {
     "silt": "Suggestion",
@@ -910,5 +911,16 @@
     "naeb_tekst": "Category totals, goal progress and payday. The Planner doesn't see transaction notes or share your data.",
     "lahtesta": "Reset hidden suggestions",
     "lahtestatud": "Hidden suggestions are back."
+  },
+  "vestlus": {
+    "pealkiri": "Planner",
+    "tyhi": "Ask about your budget or goals, for example “Can I afford a €300 phone?”",
+    "viga": "Couldn't put together an answer. Please try again.",
+    "proovi": "Try again",
+    "internetita": "Free-form questions need the internet. Suggestions and the planner keep working.",
+    "kirjuta": "Write a message…",
+    "saada": "Send",
+    "kinnitatud": "Change made.",
+    "limiit_muudetud": "{{kategooria}} limit is now {{summa}}."
   }
 }

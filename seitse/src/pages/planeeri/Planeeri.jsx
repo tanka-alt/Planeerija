@@ -2,7 +2,7 @@
 // R1 "Vaatame koos" avab paneeli "Tõstame raha ümber" (3l), R7 "Peata 3 kuuks" sama kujuga paneeli "Peatame ajutiselt";
 // kinnitamisel Teade + "Võta tagasi" (3m).
 // Demorežiimis ?olek=korras (R5, disain 4f) ja ?olek=uus (R6, disain 4g) – andmeid ei muudeta
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
@@ -49,6 +49,16 @@ function Planeeri() {
   }
   const naitaPlaanid = olek === "uus" ? [] : plaanid;
   const esimene = nimekiri[0];
+
+  // "Küsi Planeerijalt": küsimus vestlusesse (Vestlus.jsx saadab selle kohe)
+  const kysimusRef = useRef();
+  function kysiPlaneerijalt(e) {
+    e.preventDefault();
+    const kusimus = kysimusRef.current.value.trim();
+    if (kusimus !== "") {
+      navigate("/planeeri/vestlus", { state: { kusimus } });
+    }
+  }
 
   // R1 soovitus, mille "Tõstame raha ümber" paneel on lahti (null = kinni)
   const [eelvaade, setEelvaade] = useState(null);
@@ -264,9 +274,16 @@ function Planeeri() {
         </section>
       }
 
-      {/* Küsi assistendilt: teemad; Auto käivitab planeerija voo */}
+      {/* Küsi Planeerijalt: vaba tekst avab vestluse (kui AI on seadetes sees), teemad; Auto käivitab planeerija voo */}
       <Aken pealkiri={t("planeerija.kysi")}>
-        <p className="vaike">{t("planeerija.mida_saavutada")}</p>
+        {planeerijaSeaded.ai
+          ? <form className="vestlus-sisend planeeri-kysi" onSubmit={kysiPlaneerijalt}>
+              <label className="peidetud" htmlFor="planeeri-kysi">{t("planeerija.kysi_valja")}</label>
+              <input id="planeeri-kysi" ref={kysimusRef} type="text" autoComplete="off" placeholder={t("planeerija.kysi_valja")} />
+              <Nupp variant="ikoon" type="submit" silt={t("vestlus.saada")}><Ikoon nimi="kanna" suurus={20} /></Nupp>
+            </form>
+          : <p className="vaike">{t("planeerija.mida_saavutada")}</p>
+        }
         <div className="planeeri-teemad">
           <Link to="/planeeri/auto/1" className="planeeri-teema">{t("valik.auto")}</Link>
           {["reis", "kodu", "muu"].map(teema =>

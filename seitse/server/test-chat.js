@@ -1,0 +1,34 @@
+// test-chat.js – lihtne test: saadab serverile küsimuse koos näidisandmete koondnumbritega (Kertu, 23.09.2026).
+// Kasutus (teises terminalis, kui server töötab): node test-chat.js "Kas saan endale lubada 300 € telefoni?"
+const sonum = process.argv.slice(2).join(" ") || "Kas saan endale lubada 300 € telefoni?";
+
+const kokkuvote = {
+  tana: "2026-09-23", palgapaev: 10, paevi: 17, sissetulek: 2100, pysikulud: 835, kulutatud: 540,
+  kategooriad: [
+    { id: "toit", nimi: "Toit", limiit: 350, kulutatud: 210, kaitstud: true },
+    { id: "valjas_soomine", nimi: "Väljas söömine", limiit: 150, kulutatud: 190, kaitstud: false },
+    { id: "transport", nimi: "Transport", limiit: 120, kulutatud: 65, kaitstud: false },
+    { id: "meelelahutus", nimi: "Meelelahutus", limiit: 120, kulutatud: 40, kaitstud: false },
+    { id: "riided", nimi: "Riided", limiit: 100, kulutatud: 0, kaitstud: false },
+    { id: "muu", nimi: "Muu", limiit: 100, kulutatud: 35, kaitstud: false }
+  ],
+  eesmargid: [
+    { nimi: "Uus diivan", sihtsumma: 3000, kogutud: 1560, tahtaeg: "2027-06-01", plaanitudKuus: 100, liikmeid: 0, peatatudKuni: null },
+    { nimi: "Lissaboni reis", sihtsumma: 2400, kogutud: 960, tahtaeg: "2027-05-01", plaanitudKuus: 60, liikmeid: 3, peatatudKuni: null },
+    { nimi: "Puhvrifond", sihtsumma: 2000, kogutud: 800, tahtaeg: null, plaanitudKuus: 0, liikmeid: 0, peatatudKuni: null }
+  ]
+};
+
+console.log("Saadan: \"" + sonum + "\"\n");
+try {
+  const vastus = await fetch("http://localhost:" + (process.env.PORT || 3000) + "/planeerija", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sessionId: "test1", sonum, kokkuvote })
+  });
+  console.log("HTTP " + vastus.status);
+  console.log(JSON.stringify(await vastus.json(), null, 2));
+} catch (viga) {
+  console.error("Päring ebaõnnestus. Kas server töötab (cd server, npm run dev)?");
+  console.error(viga);
+}

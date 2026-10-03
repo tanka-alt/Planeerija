@@ -6,3 +6,7 @@ export const DEMOREZIIM = true;
 
 // mockAPI: kulud (/kulud) ja tulud (/tulud) laetakse siit (src/api/andmed.js); muud näidisandmed on kohalikud
 export const API_AADRESS = "https://6a917d2e7751d35ce47e889a.mockapi.io";
+
+// Planeerija serveri aadress (server/, K6a) tuleb keskkonnamuutujast VITE_PLANEERIJA_URL (fail .env.local, vt .env.example).
+// Puudub = vestlus ei saa serverit kutsuda ja näitab viga
+export const PLANEERIJA_URL = import.meta.env.VITE_PLANEERIJA_URL || "";
