@@ -170,24 +170,25 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Sisend:** ostu summa X; **alles** = vaba raha − kulutatud (sama mis Ülevaates, 725 €); päevi palgapäevani (17); kategooriad (limiit, kulutatud).
 - **Mõisted:**
   - päevaraha praegu = `paevarytm(alles, päevi)`, päevaraha pärast ostu = `paevarytm(alles − X, päevi)`;
-  - **puutumata** = limiit − kulutatud (mitte alla 0); **puutumata kokku** = kõigi kategooriate puutumata (ka Toit), ehk raha, mida perioodi lõpuni on veel plaanis kulutada.
-- **Päevaraha on mõistlik**, kui pärast ostu jätkub raha kõigi kategooriate plaanitud kulutusteks: alles − X ≥ puutumata kokku (päevaraha pärast ostu ≥ puutumata kokku / päevi).
+  - **puutumata** = limiit − kulutatud (mitte alla 0), ehk limiidi kasutamata osa; **puutumata kokku** = kõigi kategooriate puutumata (ka Toit), ehk raha, mida perioodi lõpuni on veel plaanis kulutada.
+- **Päevaraha on mõistlik**, kui pärast ostu jätkub raha kõigi kategooriate plaanitud kulutusteks: alles − X ≥ puutumata kokku.
 - **Tulemus (järjekorras):**
   1. **„ei_jatku“:** X > alles. Ostu ei saa sellest perioodist teha; Planeerija pakub osta pärast palgapäeva. Muudatust pole.
   2. **„jah“:** alles − X ≥ puutumata kokku. Vastus „jah“, muudatust pole.
-  3. **„karbetega“:** muidu **puudu** = puutumata kokku − (alles − X), ülespoole täiseuroni. Puudu kärbitakse **sama reegliga nagu Auto voos** (`jaotaKarped()`, `MIN_OSA`): kategooriate valik on sama, mis Auto voo küsimuses 3/5 (kõik mittekaitstud kategooriad; Toit ja püsikulud on lukus), vestluses on valitud kõik; kärbitakse ainult puutumata osa (juba kulutatud raha ei saa ostuks vabastada), seega kategooria, kus puutumata on 0 (näiteks üle limiidi Väljas söömine), jääb välja. Igast sama protsent, täiseurodeks; ükski kategooria ei kaota üle 60% oma puutumata rahast. Uus limiit = limiit − kärbe. Planeerija pakub **konkreetse kärpe SoovitusKaardina** (eelvaade: kategooria, limiit vana → uus, vahe; Kinnita · Hiljem); kinnitamine rakendab muudatuse `muudaLimiite()` kaudu.
-  4. **„ei_soovita“:** kärbe läheks üle 60% (`jaotaKarped` → `lubatud: false`). Planeerija ütleb, et praegu see ost eelarvesse ei mahu, ja pakub osta pärast palgapäeva. Muudatust pole.
-- **Arvutus:** uus funktsioon `ost(summa, alles, paevi, kategooriad)` failis `arvutused/planeerija.js` (kasutab `paevarytm()`, `jaotaKarped()`, `MIN_OSA`; uut kärpimise loogikat pole). Tagastab `{ tulemus, allesParast, paevasPraegu, paevasParast, puutumataKokku, puudu, read: [{ id, nimi, praegu, uus }] }`.
+  3. **„karbetega“:** muidu **puudu** = puutumata kokku − (alles − X), ülespoole täiseuroni. Puudu kärbitakse **sama reegliga nagu Auto voos** (`jaotaKarped()`, `MIN_OSA`) ja **Auto voo vaikevalikust** (küsimus 3/5: Väljas söömine, Meelelahutus, Riided; Toit ja püsikulud on lukus). Kärbitakse ainult limiidi kasutamata osa (juba kulutatud raha ei saa ostuks vabastada), seega ületatud kategooria (näidisandmetes Väljas söömine, puutumata 0) jääb välja. Igast sama protsent, täiseurodeks; ükski kategooria ei kaota üle 60% oma kasutamata osast. Uus limiit = limiit − kärbe. Planeerija pakub **konkreetse kärpe SoovitusKaardina** (eelvaade: kategooria, limiit vana → uus, vahe; Kinnita · Hiljem); kinnitamine rakendab muudatuse `muudaLimiite()` kaudu.
+  4. **„ei_soovita“:** kärbe läheks üle 60% (`jaotaKarped` → `lubatud: false`) või vaikevalikus pole kärbitavat raha. Planeerija ütleb, et praegu see ost eelarvesse ei mahu, ja pakub osta pärast palgapäeva. Muudatust pole.
+- **Arvutus:** uus funktsioon `ost(summa, alles, paevi, kategooriad)` failis `arvutused/planeerija.js` (kasutab `paevarytm()`, `jaotaKarped()`, `MIN_OSA`; uut kärpimise loogikat pole). Auto voo vaikevalik tuleb üldkonstandiks (`VAIKEVALIK` failis `planeerija.js`), mida kasutavad nii Auto voog kui ka R8. Tagastab `{ tulemus, allesParast, paevasPraegu, paevasParast, puutumataKokku, puudu, read: [{ id, nimi, praegu, uus }] }`.
 - **Kinnitamine:** `rakendaSoovitus()` reegliga R8 → `muudaLimiite()`, plaan „limiidid“ („Minu plaanid“, „Võta tagasi“ nagu R1).
 - **Tekst („jah“):** „Jah. Sul on alles {alles} € ja palgapäevani {päevi} päeva. Pärast {X} € ostu jääb {pärast} €, ehk umbes {päevas pärast} € päevas praeguse {päevas praegu} € asemel.“
 - **Tekst („karbetega“):** „Saad küll: sul on alles {alles} € ja palgapäevani {päevi} päeva. Pärast {X} € ostu jääb {pärast} €, ehk umbes {päevas pärast} € päevas praeguse {päevas praegu} € asemel. Plaanitud kulutusteks jääks siis {puudu} € puudu, seega soovitan neid veidi kärpida.“ Kaart: tekst „Kärbime limiite {puudu} € võrra, et {X} € ost mahuks eelarvesse.“, tabel ridadest, kokkuvõte „Limiidid kokku {vana} € → {uus} €. Pärast ostu jätkub raha kõigi plaanitud kulutusteks.“, tegevused **Kinnita** · **Hiljem**.
 - **Tekst („ei_soovita“ / „ei_jatku“):** „Praegu see ost eelarvesse ei mahu: pärast {X} € ostu jääks {pärast} € ({päevas pärast} € päevas). Mugavam oleks osta pärast palgapäeva ({palgapäev}).“ Muudatust pole.
 - AI kiht võib vastuse sõnastada loomulikumalt, aga numbrid ja kaart tulevad alati R8-st.
-- **Kontrollnäited** (näidisandmed, tana 23.09.2026: alles 725 €, 17 päeva, päevaraha praegu 725 / 17 ≈ 43 €; puutumata Toit 140, Väljas söömine 0, Transport 55, Meelelahutus 80, Riided 100, Muu 65 → kokku 440; kärbitav 300):
+- **Kontrollnäited** (näidisandmed, tana 23.09.2026: alles 725 €, 17 päeva, päevaraha praegu 725 / 17 ≈ 43 €; puutumata Toit 140, Väljas söömine 0, Transport 55, Meelelahutus 80, Riided 100, Muu 65 → kokku 440; vaikevalikust kärbitav Meelelahutus 80 + Riided 100 = 180):
   - **100 €:** 625 ≥ 440 → „jah“, pärast 625 €, ≈ 37 € päevas.
-  - **300 € telefon:** 725 − 300 = 425 €, 425 / 17 ≈ 25 € päevas (praegu 43 €). 425 < 440 → „karbetega“, puudu 15 € (5% kärbitavast): Transport −3 (120 → 117), Meelelahutus −4 (120 → 116), Riided −5 (100 → 95), Muu −3 (100 → 97).
-  - **400 €:** 325 €, ≈ 19 € päevas; puudu 115 € (38%): Transport −21 (→ 99), Meelelahutus −31 (→ 89), Riided −38 (→ 62), Muu −25 (→ 75).
-  - **600 €:** 125 €, ≈ 7 € päevas; puudu 315 € > 300 € kärbitavat (üle 60%) → „ei_soovita“.
+  - **300 € telefon:** 725 − 300 = 425 €, 425 / 17 ≈ 25 € päevas (praegu 43 €). 425 < 440 → „karbetega“, puudu 15 € (8% kärbitavast): Meelelahutus −7 (120 → 113), Riided −8 (100 → 92).
+  - **350 €:** 375 €, ≈ 22 € päevas; puudu 65 € (36%): Meelelahutus −29 (120 → 91), Riided −36 (100 → 64).
+  - **400 €:** 325 €, ≈ 19 € päevas; puudu 115 € (64% > 60%) → „ei_soovita“.
+  - **600 €:** 125 €, ≈ 7 € päevas; puudu 315 € > 180 € kärbitavat → „ei_soovita“.
   - **800 €:** 800 > 725 → „ei_jatku“.
 - **Kontrollnäide (vestlus, 300 € telefon), täpne vastus ja kaart:**
   - Vestluse mull: „Saad küll: sul on alles 725 € ja palgapäevani 17 päeva. Pärast 300 € ostu jääb 425 €, ehk umbes 25 € päevas praeguse 43 € asemel. Plaanitud kulutusteks jääks siis 15 € puudu, seega soovitan neid veidi kärpida.“
@@ -195,14 +196,12 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 
     | Kategooria | Praegu | Uus | Vahe |
     |---|---|---|---|
-    | Transport | 120 € | 117 € | −3 € |
-    | Meelelahutus | 120 € | 116 € | −4 € |
-    | Riided | 100 € | 95 € | −5 € |
-    | Muu | 100 € | 97 € | −3 € |
+    | Meelelahutus | 120 € | 113 € | −7 € |
+    | Riided | 100 € | 92 € | −8 € |
 
     Kokkuvõte: „Limiidid kokku 940 € → 925 €. Pärast ostu jätkub raha kõigi plaanitud kulutusteks.“ Nupud: **Kinnita** · **Hiljem**.
-  - **Kinnita:** `rakendaSoovitus()` (R8) → `muudaLimiite([{ id: "transport", limiit: 117 }, { id: "meelelahutus", limiit: 116 }, { id: "riided", limiit: 95 }, { id: "muu", limiit: 97 }])`, plaan „limiidid“ „Minu plaanid“ alla; Teade „Limiidid uuendatud.“ + „Võta tagasi“ (`votaPlaanTagasi()` taastab 120 / 120 / 100 / 100). **Hiljem:** kaart kaob, limiidid ei muutu.
-  - Kontroll: 3 + 4 + 5 + 3 = 15; iga kategooria kaotab ≈ 5% oma puutumata rahast (≤ 60%); uute limiitidega puutumata kokku 425 € = alles pärast ostu 425 €.
+  - **Kinnita:** `rakendaSoovitus()` (R8) → `muudaLimiite([{ id: "meelelahutus", limiit: 113 }, { id: "riided", limiit: 92 }])`, plaan „limiidid“ „Minu plaanid“ alla; Teade „Limiidid uuendatud.“ + „Võta tagasi“ (`votaPlaanTagasi()` taastab 120 / 100). **Hiljem:** kaart kaob, limiidid ei muutu.
+  - Kontroll: 7 + 8 = 15; mõlemad kaotavad ≈ 8% oma kasutamata osast (≤ 60%); uute limiitidega puutumata kokku 425 € = alles pärast ostu 425 €.
 
 ## Vestlus: tüüpilised küsimused ja reeglid
 
