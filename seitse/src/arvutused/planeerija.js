@@ -1,7 +1,7 @@
 // planeerija.js – planeerija (Auto) arvutused: kasutamata raha, kuine summa, kärbete jaotus, variandid (Reacti koodi pole)
 // Reeglid on kirjas ka failis Claude/ASSISTENT.md ("Planeerija · Auto")
 import { umarda } from "./yldine.js";
-import { limiididKokku } from "./eelarve.js";
+import { limiididKokku, paevarytm } from "./eelarve.js";
 import { kuinePlaan } from "./eesmargid.js";
 
 // Variandid: kuud ja nimi (tõlkevõti planeerija.variant_kiire jne)
@@ -13,6 +13,9 @@ export const VARIANDID = [
 
 // Ükski kategooria ei lange alla 40% algsest limiidist (kärbe kuni 60%)
 export const MIN_OSA = 0.4;
+
+// Auto voo vaikevalik küsimuses 3/5 ("Millest oleksid nõus vähem kulutama?"); sama valikust kärbib ka R8 (ost)
+export const VAIKEVALIK = ["valjas_soomine", "meelelahutus", "riided"];
 
 // Säästudest võetav summa, kui kasutaja vastab küsimusele 5/5 "Jah"
 export const SAASTUDEST = 500;
@@ -148,4 +151,52 @@ export function saastuKonto(kontod) {
     }
   });
   return parim;
+}
+
+// R8 · Ost (vestluses, ASSISTENT.md): kas kasutaja saab lubada ostu X €.
+// alles = vaba raha − kulutatud (nagu Ülevaates); kategooriad = [{ id, nimi, limiit, kulutatud, kaitstud }].
+// Puutumata = limiit − kulutatud (mitte alla 0); mõistlik = pärast ostu jätkub raha kõigi kategooriate plaanitud kulutusteks.
+// Tulemus: "vale_summa" (X ≤ 0), "ei_jatku" (X > alles), "jah" (alles − X ≥ puutumata kokku), "karbetega" (puudu kärbitakse
+// Auto voo reegliga jaotaKarped() vaikevalikust, ainult puutumata osast, max 60%), "ei_soovita" (kärbe üle 60% või pole kärbitavat).
+// Kontroll (alles 725, 17 päeva, puutumata kokku 440, kärbitav Meelelahutus 80 + Riided 100):
+//   300 → "karbetega", pärast 425, ≈ 25 € päevas (praegu 43), puudu 15: Meelelahutus 120 → 113, Riided 100 → 92
+//   100 → "jah" (625); 350 → "karbetega" (puudu 65: 91 / 64); 400 → "ei_soovita" (puudu 115 = 64%); 800 → "ei_jatku"
+export function ost(summa, alles, paevi, kategooriad) {
+  const allesParast = umarda((alles || 0) - (summa || 0));
+  const puutumata = kategooria => Math.max(umarda(kategooria.limiit - kategooria.kulutatud), 0);
+  let puutumataKokku = 0;
+  kategooriad.forEach(kategooria => {
+    puutumataKokku = puutumataKokku + puutumata(kategooria);
+  });
+  const tulemus = {
+    tulemus: "jah",
+    allesParast,
+    paevasPraegu: Math.round(paevarytm(alles, paevi)),
+    paevasParast: Math.round(paevarytm(allesParast, paevi)),
+    puutumataKokku: umarda(puutumataKokku),
+    puudu: 0,
+    read: []
+  };
+  if (!(summa > 0)) {
+    return { ...tulemus, tulemus: "vale_summa" };
+  }
+  if (summa > alles) {
+    return { ...tulemus, tulemus: "ei_jatku" };
+  }
+  if (allesParast >= puutumataKokku) {
+    return tulemus;
+  }
+
+  // Puudu kärbitakse vaikevalikust, ainult puutumata osast (ületatud kategooria jääb välja)
+  const puudu = Math.ceil(umarda(puutumataKokku - allesParast));
+  const karbitavad = kategooriad.filter(kategooria => VAIKEVALIK.includes(kategooria.id) && !kategooria.kaitstud && puutumata(kategooria) > 0);
+  const jaotus = jaotaKarped(karbitavad.map(kategooria => ({ id: kategooria.id, limiit: puutumata(kategooria) })), puudu);
+  if (karbitavad.length === 0 || !jaotus.lubatud) {
+    return { ...tulemus, tulemus: "ei_soovita", puudu };
+  }
+  const read = jaotus.read.map(rida => {
+    const kategooria = kategooriad.find(k => k.id === rida.id);
+    return { id: kategooria.id, nimi: kategooria.nimi, praegu: kategooria.limiit, uus: umarda(kategooria.limiit - rida.vahe) };
+  });
+  return { ...tulemus, tulemus: "karbetega", puudu, read };
 }

@@ -2,10 +2,11 @@
 import { PLANEERIJA_URL } from "../seaded";
 import { periood, paeviPalgapaevani, sissetulek, suunatudVabaRahasse, pysikuludKokku, kulutatudPerioodis, kulutatudKategoorias } from "../arvutused/eelarve";
 
-// Koondnumbrid serverile: perioodi summad, kategooriate summad, eesmärkide seis ja palgapäev.
-// Tehinguid, märkmeid ega liikmete nimesid ei saadeta. andmed = Provideri andmed, nimi(kategooria) = kategooria nimi ekraanil
-export function planeerijaKokkuvote(andmed, nimi) {
-  const { tana, kasutaja, kategooriad, tehingud, tuluallikad, pysikulud, eesmargid } = andmed;
+// Koondnumbrid serverile: perioodi summad, kategooriate summad, eesmärkide seis, palgapäev ja reeglikihi aktiivsed soovitused
+// (id, reegel, tekst). Tehinguid, märkmeid ega liikmete nimesid ei saadeta.
+// andmed = Provideri andmed, nimi(kategooria) = kategooria nimi ekraanil, tekst(soovitus) = soovituse tekst ekraanil
+export function planeerijaKokkuvote(andmed, nimi, tekst) {
+  const { tana, kasutaja, kategooriad, tehingud, tuluallikad, pysikulud, eesmargid, aktiivsedSoovitused } = andmed;
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
   return {
     tana,
@@ -29,12 +30,13 @@ export function planeerijaKokkuvote(andmed, nimi) {
       plaanitudKuus: eesmark.plaanitudKuus,
       liikmeid: eesmark.liikmed.length,
       peatatudKuni: eesmark.peatatudKuni || null
-    }))
+    })),
+    soovitused: aktiivsedSoovitused.map(soovitus => ({ id: soovitus.id, reegel: soovitus.reegel, tekst: tekst(soovitus) }))
   };
 }
 
 // Küsimus serverile: { vastus, kiirvastused, muudatus }. Internetita viga on eraldi (viga.internetita), et leht saaks
-// näidata õiget teadet. 30 sekundi pärast katkestatakse (Gemini vastus võib võtta mõne sekundi)
+// näidata õiget teadet; kõik muu (server ei vasta, 429, 20 s aegumine, vigane vastus) on üks ja sama viga
 export async function kysiPlaneerijalt(sessionId, sonum, kokkuvote) {
   if (!navigator.onLine) {
     const viga = new Error("Internetti pole");
@@ -42,7 +44,7 @@ export async function kysiPlaneerijalt(sessionId, sonum, kokkuvote) {
     throw viga;
   }
   const katkestaja = new AbortController();
-  const taimer = setTimeout(() => katkestaja.abort(), 30000);
+  const taimer = setTimeout(() => katkestaja.abort(), 20000);
   try {
     const vastus = await fetch(PLANEERIJA_URL + "/planeerija", {
       method: "POST",
@@ -53,7 +55,11 @@ export async function kysiPlaneerijalt(sessionId, sonum, kokkuvote) {
     if (!vastus.ok) {
       throw new Error("Planeerija viga " + vastus.status);
     }
-    return await vastus.json();
+    const andmed = await vastus.json();
+    if (!andmed || typeof andmed.vastus !== "string") {
+      throw new Error("Planeerija vastus oli vigane");
+    }
+    return andmed;
   } finally {
     clearTimeout(taimer);
   }

@@ -293,7 +293,11 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Vestluse mälu on serveri mälus (`Map`): serveri taaskäivitusel (ja Renderis magama jäämisel) Planeerija unustab varasema vestluse; front-endi sõnumid jäävad (sessionStorage).
 - Kiirvastused pakub mudel ise; mõni neist võib olla asi, mida äpp ei oska (nt „Tuleta palgapäeval meelde“) → nupp saadab selle lihtsalt küsimusena.
-- Muudatuse eelvaate tabeli päises on „Kategooria“, ka ridadel „Vaba raha pärast ostu“ ja „Päevas“ (SoovitusKaart on tehtud limiitide jaoks).
-- Muudatus on ainult kategooria limiit (`paku_limiidi_muutust`); teisi muudatusi (eesmärgi sissemakse jm) Planeerija vestluses veel pakkuda ei oska.
+- Vestluse eelvaate tabeli päises on alati „Kategooria“, ka R3, R4 ja R7 korral, kus read on eesmärgid (SoovitusKaart on tehtud limiitide jaoks).
+- Vestlus pakub muudatusi ainult reeglikihi tüüpidest (R1, R3, R4, R7 aktiivsete soovituste hulgast ja R8 ost). Kui soovitused on Planeerija seadetes välja lülitatud, ei paku vestlus R1–R7 muudatusi (R8 ost töötab).
+- R8 kärbete kaart on arvutatud küsimise hetkel; kui limiidid vahepeal muutuvad, rakendab „Kinnita“ ikka kaardil olnud uued limiidid.
+- „Kärbime limiite … ost“ plaan „Minu plaanid“ all näitab kategooriate nimesid, mitte vana → uus summasid.
+- Gemini vastuse aeg oli testides 1–19 s (keskmiselt ≈ 8 s), brauseris 300 € küsimus ≈ 17 s; front-endi 20 s piir on lähedal. Kui aegumisi tuleb, tõsta piir (`kysiPlaneerijalt`) või vali kiirem mudel.
+- Kiirvastused on vastuse viimasel real (`NUPUD: …`); kui mudel selle unustab, tulevad vaikimisi nupud.
 - Vastus on ainult eesti keeles (ka inglise keele valikuga).
 - `GEMINI_MODEL` on sama mis vinylhub-agentis (`gemini-3.1-flash-lite`); kui Gemini annab „model not found“, vali kehtiv nimi.

@@ -8,6 +8,9 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const MUDEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 const MALU = Number(process.env.MEMORY_WINDOW || 10); // mitu sõnumit (mitte vahetust) meeles
 
+// Kiirvastused, kui mudel ise nuppe ei pakkunud (näiteks küsimus, millele ükski tööriist ei sobi)
+const VAIKIMISI_NUPUD = ["Kas saan lubada ostu?", "Kuidas mu eesmärgid graafikus on?", "Kuhu suunata lisatulu?"];
+
 // sessionId → [{ role: "user", parts: [{ text }] }, { role: "model", parts: [{ text }] }, ...]
 // Meeles on ainult iga käigu nähtav tekst, mitte tööriistade väljakutsed: siis ei saa mälu kärpimine
 // lõigata pooleli jäänud tööriista paari (Gemini lükkaks selle tagasi)
@@ -24,6 +27,24 @@ function lisaKaik(sessionId, kasutajaTekst, mudeliTekst) {
   vestlused.set(sessionId, koik.slice(-MALU));
 }
 
+// Mudeli vastuse tekstiosad (ilma tööriistade väljakutseteta)
+function tekstiOsad(vastus) {
+  const osad = vastus.candidates?.[0]?.content?.parts || [];
+  return osad.filter(osa => typeof osa.text === "string").map(osa => osa.text).join("").trim();
+}
+
+// Vastuse lõpu rida "NUPUD: a | b | c" → kiirvastused; rida ise ja markdowni tärnid tekstist ära
+function eraldaNupud(tekst) {
+  const read = tekst.split("\n");
+  const indeks = read.findIndex(rida => /^\s*NUPUD\s*:/i.test(rida));
+  let nupud = [];
+  if (indeks >= 0) {
+    nupud = read[indeks].replace(/^\s*NUPUD\s*:/i, "").split("|").map(nupp => nupp.trim()).filter(Boolean).slice(0, 3);
+    read.splice(indeks);
+  }
+  return { tekst: read.join("\n").replace(/\*/g, "").trim(), nupud };
+}
+
 // Üks küsimus: tagastab { vastus, kiirvastused, muudatus }. kokkuvote antakse tööriistadele (front-endi koondnumbrid)
 export async function kaivitaAgent(sessionId, sonum, kokkuvote) {
   const mudel = genAI.getGenerativeModel({
@@ -36,13 +57,14 @@ export async function kaivitaAgent(sessionId, sonum, kokkuvote) {
   // NB! SDK muudab talle antud massiivi, seega anname koopia (muidu satuks tööriistade osa meie mällu)
   const vestlus = mudel.startChat({ history: [...ajalugu(sessionId)] });
 
-  // Tööriistad kirjutavad siia kiirvastused ja muudatuse ettepaneku (kui mudel neid pakub)
-  const lisad = { kiirvastused: [], muudatus: null };
+  // Tööriistad kirjutavad siia muudatuse ettepaneku (kui mudel seda pakub)
+  const lisad = { muudatus: null };
 
   let tulemus = await vestlus.sendMessage(sonum);
   let vastus = tulemus.response;
+  const tekstid = [tekstiOsad(vastus)];
 
-  // Mudel võib kutsuda tööriista, lugeda tulemust ja kutsuda järgmist, kuni tal on vastuseks piisavalt
+  // Mudel võib kutsuda tööriista, lugeda tulemust ja kutsuda järgmist, kuni tal on vastuseks piisavalt (kuni 6 käiku)
   let kordi = 0;
   while (true) {
     const kutsed = vastus.functionCalls();
@@ -51,7 +73,7 @@ export async function kaivitaAgent(sessionId, sonum, kokkuvote) {
     }
     kordi = kordi + 1;
     if (kordi > 6) {
-      throw new Error("Liiga palju tööriistade väljakutseid järjest.");
+      break;
     }
     console.log("[agent] tööriistad: " + kutsed.map(kutse => kutse.name).join(", "));
 
@@ -67,11 +89,18 @@ export async function kaivitaAgent(sessionId, sonum, kokkuvote) {
 
     tulemus = await vestlus.sendMessage(vastused);
     vastus = tulemus.response;
+    tekstid.push(tekstiOsad(vastus));
   }
 
-  const tekst = vastus.text();
+  // Vastus = viimane tekstiga käik (vahekäikude tekst kordaks sama juttu). Tühi vastus on viga
+  // (server.js näitab kasutajale ühtset teadet, mitte toorest errorit)
+  const viimane = tekstid.filter(Boolean).pop() || "";
+  const { tekst, nupud } = eraldaNupud(viimane);
+  if (tekst === "") {
+    throw new Error("Gemini vastus oli tühi.");
+  }
   lisaKaik(sessionId, sonum, tekst);
-  return { vastus: tekst, kiirvastused: lisad.kiirvastused, muudatus: lisad.muudatus };
+  return { vastus: tekst, kiirvastused: nupud.length > 0 ? nupud : VAIKIMISI_NUPUD, muudatus: lisad.muudatus };
 }
 
 export function unustaVestlus(sessionId) {

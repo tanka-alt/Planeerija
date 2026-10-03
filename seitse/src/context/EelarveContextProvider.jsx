@@ -195,7 +195,7 @@ function EelarveContextProvider({ children }) {
   }
 
   // Kinnitab soovituse ja lisab selle "Minu plaanid" alla: R1 uued limiidid, R3 suurem sissemakse, R4 lisatulu suunamine,
-  // R7 eesmärgi peatamine koos ajutise lisaga teisele eesmärgile. Tagastab plaani ("Võta tagasi" jaoks)
+  // R7 eesmärgi peatamine koos ajutise lisaga teisele eesmärgile, R8 (vestluse ost) kärbitud limiidid. Tagastab plaani ("Võta tagasi" jaoks)
   function rakendaSoovitus(soovitus) {
     const muudatused = soovitus.muudatused;
     if (soovitus.reegel === "R7") {
@@ -203,6 +203,10 @@ function EelarveContextProvider({ children }) {
       peataEesmark(peata.eesmarkId, kuni, { eesmarkId: saaja.eesmarkId, summa: saaja.lisa.summa });
       return lisaPlaan({ tyyp: "peatamine", eesmarkId: peata.eesmarkId, nimi: peata.nimi, kuni, saajaId: saaja.eesmarkId,
         saajaNimi: saaja.nimi, summa: saaja.lisa.summa, aadress: "/eesmargid/" + peata.eesmarkId });
+    }
+    if (soovitus.reegel === "R8") {
+      muudaLimiite(muudatused.kategooriad.map(k => ({ id: k.id, limiit: k.uus })));
+      return lisaPlaan({ tyyp: "limiidid", ost: muudatused.summa, kategooriad: muudatused.kategooriad, aadress: "/eelarve" });
     }
     if (soovitus.reegel === "R1") {
       muudaLimiite(muudatused.kategooriad.map(k => ({ id: k.id, limiit: k.uus })));

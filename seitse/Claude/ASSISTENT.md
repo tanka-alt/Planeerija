@@ -37,7 +37,8 @@ Teistel ekraanidel on ainult fakt ("40 € üle plaani", "veidi maas") ja väike
 ### Vestlus (AI kiht)
 - Kasutaja küsib vabas vormis, näiteks "Kas saan endale lubada 300 € telefoni?".
 - Assistent vastab ainult `arvutused/` funktsioonide numbrite põhjal. Kui vastus nõuaks arvutust, mida süsteemis pole, ütleb ta seda ausalt.
-- Ostu küsimusele vastab R8 („Ost“). Muudatusi pakub vestlus ainult reeglikihi tüüpidena (R1, R3, R4, R7, R8) ja need rakendatakse sama funktsiooniga nagu Planeeri soovitused (`rakendaSoovitus()`).
+- Ostu küsimusele vastab R8 („Ost“, tööriist `kas_saan_osta`). Muudatusi pakub vestlus ainult reeglikihi tüüpidena: aktiivne soovitus R1, R3, R4 või R7 (`vaata_soovitusi` → `paku_soovitust(id)`, front-end leiab selle oma `aktiivsedSoovitused` hulgast) ja R8 kärped. Kinnitamine käib sama funktsiooniga nagu Planeeri soovitused (`rakendaSoovitus()`, „Minu plaanid“, „Võta tagasi“).
+- **Turvavõrk:** kasutaja ei näe kunagi toorest errorit. Kui ükski tööriist ei sobi või küsimus on teemaväline / mõttetu / investeerimine, ütleb Planeerija seda ausalt ja pakub nupud „Kas saan lubada ostu?“, „Kuidas mu eesmärgid graafikus on?“, „Kuhu suunata lisatulu?“ (server lisab need ise, kui mudel nuppe ei pakkunud). Tehniline viga (server ei vasta, Gemini 429, 20 s aegumine, vigane vastus): „Planeerija ei saanud praegu vastata. Proovi uuesti.“ + „Proovi uuesti“. Testid: `TESTID_PLANEERIJA.md`.
 - Kui vastus tähendab muudatust eelarves, näitab assistent vestluses soovituskaarti koos eelvaatega. Midagi ei muutu ilma kinnituseta.
 - Teemaväliste küsimuste korral suunab ta viisakalt tagasi eelarve ja eesmärkide juurde. Investeerimisnõu ta ei anna.
 - Ilma internetita: "Vabas vormis küsimused vajavad internetti. Soovitused ja planeerija töötavad edasi."
@@ -173,6 +174,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
   - **puutumata** = limiit − kulutatud (mitte alla 0), ehk limiidi kasutamata osa; **puutumata kokku** = kõigi kategooriate puutumata (ka Toit), ehk raha, mida perioodi lõpuni on veel plaanis kulutada.
 - **Päevaraha on mõistlik**, kui pärast ostu jätkub raha kõigi kategooriate plaanitud kulutusteks: alles − X ≥ puutumata kokku.
 - **Tulemus (järjekorras):**
+  0. **„vale_summa“:** X ≤ 0 (või pole arv). Planeerija palub kirjutada positiivse summa. Muudatust pole.
   1. **„ei_jatku“:** X > alles. Ostu ei saa sellest perioodist teha; Planeerija pakub osta pärast palgapäeva. Muudatust pole.
   2. **„jah“:** alles − X ≥ puutumata kokku. Vastus „jah“, muudatust pole.
   3. **„karbetega“:** muidu **puudu** = puutumata kokku − (alles − X), ülespoole täiseuroni. Puudu kärbitakse **sama reegliga nagu Auto voos** (`jaotaKarped()`, `MIN_OSA`) ja **Auto voo vaikevalikust** (küsimus 3/5: Väljas söömine, Meelelahutus, Riided; Toit ja püsikulud on lukus). Kärbitakse ainult limiidi kasutamata osa (juba kulutatud raha ei saa ostuks vabastada), seega ületatud kategooria (näidisandmetes Väljas söömine, puutumata 0) jääb välja. Igast sama protsent, täiseurodeks; ükski kategooria ei kaota üle 60% oma kasutamata osast. Uus limiit = limiit − kärbe. Planeerija pakub **konkreetse kärpe SoovitusKaardina** (eelvaade: kategooria, limiit vana → uus, vahe; Kinnita · Hiljem); kinnitamine rakendab muudatuse `muudaLimiite()` kaudu.
@@ -181,8 +183,8 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Kinnitamine:** `rakendaSoovitus()` reegliga R8 → `muudaLimiite()`, plaan „limiidid“ („Minu plaanid“, „Võta tagasi“ nagu R1).
 - **Tekst („jah“):** „Jah. Sul on alles {alles} € ja palgapäevani {päevi} päeva. Pärast {X} € ostu jääb {pärast} €, ehk umbes {päevas pärast} € päevas praeguse {päevas praegu} € asemel.“
 - **Tekst („karbetega“):** „Saad küll: sul on alles {alles} € ja palgapäevani {päevi} päeva. Pärast {X} € ostu jääb {pärast} €, ehk umbes {päevas pärast} € päevas praeguse {päevas praegu} € asemel. Plaanitud kulutusteks jääks siis {puudu} € puudu, seega soovitan neid veidi kärpida.“ Kaart: tekst „Kärbime limiite {puudu} € võrra, et {X} € ost mahuks eelarvesse.“, tabel ridadest, kokkuvõte „Limiidid kokku {vana} € → {uus} €. Pärast ostu jätkub raha kõigi plaanitud kulutusteks.“, tegevused **Kinnita** · **Hiljem**.
-- **Tekst („ei_soovita“ / „ei_jatku“):** „Praegu see ost eelarvesse ei mahu: pärast {X} € ostu jääks {pärast} € ({päevas pärast} € päevas). Mugavam oleks osta pärast palgapäeva ({palgapäev}).“ Muudatust pole.
-- AI kiht võib vastuse sõnastada loomulikumalt, aga numbrid ja kaart tulevad alati R8-st.
+- **Tekst („ei_soovita“):** „Praegu see ost eelarvesse ei mahu: pärast {X} € ostu jääks {pärast} € ({päevas pärast} € päevas). Mugavam oleks osta pärast palgapäeva ({palgapäev}).“ **(„ei_jatku“):** „Praegu see ost eelarvesse ei mahu: sul on alles {alles} € ja palgapäevani {päevi} päeva. Mugavam oleks osta pärast palgapäeva ({palgapäev}).“ **(„vale_summa“):** „Palun kirjuta ostu summa positiivse arvuna, näiteks 300 €.“ Muudatust pole.
+- Vestluses annab tööriist `kas_saan_osta` lause valmis (`lause`) ja Planeerija kasutab seda sõna-sõnalt (võib lisada ühe lühikese lause); numbrid, nende järjekord ja kaart tulevad alati R8-st.
 - **Kontrollnäited** (näidisandmed, tana 23.09.2026: alles 725 €, 17 päeva, päevaraha praegu 725 / 17 ≈ 43 €; puutumata Toit 140, Väljas söömine 0, Transport 55, Meelelahutus 80, Riided 100, Muu 65 → kokku 440; vaikevalikust kärbitav Meelelahutus 80 + Riided 100 = 180):
   - **100 €:** 625 ≥ 440 → „jah“, pärast 625 €, ≈ 37 € päevas.
   - **300 € telefon:** 725 − 300 = 425 €, 425 / 17 ≈ 25 € päevas (praegu 43 €). 425 < 440 → „karbetega“, puudu 15 € (8% kärbitavast): Meelelahutus −7 (120 → 113), Riided −8 (100 → 92).

@@ -6,6 +6,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
+import { soovituseTekst, kinnituseTeade } from "../../components/soovitus";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
@@ -84,23 +85,9 @@ function Planeeri() {
     margiSoovitusedNahtuks();
   });
 
-  // Soovituse tekst tõlkest: summad keele järgi, kategooriad tõlgitud nimega, count jääb arvuks (ainsus/mitmus)
+  // Soovituse tekst tõlkest (components/soovitus.js, sama mis vestluses)
   function tekst(osa) {
-    if (!osa) {
-      return null;
-    }
-    const muutujad = {};
-    Object.keys(osa.muutujad).forEach(nimi => {
-      const vaartus = osa.muutujad[nimi];
-      if (vaartus !== null && typeof vaartus === "object") {
-        muutujad[nimi] = nimiIdJargi(vaartus.id);
-      } else if (typeof vaartus === "number" && nimi !== "count" && nimi !== "protsent") {
-        muutujad[nimi] = vormindaSumma(vaartus, keel);
-      } else {
-        muutujad[nimi] = vaartus;
-      }
-    });
-    return t(osa.voti, muutujad);
+    return soovituseTekst(osa, t, vormindaSumma, keel, nimiIdJargi);
   }
 
   // Kinnitab soovituse, teade + "Võta tagasi" (võtab plaani tagasi)
@@ -108,19 +95,7 @@ function Planeeri() {
     const plaan = rakendaSoovitus(soovitus);
     setEelvaade(null);
     setPeatus(null);
-    let teade = t("planeerija.limiidid_uuendatud_teade");
-    if (soovitus.reegel === "R3") {
-      teade = t("planeerija.sissemakse_teade", { eesmark: plaan.nimi, summa: vormindaSumma(plaan.uus, keel) });
-    }
-    if (soovitus.reegel === "R4") {
-      teade = plaan.nimi
-        ? t("teade.kanne_tehtud", { summa: vormindaSumma(plaan.summa, keel), eesmark: plaan.nimi })
-        : t("teade.vaba_rahale", { summa: vormindaSumma(plaan.summa, keel) });
-    }
-    if (soovitus.reegel === "R7") {
-      teade = t("planeerija.peatamine_teade", { eesmark: plaan.nimi, kuupaev: vormindaKuupaev(plaan.kuni, keel) });
-    }
-    naitaTeadet(teade, () => votaPlaanTagasi(plaan));
+    naitaTeadet(kinnituseTeade(soovitus, plaan, t, vormindaSumma, vormindaKuupaev, keel), () => votaPlaanTagasi(plaan));
   }
 
   // Kaardi nupp: eelvaade, kinnitamine, peitmine (Hiljem, Selge, sulge) või teisele lehele
@@ -170,6 +145,9 @@ function Planeeri() {
     return kategooria ? kategooriaNimi(kategooria, t) : id;
   }
   function plaaniNimi(plaan) {
+    if (plaan.tyyp === "limiidid" && plaan.ost) {
+      return t("planeerija.plaan_ost", { summa: vormindaSumma(plaan.ost, keel) });
+    }
     if (plaan.tyyp === "limiidid") {
       return nimiIdJargi(plaan.kategooriad[0].id) + " → " + nimiIdJargi(plaan.kategooriad[1].id);
     }
@@ -186,6 +164,9 @@ function Planeeri() {
   }
   function plaaniKirjeldus(plaan) {
     const kuupaev = new Date(plaan.kuupaev).toLocaleDateString(keel, { day: "2-digit", month: "2-digit" });
+    if (plaan.tyyp === "limiidid" && plaan.ost) {
+      return plaan.kategooriad.map(k => nimiIdJargi(k.id)).join(", ") + " · " + kuupaev;
+    }
     if (plaan.tyyp === "limiidid") {
       return vormindaSumma(plaan.kategooriad[1].uus - plaan.kategooriad[1].praegu, keel) + " · " + kuupaev;
     }

@@ -8,7 +8,7 @@ import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
 import { sissetulek, pysikuludKokku, vabaRaha, jargminePalgapaev } from "../../arvutused/eelarve";
 import { vabaVarv } from "../../arvutused/eesmargid";
-import { kasutamataRaha, variandid, soovitatud, parastOstu, saastuKonto, valmisKuu, SAASTUDEST } from "../../arvutused/planeerija";
+import { kasutamataRaha, variandid, soovitatud, parastOstu, saastuKonto, valmisKuu, SAASTUDEST, VAIKEVALIK } from "../../arvutused/planeerija";
 import { loeSumma, vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
@@ -37,7 +37,7 @@ function PlaneerijaVoog() {
   const [summa, setSumma] = useState(3000);
   const [summaViga, setSummaViga] = useState("");
   const [aeg, setAeg] = useState("9");
-  const [valitud, setValitud] = useState(["valjas_soomine", "meelelahutus", "riided"]);
+  const [valitud, setValitud] = useState(VAIKEVALIK);
   const [valitudViga, setValitudViga] = useState("");
   const [autoKulud, setAutoKulud] = useState([
     { id: "liising", summa: 220 },

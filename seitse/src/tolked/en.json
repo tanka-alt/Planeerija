@@ -532,7 +532,8 @@
     "plaanid_tyhi": "All the plans you confirm will appear here.",
     "vaata": "View",
     "seaded": "Planner settings",
-    "kysi_valja": "Ask or write what you want to achieve…"
+    "kysi_valja": "Ask or write what you want to achieve…",
+    "plaan_ost": "Purchase {{summa}}: lower limits"
   },
   "soovitus": {
     "silt": "Suggestion",
@@ -915,12 +916,13 @@
   "vestlus": {
     "pealkiri": "Planner",
     "tyhi": "Ask about your budget or goals, for example “Can I afford a €300 phone?”",
-    "viga": "Couldn't put together an answer. Please try again.",
+    "viga": "The Planner couldn't answer right now. Please try again.",
     "proovi": "Try again",
     "internetita": "Free-form questions need the internet. Suggestions and the planner keep working.",
     "kirjuta": "Write a message…",
     "saada": "Send",
     "kinnitatud": "Change made.",
-    "limiit_muudetud": "{{kategooria}} limit is now {{summa}}."
+    "r8_kaart": "Let's trim limits by {{puudu}} so the {{summa}} purchase fits the budget.",
+    "r8_kokkuvote": "Limits total {{vana}} → {{uus}}. After the purchase there's enough for all planned spending."
   }
 }

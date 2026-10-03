@@ -1,10 +1,16 @@
-// tools.js – Planeerija tööriistad: mudel kutsub neid, et saada numbreid. Kõik arvutused tulevad äpi failidest
-// src/arvutused/ (samad funktsioonid mis äpis, seega on numbrid samad). Planeerija ise ei arvuta.
+// tools.js – Planeerija tööriistad: mudel kutsub neid, et saada numbreid ja reeglikihi soovitusi. Kõik arvutused tulevad
+// äpi failidest src/arvutused/ (samad funktsioonid mis äpis, seega on numbrid samad). Planeerija ise ei arvuta.
 // kokkuvote = front-endi koondnumbrid: { tana, palgapaev, paevi, sissetulek, pysikulud, kulutatud,
-//   kategooriad: [{ id, nimi, limiit, kulutatud, kaitstud }], eesmargid: [{ nimi, sihtsumma, kogutud, tahtaeg, plaanitudKuus, liikmeid, peatatudKuni }] }
-import { vabaRaha, allesPerioodis, paevarytm, ulePlaani } from "../../src/arvutused/eelarve.js";
+//   kategooriad: [{ id, nimi, limiit, kulutatud, kaitstud }], eesmargid: [{ nimi, sihtsumma, kogutud, tahtaeg, plaanitudKuus, liikmeid, peatatudKuni }],
+//   soovitused: [{ id, reegel, tekst }] (reeglikihi aktiivsed soovitused R1–R7, front-endis arvutatud) }
+// Muudatusi pakub vestlus ainult reeglikihi tüüpidena: paku_soovitust (R1, R3, R4, R7) ja kas_saan_osta (R8)
+import { vabaRaha, allesPerioodis, paevarytm, ulePlaani, jargminePalgapaev } from "../../src/arvutused/eelarve.js";
 import { eesmargiStaatus, kuidTahtajani, vajalikSissemakse, puudu, plaanitudKokku } from "../../src/arvutused/eesmargid.js";
-import { umarda, protsent } from "../../src/arvutused/yldine.js";
+import { ost } from "../../src/arvutused/planeerija.js";
+import { umarda, protsent, vormindaSumma, vormindaKuupaev } from "../../src/arvutused/yldine.js";
+
+// Reeglid, millel on muudatus (Kinnita): ülejäänud (R2, R5, R6) on ainult info
+const MUUDATUSEGA = ["R1", "R3", "R4", "R7"];
 
 // Tööriistade kirjeldused Geminile (nimed, mida nad teevad, parameetrid)
 export const tooriistad = [
@@ -15,38 +21,30 @@ export const tooriistad = [
   },
   {
     name: "vaata_eesmarke",
-    description: "Säästueesmärkide seis: kogutud, sihtsumma, protsent, puudu, tähtaeg, kuid tähtajani, vajalik kuus (kokku), plaanis kuus (kasutaja osa ja kokku) ja staatus (graafikus / veidi maas / maas / peatatud).",
+    description: "Säästueesmärkide seis: kogutud, sihtsumma, protsent, puudu, tähtaeg, kuid tähtajani, vajalik kuus (kokku), plaanis kuus (kasutaja osa ja kokku) ja staatus (graafikus / veidi_maas / maas / peatatud).",
     parameters: { type: "object", properties: {} },
   },
   {
-    name: "simuleeri_ostu",
-    description: "Mis juhtub, kui kasutaja ostab nüüd midagi: alles enne ja pärast ostu, päevi palgapäevani, € päevas enne ja pärast ning kategooriad, kus on raha puutumata.",
+    name: "vaata_soovitusi",
+    description: "Reeglikihi praegused soovitused (R1 limiit ületatud, R2 limiit läheneb, R3 eesmärk graafikust maas, R4 lisatulu suunamata, R5 kõik korras, R6 liiga vähe andmeid, R7 eesmärgi ajutine peatamine): id, reegel ja tekst.",
+    parameters: { type: "object", properties: {} },
+  },
+  {
+    name: "paku_soovitust",
+    description: "Näita kasutajale ühte reeglikihi soovitust (R1, R3, R4 või R7) eelvaatena Kinnita / Hiljem nuppudega. Kasuta ainult id-d, mille vaata_soovitusi andis.",
+    parameters: {
+      type: "object",
+      properties: { id: { type: "string", description: "Soovituse id, nt \"r1-valjas_soomine\"" } },
+      required: ["id"],
+    },
+  },
+  {
+    name: "kas_saan_osta",
+    description: "Reegel R8 (ost): kas kasutaja saab lubada ostu. Tulemus jah / karbetega (kasutaja näeb kärbete eelvaadet) / ei_soovita / ei_jatku / vale_summa ning alles, € päevas enne ja pärast, puudu.",
     parameters: {
       type: "object",
       properties: { summa: { type: "number", description: "Ostu summa eurodes, nt 300" } },
       required: ["summa"],
-    },
-  },
-  {
-    name: "paku_limiidi_muutust",
-    description: "Ettepanek võtta osa kategooria puutumata limiidist (näiteks ostu jaoks). Kasutaja näeb eelvaadet ja kinnitab ise. Kaitstud kategooriat (Toit) ei saa.",
-    parameters: {
-      type: "object",
-      properties: {
-        kategooria: { type: "string", description: "Kategooria nimi või id, nt \"Muu\"" },
-        summa: { type: "number", description: "Mitu eurot limiidist võtta (kuni puutumata summani)" },
-        ostu_summa: { type: "number", description: "Ostu summa, mille jaoks raha võetakse (0, kui ostu pole)" },
-      },
-      required: ["kategooria", "summa"],
-    },
-  },
-  {
-    name: "pakkumise_nupud",
-    description: "Kiirvastuse nupud vastuse alla: 1–2 lühikest järgmist sammu kasutaja sõnadega (kuni 30 tähemärki).",
-    parameters: {
-      type: "object",
-      properties: { valikud: { type: "array", items: { type: "string" }, description: "Nuppude tekstid" } },
-      required: ["valikud"],
     },
   },
 ];
@@ -56,11 +54,6 @@ function perioodiNumbrid(kokkuvote) {
   const vaba = vabaRaha(kokkuvote.sissetulek, kokkuvote.pysikulud);
   const alles = allesPerioodis(vaba, kokkuvote.kulutatud);
   return { vaba, alles, paevi: kokkuvote.paevi };
-}
-
-// Kategooria puutumata osa: limiit − kulutatud (mitte alla 0)
-function puutumata(kategooria) {
-  return Math.max(umarda(kategooria.limiit - kategooria.kulutatud), 0);
 }
 
 function vaata_eelarvet(_args, kokkuvote) {
@@ -76,7 +69,7 @@ function vaata_eelarvet(_args, kokkuvote) {
       nimi: kategooria.nimi,
       limiit: kategooria.limiit,
       kulutatud: kategooria.kulutatud,
-      puutumata: puutumata(kategooria),
+      puutumata: Math.max(umarda(kategooria.limiit - kategooria.kulutatud), 0),
       ulePlaani: ulePlaani(kategooria.kulutatud, kategooria.limiit),
       kaitstud: kategooria.kaitstud,
     })),
@@ -105,64 +98,60 @@ function vaata_eesmarke(_args, kokkuvote) {
   });
 }
 
-function simuleeri_ostu(args, kokkuvote) {
-  const summa = Number(args.summa) || 0;
+function vaata_soovitusi(_args, kokkuvote) {
+  return (kokkuvote.soovitused || []).map(soovitus => ({ ...soovitus, saabKinnitada: MUUDATUSEGA.includes(soovitus.reegel) }));
+}
+
+// Reeglikihi soovitus vestlusesse: front-end leiab selle id järgi oma aktiivsetest soovitustest ja näitab eelvaadet
+function paku_soovitust(args, kokkuvote, lisad) {
+  const soovitus = (kokkuvote.soovitused || []).find(el => el.id === args.id);
+  if (!soovitus) {
+    return { viga: "Sellist soovitust praegu pole." };
+  }
+  if (!MUUDATUSEGA.includes(soovitus.reegel)) {
+    return { viga: "Sellel soovitusel pole muudatust, mida kinnitada." };
+  }
+  lisad.muudatus = { tyyp: "soovitus", id: soovitus.id };
+  return { ok: true, markus: "Kasutaja näeb soovituse kaarti koos tekstiga ja Kinnita nupuga. Ära korda soovituse teksti, kirjuta üks lühike lause." };
+}
+
+// R8 vastuse lause (ASSISTENT.md mallid), et numbrid ja nende järjekord oleksid alati täpsed
+function ostuLause(summa, alles, paevi, tulemus, palgapaevaKuupaev) {
+  const s = arv => vormindaSumma(arv, "et");
+  const algus = "sul on alles " + s(alles) + " ja palgapäevani " + paevi + " päeva. Pärast " + s(summa) + " ostu jääb " + s(tulemus.allesParast)
+    + ", ehk umbes " + s(tulemus.paevasParast) + " päevas praeguse " + s(tulemus.paevasPraegu) + " asemel.";
+  if (tulemus.tulemus === "vale_summa") {
+    return "Palun kirjuta ostu summa positiivse arvuna, näiteks 300 €.";
+  }
+  if (tulemus.tulemus === "jah") {
+    return "Jah, " + algus;
+  }
+  if (tulemus.tulemus === "karbetega") {
+    return "Saad küll: " + algus + " Plaanitud kulutusteks jääks siis " + s(tulemus.puudu) + " puudu, seega soovitan neid veidi kärpida.";
+  }
+  if (tulemus.tulemus === "ei_jatku") {
+    return "Praegu see ost eelarvesse ei mahu: sul on alles " + s(alles) + " ja palgapäevani " + paevi + " päeva. Mugavam oleks osta pärast palgapäeva (" + palgapaevaKuupaev + ").";
+  }
+  return "Praegu see ost eelarvesse ei mahu: pärast " + s(summa) + " ostu jääks " + s(tulemus.allesParast) + " (" + s(tulemus.paevasParast)
+    + " päevas). Mugavam oleks osta pärast palgapäeva (" + palgapaevaKuupaev + ").";
+}
+
+// R8: ost() failist arvutused/planeerija.js. "karbetega" korral läheb kärbete eelvaade front-endi (lisad.muudatus).
+// lause = valmis vastuse algus (mudel kasutab seda sõna-sõnalt)
+function kas_saan_osta(args, kokkuvote, lisad) {
+  const summa = Number(args.summa);
   const { alles, paevi } = perioodiNumbrid(kokkuvote);
-  const parast = allesPerioodis(alles, summa);
-  return {
-    alles,
-    paeviPalgapaevani: paevi,
-    ostuSumma: summa,
-    allesParastOstu: parast,
-    euroPaevasPraegu: Math.round(paevarytm(alles, paevi)),
-    euroPaevasParast: Math.round(paevarytm(parast, paevi)),
-    rahaJatkub: parast >= 0,
-    puutumataKategooriad: kokkuvote.kategooriad
-      .filter(kategooria => !kategooria.kaitstud && puutumata(kategooria) > 0)
-      .map(kategooria => ({ nimi: kategooria.nimi, puutumata: puutumata(kategooria) })),
-  };
+  const tulemus = ost(summa, alles, paevi, kokkuvote.kategooriad);
+  if (tulemus.tulemus === "karbetega") {
+    lisad.muudatus = { tyyp: "ost", summa, puudu: tulemus.puudu, read: tulemus.read };
+  }
+  const palgapaevaKuupaev = vormindaKuupaev(jargminePalgapaev(kokkuvote.tana, kokkuvote.palgapaev), "et");
+  return { lause: ostuLause(summa, alles, paevi, tulemus, palgapaevaKuupaev), ostuSumma: summa, alles, paeviPalgapaevani: paevi, ...tulemus };
 }
 
-// Ettepanek: kategooria limiit väiksemaks, vabanev raha ostu jaoks. Eelvaade läheb front-endi (lisad.muudatus)
-function paku_limiidi_muutust(args, kokkuvote, lisad) {
-  const otsitav = String(args.kategooria || "").toLowerCase();
-  const kategooria = kokkuvote.kategooriad.find(k => k.id === otsitav || k.nimi.toLowerCase() === otsitav);
-  if (!kategooria) {
-    return { viga: "Sellist kategooriat pole." };
-  }
-  if (kategooria.kaitstud) {
-    return { viga: "Kaitstud kategooriat ei muudeta." };
-  }
-  const summa = Math.min(Math.round(Number(args.summa) || 0), Math.floor(puutumata(kategooria)));
-  if (!(summa > 0)) {
-    return { viga: "Selles kategoorias pole puutumata raha." };
-  }
-  const { alles, paevi } = perioodiNumbrid(kokkuvote);
-  const parastOstu = allesPerioodis(alles, Number(args.ostu_summa) || 0);
-  const uusAlles = umarda(parastOstu + summa);
-  const muudatus = {
-    tyyp: "limiit",
-    kategooriaId: kategooria.id,
-    uusLimiit: umarda(kategooria.limiit - summa),
-    pealkiri: "Võta " + summa + " € kategooriast " + kategooria.nimi,
-    read: [
-      { nimi: kategooria.nimi, praegu: kategooria.limiit, uus: umarda(kategooria.limiit - summa) },
-      { nimi: "Vaba raha pärast ostu", praegu: parastOstu, uus: uusAlles },
-      { nimi: "Päevas", praegu: Math.round(paevarytm(parastOstu, paevi)), uus: Math.round(paevarytm(uusAlles, paevi)) },
-    ],
-  };
-  lisad.muudatus = muudatus;
-  return muudatus;
-}
+const tooriistadeFunktsioonid = { vaata_eelarvet, vaata_eesmarke, vaata_soovitusi, paku_soovitust, kas_saan_osta };
 
-function pakkumise_nupud(args, _kokkuvote, lisad) {
-  lisad.kiirvastused = (args.valikud || []).map(String).slice(0, 2);
-  return { ok: true };
-}
-
-const tooriistadeFunktsioonid = { vaata_eelarvet, vaata_eesmarke, simuleeri_ostu, paku_limiidi_muutust, pakkumise_nupud };
-
-// Käivitab tööriista nime järgi; lisad = { kiirvastused, muudatus } vastusega front-endi
+// Käivitab tööriista nime järgi; lisad = { muudatus } vastusega front-endi
 export function kaivitaTooriist(nimi, args, kokkuvote, lisad) {
   const funktsioon = tooriistadeFunktsioonid[nimi];
   if (!funktsioon) {
