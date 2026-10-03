@@ -81,6 +81,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] E9b Nuppude ja tekstide parandused (Eelarve menüü, kategooriate leht ja lisamine, „Muuda limiiti“, Tulude ja Eesmärkide päisenupud, tekstinupud ilma allajoonimiseta, „Planeerija“, Ülevaate vihjerida ära)
 - [x] E10 Eesmärgi ajutine peatamine (R7 Planeeris R3 asemel, käsitsi peatamine ja „Jätka sissemakseid“, peatatud kaart, demo /naidised lehel)
 - [x] T1 Sisestuslahtrid (summa kohatäide kaob fookuses, märke lahtri rõngas ikoonist eemal)
+- [x] T2 Kalender (oma komponent, nädal esmaspäevast, eesmärgi tähtaeg AlumineLehes, näide /naidised lehel)
 
 ---
 
@@ -89,22 +90,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2: testiparandused (T1–T6)
 
 > Iga prompti juures: ära too sisse midagi, mida siin pole. Kui disain (`disain/`) ja prompt lähevad lahku või pole kindel, küsi enne lühidalt. Uued tekstid i18n-i (et + en).
-
----
-
-### [ ] T2 – Kalender (oma komponent)
-
-Tee uus komponent `Kalender`, mis asendab brauseri tehnilise kuupäevavalija.
-
-- Eesti keel: kuude ja päevade nimed eesti keeles, **nädal algab esmaspäevast**.
-- Päevade nupud: hallikad ja dünaamilised nagu äpi teised nupud (kasuta olemasolevaid hallide tokeneid).
-- **Hover:** hele roosa mullike (`.id-roosa` hele toon).
-- **Valitud päev:** sama roosa tumedam toon.
-- Kuu vahetamine noolega. Kuupäev kuvatakse kujul pp.kk.aaaa.
-- Pane `Kalender` kasutusse **uue ja muudetava eesmärgi** tähtaja väljal.
-- Lisa näide lehele `/naidised`.
-
-**Kontroll:** Uus eesmärk → tähtaeg → kalender avaneb, E on esimene veerg, hover on helleroosa, valitud tumeroosa, väljale tuleb pp.kk.aaaa.
 
 ---
 

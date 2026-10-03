@@ -38,7 +38,8 @@
    35. PysikuluVorm
    36. KategooriaVorm
    37. KuupaevaSisend
-   38. KutsutuVorm */
+   38. KutsutuVorm
+   39. Kalender */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -3526,11 +3527,7 @@ input[inputmode="decimal"]:focus::placeholder {
 }
 
 /* ========== 37. KUUPAEVASISEND ========== */
-/* Tekstiväli pp.kk.aaaa, paremal kalendrinupp; brauseri kuupäevaväli on nähtamatu (ainult valija avamiseks) */
-.kuupaeva-vali {
-  position: relative;
-}
-
+/* Tekstiväli pp.kk.aaaa, paremal kalendrinupp (avab Kalendri AlumineLehes) */
 .kuupaeva-nupp {
   display: flex;
   flex: none;
@@ -3552,18 +3549,6 @@ input[inputmode="decimal"]:focus::placeholder {
   outline-offset: 2px;
 }
 
-.kuupaeva-kalender {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  border: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
 /* ========== 38. KUTSUTUVORM ========== */
 /* Kutsutu lisamine (2k "+"): nimi ja e-post valges aknas, "Lisa", all "Vali kontaktidest" */
 .kutsutu-vorm {
@@ -3578,4 +3563,88 @@ input[inputmode="decimal"]:focus::placeholder {
 
 .kutsutu-vorm > .nupp-tekst {
   align-self: center;
+}
+
+/* ========== 39. KALENDER ========== */
+/* Kuu nimi nooltega, nädal esmaspäevast, päevad hallide ümarate nuppudena; roosa tuleb .id-roosa muutujatest */
+.kalender {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kalender-pais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.kalender-kuu {
+  font-family: var(--font-pealkiri);
+  font-size: var(--akna-pealkiri);
+  line-height: var(--akna-pealkiri-rida);
+  font-weight: 700;
+}
+
+/* Kuu nimi suure algustähega ("september 2026" → "September 2026") */
+.kalender-kuu::first-letter {
+  text-transform: uppercase;
+}
+
+/* 7 veergu; vahe 6px, et väljas olev fookuse rõngas mahuks */
+.kalender-ruudustik {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  justify-items: center;
+}
+
+.kalender-nadal span {
+  color: var(--tekst-hall);
+  font-size: var(--silt);
+  line-height: var(--silt-rida);
+  font-weight: 600;
+}
+
+/* Päev: hall ümar nupp nagu kiirtegevused, vajutades veidi väiksemaks */
+.kalender-paev {
+  width: 100%;
+  max-width: 44px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--kiirtegevus);
+  box-shadow: var(--vari-kiirtegevus);
+  color: var(--tekst);
+  font-family: var(--font-tekst);
+  font-size: var(--pohitekst);
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+
+.kalender-paev:hover {
+  background: var(--id-hele);
+}
+
+.kalender-paev:active {
+  transform: scale(.94);
+}
+
+.kalender-paev:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* Tänane päev paksus kirjas */
+.kalender-paev[aria-current="date"] {
+  font-weight: 700;
+}
+
+/* Valitud päev: jääb sama heleroosa nagu hover, paksus kirjas */
+.kalender-paev.valitud {
+  background: var(--id-hele);
+  font-weight: 700;
 }

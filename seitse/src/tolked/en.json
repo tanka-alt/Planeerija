@@ -849,6 +849,8 @@
   "kuupaev": {
     "kuju": "dd/mm/yyyy",
     "vihje": "Type the date as dd/mm/yyyy, for example 30/06/2027.",
-    "ava_kalender": "Open calendar"
+    "ava_kalender": "Open calendar",
+    "eelmine_kuu": "Previous month",
+    "jargmine_kuu": "Next month"
   }
 }

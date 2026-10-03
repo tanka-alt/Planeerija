@@ -849,6 +849,8 @@
   "kuupaev": {
     "kuju": "pp.kk.aaaa",
     "vihje": "Kirjuta kuupäev kujul pp.kk.aaaa, näiteks 30.06.2027.",
-    "ava_kalender": "Ava kalender"
+    "ava_kalender": "Ava kalender",
+    "eelmine_kuu": "Eelmine kuu",
+    "jargmine_kuu": "Järgmine kuu"
   }
 }

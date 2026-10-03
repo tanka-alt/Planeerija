@@ -182,7 +182,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Disainis 2k on pildita bänneri asemel katkendjoonega kast „Lisa bänneri pilt“; vormis on eelvaade mustriga nagu valmis eesmärgil ja „Lisa pilt“ (kasutaja otsus).
 - Soovituse fookusaken on eesmärgi värvis (nagu 2k, kus eesmärk on mauve). Uue eesmärgi vaikevärv on järgmine vaba (näidisandmetes Sinine), seega on aken alguses sinakas, roosakaks läheb see Roosa või Mauve valimisel.
 - Tähtajata eesmärgil jääb soovituse aknasse „Tähtaega pole · Kanna siis, kui saad. Kui lisad tähtaja, arvutan kuise summa.“: ilma tähtajata pole kuist summat millegi järgi arvutada, seega numbrit välja ei mõelda.
-- Tähtaeg on tekstiväli (`KuupaevaSisend`): eesti keeles pp.kk.aaaa, inglise keeles pp/kk/aaaa (Euroopa järjekord, mitte USA kk/pp). Kalendrinupp avab brauseri valija peidetud väljast (`showPicker()`); vanemas brauseris, kus seda pole, saab kuupäeva ikka kirjutada.
+- Tähtaeg on tekstiväli (`KuupaevaSisend`): eesti keeles pp.kk.aaaa, inglise keeles pp/kk/aaaa (Euroopa järjekord, mitte USA kk/pp). Kalendrinupp avab AlumineLehes oma `Kalender`i (T2).
 - Varem „ainult mina liikmeks“ loodud eesmärgid (liikmeks ainult kasutaja) on nüüd isiklikud („Minu“ all), sest teisi liitunuid pole.
 - „Kolmekesi …“ sõnad on 2–10 inimesele (Kahekesi … Kümnekesi), suurema arvu korral „11 inimese peale on see …“.
 - Üleslaaditud pilt vähendatakse kuni 1200px laiuseks JPEG-iks (~100–200 kB) ja salvestatakse eesmärgi andmetesse (localStorage). Paljude piltide korral võib localStorage (~5 MB) täis saada → backendiga piltide salvestamine serverisse.
@@ -251,3 +251,10 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Summa kohatäide on alati „0,00“ (eesti kuju), ka inglise keeles, kus oleks „0.00“.
 - Prompt nimetas märke lahtri fookuse rõngast `box-shadow`-ks; äpis on fookus alati `outline` (CLAUDE.md reegel), see jäi nii. Border seda ei ole.
+
+## Kalender (T2)
+
+- Disainis kalendrit pole: välimus on tehtud prompti järgi (hallid ümarad päevad, hover heleroosa). Valitud päev on kasutaja soovil sama heleroosa nagu hover (prompt T2 ütles tumeroosa).
+- Kalender avaneb AlumineLehes (mobiilis alt, veebis keskel), mitte välja all rippuvana: eesmärgi vormis on Tähtaeg poole laiune ja kalender sinna ei mahuks.
+- Klaviatuuriga liigutakse päevade vahel Tabiga (iga päev on nupp); nooleklahvidega liikumist pole.
+- Tehingu ja tuluallika kuupäev on veel brauseri kuupäevaväli → T3.

@@ -1,17 +1,21 @@
 // KuupaevaSisend.jsx – kuupäeva väli kujul pp.kk.aaaa (inglise keeles pp/kk/aaaa), sõltumata brauseri keelest.
-// Nähtav on tavaline tekstiväli (klaviatuur ja ekraanilugeja kasutavad seda), paremal kalendrinupp, mis avab brauseri kuupäevavalija
-// peidetud väljast (showPicker()). Valikuline nupp: kuupäeva saab alati ka kirjutada.
+// Nähtav on tavaline tekstiväli (klaviatuur ja ekraanilugeja kasutavad seda), paremal kalendrinupp, mis avab AlumineLehes
+// meie oma Kalendri. Valikuline nupp: kuupäeva saab alati ka kirjutada.
 // vaartus = "aaaa-kk-pp" või ""; muuda(uus): "aaaa-kk-pp", "" (tühi) või "vale" (kirjutatud, aga sellist kuupäeva pole)
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { loeKuupaev, vormindaKuupaev } from "../arvutused/yldine";
+import AlumineLeht from "./AlumineLeht";
+import Kalender from "./Kalender";
 import Ikoon from "./Ikoon";
 
 function KuupaevaSisend({ silt, vaartus, muuda, viga }) {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const tekstRef = useRef();
-  const kalenderRef = useRef();
+
+  // Kalendri paneel: null = kinni, muidu avamise hetkel väljal olnud kuupäev ("aaaa-kk-pp" või "")
+  const [kalender, setKalender] = useState(null);
 
   // Kirjutamisel: tühi, õige kuupäev või "vale" (viga näidatakse alles salvestamisel)
   function kirjutati() {
@@ -31,30 +35,17 @@ function KuupaevaSisend({ silt, vaartus, muuda, viga }) {
     }
   }
 
-  // Kalendrinupp: peidetud kuupäevaväli saab praeguse väärtuse ja avab brauseri valija
-  function avaKalender() {
-    const iso = loeKuupaev(tekstRef.current.value);
-    kalenderRef.current.value = iso || "";
-    if (kalenderRef.current.showPicker) {
-      kalenderRef.current.showPicker();
-    } else {
-      kalenderRef.current.click();
-    }
-  }
-
-  // Kalendrist valitud: tekstiväljale meie kujul
-  function valitiKalendrist() {
-    const iso = kalenderRef.current.value;
-    if (iso) {
-      tekstRef.current.value = vormindaKuupaev(iso, keel);
-      muuda(iso);
-    }
+  // Kalendrist valitud: tekstiväljale meie kujul, paneel sulgub
+  function valitiKalendrist(iso) {
+    tekstRef.current.value = vormindaKuupaev(iso, keel);
+    muuda(iso);
+    setKalender(null);
   }
 
   return (
     <div className="sisend">
       <label className="sisend-silt" htmlFor="kuupaev-tekst">{silt}</label>
-      <span className={viga ? "sisend-vali sisend-vali-viga kuupaeva-vali" : "sisend-vali kuupaeva-vali"}>
+      <span className={viga ? "sisend-vali sisend-vali-viga" : "sisend-vali"}>
         <input
           id="kuupaev-tekst"
           ref={tekstRef}
@@ -69,10 +60,9 @@ function KuupaevaSisend({ silt, vaartus, muuda, viga }) {
           onBlur={lahkus}
         />
         <span id="kuupaev-vihje" className="peidetud">{t("kuupaev.vihje")}</span>
-        <button type="button" className="kuupaeva-nupp" aria-label={t("kuupaev.ava_kalender")} onClick={avaKalender}>
+        <button type="button" className="kuupaeva-nupp" aria-label={t("kuupaev.ava_kalender")} onClick={() => setKalender(loeKuupaev(tekstRef.current.value) || "")}>
           <Ikoon nimi="kalender" suurus={18} />
         </button>
-        <input ref={kalenderRef} type="date" className="kuupaeva-kalender" tabIndex={-1} aria-hidden="true" onChange={valitiKalendrist} />
       </span>
 
       {viga &&
@@ -81,6 +71,11 @@ function KuupaevaSisend({ silt, vaartus, muuda, viga }) {
           {viga}
         </span>
       }
+
+      {/* Kalender alt avanevas paneelis (ainult avatud ajal, siis algab iga kord välja kuupäevast) */}
+      <AlumineLeht avatud={kalender !== null} sulge={() => setKalender(null)} pealkiri={silt}>
+        {kalender !== null && <Kalender valitud={kalender} vali={valitiKalendrist} />}
+      </AlumineLeht>
     </div>
   )
 }

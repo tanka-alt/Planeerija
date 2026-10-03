@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
 import { vahepunkt } from "../../arvutused/eesmargid";
-import { vormindaSumma } from "../../arvutused/yldine";
+import { vormindaKuupaev, vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
 import Sisend from "../../components/Sisend";
@@ -26,6 +26,8 @@ import KinnitusDialoog from "../../components/KinnitusDialoog";
 import VihjeRida from "../../components/VihjeRida";
 import SoovitusKaart from "../../components/SoovitusKaart";
 import EesmargiKaart from "../../components/EesmargiKaart";
+import Kalender from "../../components/Kalender";
+import KuupaevaSisend from "../../components/KuupaevaSisend";
 import { DEMOREZIIM } from "../../seaded";
 
 // Demo navigatsioon: kõik lehed ja rasked olekud otse aadressiga (arendaja leht, nimed tõlkimata nagu komponentide nimed)
@@ -75,6 +77,9 @@ function Naidised() {
   // Summavälja näide: loetakse useRef abil
   const summaRef = useRef();
   const [summaViga, setSummaViga] = useState("");
+
+  // Kalendri näide: valitud kuupäev "aaaa-kk-pp"
+  const [kalendriPaev, setKalendriPaev] = useState("2026-12-23");
 
   // Kontrollib summavälja nagu päris vormis
   function kontrolli() {
@@ -400,6 +405,17 @@ function Naidised() {
         <Sisend silt={t("vorm.summa")} ref={summaRef} klaviatuur="decimal" kohatait="0,00" lopp="€" viga={summaViga} />
         <Sisend silt={t("vorm.kuupaev")} vaartus="31.09.2026" viga={t("vead.kuupaev_vale")} />
         <Nupp variant="pohi" onClick={kontrolli}>{t("yldine.salvesta")}</Nupp>
+      </Aken>
+
+      <h2 className="naidis-pealkiri">Kalender</h2>
+      <Aken>
+        <Kalender valitud={kalendriPaev} vali={setKalendriPaev} />
+        <p className="vaike">{vormindaKuupaev(kalendriPaev, i18n.language)}</p>
+      </Aken>
+
+      <h2 className="naidis-pealkiri">KuupaevaSisend</h2>
+      <Aken>
+        <KuupaevaSisend silt={t("eesmargivorm.tahtaeg")} vaartus="2027-06-30" muuda={() => {}} />
       </Aken>
     </div>
   )
