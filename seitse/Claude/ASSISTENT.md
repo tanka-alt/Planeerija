@@ -17,11 +17,11 @@ Assistent ehitatakse kahes kihis:
 
 ### Planeeri ülesehitus (ülalt alla)
 1. **Päis:** pealkiri "Planeeri", paremal Planeerija seadete ikoon (mutrivõti; praegu keelatud, seaded tulevad K1-ga).
-2. **Planeerija soovitab:** kõik aktiivsed soovitused (R1–R6) kaartidena prioriteedi järjekorras.
-3. **Küsi Planeerijalt:** disainis üks sisestusväli ("Küsi või kirjuta, mida soovid saavutada…") ja selle all kiirvalikud Auto, Reis, Kodu, Muu. Praegu on vaba teksti asemel tekst „Mida soovid saavutada?“ ja teemad (Auto töötab, Reis/Kodu/Muu „Tulekul“); vaba tekst tuleb vestlusega (K6).
+2. **Planeerija soovitab:** üks soovitus korraga: lehe avamisel juhuslik valik aktiivsete R1–R4 / R7 seast (iga avamine võib näidata teist), vihjereast tulles (`#soovitus-…`) just see. R5 ja R6 nagu enne. Teised soovitused on oma tabides (vt allpool).
+3. **Küsi Planeerijalt:** AI sees: ainult sisestusväli (teemasid selle all pole); AI väljas: tekst ja teemad. Disainis üks sisestusväli ("Küsi või kirjuta, mida soovid saavutada…") ja selle all kiirvalikud Auto, Reis, Kodu, Muu. Praegu on vaba teksti asemel tekst „Mida soovid saavutada?“ ja teemad (Auto töötab, Reis/Kodu/Muu „Tulekul“); vaba tekst tuleb vestlusega (K6).
    - Kiirvalik käivitab planeerija voo (küsimused → variandid → kinnitus).
    - Vaba tekst avab vestluse (AI kiht).
-4. **Minu plaanid:** kinnitatud plaanide ja muudatuste ajalugu (näiteks "Auto sissemakse · 9 kuud · 23.09" ja "Riided → Väljas söömine 40 € · 23.09"). Igaühe juures on "Vaata" ja "Võta tagasi".
+4. **Minu plaanid** (Ülevaate lõpus; Planeeri tabis plaane ainult koostatakse): kinnitatud plaanide ja muudatuste ajalugu (näiteks "Auto sissemakse · 9 kuud · 23.09" ja "Riided → Väljas söömine 40 € · 23.09"). Igaühe juures on "Vaata" ja "Võta tagasi".
 
 ### Planeerija seaded (Planeeri päise ikoonist, K1)
 - Lüliti "Näita soovitusi" (reeglikiht).
@@ -30,9 +30,12 @@ Assistent ehitatakse kahes kihis:
 - "Lähtesta peidetud soovitused" (töötab) ja "Kustuta vestluste ajalugu" (tuleb vestlusega, K6).
 - Seaded on localStorage'is (võti `"planeerijaSeaded"`).
 
-### Vihjed teistel ekraanidel
-Teistel ekraanidel on ainult fakt ("40 € üle plaani", "veidi maas") ja väike vihjerida täpiringiga "Planeerijal on ettepanek →", mis avab Planeeri õige soovituse juures (Eelarve: iga üle plaani kategooria oma aknas hoiatuse all; kategooria detail; Tulud suunamata lisatulu akna all; eesmärgi detail „Soovituslik sissemakse“ / „Soovituslik kuumakse“ aknas). Planeeri mullil on väike täpp, kui on lugemata soovitusi.
-Ülevaates vihjerida pole (E9b): veebis lõhkus see kategooriate ruudustiku. Ülevaates jääb ainult kategooria enda hoiatus ("40 € üle plaani"), ettepanekust annab teada Planeeri mulli täpp.
+### Soovitused oma tabides
+Iga soovitus on selle tabi juures, mida see puudutab: kast (`PlaneerijaSoovitusKast`): helehall silt **„Soovitus“**, kollase hüüumärgiga soovituse tekst ja vihjerida **„Planeerijal on ettepanek →“** (väike logo), mis avab vestluse, kus Planeerija jätkab selle teemaga (põhjendus ja kaart Kinnita / Hiljem; AI väljas: Planeeri leht selle kaardi juures).
+- R1 (üle limiidi) ja R2 (limiit läheneb): Eelarve lehel kategooriate all (R1 asendab üle plaani fakti kasti) ja kategooria lehel.
+- R3 ja R7: eesmärkide lehel selle eesmärgi kaardi all ja eesmärgi lehel.
+- R4 (tulu): jääb Tuludesse nagu enne: suunamise aken ja vihjerida „Planeerijal on ettepanek →“ (Planeeri lehele selle kaardi juurde).
+- Ülevaates kaste ega vihjeid pole (E9b); ettepanekust annab teada Planeeri mulli täpp.
 
 ### Vestlus (AI kiht)
 - Kasutaja küsib vabas vormis, näiteks "Kas saan endale lubada 300 € telefoni?".
@@ -48,7 +51,7 @@ Teistel ekraanidel on ainult fakt ("40 € üle plaani", "veidi maas") ja väike
 
 - Assistent ei muuda midagi ilma kasutaja kinnituseta. Iga muudatus on tagasivõetav.
 - Iga soovituse juures on põhjendus ("Miks?").
-- Soovituskaardid on ainult Planeeri vaates. Teistel ekraanidel on maksimaalselt üks vihjerida.
+- Soovituskaart (Kinnita) on Planeeri lehel ja vestluses; teistes tabides on soovitus kastina (silt „Soovitus“, tekst ja vihjerida vestlusesse), tuludes vihjereana.
 - "Hiljem" peidab soovituse järgmise päevani.
 - Kaitstud kulusid (Toit ja püsikulud) assistent kunagi kärpida ei paku.
 - Toon on soe ja lühike, ilma süüdistuseta. Mitte "Ületasid!", vaid "läks plaanist üle".
@@ -79,7 +82,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 ## Reeglid
 
 ### R1 · Limiit ületatud
-- **Vihje:** Eelarve, kategooria detail (Ülevaates ainult kategooria hoiatus, vihjerida pole). **Kaart:** Planeeri.
+- **Kast:** Eelarve, kategooria detail (Ülevaates ainult kategooria hoiatus). **Kaart:** Planeeri, vestlus.
 - **Tingimus:** kategoorias kulutatud > limiit.
 - **Arvutus:**
   1. ületus = kulutatud − limiit;
@@ -93,7 +96,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Kontrollnäide:** Väljas söömine 190 / 150 → ületus 40. Doonorid: Transport 55, Meelelahutus 80, Riided 100, Muu 65 (Toit on kaitstud). Doonor on Riided (100 ≥ 40). Tulemus: Riided 100 → 60, Väljas söömine 150 → 190. Limiidid kokku jäävad 940.
 
 ### R2 · Limiit läheneb
-- **Vihje:** Eelarve, kategooria detail. **Kaart:** Planeeri.
+- **Kast:** Eelarve, kategooria detail. **Kaart:** Planeeri.
 - **Tingimus:** kulutatud ≥ 80% limiidist ja **< 100%** (täpselt 100% ei loe: muidu tekiks pärast R1 kinnitamist, nt Väljas söömine 190 / 190, kohe R2 „alles 0 €“).
 - **Tekst:** "{kategooria} limiidist on alles {jääk} € ja perioodi lõpuni on {päevi} päeva."
 - **Tegevused:** Selge (peidab kaardi perioodi lõpuni) · Vaata kategooriat (kategooria leht)
@@ -101,7 +104,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Näidisandmetes** seda hetkel ei esine. Disainis näidatakse seda ühe oleku näitena.
 
 ### R3 · Eesmärk graafikust maas
-- **Vihje:** eesmärgi detail. Nimekirjas ja Ülevaates ainult staatus. **Kaart:** Planeeri.
+- **Kast:** eesmärkide lehel eesmärgi kaardi all ja eesmärgi detailis; Ülevaates ainult staatus. **Kaart:** Planeeri, vestlus.
 - **Tingimus:** eesmärgil on tähtaeg ja plaanitud kuine sissemakse < vajalik kuine sissemakse.
 - **Staatus:**
   - "graafikus": plaanitud ≥ 100% vajalikust;
@@ -149,7 +152,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Kontrollnäide:** uus kasutaja (tehinguid pole) → ainult R6; 11.09 (perioodi 2. päev) → ainult R6.
 
 ### R7 · Eesmärgi ajutine peatamine (prioriteedi nihe)
-- **Vihje:** eesmärgi detail (nagu R3). **Kaart:** Planeeri, R3 kaardi asemel.
+- **Kast:** nagu R3 (eesmärkide leht ja eesmärgi detail). **Kaart:** Planeeri, R3 kaardi asemel; vestlus.
 - **Tingimus:** eesmärgil (saaja) on R3 tingimus ("veidi maas" või "maas"), kasutamata raha < kasutaja osa puudujäägist ja leidub doonor. Doonorita jääb tavaline R3 (osaline pakkumine) või kaarti pole. Saajal, kellel on juba ajutine lisa või kelle tähtaeg on sel kuul / möödas, R7 ei teki.
 - **Doonor:** teine eesmärk, mis on isiklik (ühiseid ei peatata kunagi automaatselt), `plaanitudKuus` > 0, pole peatatud ega saa ise ajutist lisa ning on tähtajata või jääb pärast N kuu pausi graafikusse (vajalik ülejäänud kuudel ≤ plaanitud). Mitme korral tähtajata ees, siis suurim `plaanitudKuus`.
 - **Arvutus:**

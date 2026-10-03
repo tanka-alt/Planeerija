@@ -700,7 +700,10 @@
     "kinnitus_ava": "Open confirmation",
     "kinnitus_hoiatusega": "Open confirmation with warning",
     "r3_miks": "Uus diivan: €1,560 / €3,000, due June 2027. €1,440 to go in 9 months, so €160 a month is needed. €100 a month is planned.",
-    "r4_miks": "After moving it, €1,740 is saved, €1,260 to go with 9 months left, so €140 a month is needed (now €160)."
+    "r4_miks": "After moving it, €1,740 is saved, €1,260 to go with 9 months left, so €140 a month is needed (now €160).",
+    "vestlus_kusimus": "Can I afford a €300 phone?",
+    "vestlus_vastus": "You can: you have €725 left and 17 days until payday. After the €300 purchase €425 remains, about €25 a day instead of €43. That leaves €15 short for planned spending, so I suggest trimming a little.",
+    "vestlus_kinnita": "Sample: in a real chat the limits would change here."
   },
   "tehing": {
     "uus": "New transaction",
@@ -915,7 +918,6 @@
   },
   "vestlus": {
     "pealkiri": "Planner",
-    "tyhi": "Ask about your budget or goals, for example “Can I afford a €300 phone?”",
     "viga": "The Planner couldn't answer right now. Please try again.",
     "proovi": "Try again",
     "internetita": "Free-form questions need the internet. Suggestions and the planner keep working.",
@@ -923,6 +925,10 @@
     "saada": "Send",
     "kinnitatud": "Change made.",
     "r8_kaart": "Let's trim limits by {{puudu}} so the {{summa}} purchase fits the budget.",
-    "r8_kokkuvote": "Limits total {{vana}} → {{uus}}. After the purchase there's enough for all planned spending."
+    "r8_kokkuvote": "Limits total {{vana}} → {{uus}}. After the purchase there's enough for all planned spending.",
+    "tervitus": "Hi, {{nimi}}! I'm the Planner. Ask about your budget, purchases or goals and I'll answer using your own numbers.",
+    "nupp_ost": "Can I afford a €300 purchase?",
+    "nupp_eesmargid": "Are my goals on track?",
+    "nupp_lisatulu": "Where should extra income go?"
   }
 }

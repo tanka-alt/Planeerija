@@ -700,7 +700,10 @@
     "kinnitus_ava": "Ava kinnitus",
     "kinnitus_hoiatusega": "Ava kinnitus hoiatusega",
     "r3_miks": "Uus diivan: 1 560 € / 3 000 €, tähtaeg juuni 2027. Puudu 1 440 €, 9 kuud, seega on vaja 160 € kuus. Plaanis on 100 € kuus.",
-    "r4_miks": "Pärast suunamist on kogutud 1 740 €, puudu 1 260 € ja tähtajani 9 kuud, seega on vaja 140 € kuus (praegu 160 €)."
+    "r4_miks": "Pärast suunamist on kogutud 1 740 €, puudu 1 260 € ja tähtajani 9 kuud, seega on vaja 140 € kuus (praegu 160 €).",
+    "vestlus_kusimus": "Kas saan endale lubada 300 € telefoni?",
+    "vestlus_vastus": "Saad küll: sul on alles 725 € ja palgapäevani 17 päeva. Pärast 300 € ostu jääb 425 €, ehk umbes 25 € päevas praeguse 43 € asemel. Plaanitud kulutusteks jääks siis 15 € puudu, seega soovitan neid veidi kärpida.",
+    "vestlus_kinnita": "Näidis: päris vestluses muutuksid siin limiidid."
   },
   "tehing": {
     "uus": "Uus tehing",
@@ -915,7 +918,6 @@
   },
   "vestlus": {
     "pealkiri": "Planeerija",
-    "tyhi": "Küsi oma eelarve või eesmärkide kohta, näiteks „Kas saan endale lubada 300 € telefoni?“",
     "viga": "Planeerija ei saanud praegu vastata. Proovi uuesti.",
     "proovi": "Proovi uuesti",
     "internetita": "Vabas vormis küsimused vajavad internetti. Soovitused ja planeerija töötavad edasi.",
@@ -923,6 +925,10 @@
     "saada": "Saada",
     "kinnitatud": "Muudatus tehtud.",
     "r8_kaart": "Kärbime limiite {{puudu}} võrra, et {{summa}} ost mahuks eelarvesse.",
-    "r8_kokkuvote": "Limiidid kokku {{vana}} → {{uus}}. Pärast ostu jätkub raha kõigi plaanitud kulutusteks."
+    "r8_kokkuvote": "Limiidid kokku {{vana}} → {{uus}}. Pärast ostu jätkub raha kõigi plaanitud kulutusteks.",
+    "tervitus": "Tere, {{nimi}}! Olen Planeerija. Küsi oma eelarve, ostude või eesmärkide kohta ja vastan sinu enda numbrite põhjal.",
+    "nupp_ost": "Kas saan lubada 300 € ostu?",
+    "nupp_eesmargid": "Kuidas mu eesmärgid graafikus on?",
+    "nupp_lisatulu": "Kuhu suunata lisatulu?"
   }
 }

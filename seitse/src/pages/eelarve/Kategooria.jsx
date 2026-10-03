@@ -13,7 +13,7 @@ import Nupp from "../../components/Nupp";
 import Ikoon from "../../components/Ikoon";
 import Edenemisriba from "../../components/Edenemisriba";
 import HoiatusTeade from "../../components/HoiatusTeade";
-import VihjeRida from "../../components/VihjeRida";
+import PlaneerijaSoovitusKast from "../../components/PlaneerijaSoovitusKast";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import TuhiOlek from "../../components/TuhiOlek";
 import LisaTehing from "../../components/LisaTehing";
@@ -60,6 +60,9 @@ function Kategooria() {
     const konto = kontod.find(k => k.id === kontoId);
     return konto ? konto.nimi : "";
   }
+
+  // Selle kategooria Planeerija soovitus (R1 või R2), kui see on aktiivne
+  const soovitus = aktiivsedSoovitused.find(el => el.id === "r1-" + kategooriaId || el.id === "r2-" + kategooriaId);
 
   // Vale aadress: sellist kategooriat pole
   if (!kategooria) {
@@ -132,11 +135,11 @@ function Kategooria() {
         </div>
       </Aken>
 
-      {/* Üle plaani: fakt ja assistendi vihje (kui R1 soovitus on aktiivne) */}
-      {ule > 0 &&
+      {/* Planeerija soovitus selle kategooria kohta (R1 üle plaani või R2 limiit läheneb); üle plaani ilma soovituseta ainult fakt */}
+      {soovitus && <PlaneerijaSoovitusKast soovitus={soovitus} />}
+      {!soovitus && ule > 0 &&
         <Aken>
           <HoiatusTeade>{t("eelarve.ule_plaani_tekst", { kategooria: nimi, summa: vormindaSumma(ule, keel) })}</HoiatusTeade>
-          {aktiivsedSoovitused.some(soovitus => soovitus.id === "r1-" + kategooria.id) && <VihjeRida soovitus={"r1-" + kategooria.id} />}
         </Aken>
       }
 

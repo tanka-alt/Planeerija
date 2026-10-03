@@ -2,9 +2,13 @@
 // logoga vasakul, kiirvastuse nupud, muudatuse ettepanek SoovitusKaardina (eelvaade → Kinnita), all sisestusväli.
 // Muudatused on ainult reeglikihi tüübid: reeglikihi soovitus (R1, R3, R4, R7) id järgi või R8 ost (kärbete eelvaade);
 // kinnitamine käib sama rakendaSoovitus() kaudu nagu Planeeri lehel ("Minu plaanid", "Võta tagasi").
-// Olekud: mõtleb (Taepiring chat), viga ("Proovi uuesti"), internetita. Küsimus ja koondnumbrid lähevad serverisse (api/planeerija.js).
-// Vestlus on sessionStorage'is (võti "vestlus"): lehelt lahkudes ja tagasi tulles on see alles, brauseri sulgemisel kaob.
-// Planeeri "Küsi Planeerijalt" väljalt tullakse küsimusega (location.state.kusimus), see saadetakse kohe
+// Algus: Planeerija tervitus ja kiirvastuse nupud (ei lähe serverisse ega ajalukku). Olekud: mõtleb (hall Taepiring, tumedad täpid ringiratast), viga
+// ("Proovi uuesti"), internetita – ainult siis, kui need päriselt juhtuvad. Küsimus ja koondnumbrid lähevad serverisse (api/planeerija.js).
+// Vestlus on sessionStorage'is (võti "planeerijaVestlus", ainult küsimused ja vastused, mitte vea- ega internetita teated):
+// lehelt lahkudes ja tagasi tulles on see alles, brauseri sulgemisel kaob. Sõnum ise on VestluseSonum.jsx
+// Planeeri "Küsi Planeerijalt" väljalt tullakse küsimusega (location.state.kusimus), see saadetakse kohe.
+// Soovituse kasti (PlaneerijaSoovitusKast) vihjereast tullakse soovitusega (location.state.soovitus = id): Planeerija jätkab
+// selle teemaga (sõnum põhjendusega ja kaart Kinnita / Hiljem), serverit selleks vaja pole
 import { useContext, useEffect, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -16,10 +20,23 @@ import { limiididKokku } from "../../arvutused/eelarve";
 import { soovituseTekst, kinnituseTeade, eelvaateRead } from "../../components/soovitus";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
 import Pais from "../../components/Pais";
-import Taepiring from "../../components/Taepiring";
+import VestluseSonum from "../../components/VestluseSonum";
 import SoovitusKaart from "../../components/SoovitusKaart";
 import Ikoon from "../../components/Ikoon";
 import Nupp from "../../components/Nupp";
+
+// Reeglid, millel on kinnitatav muudatus (R2 on ainult info)
+const MUUDATUSEGA = ["R1", "R3", "R4", "R7"];
+
+// Uue sõnumi id: suurim olemasolev + 1 (salvestamata veateated võivad järjekorda vahele jätta)
+function uusId(sonumid) {
+  return Math.max(0, ...sonumid.map(sonum => sonum.id)) + 1;
+}
+
+// Salvestab ainult küsimused ja vastused (vea- ja internetita teated ei lähe sessionStorage'isse)
+function salvesta(vestlus) {
+  sessionStorage.setItem("planeerijaVestlus", JSON.stringify({ ...vestlus, sonumid: vestlus.sonumid.filter(sonum => !sonum.olek) }));
+}
 
 function Vestlus() {
   const { t, i18n } = useTranslation();
@@ -27,27 +44,58 @@ function Vestlus() {
   const navigate = useNavigate();
   const { state } = useLocation();
   const andmed = useContext(EelarveContext);
-  const { kategooriad, eesmargid, aktiivsedSoovitused, rakendaSoovitus, votaPlaanTagasi, planeerijaSeaded } = andmed;
+  const { kasutaja, kategooriad, eesmargid, aktiivsedSoovitused, rakendaSoovitus, votaPlaanTagasi, planeerijaSeaded } = andmed;
   const { naitaTeadet } = useContext(TeadeContext);
 
-  // Planeeri lehelt kaasa toodud küsimus (saadetakse kohe)
+  // Planeeri lehelt kaasa toodud küsimus (saadetakse kohe) või soovitus soovituse kastist
   const ootel = state && state.kusimus ? state.kusimus : null;
+  const ootelSoovitus = state && state.soovitus ? aktiivsedSoovitused.find(soovitus => soovitus.id === state.soovitus) || null : null;
 
-  // Vestlus: { sessionId, sonumid: [{ id, kes: "kasutaja" | "planeerija", tekst, kiirvastused, muudatus, muudatuseOlek, olek, kusimus }] }
+  // Kategooria nimi id järgi ja soovituse tekst (sama mis Planeeri lehel)
+  function nimiIdJargi(id) {
+    const kategooria = kategooriad.find(k => k.id === id);
+    return kategooria ? kategooriaNimi(kategooria, t) : id;
+  }
+  function tekst(osa) {
+    return soovituseTekst(osa, t, vormindaSumma, keel, nimiIdJargi);
+  }
+
+  // Planeerija sõnum soovituse kohta: põhjendus (või soovituse tekst) ja kinnitatava muudatuse korral kaart
+  function soovituseSonum(soovitus) {
+    const muudatusega = MUUDATUSEGA.includes(soovitus.reegel);
+    return {
+      kes: "planeerija",
+      tekst: (muudatusega && tekst(soovitus.pohjendus)) || tekst(soovitus.tekst),
+      kiirvastused: [],
+      muudatus: muudatusega ? { tyyp: "soovitus", id: soovitus.id } : null,
+      muudatuseOlek: "eelvaade"
+    };
+  }
+
+  // Vestlus: { sessionId, sonumid: [{ id, kes: "kasutaja" | "planeerija", tekst, kiirvastused, muudatus, muudatuseOlek, olek, kusimus }] }.
+  // Vana võti "vestlus" (koos varasemate veateadetega) kustutatakse
   const [vestlus, setVestlus] = useState(() => {
-    const vana = JSON.parse(sessionStorage.getItem("vestlus")) || { sessionId: crypto.randomUUID(), sonumid: [] };
-    return ootel ? { ...vana, sonumid: vana.sonumid.concat({ id: vana.sonumid.length + 1, kes: "kasutaja", tekst: ootel }) } : vana;
+    sessionStorage.removeItem("vestlus");
+    const vana = JSON.parse(sessionStorage.getItem("planeerijaVestlus")) || { sessionId: crypto.randomUUID(), sonumid: [] };
+    let sonumid = vana.sonumid;
+    if (ootel) {
+      sonumid = sonumid.concat({ id: uusId(sonumid), kes: "kasutaja", tekst: ootel });
+    }
+    if (ootelSoovitus) {
+      sonumid = sonumid.concat({ ...soovituseSonum(ootelSoovitus), id: uusId(sonumid) });
+    }
+    return { ...vana, sonumid };
   });
   const [motleb, setMotleb] = useState(Boolean(ootel));
   const sisendRef = useRef();
   const lopuRef = useRef();
   const alustatud = useRef(false);
 
-  // Uus sõnum lõppu (id = järjekorranumber); salvestatakse sessionStorage'isse
+  // Uus sõnum lõppu; salvestatakse sessionStorage'isse
   function lisaSonum(sonum) {
     setVestlus(vana => {
-      const uus = { ...vana, sonumid: vana.sonumid.concat({ ...sonum, id: vana.sonumid.length + 1 }) };
-      sessionStorage.setItem("vestlus", JSON.stringify(uus));
+      const uus = { ...vana, sonumid: vana.sonumid.concat({ ...sonum, id: uusId(vana.sonumid) }) };
+      salvesta(uus);
       return uus;
     });
   }
@@ -59,18 +107,9 @@ function Vestlus() {
         ? vana.sonumid.filter(sonum => sonum.id !== id)
         : vana.sonumid.map(sonum => sonum.id === id ? { ...sonum, ...muutused } : sonum);
       const uus = { ...vana, sonumid };
-      sessionStorage.setItem("vestlus", JSON.stringify(uus));
+      salvesta(uus);
       return uus;
     });
-  }
-
-  // Kategooria nimi id järgi ja soovituse tekst (sama mis Planeeri lehel)
-  function nimiIdJargi(id) {
-    const kategooria = kategooriad.find(k => k.id === id);
-    return kategooria ? kategooriaNimi(kategooria, t) : id;
-  }
-  function tekst(osa) {
-    return soovituseTekst(osa, t, vormindaSumma, keel, nimiIdJargi);
   }
 
   // Sõnumi muudatusest soovitus: reeglikihi soovitus id järgi (null, kui see pole enam aktiivne) või R8 ost serveri kärbetest
@@ -149,16 +188,28 @@ function Vestlus() {
     )
   }
 
-  // Planeeri lehelt tulnud küsimus saadetakse üks kord (aadressi olek tühjendatakse, et värskendamine ei saadaks uuesti)
+  // Planeeri lehelt tulnud küsimus saadetakse üks kord; soovitusega tulles salvestatakse Planeerija sõnum
+  // (aadressi olek tühjendatakse, et värskendamine ei lisaks sama asja uuesti)
   useEffect(() => {
-    if (ootel && !alustatud.current) {
+    if ((ootel || ootelSoovitus) && !alustatud.current) {
       alustatud.current = true;
       navigate("/planeeri/vestlus", { replace: true, state: null });
-      kysi(ootel);
+      if (ootel) {
+        kysi(ootel);
+      } else {
+        salvesta(vestlus);
+      }
     }
     // Ainult avamisel
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Tervitus vestluse alguses: ainult ekraanil (ei lähe serverisse ega sessionStorage'isse)
+  const tervitus = {
+    kes: "planeerija",
+    tekst: t("vestlus.tervitus", { nimi: kasutaja.nimi.split(" ")[0] }),
+    kiirvastused: [t("vestlus.nupp_ost"), t("vestlus.nupp_eesmargid"), t("vestlus.nupp_lisatulu")]
+  };
 
   // Uus sõnum või mõtlemine: keri lõppu
   useEffect(() => {
@@ -175,45 +226,16 @@ function Vestlus() {
       <Pais pealkiri={t("vestlus.pealkiri")} />
 
       <div className="vestlus-sonumid" aria-live="polite">
-        {vestlus.sonumid.length === 0 && !motleb && <p className="vaike vestlus-tyhi">{t("vestlus.tyhi")}</p>}
-
-        {vestlus.sonumid.map(sonum => sonum.kes === "kasutaja"
-          ? <p key={sonum.id} className="vestlus-kasutaja">{sonum.tekst}</p>
-          : <div key={sonum.id} className="vestlus-planeerija">
-              <Taepiring suurus={28} />
-              <div className="vestlus-planeerija-sisu">
-                {/* Vastus, viga (koos "Proovi uuesti") või internetita */}
-                {!sonum.olek && <p className="vestlus-mull">{sonum.tekst}</p>}
-                {sonum.olek === "viga" &&
-                  <>
-                    <p className="vestlus-mull">{t("vestlus.viga")}</p>
-                    <div className="vestlus-kiirvastused">
-                      <button type="button" onClick={() => proovi(sonum)}>{t("vestlus.proovi")}</button>
-                    </div>
-                  </>
-                }
-                {sonum.olek === "internetita" && <p className="vestlus-mull">{t("vestlus.internetita")}</p>}
-
-                {/* Kiirvastused (Planeerija pakutud järgmised sammud) */}
-                {sonum.kiirvastused && sonum.kiirvastused.length > 0 &&
-                  <div className="vestlus-kiirvastused">
-                    {sonum.kiirvastused.map(valik => <button key={valik} type="button" onClick={() => saada(valik)}>{valik}</button>)}
-                  </div>
-                }
-
-                {/* Muudatuse ettepanek (reeglikihi soovitus või R8): eelvaade ja Kinnita; pärast kinnitamist kinnitatud kaart */}
-                {sonum.muudatus && muudatuseKaart(sonum)}
-              </div>
-            </div>
+        {/* Tervitus ja nupud, siis sõnumid; muudatuse ettepanek (reeglikihi soovitus või R8) kaardina sõnumi all */}
+        <VestluseSonum sonum={tervitus} vali={saada} />
+        {vestlus.sonumid.map(sonum =>
+          <VestluseSonum key={sonum.id} sonum={sonum} vali={saada} proovi={() => proovi(sonum)}>
+            {sonum.muudatus && muudatuseKaart(sonum)}
+          </VestluseSonum>
         )}
 
-        {/* Mõtleb: Taepiring chat ikooniga */}
-        {motleb &&
-          <div className="vestlus-planeerija" role="status">
-            <Taepiring suurus={28} ikoon="chat" ring="motleb" />
-            <p className="vestlus-mull vestlus-motleb">{t("soovitus.motlen")}</p>
-          </div>
-        }
+        {/* Mõtleb (ainult päringu ajal) */}
+        {motleb && <VestluseSonum sonum={{ kes: "planeerija", olek: "motleb" }} />}
         <div ref={lopuRef}></div>
       </div>
 

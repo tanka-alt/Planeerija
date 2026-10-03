@@ -25,6 +25,7 @@ import HoiatusTeade from "../../components/HoiatusTeade";
 import KinnitusDialoog from "../../components/KinnitusDialoog";
 import VihjeRida from "../../components/VihjeRida";
 import SoovitusKaart from "../../components/SoovitusKaart";
+import VestluseSonum from "../../components/VestluseSonum";
 import EesmargiKaart from "../../components/EesmargiKaart";
 import Kalender from "../../components/Kalender";
 import KuupaevaSisend from "../../components/KuupaevaSisend";
@@ -240,6 +241,27 @@ function Naidised() {
       </Aken>
 
       {/* Kõik olekud (disain 7 Assistent 1–9) ja kaardid R3, R4; nupud siin midagi ei tee */}
+      {/* Planeerija vestlus ilma serverita (kaitsmisel näitamiseks): tervitus, küsimus, R8 vastus kaardiga ja kõik olekud.
+          Nupud ei muuda midagi, Kinnita näitab ainult teadet */}
+      <h2 className="naidis-pealkiri">Planeerija vestlus</h2>
+      <div className="vestlus-sonumid">
+        <VestluseSonum sonum={{ kes: "planeerija", tekst: t("vestlus.tervitus", { nimi: "Kertu" }), kiirvastused: [t("vestlus.nupp_ost"), t("vestlus.nupp_eesmargid"), t("vestlus.nupp_lisatulu")] }} vali={() => {}} />
+        <VestluseSonum sonum={{ kes: "kasutaja", tekst: t("naidised.vestlus_kusimus") }} />
+        <VestluseSonum sonum={{ kes: "planeerija", tekst: t("naidised.vestlus_vastus"), kiirvastused: [t("vestlus.nupp_eesmargid"), t("vestlus.nupp_lisatulu")] }} vali={() => {}}>
+          <SoovitusKaart
+            olek="eelvaade"
+            tekst={t("vestlus.r8_kaart", { puudu: "15 €", summa: "300 €" })}
+            read={[{ nimi: t("kategooriad.meelelahutus"), praegu: 120, uus: 113 }, { nimi: t("kategooriad.riided"), praegu: 100, uus: 92 }]}
+            kokkuvote={t("vestlus.r8_kokkuvote", { vana: "940 €", uus: "925 €" })}
+            pohi={{ silt: t("soovitus.kinnita"), onClick: () => naitaTeadet(t("naidised.vestlus_kinnita")) }}
+            teine={{ silt: t("soovitus.hiljem"), onClick: () => {} }}
+          />
+        </VestluseSonum>
+        <VestluseSonum sonum={{ kes: "planeerija", olek: "motleb" }} />
+        <VestluseSonum sonum={{ kes: "planeerija", olek: "viga" }} proovi={() => {}} />
+        <VestluseSonum sonum={{ kes: "planeerija", olek: "internetita" }} />
+      </div>
+
       <h2 className="naidis-pealkiri">SoovitusKaart</h2>
       <SoovitusKaart
         tekst={t("naidised.r1_tekst")}

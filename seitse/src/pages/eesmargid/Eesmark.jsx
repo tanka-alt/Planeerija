@@ -10,7 +10,7 @@ import { uuemEnne } from "../../arvutused/eelarve";
 import Pais from "../../components/Pais";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
-import VihjeRida from "../../components/VihjeRida";
+import PlaneerijaSoovitusKast from "../../components/PlaneerijaSoovitusKast";
 import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import Banner from "../../components/Banner";
@@ -152,7 +152,7 @@ function Eesmark() {
     setKanneAvatud(true);
   }
 
-  // Sissemakse akna lisad: ajutine lisa teiselt eesmärgilt (R7), peatus ja assistendi vihje
+  // Sissemakse akna lisad: ajutine lisa teiselt eesmärgilt (R7) ja peatus
   const lisad = (
     <>
       {/* Saab ajutist lisa teiselt, peatatud eesmärgilt (R7) */}
@@ -171,7 +171,6 @@ function Eesmark() {
           <Nupp variant="teisene" onClick={jatka}>{t("eesmark.jatka")}</Nupp>
         </div>
       }
-      {vihje && <VihjeRida soovitus={vihje.id} />}
     </>
   );
 
@@ -326,6 +325,9 @@ function Eesmark() {
         <Edenemisriba protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)} variant="valge" vahepunktid />
         <p className="fookus-vaike">{fookusTekst}</p>
       </FookusAken>
+
+      {/* Planeerija soovitus selle eesmärgi kohta (R3 või R7): silt, kollane hüüumärk, soovitus, vihjerida → vestlus */}
+      {vihje && <PlaneerijaSoovitusKast soovitus={vihje} />}
 
       {/* Enne esimest kannet (kogutud 0): soovituslik sissemakse (kaks ruutu, selgitus); pärast seda Kuumakse
           (soovitus või muu summa, Planeerija kommentaar). Mõlemas R7 info, peatus, assistendi vihje ja kandmise nupp */}

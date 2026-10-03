@@ -111,9 +111,9 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Privaatsusrežiim (4e): summad peidetud („•••“) → etapp 3.
 - Veebis on „Sel perioodil“ akna paremal disainis tekstilink „Ava eelarve ↗“, praegu on seal (nagu mobiilis) ümar noolenupp.
 
-## Vihjeread (E6)
+## Soovitused tabides ja vihjerida
 
-- R2 („limiit läheneb“) vihjet Eelarves ja kategooria detailis pole: seal on hoiatus ainult üle limiidi kategooriatel. Kui R2 vihjet on vaja, lisada see kategooria ruudu/kokkuvõtte juurde.
+- Soovitused on oma tabides kastina (silt „Soovitus“, tekst ja vihjerida vestlusesse; kasutaja soov, disainis on ainult vihjerida); Tuludes (R4) on vihjerida nagu disainis.
 - Vihjereast tulles keritakse Planeeri lehel kaart ekraani keskele, aga kaarti esile ei tõsteta (nt lühike värvimuutus) → kui jääb aega.
 
 ## Planeerija voog (L8)
@@ -123,7 +123,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Säästud: võetakse alati 500 € suurima jäägiga mittepõhikontolt; summat valida ei saa.
 - Variantide kirjeldused on valmistekstid variandi järgi (disainis on need käsitsi kirjutatud konkreetsete kärbete jaoks). AI kiht võiks need hiljem sõnastada.
 - Tulemuse ja variandi päises on disainis kolme punktiga menüünupp → praegu pole (menüüd pole veel).
-- Planeerija plaan läheb Planeeri „Minu plaanid“ alla (E5) ja selle saab sealt ka hiljem tagasi võtta. Tagasivõtmine taastab limiidid, mis plaan muutis, eemaldab eesmärgi „Auto“ ja paneb säästud kontole tagasi; kui vahepeal on samu limiite käsitsi muudetud, kirjutatakse need üle.
+- Planeerija plaan läheb „Minu plaanid“ alla (Ülevaate lõpus) ja selle saab sealt ka hiljem tagasi võtta. Tagasivõtmine taastab limiidid, mis plaan muutis, eemaldab eesmärgi „Auto“ ja paneb säästud kontole tagasi; kui vahepeal on samu limiite käsitsi muudetud, kirjutatakse need üle.
 - Kinnitamisel ei looda tehingut ega igakuist ülekannet; eesmärk „Auto“ saab plaanitud kuusumma. Päris ülekanded → backend.
 - Otse avatud `/planeeri/auto/kinnitatud` (demo) näitab praegu arvutatud varianti; „Vaata eesmärki“ viib siis eesmärkide lehele.
 - Veebi paigutus (8 Veeb Planeeri) pole tehtud; veebis on voog 640px veerus keskel.
@@ -301,3 +301,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kiirvastused on vastuse viimasel real (`NUPUD: …`); kui mudel selle unustab, tulevad vaikimisi nupud.
 - Vastus on ainult eesti keeles (ka inglise keele valikuga).
 - `GEMINI_MODEL` on sama mis vinylhub-agentis (`gemini-3.1-flash-lite`); kui Gemini annab „model not found“, vali kehtiv nimi.
+- Vestluse ajalukku jääb küsimus, millele tuli veateade (vastust pole); pärast lehe uuesti laadimist on see küsimus ilma vastuseta. "Proovi uuesti" nuppu siis enam pole, küsimuse saab uuesti kirjutada.
+- Planeeri lehel on üks juhuslik soovitus, aga lehe avamine märgib nähtuks kõik aktiivsed soovitused (mulli täpp kaob).
+- Teemad (Auto, Reis, Kodu, Muu) on ainult siis, kui AI on seadetes väljas; AI sees olles pääseb Auto voogu ainult /naidised lehe demo navigatsioonist.
+- Soovituse kasti vihjerida vestluses: Planeerija sõnum tuleb äpist (mitte serverist), seega Gemini ei tea selle sõnumi sisu; järgmine küsimus läheb serverisse koos aktiivsete soovitustega.

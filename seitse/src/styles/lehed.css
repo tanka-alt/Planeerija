@@ -453,10 +453,6 @@
   padding-top: 8px;
 }
 
-.vestlus-tyhi {
-  text-align: center;
-}
-
 .vestlus-kasutaja {
   align-self: flex-end;
   max-width: 78%;
@@ -575,6 +571,17 @@
 .planeeri-kysi {
   background: var(--taust);
   box-shadow: var(--vari-sisend);
+}
+
+/* Planeerija soovitus tabis: üleval helehall Silt "Soovitus", siis hoiatus ja vihjerida (vestlusesse) */
+.planeerija-soovitus {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.planeerija-soovitus .silt-soovitus {
+  align-self: flex-start;
 }
 
 /* Planeerija seaded (4n): lülitite read aknas, "Mida Planeerija näeb" silma ikooniga, all tekstinupp */
@@ -1958,6 +1965,25 @@
 }
 
 /* Päis: tühi koht vasakul, pealkiri keskel, assistendi seadete nupp paremal (valge) */
+/* Planeeri leht on vähemalt ekraani kõrgune, et "Küsi Planeerijalt" jääks allserva */
+.planeeri {
+  min-height: 100dvh;
+}
+
+/* Veebis on lehe kohal 96px kõrgune päis */
+@media (min-width: 1024px) {
+  .planeeri {
+    min-height: calc(100dvh - 96px);
+  }
+}
+
+.planeeri-all {
+  display: flex;
+  flex-direction: column;
+  gap: var(--akende-vahe);
+  margin-top: auto;
+}
+
 .planeeri-pais {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
@@ -1998,7 +2024,7 @@
   color: var(--ikoon);
 }
 
-/* Minu plaanid: read eraldusjoonega, all kaks väikest halli nuppu */
+/* Minu plaanid (Ülevaate lõpus, MinuPlaanid.jsx): read eraldusjoonega, all kaks väikest halli nuppu */
 .planeeri-plaanid {
   display: flex;
   flex-direction: column;

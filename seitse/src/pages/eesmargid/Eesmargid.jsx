@@ -1,5 +1,5 @@
 // Eesmargid.jsx – kõikide eesmärkide nimekiri (Kõik / Minu / Ühised), all "Uus eesmärk"; eesmärkideta tühi olek kiirvalikutega (2j)
-import { useContext, useState } from "react";
+import { Fragment, useContext, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
@@ -12,6 +12,7 @@ import Ikoon from "../../components/Ikoon";
 import EesmargiKaart from "../../components/EesmargiKaart";
 import Lulitus from "../../components/Lulitus";
 import TuhiOlek from "../../components/TuhiOlek";
+import PlaneerijaSoovitusKast from "../../components/PlaneerijaSoovitusKast";
 
 function Eesmargid() {
   const { t } = useTranslation();
@@ -72,25 +73,30 @@ function Eesmargid() {
         <TuhiOlek ikoon="buy" pealkiri={t("eesmargid.valikus_pole")} tekst={t("eesmargid.valikus_pole_tekst")} />
       }
 
-      {/* Valitud eesmärgid kaartidena, iga kaart viib detailile */}
-      {naidatavad.map(eesmark =>
-        <EesmargiKaart
-          key={eesmark.id}
-          id={eesmark.id}
-          nimi={eesmark.nimi}
-          ikoon={eesmark.ikoon}
-          varv={eesmark.varv}
-          pilt={eesmark.pilt}
-          kogutud={eesmark.kogutud}
-          sihtsumma={eesmark.sihtsumma}
-          protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)}
-          tahtaeg={eesmark.tahtaeg}
-          staatus={eesmargiStaatus(eesmark, tana)}
-          peatatudKuni={onPeatatud(eesmark, tana) ? eesmark.peatatudKuni : null}
-          liikmed={eesmark.liikmed}
-          kutseid={(eesmark.kutsutud || []).length}
-        />
-      )}
+      {/* Valitud eesmärgid kaartidena, iga kaart viib detailile; kaardi all selle eesmärgi Planeerija soovitus (R3 või R7) */}
+      {naidatavad.map(eesmark => {
+        const soovitus = andmed.aktiivsedSoovitused.find(el => el.id === "r3-" + eesmark.id || el.id === "r7-" + eesmark.id);
+        return (
+          <Fragment key={eesmark.id}>
+            <EesmargiKaart
+              id={eesmark.id}
+              nimi={eesmark.nimi}
+              ikoon={eesmark.ikoon}
+              varv={eesmark.varv}
+              pilt={eesmark.pilt}
+              kogutud={eesmark.kogutud}
+              sihtsumma={eesmark.sihtsumma}
+              protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)}
+              tahtaeg={eesmark.tahtaeg}
+              staatus={eesmargiStaatus(eesmark, tana)}
+              peatatudKuni={onPeatatud(eesmark, tana) ? eesmark.peatatudKuni : null}
+              liikmed={eesmark.liikmed}
+              kutseid={(eesmark.kutsutud || []).length}
+            />
+            {soovitus && <PlaneerijaSoovitusKast soovitus={soovitus} />}
+          </Fragment>
+        )
+      })}
 
       {/* Uus eesmärk ainult mobiilis (veebis on päises "+"); kui eesmärke pole, on nupp tühja oleku all */}
       {eesmargid.length > 0 &&

@@ -118,15 +118,28 @@ Test Verceli lehel telefonis ja arvutis: "Kas saan endale lubada 300 € telefon
 
 
 
-### [ ] K2 Konto: profiil ja privaatsusrežiim
+### [ ] K2 Konto: profiil
 
 ```
-Konto lehe esimesed alamlehed (disain/7 Profiil.dc.html). Vastavad read Konto lehel ei ole enam "Tulekul".
-- Profiil: pilt, nimi, e-post, bänneri pildi vahetus Ülevaate jaoks. "Salvesta" + Teade.
-- Privaatsusrežiim (lüliti Konto lehel): kõik summad kogu äpis asenduvad "•••" märkidega, protsendid ja ribad jäävad. Ülevaates väike silt "Summad peidetud". Summade vormindus käib vormindaSumma kaudu, nii et muudatus on ühes kohas.
+Konto lehe profiil (disain/7 Profiil.dc.html). Profiili rida Konto lehel ei ole enam "Tulekul".
+- Profiil: pilt, nimi, e-post, bänneri pildi vahetus Ülevaate jaoks (banner on ainult visuaal: pilt või RingiMuster). "Salvesta" + Teade.
+- Muudetud nimi peab kajastuma ka seal, kus kasutaja nimi juba esineb (ühiste eesmärkide liikmed, kannete nimekiri).
+- Privaatsusrežiim jääb Konto lehel "Tulekul" sildiga, seda ei tehta.
+- Arvesta T6-ga: Kontos ei ole enam "Kategooriad" ega "Sissetulek ja palgapäev" (need on Eelarve "…" all), "Püsikulud" viib Eelarve → Kulud. Neid tagasi ei tooda.
 ```
 
-### [ ] K3 Konto: kontod ja kaardid
+### [ ] K4 Konto: teavitused ja andmed
+
+```
+Konto alamlehed (disain/7 Profiil.dc.html).
+- Teavitused: lülitid "Limiit läheneb", "Palgapäev", "Eesmärgi edusammud", "Ühiste eesmärkide tegevus", "Vaikne aeg 22–08". Salvestatakse localStorage'isse (päris teavitusi ei saadeta, see on ainult seadistus).
+- Privaatsus ja andmed:
+  - "Ekspordi andmed": periood (see periood / 3 kuud / kõik; "see periood" arvestab äpi "tänast"), "Laadi alla" teeb päris CSV-faili tehingutest: kuupäev, summa, tüüp (kulu/tulu), kategooria, märge. Konto veergu pole (kontosid ei tehta).
+  - "Kustuta konto": KinnitusDialoog "Kõik sinu andmed kustutatakse jäädavalt. Ühistest eesmärkidest lahkud automaatselt." Kinnitus tühjendab localStorage'i ja sessionStorage'i (ka Planeerija vestluse) ja viib sisselogimisele.
+  - Pärast kustutamist ei laeta näidisandmeid API-st automaatselt tagasi (T7 esimese avamise laadimine ei käivitu). Tagasi saab need ainult /naidised "Taasta näidisandmed" kaudu.
+```
+
+### [ ] K3 Konto: kontod ja kaardid (ainult kui aega jääb)
 
 ```
 Kontode leht (disain/7 Profiil.dc.html ekraan 2x jt).
@@ -134,19 +147,10 @@ Kontode leht (disain/7 Profiil.dc.html ekraan 2x jt).
 - Lisa konto (AlumineLeht): nimi, tüüp (pangakonto / käsitsi), pank ja viimased numbrid (pangakonto puhul), algjääk, identiteedivärv (vaba valik nagu eesmärkidel), lüliti "Põhikonto".
 - Lisa kaart (AlumineLeht): deebet / krediit, viimased 4 numbrit, seotud konto, krediitkaardil limiit.
 - Kontrollid: viimased numbrid täpselt 4 numbrit; põhikonto saab olla ainult üks.
+- Kontod on eraldiseisvad: tehinguid, eelarvet ega arvutusi kontodega ei siduta.
 ```
 
-### [ ] K4 Konto: teavitused, privaatsus ja andmed
-
-```
-Konto ülejäänud alamlehed (disain/7 Profiil.dc.html).
-- Teavitused: lülitid "Limiit läheneb", "Palgapäev", "Eesmärgi edusammud", "Ühiste eesmärkide tegevus", "Vaikne aeg 22–08". Salvestatakse localStorage'isse (päris teavitusi ei saadeta, see on ainult seadistus).
-- Privaatsus ja andmed:
-  - "Ekspordi andmed": periood (see periood / 3 kuud / kõik), "Laadi alla" teeb päris CSV-faili tehingutest (kuupäev, summa, tüüp, kategooria, konto, märge).
-  - "Kustuta konto": KinnitusDialoog "Kõik sinu andmed kustutatakse jäädavalt. Ühistest eesmärkidest lahkud automaatselt." Kinnitus tühjendab localStorage'i ja viib sisselogimisele.
-```
-
-### [ ] K5 Turvalisus ja parooli taastamine
+### [ ] K5 Turvalisus ja parooli taastamine (ainult kui aega jääb)
 
 ```
 - Turvalisus (disain/7 Profiil.dc.html): "Muuda parooli" (vana, uus, kordus; kontrollid), lüliti "Ava äpp PIN-koodi või biomeetriaga" (ainult seadistus), aken "Aktiivsed seadmed" näidisandmetega (see telefon, arvuti), tekstinupp "Logi välja kõigist seadmetest" + KinnitusDialoog.

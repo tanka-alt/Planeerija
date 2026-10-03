@@ -127,7 +127,7 @@ function PlaneerijaVoog() {
   }
 
   // Kinnitamine: uued limiidid, eesmärk "Auto", säästude korral väiksem säästukonto jääk.
-  // Plaan läheb Planeeri "Minu plaanid" alla, kus on ka endised summad "Võta tagasi" jaoks
+  // Plaan läheb "Minu plaanid" alla (Ülevaate lõpus), kus on ka endised summad "Võta tagasi" jaoks
   function kinnita() {
     const uuedKategooriad = kategooriad.map(kategooria => {
       const rida = variant.read.find(r => r.id === kategooria.id);

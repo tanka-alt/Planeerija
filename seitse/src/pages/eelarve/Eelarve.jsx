@@ -17,7 +17,7 @@ import FookusAken from "../../components/FookusAken";
 import Edenemisriba from "../../components/Edenemisriba";
 import KategooriaRuut from "../../components/KategooriaRuut";
 import HoiatusTeade from "../../components/HoiatusTeade";
-import VihjeRida from "../../components/VihjeRida";
+import PlaneerijaSoovitusKast from "../../components/PlaneerijaSoovitusKast";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import AlumineLeht from "../../components/AlumineLeht";
 import KategooriaVorm from "../../components/KategooriaVorm";
@@ -193,14 +193,20 @@ function Eelarve() {
             )}
           </div>
 
-          {/* Üle plaani: iga kategooria oma aknas, fakt ja assistendi vihje (kui selle kategooria R1 soovitus on aktiivne) */}
-          {ulePlaanis.map(rida =>
-            <Aken key={rida.id}>
-              <HoiatusTeade>
-                {t("eelarve.ule_plaani_tekst", { kategooria: rida.nimi, summa: vormindaSumma(rida.ule, keel) })}
-              </HoiatusTeade>
-              {aktiivsedSoovitused.some(soovitus => soovitus.id === "r1-" + rida.id) && <VihjeRida soovitus={"r1-" + rida.id} />}
-            </Aken>
+          {/* Üle plaani: iga kategooria oma aknas. Kui R1 soovitus on aktiivne, on see soovituse kast
+              (silt "Soovitus", kollane hüüumärk, soovitus, vihjerida → vestlus), muidu ainult fakt. R2 (limiit läheneb) samuti kastina */}
+          {ulePlaanis.map(rida => {
+            const soovitus = aktiivsedSoovitused.find(el => el.id === "r1-" + rida.id);
+            return soovitus
+              ? <PlaneerijaSoovitusKast key={rida.id} soovitus={soovitus} />
+              : <Aken key={rida.id}>
+                  <HoiatusTeade>
+                    {t("eelarve.ule_plaani_tekst", { kategooria: rida.nimi, summa: vormindaSumma(rida.ule, keel) })}
+                  </HoiatusTeade>
+                </Aken>
+          })}
+          {aktiivsedSoovitused.filter(soovitus => soovitus.reegel === "R2").map(soovitus =>
+            <PlaneerijaSoovitusKast key={soovitus.id} soovitus={soovitus} />
           )}
 
           {/* Püsikulud kategooriate all: päises "+ Lisa püsikulu", rida avab muutmise */}
