@@ -139,8 +139,9 @@
     "paev_kuu": "{{kuu}}/{{paev}}",
     "halda_kategooriaid": "Manage categories",
     "halda_kategooriaid_tekst": "Names, icons and limits",
-    "pysikulud_tekst": "Rent, utilities and other monthly payments",
-    "sissetulek_tekst": "Salary and payday"
+    "tulud_palgapaev": "Income and payday",
+    "tulud_palgapaev_tekst": "Income sources and payday",
+    "lisa_tulu": "Add income"
   },
   "tulud": {
     "laekunud_kokku": "Received in total",
@@ -197,7 +198,8 @@
     "ylejaanu": "The remaining amount stays unallocated, you can allocate it later.",
     "liiga_suur": "The amount can't be more than {{summa}}.",
     "naita_koiki": "Show all ({{count}})",
-    "peida": "Hide"
+    "peida": "Hide",
+    "muuda_tuluallikat": "Edit income source"
   },
   "konto": {
     "pealkiri": "Profile",
@@ -210,9 +212,6 @@
     "profiil": "Profile",
     "turvalisus": "Security",
     "kontod": "Accounts",
-    "kategooriad": "Categories",
-    "pysikulud": "Fixed costs",
-    "sissetulek": "Income and payday",
     "jagamine": "Sharing",
     "privaatsusreziim": "Privacy mode",
     "peidab_summad": "Hides amounts",
@@ -670,7 +669,9 @@
     "suunamine_tagasi": "Allocation undone.",
     "valjakanne_tehtud": "{{summa}} moved to {{konto}}.",
     "taotlus_saadetud": "Request sent. Waiting for members' approval.",
-    "taotlus_tyhistatud": "Request cancelled."
+    "taotlus_tyhistatud": "Request cancelled.",
+    "tuluallikas_muudetud": "Income source updated.",
+    "palgapaev_muudetud": "Payday is now on day {{paev}}."
   },
   "naidised": {
     "pealkiri": "Samples",
@@ -891,5 +892,9 @@
     "pealkiri": "Expenses",
     "tyhi": "No expenses yet.",
     "vaata_veel": "Show more"
+  },
+  "palgapaev": {
+    "eelmised": "Previous days",
+    "jargmised": "Next days"
   }
 }

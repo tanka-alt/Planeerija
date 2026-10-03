@@ -1,6 +1,6 @@
 // Alustamine.jsx – onboarding 4 sammus (/alustamine/1–4): sissetulek ja palgapäev, püsikulud, esimene eesmärk, kokkuvõte
 // Iga samm on otse avatav: kui eelmiste sammude andmeid pole, kasutatakse näidisväärtusi (sissetulek 2100, palgapäev 10)
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
@@ -9,6 +9,7 @@ import { vabaVarv } from "../../arvutused/eesmargid";
 import { loeSumma, vormindaSumma } from "../../arvutused/yldine";
 import naidisandmed from "../../andmed/naidisandmed";
 import Aken from "../../components/Aken";
+import PalgapaevaValik from "../../components/PalgapaevaValik";
 import Nupp from "../../components/Nupp";
 import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
@@ -39,12 +40,6 @@ const eesmargiValikud = [
   { vaartus: "auto", ikoon: "car", varv: "mauve", sihtsumma: 3000 }
 ];
 
-// Palgapäeva valik 1–28 (hilisemad päevad pole igas kuus olemas)
-const paevad = [];
-for (let i = 1; i <= 28; i++) {
-  paevad.push(i);
-}
-
 function Alustamine() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
@@ -56,7 +51,6 @@ function Alustamine() {
 
   // 1. Sissetulek (loetakse "Edasi" vajutamisel olekusse) ja palgapäev; alguses olemasolevad andmed (uuel kasutajal tühi)
   const sissetulekRef = useRef();
-  const paevadRef = useRef();
   const [sissetulekSumma, setSissetulekSumma] = useState(sissetulek(tuluallikad));
   const [palgapaev, setPalgapaev] = useState(kasutaja.palgapaev || naidisandmed.kasutaja.palgapaev);
   const [sissetulekViga, setSissetulekViga] = useState("");
@@ -79,13 +73,6 @@ function Alustamine() {
   const vaba = vabaRaha(sissetulekKokku, pysikuludKokku(sees));
   const limiidid = jaotaLimiidid(naidisandmed.kategooriad, vaba);
   const valitudEesmark = eesmargiValikud.find(valik => valik.vaartus === eesmarkValik);
-
-  // Palgapäevade rida keritakse nii, et valitud päev oleks näha (ainult sammu avamisel)
-  useEffect(() => {
-    if (samm === 1) {
-      paevadRef.current.querySelector(".valitud").scrollIntoView({ block: "nearest", inline: "center" });
-    }
-  }, [samm]);
 
   // Järgmisele või eelmisele sammule (uus aadress), leht üles
   function mineSammule(uus) {
@@ -250,13 +237,7 @@ function Alustamine() {
                 <span className="sisend-silt">{t("alustamine.palgapaev")}</span>
                 <span className="vaike">{t("alustamine.kuupaev")}</span>
               </div>
-              <div className="palgapaevad" ref={paevadRef} role="group" aria-label={t("alustamine.palgapaev")}>
-                {paevad.map(paev =>
-                  <button key={paev} type="button" className={paev === palgapaev ? "palgapaev valitud" : "palgapaev"} aria-pressed={paev === palgapaev} onClick={() => setPalgapaev(paev)}>
-                    {paev}
-                  </button>
-                )}
-              </div>
+              <PalgapaevaValik valitud={palgapaev} muuda={setPalgapaev} silt={t("alustamine.palgapaev")} />
             </Aken>
 
             {/* Miks palgapäev loeb: periood palgapäevast järgmise palgapäeva eelse päevani */}

@@ -350,7 +350,31 @@ function EelarveContextProvider({ children }) {
     });
   }
 
-    // Lisab tuluallika ja salvestab; tagastab uue tuluallika id (laekunud tulu tehingu jaoks)
+  // Muudab tuluallika välju (nimi, tüüp, summa, sagedus, päev / kuu / kuupäev, konto, arvesta ette)
+  function muudaTuluallikat(id, muutused) {
+    setTuluallikad(vanad => {
+      const uued = vanad.map(allikas => allikas.id === id ? { ...allikas, ...muutused } : allikas);
+      localStorage.setItem("tuluallikad", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Muudab palgapäeva vanalt uuele (periood muutub kõikjal). Igakuised püsivad tuluallikad (palk), mis laekusid vanal
+  // palgapäeval, saavad uue päeva. "Võta tagasi" = muudaPalgapaeva(vana, uus)
+  function muudaPalgapaeva(uus, vana) {
+    setKasutaja(vanaKasutaja => {
+      const uusKasutaja = { ...vanaKasutaja, palgapaev: uus };
+      localStorage.setItem("kasutaja", JSON.stringify(uusKasutaja));
+      return uusKasutaja;
+    });
+    setTuluallikad(vanad => {
+      const uued = vanad.map(allikas => allikas.tyyp === "pysiv" && allikas.sagedus === "kuu" && allikas.paev === vana ? { ...allikas, paev: uus } : allikas);
+      localStorage.setItem("tuluallikad", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Lisab tuluallika ja salvestab; tagastab uue tuluallika id (laekunud tulu tehingu jaoks)
   function lisaTuluallikas(allikas) {
     const id = Math.max(0, ...tuluallikad.map(olemasolev => olemasolev.id)) + 1;
     const uued = tuluallikad.concat({ ...allikas, id });
@@ -514,6 +538,8 @@ function EelarveContextProvider({ children }) {
       kustutaTehing,
       kanna,
       lisaTuluallikas,
+      muudaTuluallikat,
+      muudaPalgapaeva,
       lisaKategooria,
       muudaKategooriat,
       kustutaKategooria,

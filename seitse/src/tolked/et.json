@@ -139,8 +139,9 @@
     "paev_kuu": "{{paev}}.{{kuu}}",
     "halda_kategooriaid": "Halda kategooriaid",
     "halda_kategooriaid_tekst": "Nimed, ikoonid ja limiidid",
-    "pysikulud_tekst": "Üür, kommunaalid ja muud igakuised maksed",
-    "sissetulek_tekst": "Palk ja palgapäev"
+    "tulud_palgapaev": "Tulud ja palgapäev",
+    "tulud_palgapaev_tekst": "Tuluallikad ja palgapäev",
+    "lisa_tulu": "Lisa tulu"
   },
   "tulud": {
     "laekunud_kokku": "Laekunud kokku",
@@ -197,7 +198,8 @@
     "ylejaanu": "Ülejäänud summa jääb suunamata, selle saad suunata hiljem.",
     "liiga_suur": "Summa ei saa olla suurem kui {{summa}}.",
     "naita_koiki": "Näita kõiki ({{count}})",
-    "peida": "Peida"
+    "peida": "Peida",
+    "muuda_tuluallikat": "Muuda tuluallikat"
   },
   "konto": {
     "pealkiri": "Profiil",
@@ -210,9 +212,6 @@
     "profiil": "Profiil",
     "turvalisus": "Turvalisus",
     "kontod": "Kontod",
-    "kategooriad": "Kategooriad",
-    "pysikulud": "Püsikulud",
-    "sissetulek": "Sissetulek ja palgapäev",
     "jagamine": "Jagamine",
     "privaatsusreziim": "Privaatsusrežiim",
     "peidab_summad": "Peidab summad",
@@ -670,7 +669,9 @@
     "suunamine_tagasi": "Suunamine võeti tagasi.",
     "valjakanne_tehtud": "{{summa}} kanti kontole {{konto}}.",
     "taotlus_saadetud": "Taotlus saadetud. Ootame liikmete nõusolekut.",
-    "taotlus_tyhistatud": "Taotlus tühistatud."
+    "taotlus_tyhistatud": "Taotlus tühistatud.",
+    "tuluallikas_muudetud": "Tuluallikas muudetud.",
+    "palgapaev_muudetud": "Palgapäev on nüüd {{paev}}. kuupäeval."
   },
   "naidised": {
     "pealkiri": "Näidised",
@@ -891,5 +892,9 @@
     "pealkiri": "Kulud",
     "tyhi": "Kulusid veel pole.",
     "vaata_veel": "Vaata veel"
+  },
+  "palgapaev": {
+    "eelmised": "Eelmised päevad",
+    "jargmised": "Järgmised päevad"
   }
 }

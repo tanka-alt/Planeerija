@@ -144,8 +144,9 @@
   padding: 6px 4px 0;
 }
 
-/* "+ Lisa kategooria": väike katkendjoonega pill (disain 1c) */
-.eelarve-kategooriad-pais .nupp-lisa {
+/* "+ Lisa kategooria" ja akna päises "+ Lisa tuluallikas": väike katkendjoonega pill (disain 1c) */
+.eelarve-kategooriad-pais .nupp-lisa,
+.aken-pais .nupp-lisa {
   height: 40px;
   padding: 0 16px;
 }
@@ -884,42 +885,6 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-}
-
-/* Palgapäevad: kõrvale keritav rida, valitud päev roosal */
-.palgapaevad {
-  display: flex;
-  gap: 8px;
-  margin-right: calc(-1 * var(--akna-sisu));
-  padding: 4px var(--akna-sisu) 8px 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.palgapaev {
-  flex: none;
-  width: 48px;
-  height: 56px;
-  border: none;
-  border-radius: 12px;
-  background: var(--taust);
-  color: var(--tekst);
-  font-size: 17px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.palgapaev.valitud {
-  background: var(--soovitame);
-  box-shadow: var(--vari-teisene-nupp);
-  color: var(--tekst-tumedaim);
-  font-weight: 700;
-}
-
-/* Fookus päeva sees: keritav rida lõikaks väljapoole jääva rõnga ära */
-.palgapaev:focus-visible {
-  outline: 2px solid var(--ikoon);
-  outline-offset: -2px;
 }
 
 /* "Miks palgapäev loeb?": ikoon roosas ringis, tekst kõrval */

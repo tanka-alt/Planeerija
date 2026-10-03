@@ -85,32 +85,12 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] T3 Tehingud (Tuludes „Muu tulu“ rida ja „Näita kõiki“ laekumised, 40% / käsitsi osa suunamine, demorežiim külmutab „täna“, tehingu ja tuluallika kuupäev Kalendriga)
 - [x] T4 Kanna eesmärki (soovitus üles täiseurole, kogu „Kust“ rida klikitav, ülempiir puuduolev summa + teade, kannete nimekiri „Kanna eesmärki“ all (ühisel „Kes kui palju pani“), näidisandmete ja vanade andmete kanded, ühise eesmärgi liikmete mullid ja liikme aken, pärast esimest kannet „Soovituslik kuumakse“ aken)
 - [x] T5 Eelarve (kulude leht /tehingud päevade kaupa ja „Vaata veel“, iga üle plaani kategooria oma aknas, ikoonivalik üks rida + „+“, 10 uut joonikooni, „…“ valikust ära)
+- [x] T6 Konto ja tulud (Kontost Kategooriad, Püsikulud ja Sissetulek ära; Eelarve menüüs „Tulud ja palgapäev“: palgapäev, tuluallikate muutmine, „+ Lisa tulu“; PalgapaevaValik komponent)
+- [x] **Etapp 2 testiparandused valmis**
 
 ---
 
 ## Tegemata
-
-### Etapp 2: testiparandused (T1–T6)
-
-> Iga prompti juures: ära too sisse midagi, mida siin pole. Kui disain (`disain/`) ja prompt lähevad lahku või pole kindel, küsi enne lühidalt. Uued tekstid i18n-i (et + en).
-
----
-
-### [ ] T6 – Konto ja tulud
-
-1. **Konto leht:**
-   - eemalda "Kategooriad" (dubleerib profiili)
-   - "Püsikulud" viib Eelarve → Kulud vaatesse
-   - eemalda "Sissetulek ja palgapäev"
-2. **Eelarve lehe paremal üleval "…" menüü:** lisa punkt "Tulud ja palgapäev", mis avab pop-upi (kasuta olemasolevat modaali või lehte):
-   - olemasolevad tuluallikad koos muutmisega
-   - "+ Lisa tulu"
-   - palgapäeva muutmine
-   - **tõsta** olemasolev loogika Kontost siia, ära kirjuta seda uuesti
-3. Kontrolli, et Kontost ei jää surnud linke ega kasutamata koodi.
-
-**Kontroll:** Konto → Püsikulud → Eelarve, Kulud. Eelarve → "…" → Tulud ja palgapäev → muuda palgapäev 10 → 15 → Eelarve periood muutub. Pane tagasi 10.
-
 
 ### Etapp 3 
 

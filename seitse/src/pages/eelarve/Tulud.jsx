@@ -177,7 +177,7 @@ function Tulud() {
       {/* Tuluallikad: päises "+ Lisa tuluallikas"; oodatud rida avab kinnituse akna */}
       <Aken
         pealkiri={t("tulud.tuluallikad")}
-        tegevus={<Nupp variant="tekst" onClick={() => setLisaAvatud(true)}><Ikoon nimi="pluss" suurus={16} />{t("tulud.lisa_tuluallikas")}</Nupp>}
+        tegevus={<Nupp variant="lisa" onClick={() => setLisaAvatud(true)}>{t("tulud.lisa_tuluallikas")}</Nupp>}
       >
         <div className="tuluallikad">
           {read.map(({ voti, allikas, laekumised }) => {

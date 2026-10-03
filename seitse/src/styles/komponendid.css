@@ -39,7 +39,8 @@
    36. KategooriaVorm
    37. KuupaevaSisend
    38. KutsutuVorm
-   39. Kalender */
+   39. Kalender
+   40. PalgapaevaValik */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -3699,4 +3700,76 @@ button.tehingu-rida:focus {
 .kalender-paev.valitud {
   background: var(--id-hele);
   font-weight: 700;
+}
+
+/* ========== 40. PALGAPAEVAVALIK ========== */
+/* Palgapäevad: kõrvale keritav rida, valitud päev roosal */
+/* Rida ja nooled kõrvuti; nooled kerivad rida (puutega saab ka libistada) */
+.palgapaevad-valik {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 -8px;
+}
+
+.palgapaevad-nool {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: var(--ikoon);
+  cursor: pointer;
+}
+
+.palgapaevad-nool:disabled {
+  color: var(--katkendjoon);
+  cursor: default;
+}
+
+.palgapaevad-nool:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: -2px;
+}
+
+.palgapaevad {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 0 8px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.palgapaev {
+  flex: none;
+  width: 48px;
+  height: 56px;
+  border: none;
+  border-radius: 12px;
+  background: var(--taust);
+  color: var(--tekst);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.palgapaev.valitud {
+  background: var(--soovitame);
+  box-shadow: var(--vari-teisene-nupp);
+  color: var(--tekst-tumedaim);
+  font-weight: 700;
+}
+
+/* Fookus päeva sees: keritav rida lõikaks väljapoole jääva rõnga ära */
+.palgapaev:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: -2px;
 }

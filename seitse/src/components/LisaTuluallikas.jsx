@@ -1,10 +1,11 @@
-// LisaTuluallikas.jsx – uue tuluallika vorm (disain 3b), pannakse AlumineLehe sisse ainult avatud ajal:
-// nimi, tüüp (püsiv / ebaregulaarne), summa, sagedus, laekumise kuupäev, konto, "Arvesta eelarves ette"
+// LisaTuluallikas.jsx – tuluallika vorm (disain 3b), pannakse AlumineLehe sisse ainult avatud ajal:
+// nimi, tüüp (püsiv / ebaregulaarne), summa, sagedus, laekumise kuupäev, konto, "Arvesta eelarves ette".
+// allikas = muudetav tuluallikas (väljad täidetud, salvestamine muudab seda, tulu tehingut ei lisata); puudub = uus
 import { useContext, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
 import { TeadeContext } from "../context/TeadeContext";
-import { loeSumma } from "../arvutused/yldine";
+import { loeSumma, isoKuupaev } from "../arvutused/yldine";
 import Sisend from "./Sisend";
 import KuupaevaSisend from "./KuupaevaSisend";
 import Lulitus from "./Lulitus";
@@ -13,24 +14,41 @@ import Luliti from "./Luliti";
 import Nupp from "./Nupp";
 import Aken from "./Aken";
 
-function LisaTuluallikas({ sulge }) {
-  const { t } = useTranslation();
-  const { tana, kontod, lisaTuluallikas, lisaTehing } = useContext(EelarveContext);
+function LisaTuluallikas({ sulge, allikas }) {
+  const { t, i18n } = useTranslation();
+  const { tana, kontod, lisaTuluallikas, muudaTuluallikat, lisaTehing } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Väljad loetakse useRef abil, valikud on olekus
   const nimiRef = useRef();
   const summaRef = useRef();
   const kontoRef = useRef();
-  const [tyyp, setTyyp] = useState("pysiv");
-  const [sagedus, setSagedus] = useState("kuu");
-  const [arvestaEtte, setArvestaEtte] = useState(true);
+  const [tyyp, setTyyp] = useState(allikas ? allikas.tyyp : "pysiv");
+  const [sagedus, setSagedus] = useState(allikas ? allikas.sagedus : "kuu");
+  const [arvestaEtte, setArvestaEtte] = useState(allikas ? allikas.arvestaEtte : true);
   const [nimiViga, setNimiViga] = useState("");
   const [summaViga, setSummaViga] = useState("");
-  const [kuupaev, setKuupaev] = useState(tana);
+  const [kuupaev, setKuupaev] = useState(algKuupaev());
   const [kuupaevViga, setKuupaevViga] = useState("");
 
   const pohikonto = kontod.find(konto => konto.pohikonto);
+
+  // Laekumise kuupäev vormi avamisel: uuel täna; muudetaval ühekordsel selle kuupäev, igakuisel selle kuu päev, kord aastas selle kuu 1. päev
+  function algKuupaev() {
+    if (!allikas) {
+      return tana;
+    }
+    if (allikas.sagedus === "yhekordne" && allikas.kuupaev) {
+      return allikas.kuupaev;
+    }
+    if (allikas.sagedus === "aasta" && allikas.kuu) {
+      return isoKuupaev(Number(tana.slice(0, 4)), allikas.kuu, 1);
+    }
+    if (allikas.paev) {
+      return isoKuupaev(Number(tana.slice(0, 4)), Number(tana.slice(5, 7)), allikas.paev);
+    }
+    return tana;
+  }
 
   // Tüübi vahetus: püsiv on vaikimisi igakuine ja ette arvestatud, ebaregulaarne ühekordne ja mitte
   function muudaTyypi(uus) {
@@ -68,17 +86,25 @@ function LisaTuluallikas({ sulge }) {
     // Kuupäevast (tühi väli = täna): igakuisel ja kahenädalasel päev, kord aastas kuu, ühekordsel kogu kuupäev
     const laekumine = kuupaev || tana;
     const konto = kontoRef.current.value;
-    const allikas = { nimi, tyyp, summa, sagedus, paev: null, konto, arvestaEtte };
+    const uus = { nimi, tyyp, summa, sagedus, paev: null, konto, arvestaEtte };
     if (sagedus === "kuu" || sagedus === "kaks_nadalat") {
-      allikas.paev = Number(laekumine.slice(8, 10));
+      uus.paev = Number(laekumine.slice(8, 10));
     }
     if (sagedus === "aasta") {
-      allikas.kuu = Number(laekumine.slice(5, 7));
+      uus.kuu = Number(laekumine.slice(5, 7));
     }
     if (sagedus === "yhekordne") {
-      allikas.kuupaev = laekumine;
+      uus.kuupaev = laekumine;
     }
-    const id = lisaTuluallikas(allikas);
+
+    // Muutmine: tuluallikas saab uued väljad, tulu tehingut ei lisata
+    if (allikas) {
+      muudaTuluallikat(allikas.id, uus);
+      sulge();
+      naitaTeadet(t("teade.tuluallikas_muudetud"));
+      return;
+    }
+    const id = lisaTuluallikas(uus);
 
     // Kui laekumise kuupäev on täna või varem, on raha juba käes: lisatakse ka tulu tehing.
     // Ette arvestamata tulu on suunamata (suunatud: false), kuni kasutaja otsustab, kuhu see läheb
@@ -97,7 +123,7 @@ function LisaTuluallikas({ sulge }) {
   return (
     <form className="tulu-vorm" onSubmit={salvesta} noValidate>
       <Aken>
-        <Sisend ref={nimiRef} silt={t("vorm.nimi")} kohatait={t("tulud.nimi_naide")} viga={nimiViga} />
+        <Sisend ref={nimiRef} silt={t("vorm.nimi")} kohatait={t("tulud.nimi_naide")} vaartus={allikas ? allikas.nimi : ""} viga={nimiViga} />
 
         {/* Tüüp: püsiv või ebaregulaarne */}
         <div className="sisend">
@@ -114,7 +140,7 @@ function LisaTuluallikas({ sulge }) {
         </div>
 
         <div className="sisend">
-          <Sisend ref={summaRef} silt={t("tulud.summa_neto")} klaviatuur="decimal" lopp="€" viga={summaViga} />
+          <Sisend ref={summaRef} silt={t("tulud.summa_neto")} klaviatuur="decimal" kohatait="0,00" lopp="€" vaartus={allikas && allikas.summa ? allikas.summa.toLocaleString(i18n.language, { useGrouping: false }) : ""} viga={summaViga} />
           <p className="vaike">{t("tulud.summa_selgitus")}</p>
         </div>
 
@@ -133,11 +159,11 @@ function LisaTuluallikas({ sulge }) {
 
         {/* Laekumise kuupäev ja konto kõrvuti */}
         <div className="tulu-vorm-read">
-          <KuupaevaSisend silt={t("tulud.laekumise_kuupaev")} vaartus={tana} muuda={setKuupaev} viga={kuupaevViga} />
+          <KuupaevaSisend silt={t("tulud.laekumise_kuupaev")} vaartus={kuupaev} muuda={setKuupaev} viga={kuupaevViga} />
           <label className="sisend">
             <span className="sisend-silt">{t("tehing.konto")}</span>
             <span className="sisend-vali">
-              <select ref={kontoRef} defaultValue={pohikonto ? pohikonto.id : ""}>
+              <select ref={kontoRef} defaultValue={allikas ? allikas.konto : pohikonto ? pohikonto.id : ""}>
                 {kontod.map(konto => <option key={konto.id} value={konto.id}>{konto.nimi}</option>)}
               </select>
             </span>

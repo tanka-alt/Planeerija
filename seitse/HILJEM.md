@@ -136,7 +136,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Veebi paigutus (8 Veeb Eelarve, Tulud) pole tehtud, veebis on mobiili paigutus laiemalt (nagu Kulude vaates).
 - Suunamise valikutes on eesmärgi enda illustratsioon eesmärgi värvis; disainis on joonikoonid kategooria toonis. Eesmärgid on andmete järjekorras (Uus diivan, Lissaboni reis, Puhvrifond); disainis on Puhvrifond enne Lissabonit (R4 järjekord: maas olevad, siis Puhvrifond) → assistendi reeglikihiga (E4) järjestada.
-- Tuluallikat ei saa muuta ega kustutada ja „Tuluallikas lisatud“ teatel pole „Võta tagasi“ nuppu → Konto → Sissetulek (etapp 3).
+- Tuluallikat saab muuta (Eelarve → „…“ → Tulud ja palgapäev), aga mitte kustutada; „Tuluallikas lisatud“ teatel pole „Võta tagasi“ nuppu.
 - Tulu lisamine ja kinnitamine ei muuda konto jääki (nagu kulude puhul). Suunamine eesmärgile vähendab konto jääki (sama `kanna()` nagu kandmisel).
 - Vaba raha alla suunatud lisatulu suurendab ainult selle perioodi vaba raha Ülevaates (kasutaja otsus). Planeerija kuine arvestus (kasutamata raha 165 €) ei muutu.
 - Kinnitatud oodatud tulu kuupäev on täna, mitte oodatud kuupäev. „Summa oli teine“ ainult valib summa välja (eraldi olekut pole).
@@ -146,7 +146,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Konto (E2)
 
-- Read Profiil, Turvalisus, Kontod, Kategooriad, Püsikulud, Sissetulek ja palgapäev, Jagamine, Privaatsusrežiim, Teavitused, Privaatsus ja andmed, Ekspordi andmed on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3). Disaini väärtused paremal (3, 6, 10., 2, „Sees“) ja nool tulevad koos alamlehtedega. Püsikulude rida töötab (summa + nool → `/pysikulud`).
+- Read Profiil, Turvalisus, Kontod, Jagamine, Privaatsusrežiim, Teavitused, Privaatsus ja andmed, Ekspordi andmed on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3). Disaini väärtused paremal (3, 10., 2, „Sees“) ja nool tulevad koos alamlehtedega. Kategooriate, püsikulude ning sissetuleku ja palgapäeva ridu Kontol pole (T6, need on Eelarve menüüs).
 - Bänneri ja profiilipildi pliiatsinupud on keelatud → profiili muutmine (3n, etapp 3).
 - Keele valik on `AlumineLeht` (prompti järgi); disainis on see eraldi leht 3v.
 - Päise kolme punktiga nupp ei tee midagi.
@@ -219,7 +219,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kategooriate lehte (3t) ja muutmist (3u) saab kasutada, aga kategooriat kustutada ei saa (disainis pole). Kustutamine vajab otsust, mis saab selle kategooria tehingutest → etapp 3.
 - 3u disainis on valitud ikoonil väline rõngas (`0 0 0 3px #fff, 0 0 0 4.5px`); siin on meie reegel: õhuke tume rõngas sees, lisavarju pole.
 - Prompt nimetas Eelarve lisamisnuppu tekstinupuks; disainis 1c on see väike katkendjoonega pill „+ Lisa kategooria“ → tehtud disaini järgi.
-- „Sissetulek ja palgapäev“ (Eelarve menüü ja Konto) on „Tulekul“ → disain 3p (etapp 3).
 - Planeeri R1 eelvaade „Muudan ise“ ei vii enam kategooria lehele, vaid avab limiidi paneeli samal lehel.
 
 ## Eesmärgi ajutine peatamine (E10, R7)
@@ -279,3 +278,10 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Tehingute lehte (`/tehingud`) disainis pole; tehtud kategooria lehe päevade akende järgi (kasutaja valik). Seal on ainult kulud (nagu „Viimased 7 päeva“), tulud on Tulude vaates.
 - Ikoonivaliku kinnises reas on peidetud read ikkagi Tab-klahviga läbitavad (fookus läheb nähtamatule nupule). Kui vaja, peita need ka klaviatuurilt (näiteks mõõta, mitu mahub ritta).
 - Uued kategooriaikoonid on joonistatud Lucide ikoonide järgi (ISC litsents); litsentsi märge README-sse koos teiste ikoonidega.
+
+## Konto ja tulud (T6)
+
+- Konto rida „Püsikulud“ võeti kasutaja soovil ära (prompt T6 tahtis selle suunata Eelarvesse); püsikulud on Eelarve lehel kategooriate all ja Ülevaate 1b lingis.
+- „Tulud ja palgapäev“ (disain 3p) on tehtud olemasolevatest osadest (palgapäeva valik onboardingust, tuluallika vorm Tuludest); disaini järgi eraldi lehte pole.
+- Palgapäev muutub kohe (ka käimasolev periood), mitte „järgmisest perioodist“, nagu K2 prompt kirjutab.
+- Kord aastas tuluallika muutmisel on laekumise kuupäev selle kuu 1. päev (päeva andmetes pole).

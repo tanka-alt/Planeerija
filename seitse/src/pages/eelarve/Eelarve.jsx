@@ -18,27 +18,55 @@ import Edenemisriba from "../../components/Edenemisriba";
 import KategooriaRuut from "../../components/KategooriaRuut";
 import HoiatusTeade from "../../components/HoiatusTeade";
 import VihjeRida from "../../components/VihjeRida";
-import Silt from "../../components/Silt";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import AlumineLeht from "../../components/AlumineLeht";
 import KategooriaVorm from "../../components/KategooriaVorm";
+import PysikuludNimekiri from "../../components/PysikuludNimekiri";
+import LisaTuluallikas from "../../components/LisaTuluallikas";
+import PalgapaevaValik from "../../components/PalgapaevaValik";
 import Tulud from "./Tulud";
 
 function Eelarve() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
-  const { tana, kasutaja, kategooriad, tehingud, aktiivsedSoovitused, lisaKategooria, kustutaKategooria } = useContext(EelarveContext);
+  const { tana, kasutaja, kategooriad, tehingud, tuluallikad, aktiivsedSoovitused, lisaKategooria, kustutaKategooria, muudaPalgapaeva } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Päise menüü ja kategooria lisamise paneel
   const [menyyAvatud, setMenyyAvatud] = useState(false);
   const [lisaAvatud, setLisaAvatud] = useState(false);
+  // "Tulud ja palgapäev" aken: null = kinni, "nimekiri", "uus" (uus tuluallikas) või muudetav tuluallikas
+  const [tuludVaade, setTuludVaade] = useState(null);
 
   // Uus kategooria: paneel sulgub, Teade + "Võta tagasi"
   function lisa(andmed) {
     const id = lisaKategooria(andmed);
     setLisaAvatud(false);
     naitaTeadet(t("kategooriad_leht.lisatud", { nimi: andmed.nimi }), () => kustutaKategooria(id));
+  }
+
+  // Menüüst "Tulud ja palgapäev" aknasse
+  function avaTulud() {
+    setMenyyAvatud(false);
+    setTuludVaade("nimekiri");
+  }
+
+  // Palgapäeva valik: muutub kohe (periood kõikjal), Teade + "Võta tagasi"
+  function valiPalgapaev(paev) {
+    const vana = kasutaja.palgapaev;
+    if (paev === vana) {
+      return;
+    }
+    muudaPalgapaeva(paev, vana);
+    naitaTeadet(t("teade.palgapaev_muudetud", { paev }), () => muudaPalgapaeva(vana, paev));
+  }
+
+  // Tuluallika ikoon tüübi järgi (nagu Tulude vaates): püsiv = kohver, kord aastas = kviitung, muu = säde
+  function tuluIkoon(allikas) {
+    if (allikas.tyyp === "pysiv") {
+      return "palk";
+    }
+    return allikas.sagedus === "aasta" ? "kviitung" : "lisatulu";
   }
 
   // Kulud või tulud: vaade on aadressis (/eelarve?vaade=tulud), et "Tagasi tuludesse" saaks otse Tulude vaatesse viia
@@ -174,18 +202,54 @@ function Eelarve() {
               {aktiivsedSoovitused.some(soovitus => soovitus.id === "r1-" + rida.id) && <VihjeRida soovitus={"r1-" + rida.id} />}
             </Aken>
           )}
+
+          {/* Püsikulud kategooriate all: päises "+ Lisa püsikulu", rida avab muutmise */}
+          <PysikuludNimekiri pealkiri={t("pysikulud.pealkiri")} />
         </>
       }
 
-      {/* Päise menüü: kategooriad, püsikulud, sissetulek (tulekul) */}
+      {/* Päise menüü: kategooriad, tulud ja palgapäev (püsikulud on lehel kategooriate all) */}
       <AlumineLeht avatud={menyyAvatud} sulge={() => setMenyyAvatud(false)} pealkiri={t("eelarve.pealkiri")}>
         <div className="eesmargi-menyy">
           <NimekirjaRida ikoon="silt" nimi={t("eelarve.halda_kategooriaid")} alltekst={t("eelarve.halda_kategooriaid_tekst")} nool to="/kategooriad" />
-          <NimekirjaRida ikoon="tellimused" nimi={t("pysikulud.pealkiri")} alltekst={t("eelarve.pysikulud_tekst")} nool to="/pysikulud" />
-          <NimekirjaRida ikoon="raha" nimi={t("konto.sissetulek")} alltekst={t("eelarve.sissetulek_tekst")}>
-            <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
-          </NimekirjaRida>
+          <NimekirjaRida ikoon="raha" nimi={t("eelarve.tulud_palgapaev")} alltekst={t("eelarve.tulud_palgapaev_tekst")} nool onClick={avaTulud} />
         </div>
+      </AlumineLeht>
+
+      {/* Tulud ja palgapäev: palgapäeva valik, tuluallikad (vajutades muutmine) ja "+ Lisa tulu"; vorm vahetub samas aknas */}
+      <AlumineLeht
+        avatud={tuludVaade !== null}
+        sulge={() => setTuludVaade(null)}
+        pealkiri={tuludVaade === "nimekiri" ? t("eelarve.tulud_palgapaev") : tuludVaade === "uus" ? t("tulud.uus_tuluallikas") : t("tulud.muuda_tuluallikat")}
+        tagasi={tuludVaade !== null && tuludVaade !== "nimekiri" ? () => setTuludVaade("nimekiri") : undefined}
+      >
+        {tuludVaade === "nimekiri" &&
+          <div className="tulud-palgapaev">
+            <Aken pealkiri={t("alustamine.palgapaev")}>
+              <PalgapaevaValik valitud={kasutaja.palgapaev} muuda={valiPalgapaev} silt={t("alustamine.palgapaev")} />
+              <p className="vaike">
+                {kasutaja.palgapaev === 1 ? t("alustamine.miks_tekst_1") : t("alustamine.miks_tekst", { algus: kasutaja.palgapaev, lopp: kasutaja.palgapaev - 1 })}
+              </p>
+            </Aken>
+            <Aken
+              pealkiri={t("tulud.tuluallikad")}
+              tegevus={<Nupp variant="lisa" onClick={() => setTuludVaade("uus")}>{t("eelarve.lisa_tulu")}</Nupp>}
+            >
+              {tuluallikad.map(allikas =>
+                <NimekirjaRida
+                  key={allikas.id}
+                  ikoon={tuluIkoon(allikas)}
+                  nimi={allikas.nimi}
+                  alltekst={(allikas.summa ? vormindaSumma(allikas.summa, keel) + " · " : "") + t("tulud.sagedus_" + allikas.sagedus)}
+                  nool
+                  onClick={() => setTuludVaade(allikas)}
+                />
+              )}
+            </Aken>
+          </div>
+        }
+        {tuludVaade === "uus" && <LisaTuluallikas sulge={() => setTuludVaade("nimekiri")} />}
+        {tuludVaade !== null && typeof tuludVaade === "object" && <LisaTuluallikas key={tuludVaade.id} allikas={tuludVaade} sulge={() => setTuludVaade("nimekiri")} />}
       </AlumineLeht>
 
       {/* Uue kategooria paneel (3u) */}
