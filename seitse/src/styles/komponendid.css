@@ -249,6 +249,11 @@
   font-weight: 400;
 }
 
+/* Summa väljad (igal pool): fookuses kaob kohatäide "0,00", lahter on tühi ja valmis kirjutama */
+input[inputmode="decimal"]:focus::placeholder {
+  color: transparent;
+}
+
 .sisend-lopp {
   color: var(--tekst-hall);
   font-size: 16px;
@@ -2276,6 +2281,13 @@
   color: var(--ikoon-passiivne);
 }
 
+/* Tühi väli fookuses: kitsas, et kursor oleks kohe €-märgi ees, mitte peidetud kohatäite keskel */
+.summa-kaart-vali input:focus:placeholder-shown {
+  width: 1ch;
+  min-width: 1ch;
+  field-sizing: fixed;
+}
+
 .summa-kaart-euro {
   color: var(--tekst-hall);
   font-size: 24px;
@@ -2315,6 +2327,7 @@
 }
 
 .tehingu-rida {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -2366,10 +2379,16 @@
   color: var(--tekst-hall);
 }
 
-.tehingu-rida:focus-within {
+/* Fookuse rõngas ulatub 10px rea servast välja (akna sisse), et ikooni ja rõnga vahel oleks õhku;
+   eraldusjooned jäävad samaks */
+.tehingu-rida:focus-within::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10px;
+  border-radius: 12px;
   outline: 2px solid var(--ikoon);
   outline-offset: -2px;
-  border-radius: 12px;
+  pointer-events: none;
 }
 
 .tehingu-rida select:focus,

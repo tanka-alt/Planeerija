@@ -246,3 +246,8 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## VeebiPais
 
 - Disainis on „Lisa kulu“ kõrval profiilipilt (44px, ümar, valge ja hall rõngas) → lisada `"/pildid/" + kasutaja.pilt`.
+
+## Sisestuslahtrid (T1)
+
+- Summa kohatäide on alati „0,00“ (eesti kuju), ka inglise keeles, kus oleks „0.00“.
+- Prompt nimetas märke lahtri fookuse rõngast `box-shadow`-ks; äpis on fookus alati `outline` (CLAUDE.md reegel), see jäi nii. Border seda ei ole.

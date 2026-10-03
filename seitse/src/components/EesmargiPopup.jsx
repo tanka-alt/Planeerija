@@ -131,7 +131,7 @@ function EesmargiPopup({ eesmarkId, sulge, valja }) {
             <input
               ref={summaRef}
               inputMode="decimal"
-              placeholder="0"
+              placeholder="0,00"
               defaultValue={summa === null ? "" : summa.toLocaleString(keel, { useGrouping: false })}
               onChange={() => setSumma(loeSumma(summaRef.current.value))}
               aria-invalid={viga ? "true" : "false"}
