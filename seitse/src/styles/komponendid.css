@@ -2369,6 +2369,26 @@ input[inputmode="decimal"]:focus::placeholder {
   color: var(--ikoon-passiivne);
 }
 
+/* Kuupäeva rida on nupp (avab Kalendri): paremal "Täna" või pp.kk.aaaa ja nool */
+button.tehingu-rida {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.tehingu-rida:focus {
+  outline: none;
+}
+
+.tehingu-rida-vaartus {
+  color: var(--tekst);
+  font-weight: 600;
+}
+
 /* Märge võtab kogu rea, kohatäide hall */
 .tehingu-rida .tehingu-marge {
   flex: 1;

@@ -189,7 +189,15 @@
     "summa_oli_teine": "The amount was different",
     "liikus": "{{summa}} moved to {{eesmark}}",
     "nyyd_kohal": "You are now at {{protsent}}%",
-    "tagasi_tuludesse": "Back to income"
+    "tagasi_tuludesse": "Back to income",
+    "kui_palju": "How much to allocate?",
+    "muu": "Other",
+    "sisesta_ise": "enter amount",
+    "ylejaanu_summa": "The remaining {{summa}} stays unallocated, you can allocate it later.",
+    "ylejaanu": "The remaining amount stays unallocated, you can allocate it later.",
+    "liiga_suur": "The amount can't be more than {{summa}}.",
+    "naita_koiki": "Show all ({{count}})",
+    "peida": "Hide"
   },
   "konto": {
     "pealkiri": "Profile",

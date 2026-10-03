@@ -98,8 +98,9 @@ export function ulePlaani(kulutatud, limiit) {
   return umarda(Math.max((kulutatud || 0) - (limiit || 0), 0));
 }
 
-// Tehingute järjekord: uuem päev ees, sama päeva sees hiljem lisatud (suurem id) ees
-function uuemEnne(a, b) {
+// Tehingute järjekord (sort): uuem päev ees, sama päeva sees hiljem lisatud (suurem id) ees
+// Kontroll: [{ id: 2, kuupaev: "2026-09-10" }, { id: 5, kuupaev: "2026-09-18" }, { id: 7, kuupaev: "2026-09-18" }] → id 7, 5, 2
+export function uuemEnne(a, b) {
   if (a.kuupaev !== b.kuupaev) {
     return a.kuupaev < b.kuupaev ? 1 : -1;
   }
@@ -236,6 +237,22 @@ export function suunamataTulud(tehingud) {
   return (tehingud || [])
     .filter(tehing => tehing.tyyp === "tulu" && tehing.suunatud === false)
     .sort((a, b) => a.kuupaev < b.kuupaev ? -1 : 1);
+}
+
+// Suunamise soovitus: 40% lisatulust (SUUNA_OSA). Ülejäänu jääb suunamata, kuni kasutaja selle ka suunab
+// Kontroll: 700 → 280, 180 → 72, 50 → 20, 0 → 0
+export const SUUNA_OSA = 0.4;
+export function soovitatudSuunamine(summa) {
+  return umarda((summa || 0) * SUUNA_OSA);
+}
+
+// Tuluallika laekumised perioodis, uuem ees (sama päeva sees hiljem lisatud ees); allikaId null = tuluallikaga sidumata "Muu tulu"
+// Kontroll näidisandmetest (10.09–09.10): Palk (1) → [2100 € 10.09], Lisatöö (2) → [180 € 18.09], null → []
+export function laekumisedPerioodis(tehingud, allikaId, perioodiAlgus, perioodiLopp) {
+  return (tehingud || [])
+    .filter(tehing => tehing.tyyp === "tulu" && (tehing.tuluallikas || null) === allikaId
+      && tehing.kuupaev >= perioodiAlgus && tehing.kuupaev <= perioodiLopp)
+    .sort(uuemEnne);
 }
 
 // Perioodis vaba raha alla suunatud lisatulu (suunatud: true, eesmärgita). See lisandub selle perioodi vabale rahale

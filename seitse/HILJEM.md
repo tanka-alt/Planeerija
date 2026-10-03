@@ -31,7 +31,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Tehingu lisamine (AlumineLehe sisu)
 
-- Kuupäeva rida: disainis on paremal tekst „Täna“ ja nool (avab kuupäeva valiku), praegu on seal brauseri kuupäevaväli (23/09/2026).
 - Konto rida: praegu brauseri `<select>` (paistab nagu disainis, aga avaneb brauseri nimekiri). Hiljem võib teha oma valiku paneeli.
 - Kategooriate rea paremas servas on disainis hajuv üleminek ja ümar noolenupp (näitab, et saab kerida) → praegu ainult keritav rida.
 - Kulu/Tulu lüliti summa all on kasutaja otsus (disainis 2h seda pole). Tulu puhul on kategooriate asemel tuluallikad + „Muu tulu“ (ikoon pluss, sest oma ikooni pole).
@@ -144,7 +143,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kinnitatud oodatud tulu kuupäev on täna, mitte oodatud kuupäev. „Summa oli teine“ ainult valib summa välja (eraldi olekut pole).
 - „Iga 2 nädala tagant“ tulu: `sissetulek()` arvestab summa kuus ühe korra ja oodatud kuupäev on perioodis ainult üks (tuluallika päev). Kui vaja, arvestada kaks laekumist kuus.
 - Näidisandmetes on Lisatöö ühekordne, aga ajaloos laekunud kolm korda (juuni, aug, sept), et „Viimased 6 kuud“ klapiks disainiga.
-- Laekumise kuupäev on brauseri kuupäevaväli (disainis tekst + kalendri ikoon), konto on brauseri `<select>` (disainis nool paremal).
+- Konto on brauseri `<select>` (disainis nool paremal).
 
 ## Konto (E2)
 
@@ -257,4 +256,12 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Disainis kalendrit pole: välimus on tehtud prompti järgi (hallid ümarad päevad, hover heleroosa). Valitud päev on kasutaja soovil sama heleroosa nagu hover (prompt T2 ütles tumeroosa).
 - Kalender avaneb AlumineLehes (mobiilis alt, veebis keskel), mitte välja all rippuvana: eesmärgi vormis on Tähtaeg poole laiune ja kalender sinna ei mahuks.
 - Klaviatuuriga liigutakse päevade vahel Tabiga (iga päev on nupp); nooleklahvidega liikumist pole.
-- Tehingu ja tuluallika kuupäev on veel brauseri kuupäevaväli → T3.
+
+## Tehingud (T3)
+
+- Viga „Lisa tulu ei jõua Tuludesse“: andmeallikas oli sama (Provideri `tehingud`) ja „Laekunud kokku“ kasvas, aga tuluallikata „Muu tulu“ polnud kusagil näha. Nüüd on tuluallikate all rida „Muu tulu“ ja allika all „Näita kõiki“, kui laekumisi on vähemalt 2 (kasutaja otsus; disainis neid pole). Tulude lehel on kõik uuem ees (kasutaja soov): tuluallikate read viimase laekumise järgi (disainis on Palk esimene), laekumised ja suunamata aken (uusim suunamata tulu; järgmine tuleb pärast selle suunamist). R4 soovitus Planeeris võtab endiselt vanima (suunamata tulude valik võeti kasutaja soovil ära).
+- Suunamise 40% (`SUUNA_OSA`) on kasutaja reegel; ülejäänu jääb uue suunamata tehinguna.
+- „Võta tagasi“ pärast osa suunamist teeb suunatud osa jälle suunamata, aga ei liida seda ülejäänuga kokku (jääb kaks suunamata tulu, summa kokku sama).
+- R4 soovitus (Planeeri) suunab endiselt kogu tulu, mitte 40%.
+- Päris režiimis (`DEMOREZIIM = false`) loetakse `tana` arvuti kellast iga kord, kui Provider uuesti joonistab; kui äpp on üle südaöö lahti, uueneb kuupäev alles järgmise muudatusega.
+- Tehingu kuupäeva saab valida ainult kalendrist (disainis „Täna“ + nool), kirjutada seda ei saa.

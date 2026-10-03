@@ -1,12 +1,14 @@
 // LisaTehing.jsx – alt avanev paneel uue kulu või tulu lisamiseks: summa, kulu/tulu, kategooria või tuluallikas, konto, kuupäev, märge
+// Kuupäev on vaikimisi täna (Providerist); kuupäeva rida avab Kalendri teises paneelis
 // algKategooria: kategooria, mis on paneeli avamisel juba valitud (näiteks kategooria detaili lehelt)
 // algTyyp: "kulu" (vaikimisi) või "tulu" (Ülevaate kiirtegevus "Lisa tulu")
 import { useContext, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
 import { TeadeContext } from "../context/TeadeContext";
-import { loeSumma } from "../arvutused/yldine";
+import { loeSumma, vormindaKuupaev } from "../arvutused/yldine";
 import AlumineLeht from "./AlumineLeht";
+import Kalender from "./Kalender";
 import ValikKaart from "./ValikKaart";
 import Lulitus from "./Lulitus";
 import Nupp from "./Nupp";
@@ -14,18 +16,19 @@ import Ikoon from "./Ikoon";
 import { kategooriaNimi } from "./kategooriaNimi";
 
 function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { tana, kategooriad, tuluallikad, kontod, lisaTehing, kustutaTehing } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Väljad loetakse useRef abil; kulu/tulu, kategooria ja tuluallikas on valikud (olek). "muu" = muu tulu ilma tuluallikata
   const summaRef = useRef();
   const kontoRef = useRef();
-  const kuupaevRef = useRef();
   const margeRef = useRef();
   const [tyyp, setTyyp] = useState(algTyyp);
   const [kategooria, setKategooria] = useState(algKategooria);
   const [tuluallikas, setTuluallikas] = useState("muu");
+  const [kuupaev, setKuupaev] = useState(tana);
+  const [kalenderAvatud, setKalenderAvatud] = useState(false);
   const [summaViga, setSummaViga] = useState("");
   const [kategooriaViga, setKategooriaViga] = useState("");
 
@@ -37,6 +40,7 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
     setTyyp(algTyyp);
     setKategooria(algKategooria);
     setTuluallikas("muu");
+    setKuupaev(tana);
     setSummaViga("");
     setKategooriaViga("");
     sulge();
@@ -67,7 +71,7 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
       tyyp,
       kategooria: tyyp === "kulu" ? kategooria : null,
       konto: kontoRef.current.value,
-      kuupaev: kuupaevRef.current.value || tana,
+      kuupaev,
       marge: margeRef.current.value
     };
 
@@ -156,11 +160,12 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
             </select>
             <span className="tehingu-rida-nool"><Ikoon nimi="edasi" suurus={18} /></span>
           </label>
-          <label className="tehingu-rida">
+          <button type="button" className="tehingu-rida" onClick={() => setKalenderAvatud(true)}>
             <Ikoon nimi="kalender" suurus={20} />
             <span className="tehingu-rida-silt">{t("vorm.kuupaev")}</span>
-            <input ref={kuupaevRef} type="date" defaultValue={tana} />
-          </label>
+            <span className="tehingu-rida-vaartus">{kuupaev === tana ? t("yldine.tana") : vormindaKuupaev(kuupaev, i18n.language)}</span>
+            <span className="tehingu-rida-nool"><Ikoon nimi="edasi" suurus={18} /></span>
+          </button>
           <label className="tehingu-rida">
             <Ikoon nimi="pliiats" suurus={20} />
             <span className="peidetud">{t("tehing.marge")}</span>
@@ -170,6 +175,11 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
 
         <Nupp variant="pohi" type="submit">{t("tehing.kinnita")}</Nupp>
       </form>
+
+      {/* Kuupäeva valik: Kalender avaneb selle paneeli peal, valides sulgub */}
+      <AlumineLeht avatud={kalenderAvatud} sulge={() => setKalenderAvatud(false)} pealkiri={t("vorm.kuupaev")}>
+        {kalenderAvatud && <Kalender valitud={kuupaev} vali={uus => { setKuupaev(uus); setKalenderAvatud(false); }} />}
+      </AlumineLeht>
     </AlumineLeht>
   )
 }

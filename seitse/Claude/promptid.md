@@ -82,6 +82,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] E10 Eesmärgi ajutine peatamine (R7 Planeeris R3 asemel, käsitsi peatamine ja „Jätka sissemakseid“, peatatud kaart, demo /naidised lehel)
 - [x] T1 Sisestuslahtrid (summa kohatäide kaob fookuses, märke lahtri rõngas ikoonist eemal)
 - [x] T2 Kalender (oma komponent, nädal esmaspäevast, eesmärgi tähtaeg AlumineLehes, näide /naidised lehel)
+- [x] T3 Tehingud (Tuludes „Muu tulu“ rida ja „Näita kõiki“ laekumised, 40% / käsitsi osa suunamine, demorežiim külmutab „täna“, tehingu ja tuluallika kuupäev Kalendriga)
 
 ---
 
@@ -90,19 +91,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Etapp 2: testiparandused (T1–T6)
 
 > Iga prompti juures: ära too sisse midagi, mida siin pole. Kui disain (`disain/`) ja prompt lähevad lahku või pole kindel, küsi enne lühidalt. Uued tekstid i18n-i (et + en).
-
----
-
-### [ ] T3 – Tehingud
-
-1. **Viga:** Ülevaate kiirtegevusest "Lisa tulu" lisatud tulu ei jõua Eelarve → Tulud lehele. Leia põhjus (tõenäoliselt erinev andmeallikas või localStorage võti) ja pane mõlemad kasutama sama andmeallikat. Eelarve numbrid peavad pärast lisamist uuenema.
-2. **Kuupäev:** uue tulu või tehingu kuupäev = äpi "täna".
-   - Demorežiimis jääb fikseeritud 23.09.2026 (et demo numbrid püsiksid samad).
-   - Tavarežiimis on see tegelik tänane kuupäev.
-   - Kui vormis on kuupäeva väli, kasuta T2 `Kalender`it.
-   - Lisa CLAUDE.md-sse üks rida: miks demorežiim aja külmutab.
-
-**Kontroll:** Ülevaade → Lisa tulu → 50 € → Eelarve → Tulud: rida on seal ja kokkuvõte on 50 € võrra suurem.
 
 ---
 

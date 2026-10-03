@@ -11,7 +11,8 @@ function AlumineLeht({ avatud, sulge, pealkiri, tagasi, keskel, children }) {
   const dialogRef = useRef();
 
   // Avamine ja sulgemine, kui "avatud" muutub. showModal() teeb taga oleva lehe passiivseks, fookus läheb paneelile
-  // endale (Tab viib sealt sulgemisnupule); close() viib fookuse tagasi nupule, mis paneeli avas. Avatud ajal ei saa lehte kerida
+  // endale (Tab viib sealt sulgemisnupule); close() viib fookuse tagasi nupule, mis paneeli avas. Avatud ajal ei saa lehte kerida.
+  // Paneel võib avaneda teise paneeli peal (näiteks kalender tehingu paneelis): kerimine tuleb tagasi alles siis, kui ükski pole avatud
   useEffect(() => {
     const dialog = dialogRef.current;
     if (avatud && !dialog.open) {
@@ -19,17 +20,21 @@ function AlumineLeht({ avatud, sulge, pealkiri, tagasi, keskel, children }) {
       dialog.focus();
       document.body.style.overflow = "hidden";
     }
-    if (!avatud && dialog.open) {
-      dialog.close();
-    }
     return () => {
-      document.body.style.overflow = "";
+      if (dialog.open) {
+        dialog.close();
+      }
+      if (!document.querySelector("dialog[open]")) {
+        document.body.style.overflow = "";
+      }
     };
   }, [avatud]);
 
   // Escape: brauser tahab dialoogi ise sulgeda, aga sulgemise otsustab leht (sulge)
+  // stopPropagation: Escape sulgeb ainult pealmise paneeli, mitte ka selle all olevat
   function escape(e) {
     e.preventDefault();
+    e.stopPropagation();
     sulge();
   }
 

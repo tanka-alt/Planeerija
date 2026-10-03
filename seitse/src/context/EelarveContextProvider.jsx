@@ -3,12 +3,15 @@ import { useState } from "react";
 import { EelarveContext } from "./EelarveContext";
 import naidisandmed from "../andmed/naidisandmed";
 import { parastKannet, onYhine } from "../arvutused/eesmargid";
-import { umarda } from "../arvutused/yldine";
+import { umarda, isoKuupaev } from "../arvutused/yldine";
 import { soovitused } from "../arvutused/assistent";
+import { DEMOREZIIM } from "../seaded";
 
 function EelarveContextProvider({ children }) {
-  // Tänane kuupäev kogu äpile. Päris kuupäevale üleminekuks: new Date().toISOString().slice(0, 10)
-  const tana = naidisandmed.tana;
+  // Tänane kuupäev kogu äpile (ka uue tehingu ja tulu kuupäev). Demorežiimis külmutatud näidisandmete päev (23.09.2026),
+  // et esitluse numbrid klapiksid alati disainiga; muidu päris tänane kuupäev arvuti kella järgi
+  const nyyd = new Date();
+  const tana = DEMOREZIIM ? naidisandmed.tana : isoKuupaev(nyyd.getFullYear(), nyyd.getMonth() + 1, nyyd.getDate());
 
   // Andmed localStorage'ist, kui neid seal pole, siis Kertu näidisandmed
   const [kasutaja, setKasutaja] = useState(JSON.parse(localStorage.getItem("kasutaja")) || naidisandmed.kasutaja);
@@ -354,15 +357,22 @@ function EelarveContextProvider({ children }) {
   }
 
   // Suunab laekunud lisatulu: eesmarkId = eesmärk (summa kantakse tulu kontolt eesmärgile) või null (vaba raha).
+  // osa = valikuline summa (näiteks 40%): siis jagatakse tulu kaheks, suunatud osa jääb sellele tehingule ja
+  // ülejäänu tuleb uue suunamata tehinguna (sama allikas, konto, kuupäev ja märge).
   // tagasi = true võtab suunamise tagasi: tulu on jälle suunamata ja kanne eesmärgilt läheb tagasi kontole
-  function suunaTulu(tehing, eesmarkId, tagasi) {
+  function suunaTulu(tehing, eesmarkId, tagasi, osa) {
+    const summa = osa || tehing.summa;
     setTehingud(vanad => {
-      const uued = vanad.map(vana => vana.id === tehing.id ? { ...vana, suunatud: !tagasi, eesmark: tagasi ? null : eesmarkId } : vana);
+      let uued = vanad.map(vana => vana.id === tehing.id ? { ...vana, summa: tagasi ? vana.summa : summa, suunatud: !tagasi, eesmark: tagasi ? null : eesmarkId } : vana);
+      if (!tagasi && summa < tehing.summa) {
+        const id = Math.max(0, ...vanad.map(vana => vana.id)) + 1;
+        uued = uued.concat({ ...tehing, id, summa: umarda(tehing.summa - summa), suunatud: false, eesmark: null });
+      }
       localStorage.setItem("tehingud", JSON.stringify(uued));
       return uued;
     });
     if (eesmarkId) {
-      kanna(eesmarkId, tehing.konto, tagasi ? -tehing.summa : tehing.summa);
+      kanna(eesmarkId, tehing.konto, tagasi ? -summa : summa);
     }
   }
 

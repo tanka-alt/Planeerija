@@ -1,13 +1,12 @@
 // Tulud.jsx – Eelarve lehe "Tulud" vaade (disain 3a–3c): laekunud kokku, tuluallikad, suunamata lisatulu,
-// järgmine palk, viimased 6 kuud; tuluallika lisamine ja oodatud tulu kinnitamine
+// järgmine palk, viimased 6 kuud; tuluallika lisamine ja oodatud tulu kinnitamine.
+// Iga laekunud tuluallika (ka tuluallikata "Muu tulu") all "Näita kõiki" avab selle perioodi laekumised
 import { useContext, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
-import { periood, paeviPalgapaevani, jargminePalgapaev, paevPerioodis, laekunudTulud, suunamataTulud, tuluallikaOlek, tuludKuudeKaupa, pohituluStabiilne } from "../../arvutused/eelarve";
-import { puudu } from "../../arvutused/eesmargid";
-import { protsent, vormindaSumma, loeSumma } from "../../arvutused/yldine";
+import { periood, paeviPalgapaevani, jargminePalgapaev, paevPerioodis, laekunudTulud, suunamataTulud, tuluallikaOlek, laekumisedPerioodis, uuemEnne, tuludKuudeKaupa, pohituluStabiilne } from "../../arvutused/eelarve";
+import { protsent, vormindaSumma, loeSumma, umarda } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import FookusAken from "../../components/FookusAken";
 import Nupp from "../../components/Nupp";
@@ -18,12 +17,12 @@ import NimekirjaRida from "../../components/NimekirjaRida";
 import AlumineLeht from "../../components/AlumineLeht";
 import LisaTuluallikas from "../../components/LisaTuluallikas";
 import VihjeRida from "../../components/VihjeRida";
+import TuluSuunamine from "./TuluSuunamine";
 
 function Tulud() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
-  const navigate = useNavigate();
-  const { tana, kasutaja, tuluallikad, tehingud, eesmargid, kontod, lisaTehing, kustutaTehing, suunaTulu, aktiivsedSoovitused } = useContext(EelarveContext);
+  const { tana, kasutaja, tuluallikad, tehingud, kontod, lisaTehing, kustutaTehing, aktiivsedSoovitused } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Tuluallika lisamise paneel ja kinnitatav oodatud tuluallikas (null = kinnituse aken on kinni)
@@ -32,10 +31,13 @@ function Tulud() {
   const [kinnitusViga, setKinnitusViga] = useState("");
   const kinnitusSummaRef = useRef();
 
+  // Tuluallikad, mille laekumised on lahti ("Näita kõiki"): allika id või "muu"
+  const [lahti, setLahti] = useState([]);
+
   // Arvutused failist arvutused/eelarve.js
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
   const laekunud = laekunudTulud(tehingud, tuluallikad, algus, lopp);
-  const suunamata = suunamataTulud(tehingud)[0];
+  const suunamata = suunamataTulud(tehingud).sort(uuemEnne)[0];
   const jargmine = jargminePalgapaev(tana, kasutaja.palgapaev);
   const paevi = paeviPalgapaevani(tana, kasutaja.palgapaev);
   const seis = paevPerioodis(tana, kasutaja.palgapaev);
@@ -90,18 +92,27 @@ function Tulud() {
     return t("tulud.sagedus_aasta");
   }
 
-  // Lisatulu suunamine: eesmärgile → kinnituse leht (3d); vaba raha alla → teade ja "Võta tagasi"
-  function suuna(eesmark) {
-    if (eesmark) {
-      suunaTulu(suunamata, eesmark.id);
-      navigate("/eelarve/suunatud/" + suunamata.id);
-      window.scrollTo(0, 0);
-      return;
-    }
-    const tehing = suunamata;
-    suunaTulu(tehing, null);
-    naitaTeadet(t("teade.vaba_rahale", { summa: vormindaSumma(tehing.summa, keel) }), () => suunaTulu(tehing, null, true));
+  // "Näita kõiki" lahti / kinni
+  function lahtiKinni(voti) {
+    setLahti(vanad => vanad.includes(voti) ? vanad.filter(v => v !== voti) : vanad.concat(voti));
   }
+
+  // Tuluallikad ekraanile: igal oma laekumised perioodis; tuluallikata tulud ("Muu tulu") eraldi reana, kui neid on.
+  // Uuem ees: viimati laekunud allikas üleval; laekumiseta allikad (oodatud, kord aastas) nende all, hiljem lisatud ees
+  const read = tuluallikad.map(allikas => ({ voti: allikas.id, allikas, laekumised: laekumisedPerioodis(tehingud, allikas.id, algus, lopp) }));
+  const muuTulud = laekumisedPerioodis(tehingud, null, algus, lopp);
+  if (muuTulud.length > 0) {
+    read.push({ voti: "muu", allikas: null, laekumised: muuTulud });
+  }
+  read.sort((a, b) => {
+    if (a.laekumised.length > 0 && b.laekumised.length > 0) {
+      return uuemEnne(a.laekumised[0], b.laekumised[0]);
+    }
+    if (a.laekumised.length > 0 || b.laekumised.length > 0) {
+      return a.laekumised.length > 0 ? -1 : 1;
+    }
+    return b.allikas.id - a.allikas.id;
+  });
 
   // Oodatud tulu kinnitamine (3c): summa (eeltäidetud, muudetav) peab olema suurem kui 0, siis lisatakse tulu tehing
   function kinnita(e) {
@@ -160,45 +171,52 @@ function Tulud() {
         tegevus={<Nupp variant="tekst" onClick={() => setLisaAvatud(true)}><Ikoon nimi="pluss" suurus={16} />{t("tulud.lisa_tuluallikas")}</Nupp>}
       >
         <div className="tuluallikad">
-          {tuluallikad.map(allikas => {
-            const olek = tuluallikaOlek(allikas, tehingud, algus, lopp);
+          {read.map(({ voti, allikas, laekumised }) => {
+            // "Muu tulu" on alati laekunud (rida on ainult siis, kui laekumisi on)
+            const olek = allikas ? tuluallikaOlek(allikas, tehingud, algus, lopp) : { olek: "laekunud", kuupaev: laekumised[0].kuupaev };
+            // Laekunud: perioodi laekumised kokku (nt Lisatöö mitu projekti), muidu oodatud summa
+            const summa = laekumised.length > 0 ? umarda(laekumised.reduce((kokku, tehing) => kokku + tehing.summa, 0)) : olek.summa;
             return (
-              <NimekirjaRida
-                key={allikas.id}
-                ikoon={ikoon(allikas)}
-                nimi={allikas.nimi}
-                alltekst={alltekst(allikas)}
-                onClick={olek.olek === "oodatud" ? () => setKinnitatav(allikas) : undefined}
-              >
-                <span className="rida-summa">{olek.summa ? vormindaSumma(olek.summa, keel) : "—"}</span>
-                <Silt variant={olek.olek === "laekunud" ? "edu" : "hall"} ikoon={olek.olek === "laekunud" ? "linnuke" : null}>
-                  {olekuTekst(olek)}
-                </Silt>
-              </NimekirjaRida>
+              <div key={voti} className="tuluallikas">
+                <NimekirjaRida
+                  ikoon={allikas ? ikoon(allikas) : "pluss"}
+                  nimi={allikas ? allikas.nimi : t("tehing.muu_tulu")}
+                  alltekst={allikas ? alltekst(allikas) : t("tulud.ebaregulaarne") + " · " + t("tulud.ei_arvestata_ette")}
+                  onClick={allikas && olek.olek === "oodatud" ? () => setKinnitatav(allikas) : undefined}
+                >
+                  <span className="rida-summa">{summa ? vormindaSumma(summa, keel) : "—"}</span>
+                  <Silt variant={olek.olek === "laekunud" ? "edu" : "hall"} ikoon={olek.olek === "laekunud" ? "linnuke" : null}>
+                    {olekuTekst(olek)}
+                  </Silt>
+                </NimekirjaRida>
+
+                {/* "Näita kõiki" (ainult kui laekumisi on vähemalt 2): selle perioodi laekumised (kuupäev, märge, summa), uuem ees */}
+                {laekumised.length > 1 &&
+                  <>
+                    <button type="button" className={lahti.includes(voti) ? "tulu-laekumised-nupp lahti" : "tulu-laekumised-nupp"} aria-expanded={lahti.includes(voti)} onClick={() => lahtiKinni(voti)}>
+                      {lahti.includes(voti) ? t("tulud.peida") : t("tulud.naita_koiki", { count: laekumised.length })}
+                      <Ikoon nimi="edasi" suurus={14} />
+                    </button>
+                    {lahti.includes(voti) &&
+                      <ul className="tulu-laekumised">
+                        {laekumised.map(tehing =>
+                          <li key={tehing.id}>
+                            <span className="tulu-laekumine-tekst">{lyhikeKuupaev(tehing.kuupaev) + (tehing.marge ? " · " + tehing.marge : "")}</span>
+                            <span className="tulu-laekumine-summa">{vormindaSumma(tehing.summa, keel, true)}</span>
+                          </li>
+                        )}
+                      </ul>
+                    }
+                  </>
+                }
+              </div>
             )
           })}
         </div>
       </Aken>
 
-      {/* Suunamata lisatulu: vaba raha või eesmärk, mis pole veel täis */}
-      {suunamata &&
-        <Aken>
-          <h2 className="tulud-suuna-pealkiri">{t("tulud.kuhu_suunata", { summa: vormindaSumma(suunamata.summa, keel) })}</h2>
-          <div className="tulud-suuna-valikud">
-            <button type="button" className="tulud-suuna-valik" onClick={() => suuna(null)}>
-              <span className="tulud-suuna-ikoon"><Ikoon nimi="kaart" suurus={16} /></span>
-              <span className="tulud-suuna-nimi">{t("tulud.vaba_raha")}</span>
-            </button>
-            {eesmargid.filter(eesmark => puudu(eesmark.sihtsumma, eesmark.kogutud) > 0).map(eesmark =>
-              <button key={eesmark.id} type="button" className="tulud-suuna-valik" onClick={() => suuna(eesmark)}>
-                <span className={"tulud-suuna-ikoon id-" + eesmark.varv}><Ikoon tyyp="illustratsioon" nimi={eesmark.ikoon} suurus={16} /></span>
-                <span className="tulud-suuna-nimi">{eesmark.nimi}</span>
-              </button>
-            )}
-          </div>
-          <p className="vaike">{t("tulud.enne_valikut")}</p>
-        </Aken>
-      }
+      {/* Suunamata lisatulu (uusim): kui palju ja kuhu (TuluSuunamine.jsx); järgmise tuluga algab aken algusest (key) */}
+      {suunamata && <TuluSuunamine key={suunamata.id} tehing={suunamata} />}
       {suunamata && aktiivsedSoovitused.some(soovitus => soovitus.id === "r4-" + suunamata.id) && <VihjeRida soovitus={"r4-" + suunamata.id} />}
 
       {/* Järgmine palk: kuupäev, päevi jäänud ja perioodi päevad lõikudena (tänane kõrgem) */}

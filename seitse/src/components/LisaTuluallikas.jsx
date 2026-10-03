@@ -6,6 +6,7 @@ import { EelarveContext } from "../context/EelarveContext";
 import { TeadeContext } from "../context/TeadeContext";
 import { loeSumma } from "../arvutused/yldine";
 import Sisend from "./Sisend";
+import KuupaevaSisend from "./KuupaevaSisend";
 import Lulitus from "./Lulitus";
 import ValikKaart from "./ValikKaart";
 import Luliti from "./Luliti";
@@ -20,13 +21,14 @@ function LisaTuluallikas({ sulge }) {
   // Väljad loetakse useRef abil, valikud on olekus
   const nimiRef = useRef();
   const summaRef = useRef();
-  const kuupaevRef = useRef();
   const kontoRef = useRef();
   const [tyyp, setTyyp] = useState("pysiv");
   const [sagedus, setSagedus] = useState("kuu");
   const [arvestaEtte, setArvestaEtte] = useState(true);
   const [nimiViga, setNimiViga] = useState("");
   const [summaViga, setSummaViga] = useState("");
+  const [kuupaev, setKuupaev] = useState(tana);
+  const [kuupaevViga, setKuupaevViga] = useState("");
 
   const pohikonto = kontod.find(konto => konto.pohikonto);
 
@@ -42,6 +44,7 @@ function LisaTuluallikas({ sulge }) {
     e.preventDefault();
     setNimiViga("");
     setSummaViga("");
+    setKuupaevViga("");
 
     const nimi = nimiRef.current.value.trim();
     const summa = loeSumma(summaRef.current.value);
@@ -57,26 +60,30 @@ function LisaTuluallikas({ sulge }) {
       setSummaViga(t("vead.summa_positiivne"));
       return;
     }
+    if (kuupaev === "vale") {
+      setKuupaevViga(t("vead.kuupaev_vale"));
+      return;
+    }
 
-    // Kuupäevast: igakuisel ja kahenädalasel päev, kord aastas kuu, ühekordsel kogu kuupäev
-    const kuupaev = kuupaevRef.current.value || tana;
+    // Kuupäevast (tühi väli = täna): igakuisel ja kahenädalasel päev, kord aastas kuu, ühekordsel kogu kuupäev
+    const laekumine = kuupaev || tana;
     const konto = kontoRef.current.value;
     const allikas = { nimi, tyyp, summa, sagedus, paev: null, konto, arvestaEtte };
     if (sagedus === "kuu" || sagedus === "kaks_nadalat") {
-      allikas.paev = Number(kuupaev.slice(8, 10));
+      allikas.paev = Number(laekumine.slice(8, 10));
     }
     if (sagedus === "aasta") {
-      allikas.kuu = Number(kuupaev.slice(5, 7));
+      allikas.kuu = Number(laekumine.slice(5, 7));
     }
     if (sagedus === "yhekordne") {
-      allikas.kuupaev = kuupaev;
+      allikas.kuupaev = laekumine;
     }
     const id = lisaTuluallikas(allikas);
 
     // Kui laekumise kuupäev on täna või varem, on raha juba käes: lisatakse ka tulu tehing.
     // Ette arvestamata tulu on suunamata (suunatud: false), kuni kasutaja otsustab, kuhu see läheb
-    if (kuupaev <= tana) {
-      const tehing = { summa, tyyp: "tulu", kategooria: null, tuluallikas: id, konto, kuupaev, marge: nimi };
+    if (laekumine <= tana) {
+      const tehing = { summa, tyyp: "tulu", kategooria: null, tuluallikas: id, konto, kuupaev: laekumine, marge: nimi };
       if (!arvestaEtte) {
         tehing.suunatud = false;
       }
@@ -126,7 +133,7 @@ function LisaTuluallikas({ sulge }) {
 
         {/* Laekumise kuupäev ja konto kõrvuti */}
         <div className="tulu-vorm-read">
-          <Sisend ref={kuupaevRef} silt={t("tulud.laekumise_kuupaev")} tyyp="date" vaartus={tana} />
+          <KuupaevaSisend silt={t("tulud.laekumise_kuupaev")} vaartus={tana} muuda={setKuupaev} viga={kuupaevViga} />
           <label className="sisend">
             <span className="sisend-silt">{t("tehing.konto")}</span>
             <span className="sisend-vali">

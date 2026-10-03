@@ -83,7 +83,13 @@ export function loeKuupaev(tekst) {
   if (paev < 1 || paev > paevi) {
     return null;
   }
-  return aasta + "-" + (kuu < 10 ? "0" : "") + kuu + "-" + (paev < 10 ? "0" : "") + paev;
+  return isoKuupaev(aasta, kuu, paev);
+}
+
+// Aasta, kuu (1–12) ja päev → "aaaa-kk-pp" (kuu ja päev kahekohalised)
+// Kontroll: (2027, 6, 3) → "2027-06-03", (2026, 12, 23) → "2026-12-23"
+export function isoKuupaev(aasta, kuu, paev) {
+  return aasta + "-" + String(kuu).padStart(2, "0") + "-" + String(paev).padStart(2, "0");
 }
 
 // Kuupäev ekraanile: eesti keeles "30.06.2027", inglise keeles "30/06/2027" (päev enne kuud, nagu Euroopas)

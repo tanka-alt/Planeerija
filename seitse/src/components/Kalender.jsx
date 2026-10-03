@@ -3,13 +3,9 @@
 import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
+import { isoKuupaev } from "../arvutused/yldine";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
-
-// Kuupäev tekstiks "aaaa-kk-pp" (kuu 0–11 nagu Date objektis)
-function iso(aasta, kuu, paev) {
-  return aasta + "-" + String(kuu + 1).padStart(2, "0") + "-" + String(paev).padStart(2, "0");
-}
 
 function Kalender({ valitud, vali }) {
   const { t, i18n } = useTranslation();
@@ -53,13 +49,13 @@ function Kalender({ valitud, vali }) {
         {nadalapaevad.map((nimi, i) => <span key={i}>{nimi}</span>)}
       </div>
 
-      {/* Päevad: valitud tumeroosa, tänane paksus kirjas */}
+      {/* Päevad: valitud heleroosa, tänane paksus kirjas */}
       <div className="kalender-ruudustik">
         {lahtrid.map((paev, i) => {
           if (paev === null) {
             return <span key={"t" + i} />;
           }
-          const kuupaev = iso(aasta, kuuNr, paev);
+          const kuupaev = isoKuupaev(aasta, kuuNr + 1, paev);
           return (
             <button
               key={kuupaev}

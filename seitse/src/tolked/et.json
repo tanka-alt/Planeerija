@@ -189,7 +189,15 @@
     "summa_oli_teine": "Summa oli teine",
     "liikus": "{{summa}} liikus eesmärgile {{eesmark}}",
     "nyyd_kohal": "Nüüd oled {{protsent}}% kohal",
-    "tagasi_tuludesse": "Tagasi tuludesse"
+    "tagasi_tuludesse": "Tagasi tuludesse",
+    "kui_palju": "Kui palju suunata?",
+    "muu": "Muu",
+    "sisesta_ise": "sisesta ise",
+    "ylejaanu_summa": "Ülejäänud {{summa}} jääb suunamata, selle saad suunata hiljem.",
+    "ylejaanu": "Ülejäänud summa jääb suunamata, selle saad suunata hiljem.",
+    "liiga_suur": "Summa ei saa olla suurem kui {{summa}}.",
+    "naita_koiki": "Näita kõiki ({{count}})",
+    "peida": "Peida"
   },
   "konto": {
     "pealkiri": "Profiil",

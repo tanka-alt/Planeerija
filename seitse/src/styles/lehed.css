@@ -1945,8 +1945,82 @@
   min-height: 68px;
 }
 
-.tuluallikad .nimekirja-rida + .nimekirja-rida {
+/* Iga tuluallikas: rida, "Näita kõiki" ja lahti olles laekumised; vahel eraldusjoon */
+.tuluallikas + .tuluallikas {
   border-top: 1px solid var(--eraldusjoon);
+}
+
+/* "Näita kõiki (2)": väike tekstinupp rea teksti all, nool alla (lahti olles üles) */
+.tulu-laekumised-nupp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  margin: -10px 0 6px 56px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--tekst-link);
+  font-family: var(--font-tekst);
+  font-size: var(--vaike);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tulu-laekumised-nupp svg {
+  transform: rotate(90deg);
+  transition: transform .15s;
+}
+
+.tulu-laekumised-nupp.lahti svg {
+  transform: rotate(-90deg);
+}
+
+.tulu-laekumised-nupp:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* Laekumised: hallil taustal read, vasakul kuupäev ja märge, paremal summa */
+.tulu-laekumised {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 12px 56px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: var(--taust);
+  list-style: none;
+}
+
+.tulu-laekumised li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  font-size: var(--vaike);
+}
+
+.tulu-laekumised li + li {
+  border-top: 1px solid var(--eraldusjoon);
+}
+
+.tulu-laekumine-tekst {
+  color: var(--tekst-hall);
+}
+
+.tulu-laekumine-summa {
+  color: var(--tekst);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Suunamine: kui palju (40% või käsitsi) */
+.tulud-suuna-osa {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .tuluallikad + .nupp-lisa {
