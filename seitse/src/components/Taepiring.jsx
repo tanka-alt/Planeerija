@@ -38,13 +38,18 @@ function Taepiring({ suurus = 36, ikoon, varv = "hall", ring = "protsent", taide
   // Kera on ilma ringita kogu suurus, väikesel ringil 44%, suurel 60%; ikoon umbes pool kerast
   const keraOsa = ring === "puudub" ? 1 : vaike ? .44 : .6;
 
-  // Animatsioonid (disain jdot, pfill, tdotin, tchk): "motleb" – tume täpp käib ringiratast (tume kiht heledate peal, iga täpp
-  // süttib ja kustub veidi hiljem kui eelmine); suurel ringil üks kord avamisel: "protsent" ja "tais" täituvad ülevalt päripäeva
-  // (tume kiht) ja kera hingab siis edasi, "tais" + linnuke joonistab linnukese, "oota" täpid ilmuvad ükshaaval. Väike ring (logo)
-  // on muidu paigal
+  // Animatsioonid (disain jdot, pfill, plead, tdotin, tchk): "motleb" – tume täpp käib ringiratast (tume kiht heledate peal, iga täpp
+  // süttib ja kustub veidi hiljem kui eelmine). Suurel ringil üks kord avamisel: "protsent" – suurem tume juhtiv täpp ilmub üles ja
+  // liigub kiirendades ja aeglustades protsendini (jääb sinna), tumedad täpid paljastuvad selle taga (mask); "tais" täitub ilma juhita
+  // ja + linnuke joonistab linnukese; kera hingab; "oota" täpid ilmuvad ükshaaval. Väike ring (logo) on muidu paigal
   const taitub = !vaike && (ring === "protsent" || ring === "tais");
-  const kiht = ring === "motleb" || taitub;
-  const punktid = tapid(n, vaike ? 14 : 84, vaade / 2);
+  const raadius = vaike ? 14 : 84;
+  const k = vaade / 2;
+  const punktid = tapid(n, raadius, k);
+
+  // Täitumise mask: ringi pikkus (84 → 527,8) ja maski id (ühesugused ringid võivad sama maski jagada)
+  const ymber = 2 * Math.PI * raadius;
+  const maskId = "taepiring-mask-" + varv + "-" + Math.round(osa * 100);
 
   // Klassid: identiteedivärv, väike ring, ilma ringita, mõtleb, täitub, ilmub, linnuke
   const klass = "taepiring id-" + varv
@@ -52,35 +57,53 @@ function Taepiring({ suurus = 36, ikoon, varv = "hall", ring = "protsent", taide
     + (ring === "puudub" ? " taepiring-ilma-ringita" : "")
     + (ring === "motleb" ? " taepiring-motleb" : "")
     + (taitub ? " taepiring-taitub" : "")
+    + (taitub && ring === "tais" ? " taepiring-tais" : "")
     + (!vaike && ring === "oota" ? " taepiring-ilmub" : "")
     + (!vaike && ring === "tais" && ikoon === "linnuke" ? " taepiring-linnuke" : "");
 
-  // Tume kiht: mõtlemisel kõik täpid (ringiratast, viivitus kogu ringi peale), täitumisel tumedad täpid järjest (1,2 s kogu ring)
-  function kihiViivitus(i) {
-    return ring === "motleb" ? (i / n * 3.2 - 3.2) + "s" : (i / n * 1.2) + "s";
-  }
 
   return (
     <span className={klass} style={{ width: suurus, height: suurus }} aria-hidden="true">
-      {/* Täpiring: heledad (ja tumedad) täpid; ilmumisel iga täpp veidi hiljem. Tume kiht heledate peal (mõtleb, täitub) */}
+      {/* Täpiring: heledad (ja tumedad) täpid; ilmumisel iga täpp veidi hiljem. Mõtlemisel tume kiht heledate peal */}
       {ring !== "puudub" &&
         <svg width={suurus} height={suurus} viewBox={"0 0 " + vaade + " " + vaade}>
           {punktid.map((tapp, i) =>
             <circle
               key={i}
-              className={!kiht && i < tumedaid ? "taepiring-tume" : "taepiring-hele"}
+              className={!taitub && ring !== "motleb" && i < tumedaid ? "taepiring-tume" : "taepiring-hele"}
               cx={tapp.x}
               cy={tapp.y}
               r={vaike ? 1.6 : 3}
               style={!vaike && ring === "oota" ? { animationDelay: (i / n * 1.4) + "s" } : undefined}
             />
           )}
-          {kiht &&
+          {ring === "motleb" &&
             <g className="taepiring-kiht">
-              {punktid.slice(0, ring === "motleb" ? n : tumedaid).map((tapp, i) =>
-                <circle key={i} className="taepiring-tume" cx={tapp.x} cy={tapp.y} r={vaike ? 1.6 : 3} style={{ animationDelay: kihiViivitus(i) }} />
+              {punktid.map((tapp, i) =>
+                <circle key={i} className="taepiring-tume" cx={tapp.x} cy={tapp.y} r={vaike ? 1.6 : 3} style={{ animationDelay: (i / n * 3.2 - 3.2) + "s" }} />
               )}
             </g>
+          }
+          {taitub &&
+            <>
+              {/* Mask: paks kaar, mis joonistub ülevalt päripäeva kuni protsendini (valge = nähtav); tumedad täpid on näha ainult selle all.
+                  CSS muutujad annavad animatsioonile algus- ja lõpunihke */}
+              <mask id={maskId}>
+                <circle className="taepiring-mask" cx={k} cy={k} r={raadius} strokeWidth="12" fill="none" strokeDasharray={ymber + " " + ymber}
+                  transform={"rotate(-95 " + k + " " + k + ")"} style={{ "--algus": ymber, "--lopp": ymber * (1 - osa) }} />
+              </mask>
+              <g mask={"url(#" + maskId + ")"}>
+                {punktid.slice(0, tumedaid).map((tapp, i) =>
+                  <circle key={i} className="taepiring-tume" cx={tapp.x} cy={tapp.y} r={3} />
+                )}
+              </g>
+              {/* Juhtiv täpp (protsent): suurem tume täpp ülal, pöördub ringi keskpunkti ümber protsendini (--nurk) */}
+              {ring === "protsent" &&
+                <g className="taepiring-juht" style={{ "--nurk": osa * 360 + "deg" }}>
+                  <circle className="taepiring-tume" cx={k} cy={k - raadius} r={5.5} />
+                </g>
+              }
+            </>
           }
         </svg>
       }

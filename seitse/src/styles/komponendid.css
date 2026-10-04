@@ -919,25 +919,57 @@ input[inputmode="decimal"]:focus::placeholder {
   }
 }
 
-/* Täitub (protsent, täis; disain pfill / pfull): tumedad täpid ilmuvad üks kord ülevalt päripäeva heledate peale */
-.taepiring-taitub .taepiring-kiht circle {
-  animation: taepiring-taitub .35s ease-out both;
+/* Täitub (protsent; disain pfill / plead): üks kord avamisel. Maski kaar joonistub ülevalt protsendini ja juhtiv täpp pöördub
+   ringi keskpunkti ümber sama ajaga; algab kiirendusega ja lõpeb aeglustades. Lõpuseis (--lopp, --nurk) jääb alles */
+/* Maski kaar on SVG-s juba keskpunkti ümber pööratud (rotate(-95 100 100)): pöördepunkt jääb SVG algusesse, mitte täpi keskele */
+.taepiring .taepiring-mask {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  stroke: white; /* maskis: valge = nähtav */
+  stroke-dashoffset: var(--lopp);
+  animation: taepiring-mask 2.7s cubic-bezier(.4, 0, .2, 1) .4s both;
 }
 
-@keyframes taepiring-taitub {
+@keyframes taepiring-mask {
   from {
-    opacity: 0;
-    transform: scale(.4);
+    stroke-dashoffset: var(--algus);
   }
   to {
-    opacity: 1;
-    transform: scale(1);
+    stroke-dashoffset: var(--lopp);
   }
 }
 
-/* Pärast täitumist (kinnituse aken jääb lahti): kera hingab vaikselt edasi, nagu laadijal */
+.taepiring-juht {
+  transform-box: view-box;
+  transform-origin: center;
+  transform: rotate(var(--nurk));
+  animation: taepiring-juht 2.7s cubic-bezier(.4, 0, .2, 1) .4s both;
+}
+
+@keyframes taepiring-juht {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(var(--nurk));
+  }
+}
+
+/* Juhtiv täpp ilmub enne liikumist üles hallile täpile */
+.taepiring-juht circle {
+  animation: taepiring-ilmub .4s ease-out both;
+}
+
+/* Täis (disain pfull): täitub kiiremini ja ilma juhita */
+.taepiring-tais .taepiring-mask {
+  animation-duration: 1.2s;
+  animation-timing-function: ease-out;
+  animation-delay: .3s;
+}
+
+/* Kera ikooniga hingab vaikselt kogu aeg (disain corebreath), nagu laadijal */
 .taepiring-taitub .taepiring-kera {
-  animation: taepiring-hingab 2.4s ease-in-out 1.4s infinite;
+  animation: taepiring-hingab 2.4s ease-in-out infinite;
 }
 
 /* Ilmub (oota, tühi olek; disain tdotin): täpid ilmuvad üks kord ükshaaval ringi ümber */
@@ -990,6 +1022,8 @@ input[inputmode="decimal"]:focus::placeholder {
   .taepiring circle,
   .taepiring-motleb .taepiring-kera,
   .taepiring-taitub .taepiring-kera,
+  .taepiring .taepiring-mask,
+  .taepiring-juht,
   .taepiring-linnuke .taepiring-kera path {
     animation: none;
   }

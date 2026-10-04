@@ -60,20 +60,20 @@ function Kuumakse({ eesmark, kanna, soovitusegaLehel, children }) {
 
   return (
     <Aken pealkiri={t("kuumakse.pealkiri")}>
-      {/* Kui palju kanda: soovituslik kuumakse või "Muu" (summa käsitsi) */}
+      {/* Kui palju kanda: soovituslik kuumakse või "Muu" (summa käsitsi). Soovituseta (tähtajata eesmärk) valikut pole, ainult summa väli */}
       <div className="kuumakse-osa">
-        <div className="kanne-kiirvalikud">
-          {soovitus > 0 &&
+        {soovitus > 0 &&
+          <div className="kanne-kiirvalikud">
             <button type="button" className={valik === "soovitus" ? "kanne-kiirvalik valitud" : "kanne-kiirvalik"} aria-pressed={valik === "soovitus"} onClick={() => { setValik("soovitus"); setViga(""); }}>
               <span className="kanne-kiirvalik-summa">{vormindaSumma(soovitus, keel)}</span>
               <span className="kanne-kiirvalik-silt">{t("kuumakse.soovitus")}</span>
             </button>
-          }
-          <button type="button" className={valik === "muu" ? "kanne-kiirvalik valitud" : "kanne-kiirvalik"} aria-pressed={valik === "muu"} onClick={() => setValik("muu")}>
-            <span className="kanne-kiirvalik-summa">{t("kuumakse.muu")}</span>
-            <span className="kanne-kiirvalik-silt">{t("kuumakse.sisesta_ise")}</span>
-          </button>
-        </div>
+            <button type="button" className={valik === "muu" ? "kanne-kiirvalik valitud" : "kanne-kiirvalik"} aria-pressed={valik === "muu"} onClick={() => setValik("muu")}>
+              <span className="kanne-kiirvalik-summa">{t("kuumakse.muu")}</span>
+              <span className="kanne-kiirvalik-silt">{t("kuumakse.sisesta_ise")}</span>
+            </button>
+          </div>
+        }
         {valik === "muu" && <Sisend ref={muuRef} silt={t("vorm.summa")} klaviatuur="decimal" kohatait="0,00" lopp="€" viga={viga} />}
       </div>
 

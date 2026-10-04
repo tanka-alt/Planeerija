@@ -107,7 +107,8 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Surnud nupud ära (Ülevaate ja Konto päise „…“); Konto lehelt „Ekspordi andmed“ (on „Privaatsus ja andmed“ all)
 - [x] Profiil: pildi aken (värv + esitäht, üleslaadimine, veebis lohistamine), telefon suunakoodiga (+372 muudetav)
 - [x] HILJEM.md korrastus (tehtud ja aegunud read)
-- [x] Täpiringi animatsioonid (laadija sujuv, protsent/täis täituvad, linnuke joonistub, tühja oleku täpid ilmuvad)
+- [x] Täpiringi animatsioonid (laadija sujuv, protsent: juhtiv täpp liigub kiirendades ja aeglustades protsendini ja tumedad täpid paljastuvad taga, täis täitub, linnuke joonistub, kera hingab, tühja oleku täpid ilmuvad)
+- [x] Tähtajata eesmärgi „Soovituslik kuumakse“ aknas ainult summa väli („Muu“ kast ära)
 - [x] Kande kinnitus (3d): KandeKinnitus komponent, kande järel avaneb aken /eesmargid/:id/kantud nagu suunamisel (täpiring eesmärgi värvis täitub üks kord, kera hingab, „Valmis“ / „Võta tagasi“)
 
 ---

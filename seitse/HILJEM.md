@@ -50,7 +50,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Eesmärgi detail ja kandmine (L5)
 
-- Tähtajata eesmärgi (Puhvrifond) detaili disainis pole: enne esimest kannet ruudud „Plaanis“ / „Puudu“ ja tekst „Tähtaega pole, kanna siis, kui saad.“; pärast seda „Soovituslik kuumakse“ aknas ainult „Muu“ (plaanitud 0 → soovitust pole).
+- Tähtajata eesmärgi (Puhvrifond) detaili disainis pole: enne esimest kannet ruudud „Plaanis“ / „Puudu“ ja tekst „Tähtaega pole, kanna siis, kui saad.“; pärast seda „Soovituslik kuumakse“ aknas ainult summa väli (plaanitud 0 → soovitust pole, „Soovitus / Muu“ valikut pole).
 - Kasutaja leitakse ühise eesmärgi liikmete seast eesnime järgi (`kasutaja.nimi` esimene sõna = `liige.nimi`) → backendiga saab liige kasutaja id.
 - Kanne muudab ainult eesmärgi kogutud summat (ja kasutaja panust) ning konto jääki. Tehingute nimekirja kannet ei lisata ja eelarve numbrid ei muutu.
 - Kandmise paneelis (`EesmargiPopup`) on konto valik brauseri `<select>` (nagu tehingu lisamisel). Hiljem võib teha oma valiku paneeli.
