@@ -83,20 +83,20 @@ function Konto() {
         {tulekul("kasutajad", t("konto.jagamine"))}
       </div>
 
-      {/* Rakendus: keel töötab, privaatsusrežiim ja teavitused tulevad etapis 3 */}
+      {/* Rakendus: keel ja teavitused töötavad, privaatsusrežiim on Tulekul */}
       <h3 className="konto-ruhm">{t("konto.ruhm_rakendus")}</h3>
       <div className="konto-read">
         {tulekul("silm_kinni", t("konto.privaatsusreziim"), t("konto.peidab_summad"))}
         <NimekirjaRida ikoon="gloobus" nimi={t("konto.keel")} nool onClick={() => setKeelAvatud(true)}>
           <span className="konto-vaartus">{praeguneKeel.nimi}</span>
         </NimekirjaRida>
-        {tulekul("kell", t("konto.teavitused"))}
+        <NimekirjaRida ikoon="kell" nimi={t("konto.teavitused")} nool to="/konto/teavitused" />
       </div>
 
       <h3 className="konto-ruhm">{t("konto.ruhm_satted")}</h3>
       <div className="konto-read">
-        {tulekul("kilp_linnuke", t("konto.privaatsus"))}
-        {tulekul("lae_alla", t("konto.ekspordi"))}
+        <NimekirjaRida ikoon="kilp_linnuke" nimi={t("konto.privaatsus")} nool to="/konto/privaatsus" />
+        <NimekirjaRida ikoon="lae_alla" nimi={t("konto.ekspordi")} nool to="/konto/eksport" />
       </div>
 
       <div className="konto-read">

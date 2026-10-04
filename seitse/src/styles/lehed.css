@@ -2715,9 +2715,44 @@
   display: none;
 }
 
+/* Privaatsus ja andmed (K4): info ikooniga */
+.privaatsus-info,
+.eksport-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: 19px;
+}
+
+.privaatsus-info svg,
+.eksport-info svg {
+  flex: none;
+  color: var(--ikoon);
+}
+
+/* Ekspordi andmed: formaat on ainult info (valida pole), all hall selgitus; info akna all */
+.eksport-formaat {
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 16px;
+}
+
+.eksport-formaat .vaike {
+  color: var(--tekst-hall);
+}
+
+.eksport-info {
+  padding: 4px 6px;
+}
+
 @media (min-width: 1024px) {
   .konto,
-  .profiil {
+  .profiil,
+  .teavitused,
+  .privaatsus,
+  .eksport {
     max-width: 640px;
   }
 

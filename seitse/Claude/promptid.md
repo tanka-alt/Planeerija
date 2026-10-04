@@ -97,6 +97,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] K6a parandus: R8 allikate ahel (kohe vaja / plaanin; vaba sääst, eesmärgid, ülejääk, kärbe „Kärbi“; täpsustavad küsimused; jätkuküsimused mäletavad ostu, sama pakkumist ei korrata; kaardil olek ✅/⚠️/❌ ja read; külmutamise ja nime vead parandatud)
 - [x] K6b Server Renderisse (Render planeerija.onrender.com, Vercel VITE_PLANEERIJA_URL, CORS Verceli aadressiga, UptimeRobot /health; CLAUDE.md lõik „Server“)
 - [x] K2 Konto: profiil (/konto/profiil: pilt (värv + esitäht, üleslaadimine, veebis lohistamine), nimi, e-post, telefon, Ülevaate bänner pilt või muster; Konto rida „Profiil“; uus eesnimi ka eesmärkide liikmetesse ja kannetesse; Teade + „Võta tagasi“)
+- [x] K4 Konto: teavitused ja andmed (/konto/teavitused 5 lülitit localStorage; /konto/privaatsus; /konto/eksport periood ja päris CSV-fail tehingutest; „Kustuta konto“ Tulekul)
 
 ---
 
@@ -106,16 +107,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 
 Tehakse ainult siis, kui etapp 2 (sh E9b) on valmis ja testitud. Järjekord on tähtsuse järgi: kui aeg saab otsa, jääb lõpp ära.
 Iga prompti juurde käib: vaata disainist (ekraanid leiad disain/0 Sisukord.dc.html failist); kasutaja viimased soovid kehtivad disaini ees; kui midagi on ebaselge, küsi enne. Kasutajale on assistent alati "Planeerija". Kasuta olemasolevaid komponente.
-
-### [ ] K4 Konto: teavitused ja andmed
-
-```
-Konto alamlehed (disain/7 Profiil.dc.html).
-- Teavitused: lülitid "Limiit läheneb", "Palgapäev", "Eesmärgi edusammud", "Ühiste eesmärkide tegevus", "Vaikne aeg 22–08". Salvestatakse localStorage'isse (päris teavitusi ei saadeta, see on ainult seadistus).
-- Privaatsus ja andmed:
-  - "Ekspordi andmed": periood (see periood / 3 kuud / kõik; "see periood" arvestab äpi "tänast"), "Laadi alla" teeb päris CSV-faili tehingutest: kuupäev, summa, tüüp (kulu/tulu), kategooria, märge. Konto veergu pole (kontosid ei tehta).
-  - "Kustuta konto" jääb reaks "Tulekul" sildiga (nagu Privaatsusrežiim), seda ei tehta.
-```
 
 ### [ ] K3 Konto: kontod ja kaardid (ainult kui aega jääb)
 

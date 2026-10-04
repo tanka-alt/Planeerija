@@ -237,6 +237,40 @@
     "lohista": "or drag a picture here",
     "suunakood": "Country code"
   },
+  "teavitused": {
+    "limiit": "Limit almost reached",
+    "limiit_tekst": "When 80% of a category is spent",
+    "palgapaev": "Payday",
+    "palgapaev_tekst": "The day before and on payday morning",
+    "edusammud": "Goal progress",
+    "edusammud_tekst": "Milestones and deadline reminders",
+    "yhised": "Shared goal activity",
+    "yhised_tekst": "When a member adds money or joins",
+    "vaikne": "Quiet hours 22–08",
+    "vaikne_tekst": "Notifications wait until morning"
+  },
+  "privaatsus": {
+    "ekspordi_tekst": "CSV file with your transactions",
+    "info": "Only you can see your budget. Members of shared goals only see those goals.",
+    "kustuta": "Delete account"
+  },
+  "eksport": {
+    "periood": "Period",
+    "see_periood": "This period",
+    "kolm_kuud": "3 months",
+    "koik": "All",
+    "formaat": "Format",
+    "formaat_tekst": "Excel, Google Sheets",
+    "info_one": "The file will have {{count}} transaction: date, amount, type, category and note.",
+    "info_other": "The file will have {{count}} transactions: date, amount, type, category and note.",
+    "laadi": "Download",
+    "alla_laaditud": "File downloaded.",
+    "kuupaev": "Date",
+    "summa": "Amount",
+    "tyyp": "Type",
+    "kategooria": "Category",
+    "marge": "Note"
+  },
   "kategooria": {
     "pealkiri": "Category",
     "tehingud": "Transactions",

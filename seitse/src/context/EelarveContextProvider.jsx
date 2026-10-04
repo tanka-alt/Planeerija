@@ -100,6 +100,17 @@ function EelarveContextProvider({ children }) {
     });
   }
 
+  // Teavituste seaded (K4, ainult seadistus, päris teavitusi ei saadeta): localStorage võti "teavitused"; puuduv väli = disaini algolek
+  const [teavitused, setTeavitused] = useState({ limiit: true, palgapaev: true, edusammud: true, yhised: true, vaikneAeg: false,
+    ...JSON.parse(localStorage.getItem("teavitused")) });
+  function muudaTeavitusi(muutused) {
+    setTeavitused(vanad => {
+      const uued = { ...vanad, ...muutused };
+      localStorage.setItem("teavitused", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
   // Aktiivsed soovitused (arvutused/assistent.js), arvutatakse iga kord, kui andmed muutuvad. Kui soovitused on seadetes
   // välja lülitatud, on nimekiri tühi: Planeeri soovituste aken, vihjeread ja mulli täpp kaovad (staatused jäävad)
   const aktiivsedSoovitused = planeerijaSeaded.naitaSoovitusi
@@ -779,6 +790,8 @@ function EelarveContextProvider({ children }) {
       lahtestaPeidetud,
       planeerijaSeaded,
       muudaPlaneerijaSeadeid,
+      teavitused,
+      muudaTeavitusi,
       aktiivsedSoovitused,
       lugemata,
       margiSoovitusedNahtuks,

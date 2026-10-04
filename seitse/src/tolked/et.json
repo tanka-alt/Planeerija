@@ -237,6 +237,40 @@
     "lohista": "või lohista pilt siia",
     "suunakood": "Suunakood"
   },
+  "teavitused": {
+    "limiit": "Limiit läheneb",
+    "limiit_tekst": "Kui kategooriast on kulunud 80%",
+    "palgapaev": "Palgapäev",
+    "palgapaev_tekst": "Päev enne ja palgapäeva hommikul",
+    "edusammud": "Eesmärgi edusammud",
+    "edusammud_tekst": "Vahepunktid ja tähtaja meeldetuletus",
+    "yhised": "Ühiste eesmärkide tegevus",
+    "yhised_tekst": "Kui liige teeb kande või liitub",
+    "vaikne": "Vaikne aeg 22–08",
+    "vaikne_tekst": "Teavitused ootavad hommikuni"
+  },
+  "privaatsus": {
+    "ekspordi_tekst": "CSV-fail sinu tehingutega",
+    "info": "Sinu eelarvet näed ainult sina. Ühiste eesmärkide liikmed näevad ainult neid eesmärke.",
+    "kustuta": "Kustuta konto"
+  },
+  "eksport": {
+    "periood": "Periood",
+    "see_periood": "See periood",
+    "kolm_kuud": "3 kuud",
+    "koik": "Kõik",
+    "formaat": "Formaat",
+    "formaat_tekst": "Excel, Google Sheets",
+    "info_one": "Faili tuleb {{count}} tehing: kuupäev, summa, tüüp, kategooria ja märge.",
+    "info_other": "Faili tuleb {{count}} tehingut: kuupäev, summa, tüüp, kategooria ja märge.",
+    "laadi": "Laadi alla",
+    "alla_laaditud": "Fail laaditi alla.",
+    "kuupaev": "Kuupäev",
+    "summa": "Summa",
+    "tyyp": "Tüüp",
+    "kategooria": "Kategooria",
+    "marge": "Märge"
+  },
   "kategooria": {
     "pealkiri": "Kategooria",
     "tehingud": "Tehingud",
