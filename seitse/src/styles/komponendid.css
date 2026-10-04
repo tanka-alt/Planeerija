@@ -909,7 +909,7 @@ input[inputmode="decimal"]:focus::placeholder {
   filter: var(--vari-kera-ikoon);
 }
 
-/* Märk paremas allnurgas, näiteks linnuke */
+/* Märk paremas allnurgas, näiteks linnuke (liitumise kinnitus 4c): roheline nupuke kasvab sisse, siis joonistub linnuke */
 .taepiring-marge {
   position: absolute;
   right: 3%;
@@ -921,8 +921,25 @@ input[inputmode="decimal"]:focus::placeholder {
   height: 28%;
   border: 3px solid var(--taust);
   border-radius: 50%;
-  background: var(--id-tume);
+  background: var(--edu);
   color: var(--aken);
+  animation: taepiring-marge .45s cubic-bezier(.34, 1.56, .64, 1) .3s both;
+}
+
+.taepiring-marge path {
+  stroke-dasharray: 24;
+  animation: taepiring-linnuke .35s ease-out .7s both;
+}
+
+@keyframes taepiring-marge {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* Animatsioonides kasvab ja kahaneb iga täpp oma keskpunktist */
@@ -1092,6 +1109,8 @@ input[inputmode="decimal"]:focus::placeholder {
   .taepiring .taepiring-mask,
   .taepiring-juht,
   .taepiring-linnuke .taepiring-kera path,
+  .taepiring-marge,
+  .taepiring-marge path,
   .taepiring-vahetuv {
     animation: none;
   }

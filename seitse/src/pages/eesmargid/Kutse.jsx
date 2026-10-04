@@ -65,7 +65,7 @@ function Kutse() {
     window.scrollTo(0, 0);
   }
 
-  // Liitumise kinnitus (4c): kera eesmärgi värvis ja ikooniga, linnuke nurgas
+  // Liitumise kinnitus (4c): kera eesmärgi värvis ja ikooniga; nurgas kasvab sisse roheline nupuke ja sinna joonistub linnuke
   if (liitunud) {
     return (
       <div className="leht kutse">

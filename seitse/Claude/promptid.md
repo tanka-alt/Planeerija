@@ -116,6 +116,8 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Üldkontroll (tõlked, aadressid, surnud nupud, vormid, riskikohtade koodiülevaade); tundmatu aadress → avaleht; lehe vahetusel leht ülevalt; Teade ei kao hiire/fookuse all; veebipäises profiilipilt (link Kontole)
 - [x] Kande kinnitus (3d): KandeKinnitus komponent, kande järel avaneb aken /eesmargid/:id/kantud nagu suunamisel (täpiring eesmärgi värvis täitub üks kord, kera hingab, „Valmis“ / „Võta tagasi“)
 - [x] Veebi paigutus (≥ 1024px): Eelarve kulud ja Tulud kahes veerus (2fr / 1fr), Eesmärgid kolmes veerus, eesmärgi detail kahes võrdses veerus (`.veerud` / `.veerg`, mobiilis muutmata)
+- [x] Eesmärgi loomise kinnitus (/eesmargid/:id/loodud): animatsioon nagu 2t (kõik täpid täituvad), värv ja ikoon eesmärgi omad nagu 3d, „Vaata eesmärki“ / „Võta tagasi“
+- [x] Liitumise kinnitus (4c): nurgas kasvab sisse roheline nupuke ja sinna joonistub linnuke
 
 ---
 

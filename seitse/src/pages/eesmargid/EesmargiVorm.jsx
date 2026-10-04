@@ -186,14 +186,10 @@ function EesmargiVorm() {
       naitaTeadet(t("eesmargivorm.salvestatud"), () => muudaEesmarki(vana.id, vana));
       navigate("/eesmargid/" + vana.id);
     } else {
-      // Uus eesmärk on alguses isiklik (liikmeid pole): plaanitud sissemakse = kogu soovituslik summa; kutsutud saavad kutse
+      // Uus eesmärk on alguses isiklik (liikmeid pole): plaanitud sissemakse = kogu soovituslik summa; kutsutud saavad kutse.
+      // Kinnitusleht (Loodud.jsx) vormi asemel, et tagasi-nupp vormi uuesti ei avaks
       const uusId = lisaEesmark({ ...andmed, kogutud: 0, plaanitudKuus: soovitus.kuus, liikmed: [] });
-      if (kutsutud.length > 0) {
-        naitaTeadet(t("eesmargivorm.loodud_kutse", { nimi, nimed: kutsutudNimed, count: kutsutud.length }));
-      } else {
-        naitaTeadet(t("eesmargivorm.loodud", { nimi }));
-      }
-      navigate("/eesmargid/" + uusId);
+      navigate("/eesmargid/" + uusId + "/loodud", { replace: true, state: { loodud: true } });
     }
     window.scrollTo(0, 0);
   }

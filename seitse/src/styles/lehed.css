@@ -2581,6 +2581,14 @@
   text-wrap: balance;
 }
 
+/* Eesmärgi loomise kinnitus (Loodud.jsx): selgitus pealkirja all */
+.suunatud-keskel p {
+  margin-top: -12px;
+  padding: 0 12px;
+  color: var(--tekst-hall);
+  text-wrap: pretty;
+}
+
 .suunatud-seis {
   gap: 10px;
 }
