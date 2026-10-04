@@ -275,7 +275,10 @@ function ostuMuudatus(nimi, r, lisa) {
 // Mida mudel seekord ei andnud (summa, nimi, aeg, ootele, välja jäetud eesmärgid), võetakse sama vestluse eelmisest ostust
 // (lisad.viimaneOst, agent.js): "Ei, mul on kohe vaja" või "Ära puutu Puhvrifondi" jätkab sama ostuga
 function kas_saan_osta(args, kokkuvote, lisad) {
-  const eelmine = lisad.viimaneOst || {};
+  // Teine asi (uus nimi) ei võta eelmise ostu summat ega aega
+  const viimane = lisad.viimaneOst || {};
+  const uusAsi = Boolean(args.nimi && viimane.nimi && args.nimi.trim().toLowerCase() !== viimane.nimi.toLowerCase());
+  const eelmine = uusAsi ? {} : viimane;
   const summa = Number(args.summa) || eelmine.summa || 0;
   const sama = !eelmine.summa || eelmine.summa === summa;
   const kohe = args.kohe === true || (!args.kuud && args.kohe !== false && sama && eelmine.kohe === true);

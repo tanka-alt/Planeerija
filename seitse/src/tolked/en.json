@@ -945,6 +945,8 @@
     "r8_rida": "{{nimi}} (monthly)",
     "tagasi_kaart": "Undo the plan “{{plaan}}”? Previous amounts will be restored.",
     "r8_vaba_jaab": "Only {{summa}} a month stays free.",
+    "ajalugu": "Chat history",
+    "ajalugu_tekst": "Your earlier chats with the Planner",
     "r8_karbi": "Trim",
     "r8_kiireim_other": "The fastest you can have the money is in {{count}} months.",
     "r8_kiireim_one": "The fastest you can have the money is in {{count}} month.",

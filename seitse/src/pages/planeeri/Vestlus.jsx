@@ -4,8 +4,8 @@
 // või plaani tagasivõtmine; kinnitamine käib sama rakendaSoovitus() kaudu nagu Planeeri lehel (plaanide ajalugu, "Võta tagasi").
 // Algus: Planeerija tervitus ja kiirvastuse nupud (ei lähe serverisse ega ajalukku). Olekud: mõtleb (hall Taepiring, tumedad täpid ringiratast), viga
 // ("Proovi uuesti"), internetita – ainult siis, kui need päriselt juhtuvad. Küsimus ja koondnumbrid lähevad serverisse (api/planeerija.js).
-// Vestlus on sessionStorage'is (võti "planeerijaVestlus", ainult küsimused ja vastused, mitte vea- ega internetita teated):
-// lehelt lahkudes ja tagasi tulles on see alles, brauseri sulgemisel kaob. Sõnum ise on VestluseSonum.jsx
+// sessionStorage'is on ainult vestluse id (võti "planeerijaVestlus"): iga avamine algab puhtalt, aga server mäletab sama id järgi
+// varasemat vestlust; brauseri sulgemisel algab uus vestlus. Sõnum ise on VestluseSonum.jsx
 // Planeeri "Küsi Planeerijalt" väljalt ja plaanide ajaloo "Muuda" nupust tullakse küsimusega (location.state.kusimus), see saadetakse kohe.
 // Soovituse kasti (PlaneerijaSoovitusKast) vihjereast tullakse soovitusega (location.state.soovitus = id): Planeerija jätkab
 // selle teemaga (sõnum põhjendusega ja kaart Kinnita / Hiljem), serverit selleks vaja pole
@@ -24,6 +24,9 @@ import VestluseSonum from "../../components/VestluseSonum";
 import SoovitusKaart from "../../components/SoovitusKaart";
 import Ikoon from "../../components/Ikoon";
 import Nupp from "../../components/Nupp";
+import AlumineLeht from "../../components/AlumineLeht";
+import NimekirjaRida from "../../components/NimekirjaRida";
+import Silt from "../../components/Silt";
 
 // Reeglid, millel on kinnitatav muudatus (R2 on ainult info)
 const MUUDATUSEGA = ["R1", "R3", "R4", "R7"];
@@ -33,9 +36,9 @@ function uusId(sonumid) {
   return Math.max(0, ...sonumid.map(sonum => sonum.id)) + 1;
 }
 
-// Salvestab ainult küsimused ja vastused (vea- ja internetita teated ei lähe sessionStorage'isse)
+// Salvestab ainult vestluse id (sõnumeid ei salvestata: järgmine avamine algab puhtalt, mälu on serveris)
 function salvesta(vestlus) {
-  sessionStorage.setItem("planeerijaVestlus", JSON.stringify({ ...vestlus, sonumid: vestlus.sonumid.filter(sonum => !sonum.olek) }));
+  sessionStorage.setItem("planeerijaVestlus", JSON.stringify({ sessionId: vestlus.sessionId }));
 }
 
 function Vestlus() {
@@ -73,11 +76,12 @@ function Vestlus() {
   }
 
   // Vestlus: { sessionId, sonumid: [{ id, kes: "kasutaja" | "planeerija", tekst, kiirvastused, muudatus, muudatuseOlek, olek, kusimus }] }.
-  // Vana võti "vestlus" (koos varasemate veateadetega) kustutatakse
+  // Iga avamine algab puhtalt (vanu sõnumeid ei näidata), sessionId jääb samaks: server mäletab varasemat vestlust ja ostu.
+  // Vana võti "vestlus" kustutatakse
   const [vestlus, setVestlus] = useState(() => {
     sessionStorage.removeItem("vestlus");
-    const vana = JSON.parse(sessionStorage.getItem("planeerijaVestlus")) || { sessionId: crypto.randomUUID(), sonumid: [] };
-    let sonumid = vana.sonumid;
+    const vana = JSON.parse(sessionStorage.getItem("planeerijaVestlus")) || { sessionId: crypto.randomUUID() };
+    let sonumid = [];
     if (ootel) {
       sonumid = sonumid.concat({ id: uusId(sonumid), kes: "kasutaja", tekst: ootel });
     }
@@ -87,6 +91,7 @@ function Vestlus() {
     return { ...vana, sonumid };
   });
   const [motleb, setMotleb] = useState(Boolean(ootel));
+  const [menyyAvatud, setMenyyAvatud] = useState(false);
   const sisendRef = useRef();
   const lopuRef = useRef();
   const alustatud = useRef(false);
@@ -306,7 +311,19 @@ function Vestlus() {
 
   return (
     <div className="leht vestlus">
-      <Pais pealkiri={t("vestlus.pealkiri")} />
+      <Pais
+        pealkiri={t("vestlus.pealkiri")}
+        parem={<Nupp variant="ikoon" silt={t("yldine.menyy")} onClick={() => setMenyyAvatud(true)}><Ikoon nimi="menyy" suurus={20} /></Nupp>}
+      />
+
+      {/* Päise menüü: vestluste ajalugu (tulekul) */}
+      <AlumineLeht avatud={menyyAvatud} sulge={() => setMenyyAvatud(false)} pealkiri={t("vestlus.pealkiri")}>
+        <div className="eesmargi-menyy">
+          <NimekirjaRida ikoon="aeg" nimi={t("vestlus.ajalugu")} alltekst={t("vestlus.ajalugu_tekst")}>
+            <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
+          </NimekirjaRida>
+        </div>
+      </AlumineLeht>
 
       <div className="vestlus-sonumid" aria-live="polite">
         {/* Tervitus ja nupud, siis sõnumid; muudatuse ettepanek (reeglikihi soovitus või R8) kaardina sõnumi all */}
