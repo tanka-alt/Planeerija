@@ -8,9 +8,6 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const MUDEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 const MALU = Number(process.env.MEMORY_WINDOW || 10); // mitu sõnumit (mitte vahetust) meeles
 
-// Kiirvastused, kui mudel ise nuppe ei pakkunud (näiteks küsimus, millele ükski tööriist ei sobi)
-const VAIKIMISI_NUPUD = ["Kas saan lubada ostu?", "Kuidas mu eesmärgid graafikus on?", "Kuhu suunata lisatulu?"];
-
 // sessionId → [{ role: "user", parts: [{ text }] }, { role: "model", parts: [{ text }] }, ...]
 // Meeles on ainult iga käigu nähtav tekst, mitte tööriistade väljakutsed: siis ei saa mälu kärpimine
 // lõigata pooleli jäänud tööriista paari (Gemini lükkaks selle tagasi)
@@ -107,7 +104,7 @@ export async function kaivitaAgent(sessionId, sonum, kokkuvote) {
   if (lisad.ost) {
     ostud.set(sessionId, lisad.ost);
   }
-  return { vastus: tekst, kiirvastused: nupud.length > 0 ? nupud : VAIKIMISI_NUPUD, muudatus: lisad.muudatus };
+  return { vastus: tekst, kiirvastused: nupud, muudatus: lisad.muudatus };
 }
 
 export function unustaVestlus(sessionId) {

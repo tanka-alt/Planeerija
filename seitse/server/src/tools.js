@@ -165,9 +165,6 @@ function euro(arv) {
   return vormindaSumma(arv, "et");
 }
 
-// Nupud pärast eesmärgi pakkumist (kaardil on Kinnita juba olemas, seega järgmised küsimused)
-const EDASI_NUPUD = ["Kuidas mu eesmärgid graafikus on?", "Palju ma päevas kulutada võin?"];
-
 // Kui vabaks jääb vähe või raha jääb puudu: nupp avab Eelarve, kus limiite muuta
 const LIMIIDID_NUPP = "Vaata limiite";
 
@@ -206,7 +203,7 @@ function allikadLause(r) {
 function ostuLause(nimi, r, muudetav) {
   const s = euro;
   if (r.tulemus === "vale_summa") {
-    return { lause: "Palun kirjuta ostu summa positiivse arvuna, näiteks 300 €.", nupud: ["Kas saan lubada 300 € ostu?"] };
+    return { lause: "Palun kirjuta ostu summa positiivse arvuna, näiteks 300 €.", nupud: [] };
   }
   if (r.tulemus === "kusi_aega") {
     return { lause: "Millal sul seda vaja on: kohe või saad mõne kuu oodata?", nupud: ["Kohe", "3 kuu pärast", "6 kuu pärast"] };
@@ -221,14 +218,14 @@ function ostuLause(nimi, r, muudetav) {
     .concat(eesmargist ? ["Ära võta eesmärgist " + eesmargist.nimi] : []);
   if (r.tulemus === "kohe") {
     return { lause: "Saad selle kohe osta: raha tuleb " + allikadLause(r) + ". Teen eesmärgi „" + nimi + "“ ja kannan raha sinna kohe." + suurimad,
-      nupud: puutumata.concat(EDASI_NUPUD).slice(0, 3) };
+      nupud: puutumata };
   }
   if (r.tulemus === "puudu" || r.tulemus === "pikem_aeg") {
     const algus = r.tulemus === "puudu" ? "Kohe ei jõua" : r.kuud + " kuuga ei jõua";
     const kokku = allikadLause(r);
     const kiireim = r.kiireim ? " Kõige kiiremini on raha koos " + r.kiireim + " kuuga." : " Praegu ei jää sul püsivast tulust iga kuu midagi üle.";
     return { lause: algus + ": " + (kokku ? kokku + " kokku jätab" : "jääb") + " puudu " + s(r.puudu) + "." + kiireim + suurimad,
-      nupud: (r.kiireim ? [r.kiireim + " kuuga"] : []).concat(LIMIIDID_NUPP, EDASI_NUPUD[0]) };
+      nupud: (r.kiireim ? [r.kiireim + " kuuga"] : []).concat(LIMIIDID_NUPP) };
   }
   // "eesmark": kohe minev raha, ülejäänu kuumaksetega, ootel eesmärgid, kuumakse ja püsiv vaba raha
   const ootel = r.ootele.map(rida => rida.uus === 0
@@ -246,12 +243,12 @@ function ostuLause(nimi, r, muudetav) {
   const kuust = umarda(r.summa - r.kohe - r.allikad.reduce((summa, rida) => summa + rida.summa, 0));
   if (muudetav) {
     return { lause: "Muudame plaani: eesmärgi „" + nimi + "“ ülejäänud " + s(kuust) + " kogud " + r.kuud + " kuuga, " + s(r.kuus) + " kuus (praegu "
-      + s(muudetav.kuus) + "), nii on raha koos " + kuuks(r.tahtaeg) + "." + ootelLause + pysiv, nupud: EDASI_NUPUD };
+      + s(muudetav.kuus) + "), nii on raha koos " + kuuks(r.tahtaeg) + "." + ootelLause + pysiv, nupud: [] };
   }
   return { lause: "Teen sellest eesmärgi „" + nimi + "“ (" + s(r.summa) + ")." + (kohe ? " Kohe läheb sinna " + kohe + "." : "")
       + (kohe ? " Ülejäänud " : " ") + s(kuust) + " kogud " + r.kuud + " kuuga, " + s(r.kuus) + " kuus, nii on raha koos " + kuuks(r.tahtaeg) + "."
       + ootelLause + pysiv + suurimad,
-    nupud: puutumata.concat(r.vahaVaba || r.koguVaba ? [(r.kuud + 1) + " kuuga", LIMIIDID_NUPP] : EDASI_NUPUD).slice(0, 3) };
+    nupud: puutumata.concat(r.vahaVaba || r.koguVaba ? [(r.kuud + 1) + " kuuga", LIMIIDID_NUPP] : []).slice(0, 3) };
 }
 
 // Seis ostu arvutuseks: püsiv vaba raha (ainult ette arvestatud tulu − püsikulud), kategooriad, eesmärgid, suunamata lisatulud, säästukonto
@@ -299,7 +296,7 @@ function kas_saan_osta(args, kokkuvote, lisad) {
   lisad.ost.voti = JSON.stringify([r.tulemus, r.allikad, r.karped, r.kuud, r.kuus, r.ootele]);
   if (sama && eelmine.voti === lisad.ost.voti) {
     const lyhem = !kohe && r.kuud > 1 ? [(r.kuud - 1) + " kuuga"] : [];
-    const valikud = lyhem.concat(vastus.nupud.filter(nupp => !EDASI_NUPUD.includes(nupp)));
+    const valikud = lyhem.concat(vastus.nupud);
     const lause = kohe && args.ootele
       ? "Külmutamine aitab ainult siis, kui kogud raha kuude jooksul: kohe ostuks see raha juurde ei too."
       : args.ootele
