@@ -512,11 +512,13 @@ function EelarveContextProvider({ children }) {
     });
   }
 
-  // Kustutab konto koos sellega seotud kaartidega (põhikontot lehel kustutada ei saa); tagastab { konto, indeks, kaardid }
-  // "Võta tagasi" jaoks. Tehingud ja tuluallikad jäävad (konto nimi jääb neil tühjaks)
+  // Kustutab konto koos sellega seotud kaartidega (viimast kontot lehel kustutada ei saa). Põhikonto kustutamisel saab põhikontoks
+  // nimekirjas esimene teine konto. Tagastab { konto, indeks, kaardid } "Võta tagasi" jaoks. Tehingud ja tuluallikad jäävad
+  // (konto nimi jääb neil tühjaks)
   function eemaldaKonto(id) {
     const tagasi = { konto: kontod.find(k => k.id === id), indeks: kontod.findIndex(k => k.id === id), kaardid: kaardid.filter(k => k.konto === id) };
-    kustutaKonto(id, null);
+    const jargmine = kontod.find(k => k.id !== id);
+    kustutaKonto(id, tagasi.konto.pohikonto && jargmine ? jargmine.id : null);
     setKaardid(vanad => {
       const uued = vanad.filter(k => k.konto !== id);
       localStorage.setItem("kaardid", JSON.stringify(uued));
@@ -525,10 +527,10 @@ function EelarveContextProvider({ children }) {
     return tagasi;
   }
 
-  // Taastab kustutatud konto samale kohale ja selle kaardid (kaardid id järjekorras)
+  // Taastab kustutatud konto samale kohale ja selle kaardid (kaardid id järjekorras); põhikonto saab märke tagasi
   function taastaKonto(tagasi) {
     setKontod(vanad => {
-      const uued = vanad.slice();
+      const uued = vanad.map(k => tagasi.konto.pohikonto ? { ...k, pohikonto: false } : k);
       uued.splice(tagasi.indeks, 0, tagasi.konto);
       localStorage.setItem("kontod", JSON.stringify(uued));
       return uued;

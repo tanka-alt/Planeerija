@@ -319,7 +319,8 @@
     "kustuta_konto_tekst_other": "The account and its {{count}} linked cards will be removed from the app. Transactions stay.",
     "kustuta_kaart_tekst": "The card will be removed from the app. The account and transactions stay.",
     "konto_kustutatud": "Account {{nimi}} deleted.",
-    "kaart_kustutatud": "Card deleted."
+    "kaart_kustutatud": "Card deleted.",
+    "uus_pohikonto": "{{nimi}} becomes the main account."
   },
   "kategooria": {
     "pealkiri": "Category",

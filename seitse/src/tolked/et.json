@@ -330,7 +330,8 @@
     "kustuta_konto_tekst_other": "Konto ja sellega seotud {{count}} kaarti kaovad äpist. Tehingud jäävad alles.",
     "kustuta_kaart_tekst": "Kaart kaob äpist. Konto ja tehingud jäävad alles.",
     "konto_kustutatud": "Konto {{nimi}} kustutatud.",
-    "kaart_kustutatud": "Kaart kustutatud."
+    "kaart_kustutatud": "Kaart kustutatud.",
+    "uus_pohikonto": "Põhikontoks saab {{nimi}}."
   },
   "kategooria": {
     "pealkiri": "Kategooria",

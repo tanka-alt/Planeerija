@@ -1,6 +1,7 @@
 // Kontod.jsx – kontod ja kaardid /konto/kontod (disain „Kontod ja kaardid“, K3): kõigi kontode jääk kokku, KontoPakk, kontode nimekiri
 // + „Lisa konto“ (KontoVorm), pangakaardid + „Lisa kaart“ (KaardiVorm), info. Kontod on eraldiseisvad: tehinguid, eelarvet ega
-// arvutusi nendega ei siduta. Rea ristike kustutab konto (koos kaartidega; põhikontot mitte) või kaardi pärast kinnitust.
+// arvutusi nendega ei siduta. Rea ristike kustutab konto (koos kaartidega; viimast kontot mitte, põhikonto asemele tuleb järgmine)
+// või kaardi pärast kinnitust.
 // Lisamisel ja kustutamisel Teade + „Võta tagasi“
 import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -67,8 +68,9 @@ function Kontod() {
     setKustutatav(null);
   }
 
-  // Kinnituse tekst: kontol mitu kaarti kaob koos sellega
+  // Kinnituse tekst: kontol mitu kaarti kaob koos sellega; põhikonto kustutamisel, milline konto saab põhikontoks
   const seotudKaarte = kustutatav && kustutatav.konto ? kaardid.filter(k => k.konto === kustutatav.konto.id).length : 0;
+  const uusPohikonto = kustutatav && kustutatav.konto && kustutatav.konto.pohikonto ? kontod.find(k => k.id !== kustutatav.konto.id) : null;
 
   return (
     <div className="leht kontod">
@@ -94,7 +96,7 @@ function Kontod() {
               </span>
             </span>
             <span className="rida-nimi">{vormindaSumma(konto.jaak, keel)}</span>
-            {!konto.pohikonto &&
+            {kontod.length > 1 &&
               <button type="button" className="kontod-kustuta" aria-label={t("kontod.kustuta_konto", { nimi: konto.nimi })} onClick={() => setKustutatav({ konto })}>
                 <Ikoon nimi="sulge" suurus={14} />
               </button>
@@ -141,7 +143,7 @@ function Kontod() {
         avatud={kustutatav !== null}
         sulge={() => setKustutatav(null)}
         pealkiri={kustutatav && kustutatav.konto ? t("kontod.kustuta_konto_pealkiri", { nimi: kustutatav.konto.nimi }) : t("kontod.kustuta_kaart_pealkiri")}
-        tekst={kustutatav && kustutatav.konto ? t("kontod.kustuta_konto_tekst", { count: seotudKaarte }) : t("kontod.kustuta_kaart_tekst")}
+        tekst={kustutatav && kustutatav.konto ? t("kontod.kustuta_konto_tekst", { count: seotudKaarte }) + (uusPohikonto ? " " + t("kontod.uus_pohikonto", { nimi: uusPohikonto.nimi }) : "") : t("kontod.kustuta_kaart_tekst")}
         kinnitaSilt={t("kontod.kustuta")}
         kinnita={kustuta}
         hoiatus
