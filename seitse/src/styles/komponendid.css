@@ -893,23 +893,76 @@ input[inputmode="decimal"]:focus::placeholder {
   color: var(--aken);
 }
 
-/* Mõtleb: iga täpp läheb hetkeks tumedaks ja kasvab, siis tagasi heledaks; kera hingab */
-.taepiring-motleb circle {
+/* Animatsioonides kasvab ja kahaneb iga täpp oma keskpunktist */
+.taepiring circle {
   transform-box: fill-box;
   transform-origin: center;
+}
+
+/* Mõtleb (disain jdot): tume kiht heledate täppide peal; iga tume täpp süttib suurena ja kustub sujuvalt (läbipaistvus),
+   järgmine veidi hiljem, nii et tume täpp käib ringiratast haihtuva sabaga; kera hingab */
+.taepiring-motleb .taepiring-kiht circle {
+  opacity: 0;
   animation: taepiring-komeet 3.2s linear infinite;
 }
 
 @keyframes taepiring-komeet {
   0% {
-    fill: var(--id-tume);
+    opacity: 1;
     transform: scale(1.3);
     animation-timing-function: cubic-bezier(.25, .6, .4, 1);
   }
   55%,
   100% {
-    fill: var(--taepiring-hele);
+    opacity: 0;
     transform: scale(1);
+  }
+}
+
+/* Täitub (protsent, täis; disain pfill / pfull): tumedad täpid ilmuvad üks kord ülevalt päripäeva heledate peale */
+.taepiring-taitub .taepiring-kiht circle {
+  animation: taepiring-taitub .35s ease-out both;
+}
+
+@keyframes taepiring-taitub {
+  from {
+    opacity: 0;
+    transform: scale(.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Ilmub (oota, tühi olek; disain tdotin): täpid ilmuvad üks kord ükshaaval ringi ümber */
+.taepiring-ilmub circle {
+  animation: taepiring-ilmub .4s ease-out both;
+}
+
+@keyframes taepiring-ilmub {
+  from {
+    opacity: 0;
+    transform: scale(.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Linnuke (täis + linnuke; disain tchk): joonistub pärast täitumist (joone pikkus 24, nihe 24 → 0) */
+.taepiring-linnuke .taepiring-kera path {
+  stroke-dasharray: 24;
+  animation: taepiring-linnuke .5s ease-out 1.1s both;
+}
+
+@keyframes taepiring-linnuke {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -929,8 +982,9 @@ input[inputmode="decimal"]:focus::placeholder {
 
 /* Kui kasutaja on süsteemis liikumist vähendanud, animatsiooni pole */
 @media (prefers-reduced-motion: reduce) {
-  .taepiring-motleb circle,
-  .taepiring-motleb .taepiring-kera {
+  .taepiring circle,
+  .taepiring-motleb .taepiring-kera,
+  .taepiring-linnuke .taepiring-kera path {
     animation: none;
   }
 }

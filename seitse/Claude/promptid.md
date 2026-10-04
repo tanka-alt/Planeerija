@@ -98,8 +98,16 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] K6b Server Renderisse (Render planeerija.onrender.com, Vercel VITE_PLANEERIJA_URL, CORS Verceli aadressiga, UptimeRobot /health; CLAUDE.md lõik „Server“)
 - [x] K2 Konto: profiil (/konto/profiil: pilt (värv + esitäht, üleslaadimine, veebis lohistamine), nimi, e-post, telefon, Ülevaate bänner pilt või muster; Konto rida „Profiil“; uus eesnimi ka eesmärkide liikmetesse ja kannetesse; Teade + „Võta tagasi“)
 - [x] K4 Konto: teavitused ja andmed (/konto/teavitused 5 lülitit localStorage; /konto/privaatsus; /konto/eksport periood ja päris CSV-fail tehingutest; „Kustuta konto“ Tulekul)
-- [x] K3 Konto: kontod ja kaardid (/konto/kontod: KontoPakk virnas, puudutusega avaneb; kontode ja kaartide nimekiri; KontoVorm ja KaardiVorm, 4 numbrit, üks põhikonto; Teade + „Võta tagasi“)
+- [x] K3 Konto: kontod ja kaardid (/konto/kontod: KontoPakk virnas, puudutusega avaneb; kontode ja kaartide nimekiri; KontoVorm ja KaardiVorm, 4 numbrit, üks põhikonto; kustutamine rea ristikesega + kinnitus (põhikonto asemele järgmine, viimast kontot mitte); Teade + „Võta tagasi“)
 - [x] K5 Turvalisus ja parooli taastamine (/konto/turvalisus: parooli muutmine, PIN lüliti, aktiivsed seadmed, logi välja kõigist; /parool kahe olekuga; demorežiimi märkus)
+
+### Parandused väljaspool prompte
+
+- [x] Planeerija vestlus: avaneb igal korral puhtalt (mälu serveris), päise „…“ → „Vestluste ajalugu“ Tulekul, kiirvastused ainult küsimusega seotud valikud (üldised ainult tervituse all), kinnitatud ostukaardil „Ava eesmärk“
+- [x] Surnud nupud ära (Ülevaate ja Konto päise „…“); Konto lehelt „Ekspordi andmed“ (on „Privaatsus ja andmed“ all)
+- [x] Profiil: pildi aken (värv + esitäht, üleslaadimine, veebis lohistamine), telefon suunakoodiga (+372 muudetav)
+- [x] HILJEM.md korrastus (tehtud ja aegunud read)
+- [x] Täpiringi animatsioonid (laadija sujuv, protsent/täis täituvad, linnuke joonistub, tühja oleku täpid ilmuvad)
 
 ---
 

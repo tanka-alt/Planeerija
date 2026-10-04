@@ -2,13 +2,9 @@
 
 Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetatakse. Kui komponent valmib, vaata tema jaotis läbi, tee vahetused ja kustuta tehtud read.
 
-## Taepiring, laadija viimistlus
+## Taepiring, animatsioonid
 
-- Laadija animatsioon on liiga järsk → vajab viimistlemist: sujuvam liikumine ja pehmem üleminek. Seotud kohad: `@keyframes taepiring-komeet` ja `.taepiring-motleb circle` (`komponendid.css`, jaotis „13. Taepiring“) ning viivitus `animationDelay` failis `components/Taepiring.jsx`.
-
-## Taepiring, animatsioonid (hiljem)
-
-- Disainis täituvad "protsent" ja "tais" ringid animatsiooniga (täpid täituvad järjest, "tais" puhul joonistub linnuke) ja tühja oleku täpid ilmuvad ükshaaval. Praegu on need olekud paigal.
+- Disainis korduvad täitumine (protsent, täis), linnukese joonistumine ja täppide ilmumine lõputult (demo); äpis toimuvad need üks kord ringi avamisel ja ainult suurel ringil (väike logo on paigal). Laadija ("motleb") käib ringiratast nii kaua, kui ring on ekraanil.
 
 ## NimekirjaRida, lisad (kui jõuame nende ekraanideni)
 
@@ -21,7 +17,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## TuhiOlek, lisad
 
-- Disainis vahetuvad tühja oleku täpiringis ikoonid ja täpid käivad ringiratast (nagu "motleb"). Praegu on ring paigal ("oota") ühe ikooniga, nagu kokku lepitud.
+- Disainis vahetuvad tühja oleku täpiringis keskel ikoonid ja tume täpp käib ringiratast (nagu "motleb"). Praegu ilmuvad täpid avamisel ükshaaval ja ring on siis paigal ("oota") ühe ikooniga, nagu kokku lepitud.
 - Ülevaate tühi olek (1b) on tehtud hallina FookusAknana („Alustame ühest kulust“), kui perioodis pole kulusid.
 
 ## Teade, lisad
@@ -73,7 +69,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - `DEMOREZIIM = true` (`src/seaded.js`) → pärast esitlust / päris kasutuseks panna `false`. Siis on sisselogimise ja alustamise suunamine sees ning `?olek=tyhi` ei tööta.
 - Registreerimine ei loo päris kontot: parooli ei salvestata ja kasutustingimused/privaatsuspoliitika pole lingid (lehti pole). Backendiga: konto loomine serveris, tingimuste lehed.
 - Parooli nõuded (8 märki, number) on välja all alati hallid linnukesed ja neid kontrollitakse alles „Loo konto“ vajutamisel. Võiks muutuda roheliseks, kui nõue on täidetud.
-- Uue kasutaja vaikimisi palgapäev on 10 ja konto „Palgakonto“ jäägiga 0 (et lehed töötaksid ka enne alustamist) → kontode lisamine (etapp 3).
+- Uue kasutaja vaikimisi palgapäev on 10 ja konto „Palgakonto“ jäägiga 0 (et lehed töötaksid ka enne alustamist); kontosid saab nüüd lisada ja kustutada (K3), viimast kontot mitte.
 - Onboardingu sammu 1 tagasi-nupp viib brauseri eelmisele lehele (otse avatud sammu korral võib see viia äpist välja).
 - Demo navigatsiooni nimed `/naidised` lehel on tõlkimata (arendaja leht, nagu komponentide nimed).
 
@@ -98,7 +94,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## EesmargiKaart (lisad)
 
 - Kaardi alumine osa erineb disainist 4d (kasutaja otsus L5b): disainis on „+ Tee kanne“ lisa-nupp ja jalus „Vaata eesmärki →“, praegu kaks ümarat ikoonnuppu (+ ja nool) kokkuvõtte real.
-- Liikme mull: disainis on kasutaja enda mullis tema foto (`"/pildid/" + kasutaja.pilt`), teistel esitäht. Praegu on kõigil esitäht.
+- Liikme mull: disainis on kasutaja enda mullis tema foto (`pildiAadress(kasutaja.pilt)`), teistel esitäht. Praegu on kõigil esitäht.
 - Pildi asukoht: disainis on Lissaboni pilt kaardil ja eesmärgi detailis `center 40%`. Eesmärgi andmetes asukoha välja pole; vajadusel lisada `asetus` (ja CLAUDE.md „Andmete kuju“ alla).
 
 ## EesmargiKaart, Edenemisriba lisavariandid
@@ -107,7 +103,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Ülevaate leht, lisad
 
-- Päise kolme punktiga menüünupp (mobiil) ei tee praegu midagi → disainis avab see menüü (nt privaatsusrežiim, ekraan 4e).
 - Privaatsusrežiim (4e): summad peidetud („•••“) → etapp 3.
 - Veebis on „Sel perioodil“ akna paremal disainis tekstilink „Ava eelarve ↗“, praegu on seal (nagu mobiilis) ümar noolenupp.
 
@@ -142,7 +137,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Konto (E2)
 
-- Read Jagamine, Privaatsusrežiim ja „Kustuta konto“ (Privaatsus ja andmed) on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3). Disaini väärtused paremal (3, 10., 2, „Sees“) ja nool tulevad koos alamlehtedega. Kategooriate, püsikulude ning sissetuleku ja palgapäeva ridu Kontol pole (T6): kategooriad ning tulud ja palgapäev on Eelarve „…“ menüüs, püsikulud Eelarve lehel kategooriate all.
+- Read Jagamine, Privaatsusrežiim ja „Kustuta konto“ (Privaatsus ja andmed) on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3). Kontod real on paremal kontode arv; teisi disaini väärtusi paremal (10., 2, „Sees“) pole. Kategooriate, püsikulude ning sissetuleku ja palgapäeva ridu Kontol pole (T6): kategooriad ning tulud ja palgapäev on Eelarve „…“ menüüs, püsikulud Eelarve lehel kategooriate all.
 - Kontod ja kaardid (K3): kontosid ja kaarte saab lisada ja kustutada (rea ristike + kinnitus, „Võta tagasi“), aga mitte muuta; disainis on kaardiridadel nool ja päises „…“, need on ära (muutmist pole). Viimast kontot kustutada ei saa (ristikest pole); põhikonto kustutamisel saab põhikontoks nimekirjas järgmine. Kustutatud konto tehingud ja tuluallikad jäävad, nende konto nimi on tühi. Pankade valik on fikseeritud nimekiri. Disaini Lisa konto vormis on viimased numbrid kujul „·· 2210“, väljal on ainult numbrid.
 - Teavitused (K4) on ainult seadistus (localStorage `"teavitused"`): päris teavitusi ei saadeta → backend / push-teavitused.
 - Ekspordi andmed: disainis on tekst „Fail sisaldab tehinguid, kategooriaid ja eesmärkide kandeid.“, prompti järgi tuleb faili ainult tehingud (kuupäev, summa, tüüp, kategooria, märge), seega tekst ütleb seda ja tehingute arvu. Formaat on ainult CSV (valida pole).
@@ -289,7 +284,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Planeerija seaded (K1)
 
-- Disainis on seadete all ka „Kustuta vestluste ajalugu“: praegu pole (vestlus on sessionStorage'is ja kaob brauseri sulgemisel).
+- Disainis on seadete all ka „Kustuta vestluste ajalugu“: praegu pole (vestlust ei salvestata: iga avamine algab puhtalt, mälu on serveris).
 - Kui soovitused on välja lülitatud, on Planeeri lehel soovituste koht tühi (eraldi teksti „Soovitused on välja lülitatud“ pole).
 
 ## Planeerija vestlus ja server (K6a)
@@ -300,10 +295,8 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Vestlus pakub muudatusi ainult reeglikihi tüüpidest (R1, R3, R4, R7 aktiivsete soovituste hulgast ja R8 ost). Kui soovitused on Planeerija seadetes välja lülitatud, ei paku vestlus R1–R7 muudatusi (R8 ost töötab).
 - Vanad R8 kärbetega plaanid („Ost 300 €: limiidid väiksemaks“) näitavad ajaloos kategooriate nimesid, mitte vana → uus summasid; uusi selliseid plaane enam ei teki.
 - Gemini vastuse aeg oli testides 1–19 s (keskmiselt ≈ 8 s), brauseris 300 € küsimus ≈ 17 s; front-endi 20 s piir on lähedal. Kui aegumisi tuleb, tõsta piir (`kysiPlaneerijalt`) või vali kiirem mudel.
-- Kiirvastused on vastuse viimasel real (`NUPUD: …`); kui mudel selle unustab, tulevad vaikimisi nupud.
 - Vastus on ainult eesti keeles (ka inglise keele valikuga).
 - `GEMINI_MODEL` on sama mis vinylhub-agentis (`gemini-3.1-flash-lite`); kui Gemini annab „model not found“, vali kehtiv nimi.
-- Vestluse ajalukku jääb küsimus, millele tuli veateade (vastust pole); pärast lehe uuesti laadimist on see küsimus ilma vastuseta. "Proovi uuesti" nuppu siis enam pole, küsimuse saab uuesti kirjutada.
 - Planeeri lehel on üks juhuslik soovitus, aga lehe avamine märgib nähtuks kõik aktiivsed soovitused (mulli täpp kaob).
 - Teemad (Auto, Reis, Kodu, Muu) on ainult siis, kui AI on seadetes väljas; AI sees olles pääseb Auto voogu ainult /naidised lehe demo navigatsioonist.
 - Soovituse kasti vihjerida vestluses: Planeerija sõnum tuleb äpist (mitte serverist), seega Gemini ei tea selle sõnumi sisu; järgmine küsimus läheb serverisse koos aktiivsete soovitustega.
@@ -314,7 +307,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Planeerija parandus: R8 allikate ahel (K6a parandus)
 
-- „Vaba sääst“ võtab säästukontoks suurima jäägiga mitte-põhikonto (`saastuKonto()`; säästukontota kasutajal nt Sularaha) → K3 kontod: konto tüüp „sääst“, ja R8 võtab ainult selle.
+- „Vaba sääst“ võtab säästukontoks suurima jäägiga mitte-põhikonto (`saastuKonto()`; säästukontota kasutajal nt Sularaha) → konto tüüp „sääst“ (K3-s seda ei tehtud), ja R8 võtab ainult selle.
 - Kohe ostu kinnitamisel kantakse selle kuu ülejääk ja kärbitud summa põhikontolt ostu eesmärgile, aga eelarve vaba / kasutamata raha seda ühekordset kannet ei näe (ostu eesmärgi kuumakse on 0) → ühekordsed kanded perioodi arvestusse.
 - Kärbitud limiidid saavad summa tagasi alles siis, kui äpp avatakse uues perioodis (demorežiimis on täna külmutatud, seega seal ei tagastu); kui kasutaja vahepeal limiiti muutis, lisatakse kärbitud summa uuele limiidile.
 - Ostu eesmärk ostu kulu ei loo: pärast ostmist lisab kasutaja kulu ise.
@@ -324,4 +317,3 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Eesmärkidest võtmise järjekord tähtajaga eesmärkidel on „kaugem tähtaeg ees“ (promptis järjekorda polnud).
 - „Muuda“ arvutab ümber ainult ostu-eesmärgi plaani (R8). Auto ja korrektuuride (R1, R3, R4, R7) puhul pakub Planeerija ainult tagasivõtmist.
 - Plaani muutmise nupud („N kuuga“) on kuu võrra kiiremini või aeglasemalt; muud aega saab kasutaja kirjutada ise.
-- Suure ostu nupp „Tee sellest eesmärk“ avab alati Auto voo (teised teemad on „Tulekul“); voo tekstid räägivad autost ka siis, kui ost on muu asi.
