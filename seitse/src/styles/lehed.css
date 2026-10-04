@@ -2694,6 +2694,14 @@
   gap: 16px;
 }
 
+/* Telefon: kitsas suunakood ja number kõrvuti (veateade jääb oma välja alla) */
+.profiil-telefon {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: start;
+  gap: 8px;
+}
+
 /* Pildi aken: üleslaadimise nupp; veebis katkendjoonega ala, kuhu pildi saab lohistada (lohistamise ajal tumedam ääris) */
 .profiil-lohista {
   display: flex;

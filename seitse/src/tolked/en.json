@@ -48,7 +48,8 @@
     "valja_panus": "Your contribution is {{summa}}.",
     "juba_kutsutud": "This address has already been invited.",
     "maksepaev_puudub": "Choose a payment day.",
-    "telefon_vale": "The phone number doesn’t look right. For example +372 5123 4567"
+    "telefon_vale": "The number doesn’t look right. For example 5123 4567",
+    "suunakood_vale": "Starts with +, for example +372."
   },
   "sisselogimine": {
     "pealkiri": "Welcome back",
@@ -233,7 +234,8 @@
     "varv": "Colour",
     "varv_tekst": "Instead of a picture, the first letter of your name in this colour.",
     "laadi": "Upload a picture",
-    "lohista": "or drag a picture here"
+    "lohista": "or drag a picture here",
+    "suunakood": "Country code"
   },
   "kategooria": {
     "pealkiri": "Category",

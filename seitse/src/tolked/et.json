@@ -48,7 +48,8 @@
     "valja_panus": "Sinu panus on {{summa}}.",
     "juba_kutsutud": "See aadress on juba kutsutud.",
     "maksepaev_puudub": "Vali maksepäev.",
-    "telefon_vale": "Telefoninumber pole õige kujuga. Näiteks +372 5123 4567"
+    "telefon_vale": "Number pole õige kujuga. Näiteks 5123 4567",
+    "suunakood_vale": "Algab +-märgiga, näiteks +372."
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi",
@@ -233,7 +234,8 @@
     "varv": "Värv",
     "varv_tekst": "Pildi asemel on sinu nime esitäht selles värvis.",
     "laadi": "Laadi pilt üles",
-    "lohista": "või lohista pilt siia"
+    "lohista": "või lohista pilt siia",
+    "suunakood": "Suunakood"
   },
   "kategooria": {
     "pealkiri": "Kategooria",

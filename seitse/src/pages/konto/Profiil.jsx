@@ -29,7 +29,14 @@ function Profiil() {
   const { naitaTeadet } = useContext(TeadeContext);
   const nimiRef = useRef();
   const epostRef = useRef();
+  const koodRef = useRef();
   const telefonRef = useRef();
+
+  // Salvestatud telefon „+372 5234 5678“ → suunakood ja number eraldi väljadele (suunakoodita number: vaikimisi +372)
+  const telefon = kasutaja.telefon || "";
+  const koodiga = telefon.startsWith("+");
+  const algKood = koodiga ? telefon.split(" ")[0] : "+372";
+  const algNumber = koodiga ? telefon.split(" ").slice(1).join(" ") : telefon;
 
   // Pilt, värv ja bänner muutuvad eelvaates kohe, salvestatakse alles „Salvesta“ nupuga; pildi aken, lohistamine, väljade vead
   const [pilt, setPilt] = useState(kasutaja.pilt);
@@ -66,7 +73,8 @@ function Profiil() {
     e.preventDefault();
     const nimi = nimiRef.current.value.trim();
     const epost = epostRef.current.value.trim();
-    const telefon = telefonRef.current.value.trim();
+    const kood = koodRef.current.value.trim();
+    const number = telefonRef.current.value.trim();
     setVead({});
     if (nimi === "") {
       setVead({ nimi: t("vead.nimi_tyhi") });
@@ -80,11 +88,16 @@ function Profiil() {
       setVead({ epost: t("vead.epost_vale") });
       return;
     }
-    if (telefon !== "" && !telefonOnOige(telefon)) {
+    // Telefon on valikuline: tühja numbri korral suunakoodi ei kontrollita
+    if (number !== "" && !/^\+[0-9]{1,4}$/.test(kood)) {
+      setVead({ kood: t("vead.suunakood_vale") });
+      return;
+    }
+    if (number !== "" && !telefonOnOige(kood + " " + number)) {
       setVead({ telefon: t("vead.telefon_vale") });
       return;
     }
-    const endised = muudaProfiili({ nimi, epost, telefon, pilt, varv, banner });
+    const endised = muudaProfiili({ nimi, epost, telefon: number === "" ? "" : kood + " " + number, pilt, varv, banner });
     navigate("/konto");
     naitaTeadet(t("profiil.salvestatud"), () => muudaProfiili(endised));
   }
@@ -107,8 +120,12 @@ function Profiil() {
         <div className="profiil-valjad">
           <Sisend silt={t("vorm.nimi")} ref={nimiRef} vaartus={kasutaja.nimi} viga={vead.nimi} />
           <Sisend silt={t("sisselogimine.epost")} ref={epostRef} tyyp="email" vaartus={kasutaja.epost} viga={vead.epost} />
-          <Sisend silt={t("profiil.telefon")} ref={telefonRef} tyyp="tel" klaviatuur="tel" vaartus={kasutaja.telefon || ""}
-            kohatait="+372 5123 4567" viga={vead.telefon} />
+          {/* Telefon: suunakood (vaikimisi +372, muudetav) ja number kõrvuti */}
+          <div className="profiil-telefon">
+            <Sisend silt={t("profiil.suunakood")} ref={koodRef} tyyp="tel" klaviatuur="tel" vaartus={algKood} viga={vead.kood} />
+            <Sisend silt={t("profiil.telefon")} ref={telefonRef} tyyp="tel" klaviatuur="tel" vaartus={algNumber}
+              kohatait="5123 4567" viga={vead.telefon} />
+          </div>
         </div>
       </Aken>
 
