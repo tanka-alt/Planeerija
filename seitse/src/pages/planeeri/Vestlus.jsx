@@ -113,10 +113,10 @@ function Vestlus() {
   }
 
   // Sõnumi muudatusest soovitus: reeglikihi soovitus id järgi (null, kui see pole enam aktiivne), R8 ost serveri arvutusest
-  // (vana kärbetega kuju jääb kaardita) või tagasivõetav plaan (null, kui seda enam pole)
+  // (vanem kuju ilma allikateta jääb kaardita) või tagasivõetav plaan (null, kui seda enam pole)
   function muudatuseSoovitus(muudatus) {
     if (muudatus.tyyp === "ost") {
-      return muudatus.kuus === undefined ? null : { id: "r8-" + muudatus.summa, reegel: "R8", muudatused: muudatus };
+      return muudatus.allikad === undefined ? null : { id: "r8-" + muudatus.summa, reegel: "R8", muudatused: muudatus };
     }
     if (muudatus.tyyp === "tagasi") {
       const plaan = plaanid.find(el => el.id === muudatus.plaanId);
@@ -192,23 +192,36 @@ function Vestlus() {
     naitaTeadet(t("planeerija.taastatud"));
   }
 
-  // R8 kaardi tekst, read ja kokkuvõte (vähese vaba raha korral ka "Vabaks jääb … kuus."): uus eesmärk (kuumakse 0 → uus) ja ootele pandud eesmärgid (praegu → uus kuus);
-  // lisatulu katab kogu ostu ("kohe") → ridu ega kokkuvõtet pole; plaani muutmisel sama eesmärgi uus kuumakse
+  // R8 kaart: olekusilt (jõuad / jõuad, kui … / ei jõua), tekst ja read silt | summa: vaja, kust raha tuleb (lisatulu, säästukonto,
+  // eesmärgid nihkega, selle kuu ülejääk), kärped, kuumakse, ootel eesmärgid, puudu; all vaba raha hoiatus või kiireim aeg
   function ostuKaart(m) {
+    const s = summa => vormindaSumma(summa, keel);
     const kuupaev = m.tahtaeg ? new Date(m.tahtaeg).toLocaleDateString(keel, { month: "long", year: "numeric" }) : "";
-    if (m.tulemus === "kohe") {
-      return { tekst: t("vestlus.r8_kaart_kohe", { nimi: m.nimi, summa: vormindaSumma(m.summa, keel) }), read: [], kokkuvote: null };
-    }
-    const tekst = m.plaanId
-      ? t("vestlus.r8_kaart_muuda", { nimi: m.nimi, kuus: vormindaSumma(m.kuus, keel), kuupaev })
-      : t("vestlus.r8_kaart", { nimi: m.nimi, summa: vormindaSumma(m.summa, keel), kuupaev });
-    const read = [{ nimi: t("vestlus.r8_rida", { nimi: m.nimi }), praegu: m.praeguKuus || 0, uus: m.kuus }]
-      .concat(m.ootele.map(rida => ({ nimi: rida.nimi, praegu: rida.praegu, uus: rida.uus })));
-    const vaba = m.vabaJaab > 0 ? " " + t("vestlus.r8_vaba_jaab", { summa: vormindaSumma(m.vabaJaab, keel) }) : "";
-    const kokkuvote = (m.kohe > 0
-      ? t("vestlus.r8_kokkuvote", { kohe: vormindaSumma(m.kohe, keel), kasutamata: vormindaSumma(m.kasutamata, keel) })
-      : t("vestlus.r8_kokkuvote_kuu", { kasutamata: vormindaSumma(m.kasutamata, keel) })) + vaba;
-    return { tekst, read, kokkuvote };
+    const kui = m.karped.length > 0 ? "r8_kui_karbe" : m.ootele.length > 0 ? "r8_kui_ootel" : "r8_kui_eesmark";
+    const seis = m.olek === "jouad" ? { variant: "edu", ikoon: "linnuke", tekst: t("vestlus.r8_jouad") }
+      : m.olek === "kui" ? { variant: "hoiatus", ikoon: "hyyumark", tekst: t("vestlus." + kui) }
+        : { variant: "hall", ikoon: "sulge", tekst: t("vestlus.r8_ei_jouad") };
+    const tekst = m.plaanId ? t("vestlus.r8_kaart_muuda", { nimi: m.nimi, kuus: s(m.kuus), kuupaev })
+      : m.olek === "ei" ? t("vestlus.r8_kaart_ei", { nimi: m.nimi, summa: s(m.summa) })
+        : m.kuus > 0 ? t("vestlus.r8_kaart", { nimi: m.nimi, summa: s(m.summa), kuupaev })
+          : t("vestlus.r8_kaart_kohe", { nimi: m.nimi, summa: s(m.summa) });
+    const summad = [{ silt: t("vestlus.r8_vaja"), summa: s(m.summa), paks: true }]
+      .concat(m.kohe > 0 ? [{ silt: t("vestlus.r8_lisatulust"), summa: s(m.kohe) }] : [])
+      .concat(m.allikad.map(rida => ({
+        silt: rida.tyyp === "saastud" ? t("vestlus.r8_kontolt", { konto: rida.nimi })
+          : rida.tyyp === "ylejaak" ? t("vestlus.r8_ylejaak")
+            : rida.nihe === null ? t("vestlus.r8_eesmargist_ohus", { eesmark: rida.nimi })
+              : rida.nihe > 0 ? t("vestlus.r8_eesmargist_nihe", { eesmark: rida.nimi, count: rida.nihe })
+                : t("vestlus.r8_eesmargist", { eesmark: rida.nimi }),
+        summa: s(rida.summa)
+      })))
+      .concat(m.karped.map(rida => ({ silt: t("vestlus.r8_karbe", { kategooria: rida.nimi }), summa: "−" + s(rida.praegu - rida.uus) })))
+      .concat(m.kuus > 0 ? [{ silt: t("vestlus.r8_kuumakse", { count: m.kuud }), summa: s(m.kuus) }] : [])
+      .concat(m.ootele.map(rida => ({ silt: t("vestlus.r8_ootel", { eesmark: rida.nimi }), summa: s(rida.praegu) + " → " + s(rida.uus) })))
+      .concat([{ silt: t("vestlus.r8_puudu"), summa: s(m.puudu || 0), paks: true }]);
+    const kokkuvote = m.vabaJaab > 0 ? t("vestlus.r8_vaba_jaab", { summa: s(m.vabaJaab) })
+      : m.olek === "ei" && m.kiireim ? t("vestlus.r8_kiireim", { count: m.kiireim }) : null;
+    return { seis, tekst, summad, kokkuvote };
   }
 
   // Muudatuse kaart: eelvaade (tekst, read, R8 kokkuvõte) Kinnita / Hiljem; plaani tagasivõtmine; kinnitatud kaart; soovitust pole enam → midagi
@@ -230,9 +243,22 @@ function Vestlus() {
         />
       )
     }
-    const kaart = soovitus.reegel === "R8"
-      ? ostuKaart(soovitus.muudatused)
-      : { tekst: tekst(soovitus.tekst), read: eelvaateRead(soovitus, nimiIdJargi, eesmargid), kokkuvote: null };
+    // R8: kaart on vaade; Kinnita (kärbete korral „Kärbi“) teeb kõik muudatused, „ei jõua“ kaarti kinnitada ei saa
+    if (soovitus.reegel === "R8") {
+      const m = soovitus.muudatused;
+      const kaart = ostuKaart(m);
+      return (
+        <SoovitusKaart
+          seis={kaart.seis}
+          tekst={kaart.tekst}
+          summad={kaart.summad}
+          kokkuvote={kaart.kokkuvote}
+          pohi={m.olek === "ei" ? null : { silt: t(m.karped.length > 0 ? "vestlus.r8_karbi" : "soovitus.kinnita"), onClick: () => kinnita(sonum, soovitus) }}
+          teine={hiljem}
+        />
+      )
+    }
+    const kaart = { tekst: tekst(soovitus.tekst), read: eelvaateRead(soovitus, nimiIdJargi, eesmargid), kokkuvote: null };
     return (
       <SoovitusKaart
         olek={kaart.read.length > 0 ? "eelvaade" : "soovitus"}

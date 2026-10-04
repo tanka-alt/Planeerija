@@ -16,6 +16,10 @@ const VAIKIMISI_NUPUD = ["Kas saan lubada ostu?", "Kuidas mu eesmärgid graafiku
 // lõigata pooleli jäänud tööriista paari (Gemini lükkaks selle tagasi)
 const vestlused = new Map();
 
+// sessionId → viimane ost { summa, nimi, kohe, kuud, ootele }: mälus on ainult tekst, seega jätkuküsimus ("Ei, mul on kohe vaja")
+// saab summa ja nime siit (kas_saan_osta, tools.js)
+const ostud = new Map();
+
 function ajalugu(sessionId) {
   return vestlused.get(sessionId) ?? [];
 }
@@ -58,7 +62,7 @@ export async function kaivitaAgent(sessionId, sonum, kokkuvote) {
   const vestlus = mudel.startChat({ history: [...ajalugu(sessionId)] });
 
   // Tööriistad kirjutavad siia muudatuse ettepaneku (kui mudel seda pakub)
-  const lisad = { muudatus: null };
+  const lisad = { muudatus: null, viimaneOst: ostud.get(sessionId) || null, ost: null };
 
   let tulemus = await vestlus.sendMessage(sonum);
   let vastus = tulemus.response;
@@ -100,9 +104,13 @@ export async function kaivitaAgent(sessionId, sonum, kokkuvote) {
     throw new Error("Gemini vastus oli tühi.");
   }
   lisaKaik(sessionId, sonum, tekst);
+  if (lisad.ost) {
+    ostud.set(sessionId, lisad.ost);
+  }
   return { vastus: tekst, kiirvastused: nupud.length > 0 ? nupud : VAIKIMISI_NUPUD, muudatus: lisad.muudatus };
 }
 
 export function unustaVestlus(sessionId) {
   vestlused.delete(sessionId);
+  ostud.delete(sessionId);
 }

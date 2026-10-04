@@ -3,7 +3,7 @@
 // "vahe_andmeid", "viga", "positiivne" (ainult teade, suletav)
 // pohi / teine: nupud { silt, onClick }; read: eelvaate read [{ nimi, praegu, uus }]; id: ankur (nt "soovitus-r1");
 // pealkiri: valikuline pealkiri logo kõrval (nt R5 kaardil „Assistent“, disain 4f); paiseta: logo ja „Soovitus“ silti pole
-// (kui ümbritsev aken juba ütleb „Planeerija soovitab“, nt Planeeri lehel)
+// (kui ümbritsev aken juba ütleb „Planeerija soovitab“, nt Planeeri lehel); seis ja summad: R8 ostu kaart (olekusilt, read silt | summa)
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { vormindaSumma } from "../arvutused/yldine";
@@ -12,7 +12,7 @@ import Silt from "./Silt";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 
-function SoovitusKaart({ id, olek = "soovitus", pealkiri, tekst, miks, algMiksAvatud = false, read, kokkuvote, pohi, teine, sulge, paiseta }) {
+function SoovitusKaart({ id, olek = "soovitus", pealkiri, tekst, miks, algMiksAvatud = false, read, kokkuvote, pohi, teine, sulge, paiseta, seis, summad }) {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
 
@@ -50,7 +50,23 @@ function SoovitusKaart({ id, olek = "soovitus", pealkiri, tekst, miks, algMiksAv
         </div>
       }
 
+      {/* Seis (R8): { variant, ikoon, tekst } Sildina, nt „Jõuad“ / „Jõuad, kui võtad eesmärkidest“ / „Ei jõua“ */}
+      {seis && <span className="soovitus-seis"><Silt variant={seis.variant} ikoon={seis.ikoon}>{seis.tekst}</Silt></span>}
+
       {tekst && <p className="soovitus-tekst">{tekst}</p>}
+
+      {/* Numbrid ridadena (R8): [{ silt, summa (valmis tekst), paks }] */}
+      {summad &&
+        <dl className="soovitus-summad">
+          {summad.map((rida, indeks) =>
+            <div key={indeks} className={rida.paks ? "paks" : undefined}>
+              <dt>{rida.silt}</dt>
+              <dd>{rida.summa}</dd>
+            </div>
+          )}
+        </dl>
+      }
+      {summad && kokkuvote && <p className="soovitus-kokkuvote">{kokkuvote}</p>}
 
       {/* "Miks?": põhjendus avaneb ja sulgub (aria-expanded ütleb ekraanilugejale, kas on lahti) */}
       {olek === "soovitus" && miks &&

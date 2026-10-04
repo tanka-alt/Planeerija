@@ -308,6 +308,16 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - R8 ost võtab kohe kõik suunamata lisatulud (kuni ostu summani); kasutaja ei saa vestluses valida, et lisatulu jääks teisele eesmärgile.
 - Osaline ootele panek (`ajutineVahendus`) muudab ainult arvutusi ja kuumakset; eesmärgi lehel eraldi teksti „sissemakse vähendatud kuni …“ pole (peatus on näha).
 - R8 plaani „Võta tagasi“ kustutab eesmärgi; kui kasutaja on vahepeal sinna ise raha kandnud, läheb see koos eesmärgiga (nagu Auto plaanil).
+
+## Planeerija parandus: R8 allikate ahel (K6a parandus)
+
+- „Vaba sääst“ võtab säästukontoks suurima jäägiga mitte-põhikonto (`saastuKonto()`; säästukontota kasutajal nt Sularaha) → K3 kontod: konto tüüp „sääst“, ja R8 võtab ainult selle.
+- Kohe ostu kinnitamisel kantakse selle kuu ülejääk ja kärbitud summa põhikontolt ostu eesmärgile, aga eelarve vaba / kasutamata raha seda ühekordset kannet ei näe (ostu eesmärgi kuumakse on 0) → ühekordsed kanded perioodi arvestusse.
+- Kärbitud limiidid saavad summa tagasi alles siis, kui äpp avatakse uues perioodis (demorežiimis on täna külmutatud, seega seal ei tagastu); kui kasutaja vahepeal limiiti muutis, lisatakse kärbitud summa uuele limiidile.
+- Ostu eesmärk ostu kulu ei loo: pärast ostmist lisab kasutaja kulu ise.
+- Server mäletab sama vestluse viimast ostu (summa, nimi, kiirus, ootele, välja jäetud eesmärgid) mälus: Renderis magama jäämisel kaob, siis tuleb summa uuesti öelda.
+- Mudel jätab mõnikord jutumärgid „…“ nime ümbert ära või vahetab nupu teksti (lause on muidu sõna-sõnalt).
+- Eesmärkidest võtmise järjekord tähtajaga eesmärkidel on „kaugem tähtaeg ees“ (promptis järjekorda polnud).
 - „Muuda“ arvutab ümber ainult ostu-eesmärgi plaani (R8). Auto ja korrektuuride (R1, R3, R4, R7) puhul pakub Planeerija ainult tagasivõtmist.
 - Plaani muutmise nupud („N kuuga“) on kuu võrra kiiremini või aeglasemalt; muud aega saab kasutaja kirjutada ise.
 - Suure ostu nupp „Tee sellest eesmärk“ avab alati Auto voo (teised teemad on „Tulekul“); voo tekstid räägivad autost ka siis, kui ost on muu asi.

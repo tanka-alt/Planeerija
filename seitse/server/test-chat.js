@@ -1,11 +1,12 @@
 // test-chat.js – lihtne test: saadab serverile küsimuse koos näidisandmete koondnumbritega (Kertu, 23.09.2026).
 // Kasutus (teises terminalis, kui server töötab): node test-chat.js "Kas saan endale lubada 300 € telefoni?"
-// Sama vestluse jätkamiseks: SESSIOON=nimi; plaanide ajalugu: PLAANID='[{ "id": 1, "tyyp": "ost", … }]'
+// Sama vestluse jätkamiseks: SESSIOON=nimi; säästukonto jääk: SAASTUD=0 (vaikimisi 2400); plaanide ajalugu: PLAANID='[{ "id": 1, "tyyp": "ost", … }]'
 const sonum = process.argv.slice(2).join(" ") || "Kas saan endale lubada 300 € telefoni?";
 
 const kokkuvote = {
   tana: "2026-09-23", palgapaev: 10, paevi: 17, sissetulek: 2100, pysivSissetulek: 2100, pysikulud: 835, kulutatud: 540,
   lisatulud: [{ tehingId: 15, summa: 180 }],
+  saastud: { kontoId: "saastukonto", nimi: "Säästukonto", jaak: Number(process.env.SAASTUD ?? 2400) },
   kategooriad: [
     { id: "toit", nimi: "Toit", limiit: 350, kulutatud: 210, kaitstud: true },
     { id: "valjas_soomine", nimi: "Väljas söömine", limiit: 150, kulutatud: 190, kaitstud: false },

@@ -94,6 +94,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] K1 Planeerija seaded (/planeeri/seaded: „Näita soovitusi“, AI „Tulekul“, „Mida Planeerija näeb“, „Lähtesta peidetud soovitused“; localStorage)
 - [x] K6a Planeerija vestlus ja server lokaalselt (server/: Express + Gemini, tööriistad arvutused/ kaudu; /planeeri/vestlus; reeglikihi muudatused R1, R3, R4, R7 ja uus R8 „Ost“; turvavõrk; TESTID_PLANEERIJA.md 15/15)
 - [x] K6a lisa: Planeerija plaanid (R8 ost → eesmärk püsivast rahast, lisatulu kohe, eesmärkide prioriteet ja ootele panek; plaanide ajalugu /planeeri/plaanid seadetest, „Muuda“ vestluses; reeglid eraldi failis PlaneerijaReeglid.md)
+- [x] K6a parandus: R8 allikate ahel (kohe vaja / plaanin; vaba sääst, eesmärgid, ülejääk, kärbe „Kärbi“; täpsustavad küsimused; jätkuküsimused mäletavad ostu, sama pakkumist ei korrata; kaardil olek ✅/⚠️/❌ ja read; külmutamise ja nime vead parandatud)
 
 ---
 

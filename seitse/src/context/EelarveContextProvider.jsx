@@ -7,6 +7,7 @@ import { laeKulud, laeTulud, teisendaTehingud } from "../api/andmed";
 import naidisandmed from "../andmed/naidisandmed";
 import { parastKannet, onYhine, uuedKanded, jaotaKanneteks, vabaVarv } from "../arvutused/eesmargid";
 import { umarda, isoKuupaev } from "../arvutused/yldine";
+import { jargminePalgapaev } from "../arvutused/eelarve";
 import { soovitused } from "../arvutused/assistent";
 import { DEMOREZIIM } from "../seaded";
 
@@ -142,6 +143,20 @@ function EelarveContextProvider({ children }) {
     return plaan;
   }
 
+  // R8 kärbe kehtib palgapäevani: uues perioodis saavad kärbitud limiidid kärbitud summa tagasi (avamisel; plaan jätab meelde)
+  useEffect(() => {
+    plaanid.filter(plaan => plaan.karped && plaan.karped.length > 0 && !plaan.karpedTaastatud && plaan.karped[0].kuni <= tana)
+      .forEach(plaan => {
+        muudaLimiite(plaan.karped.map(rida => {
+          const kategooria = kategooriad.find(k => k.id === rida.id);
+          return { id: rida.id, limiit: umarda((kategooria ? kategooria.limiit : rida.uus) + rida.praegu - rida.uus) };
+        }));
+        asendaPlaan({ ...plaan, karpedTaastatud: true });
+      });
+    // Ainult avamisel
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Muudab kategooriate limiite: [{ id, limiit }]
   function muudaLimiite(muutused) {
     setKategooriad(vanad => {
@@ -229,7 +244,8 @@ function EelarveContextProvider({ children }) {
   }
 
   // R8 ost (vestlusest, PlaneerijaReeglid.md): uus eesmärk (sihtsumma = ostu summa, kuumakse, tähtaeg = valmimise kuu),
-  // suunamata lisatulu kohe sinna, vajadusel teised eesmärgid ootele. Plaani muutmisel (m.plaanId): sama eesmärgi uus kuumakse
+  // suunamata lisatulu ja teised allikad (säästukonto, eesmärgid väljakandega, selle kuu ülejääk, kärbitud limiidid) kohe sinna,
+  // vajadusel teised eesmärgid ootele; kärbe kehtib palgapäevani. Plaani muutmisel (m.plaanId): sama eesmärgi uus kuumakse
   // ja tähtaeg, endised ootele pandud tagasi ja uued ootele; plaan jätab eelmise kuju meelde ("Võta tagasi" taastab selle)
   function rakendaOst(m) {
     const vana = m.plaanId ? plaanid.find(plaan => plaan.id === m.plaanId) : null;
@@ -249,8 +265,20 @@ function EelarveContextProvider({ children }) {
         kohe.push({ tehingId: tehing.id, konto: tehing.konto, summa: rida.summa });
       }
     });
+    const pohikonto = (kontod.find(konto => konto.pohikonto) || kontod[0]).id;
+    const karbe = umarda((m.karped || []).reduce((kokku, rida) => kokku + rida.praegu - rida.uus, 0));
+    const allikad = (m.allikad || []).concat(karbe > 0 ? [{ tyyp: "karbe", summa: karbe }] : [])
+      .map(rida => ({ ...rida, kontoId: rida.kontoId || pohikonto }));
+    allikad.forEach(rida => {
+      if (rida.tyyp === "eesmark") {
+        kanna(rida.eesmarkId, rida.kontoId, -rida.summa);
+      }
+      kanna(id, rida.kontoId, rida.summa);
+    });
+    const karped = (m.karped || []).map(rida => ({ ...rida, kuni: jargminePalgapaev(tana, kasutaja.palgapaev) }));
+    muudaLimiite(karped.map(rida => ({ id: rida.id, limiit: rida.uus })));
     panOotele(m.ootele, false);
-    return lisaPlaan({ tyyp: "ost", eesmarkId: id, nimi: m.nimi, summa: m.summa, tehingud: kohe, kuus: m.kuus, kuud: m.kuud,
+    return lisaPlaan({ tyyp: "ost", eesmarkId: id, nimi: m.nimi, summa: m.summa, tehingud: kohe, allikad, karped, kuus: m.kuus, kuud: m.kuud,
       tahtaeg: m.tahtaeg, ootele: m.ootele, aadress: "/eesmargid/" + id });
   }
 
@@ -298,6 +326,15 @@ function EelarveContextProvider({ children }) {
     }
     if (plaan.tyyp === "ost") {
       plaan.tehingud.forEach(rida => suunaTulu({ id: rida.tehingId, konto: rida.konto, summa: rida.summa }, plaan.eesmarkId, true));
+      (plaan.allikad || []).forEach(rida => {
+        kanna(plaan.eesmarkId, rida.kontoId, -rida.summa);
+        if (rida.tyyp === "eesmark") {
+          kanna(rida.eesmarkId, rida.kontoId, rida.summa);
+        }
+      });
+      if (!plaan.karpedTaastatud) {
+        muudaLimiite((plaan.karped || []).map(rida => ({ id: rida.id, limiit: rida.praegu })));
+      }
       panOotele(plaan.ootele, true);
     }
     if (plaan.tyyp === "limiidid" || plaan.tyyp === "auto") {

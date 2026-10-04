@@ -1,15 +1,17 @@
 // planeerija.js – vestlus Planeerija serveriga (server/, K6a): koondnumbrid ja küsimus serverisse, vastus tagasi
 import { PLANEERIJA_URL } from "../seaded";
+import { saastuKonto } from "../arvutused/planeerija";
 import { periood, paeviPalgapaevani, sissetulek, suunatudVabaRahasse, pysikuludKokku, kulutatudPerioodis, kulutatudKategoorias, suunamataTulud } from "../arvutused/eelarve";
 
 // Koondnumbrid serverile: perioodi summad, püsiv sissetulek (ainult ette arvestatud tuluallikad, R8), suunamata lisatulude summad,
-// kategooriate summad, eesmärkide seis, palgapäev, reeglikihi aktiivsed soovitused (id, reegel, tekst) ja plaanide ajalugu.
+// säästukonto jääk (R8 vaba sääst), kategooriate summad, eesmärkide seis, palgapäev, reeglikihi aktiivsed soovitused (id, reegel, tekst) ja plaanide ajalugu.
 // Tehinguid, märkmeid ega liikmete nimesid ei saadeta.
 // andmed = Provideri andmed, nimi(kategooria) = kategooria nimi ekraanil, tekst(soovitus) = soovituse tekst ekraanil,
 // plaaniTekst(plaan) = { nimi, kirjeldus } ekraanil
 export function planeerijaKokkuvote(andmed, nimi, tekst, plaaniTekst) {
-  const { tana, kasutaja, kategooriad, tehingud, tuluallikad, pysikulud, eesmargid, aktiivsedSoovitused, plaanid } = andmed;
+  const { tana, kasutaja, kategooriad, tehingud, tuluallikad, pysikulud, eesmargid, kontod, aktiivsedSoovitused, plaanid } = andmed;
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
+  const saastukonto = saastuKonto(kontod);
   return {
     tana,
     palgapaev: kasutaja.palgapaev,
@@ -17,6 +19,7 @@ export function planeerijaKokkuvote(andmed, nimi, tekst, plaaniTekst) {
     sissetulek: sissetulek(tuluallikad) + suunatudVabaRahasse(tehingud, algus, lopp),
     pysivSissetulek: sissetulek(tuluallikad),
     lisatulud: suunamataTulud(tehingud).map(tehing => ({ tehingId: tehing.id, summa: tehing.summa })),
+    saastud: saastukonto ? { kontoId: saastukonto.id, nimi: saastukonto.nimi, jaak: saastukonto.jaak } : null,
     pysikulud: pysikuludKokku(pysikulud),
     kulutatud: kulutatudPerioodis(tehingud, algus, lopp),
     kategooriad: kategooriad.map(kategooria => ({

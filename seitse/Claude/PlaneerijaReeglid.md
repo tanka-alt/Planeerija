@@ -116,49 +116,39 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Kontrollnäide 2:** diivan plaanis 150, kasutamata 0, Puhvrifond 50 → G = 90, N = 2; peatuse ajal 200 ≥ 160 graafikus; pärast (3000 − 1960) / 7 = 148,6 ≤ 150.
 - **Kontrollnäide 3:** Lissaboni reis (ühine) pole kunagi doonor. Tähtajaga doonor 600 / 1 200, 12 kuud, plaanis 60: N = 3 → 600 / 9 = 66,67 > 60, pole doonor; plaanis 70 → on doonor.
 
-### R8 · Ost (vestluses): ostust saab eesmärk
-- **Kus:** ainult vestluses, kui kasutaja tahab midagi osta („Kas saan endale lubada 300 € telefoni?“, „Tahan osta 1000 € sülearvuti 3 kuuga“). Planeeri kaarti ega vihjet pole. Vestlus kasutab R8-t, oma arvutusloogikat serveris ega vestluses pole.
-- **Põhimõte:** Planeerija ei kärbi ostu jaoks limiite. Ta loob ostust **eesmärgi**, mille kuumakset jõuab kasutaja maksta ka järgmistel kuudel: kuumakse tuleb ainult **püsivast** rahast. Ühekordne lisatulu (näiteks 1000 € lisatööst) läheb eesmärgile kohe ühe korra, aga kuumakset ei suurenda.
-- **Sisend:** ostu summa X, nimi (mida ostetakse, kui öeldi), soovitud aeg kuudes (kui öeldi), ootele lubatud eesmärgid (kui kasutaja vastas prioriteedi küsimusele, vähem tähtis ees).
+### R8 · Ost (vestluses): kust tuleb raha ostuks
+- **Kus:** ainult vestluses, kui kasutaja tahab midagi osta („Kas saan endale lubada 300 € telefoni?“, „Pesumasin läks katki, uus maksab 479 €“). Planeeri kaarti ega vihjet pole. Vestlus kasutab R8-t, oma arvutusloogikat serveris ega vestluses pole.
+- **Sisend** (mudel võtab kasutaja tekstist, kindlaid sõnu ei nõua): summa, nimi, **kiirus** (`kohe`: „kohe“, „täna“, „katki“, „ei saa oodata“ … või `kuud`: „3 kuu pärast“), ootele lubatud eesmärgid, välja jäetud eesmärgid (`valista`, `eesmarkideta`). Summa puudub → „Kui palju see maksab?“; aeg puudub → „Millal sul seda vaja on: kohe või saad mõne kuu oodata?“ (nupud Kohe / 3 kuu pärast / 6 kuu pärast). Vaikeväärtustega ei vastata.
+- **Jätkuvastus** („Kohe“, „Ei, ma ei taha Puhvrifondi puutuda“, „Lissaboni reisi võib külmutada“): server mäletab sama vestluse viimast ostu (summa, nimi, kiirus, ootele, välja jäetud), mudel annab ainult muutunud väärtuse.
 - **Mõisted:**
-  - **Püsiv kasutamata raha** (`pysivKasutamata()`) = vaba raha ainult ette arvestatud tuluallikatest (palk; lisatöö ja tulumaksutagastus mitte) − püsikulud − kategooriad − eesmärkide kuised sissemaksed (`kuinePlaan()`). Kategooria, mis on juba üle limiidi, läheb arvesse tegeliku kuluga (nii palju kulub päriselt).
-  - **Kohe** = suunamata lisatulud (R4 tehingud) järjest, kuni ostu summani (viimasest ainult vajalik osa). **Jääk** = X − kohe.
-  - **Kiireim** = jääk / püsiv kasutamata, ülespoole täiskuuni.
-- **Tulemus (järjekorras):**
-  0. **„vale_summa“:** X ≤ 0. Planeerija palub kirjutada positiivse summa.
-  1. **„kohe“:** lisatulu katab kogu ostu (jääk 0). Eesmärk tehakse ja täidetakse kohe, kuumakset pole.
-  2. Aeg = soovitud kuud või kiireim. **Kuumakse** = `kuuSumma(jääk, kuud)` (ülespoole täiseuroni), **tähtaeg** = `valmisKuu(tana, kuud)`. **Puudu** = kuumakse − püsiv kasutamata.
-  3. **„eesmark“:** puudu 0 (kuumakse mahub). Kaart: uus eesmärk, kuumakse, lisatulu kohe; **Kinnita** · **Hiljem**.
-     - **Vähe vaba raha** (`vahaVaba`): kuumakse võtab vähemalt 90% püsivast kasutamata rahast (`VABA_HOIATUS`), aga mitte kõike. Planeerija ütleb, kui palju vabaks jääb, ja küsib suunavalt: „… aga vabaks jääks ainult {jääb} € kuus. Kas tahad mõnda limiiti vähendada või koguda pikema ajaga?“ Kaart jääb (kokkuvõttes „Vabaks jääb ainult {jääb} € kuus.“). Nupud: **„Vaata limiite“** (avab Eelarve), **„{kuud + 1} kuuga“** (sama ost pikema ajaga), „Kuidas mu eesmärgid graafikus on?“.
-  3a. **„kogu_vaba“** (suur ost): kuumakse mahub, aga võtab kogu püsiva kasutamata raha (kuumakse ≥ püsiv kasutamata). Ülempiiri pole: Planeerija ütleb numbrid ausalt (mitu kuud, mitu € kuus) ja lisab lause „Siis ei jääks midagi teistele eesmärkidele.“ Kaarti pole; kiirvastuse nupp **„Tee sellest eesmärk“** avab Auto voo (`/planeeri/auto/1`, sissemakse = ostu summa), kus kasutaja valib aja ja kärped. Plaani muutmisel („Muuda“) on „kogu_vaba“ tavaline kaart sama lisalausega.
-  4. **„kusi_prioriteeti“:** soovitud ajaga ei mahu (või püsivat kasutamata raha pole) ja mõnel eesmärgil on sissemakse. Planeerija küsib, millise eesmärgi võiks selleks ajaks ootele panna. Nupud: kuni 2 eesmärki ja „N kuuga, ilma ooteta“ (kiireim) või „Ei ühtegi“.
-  5. **Ootele** (kasutaja vastas eesmärkide nimedega): eesmärgid järjest, vähem tähtis ees. Kuni puudu on kaetud: eesmärgi sissemakse **peatatakse** (külmutatakse) tähtajani; viimase eesmärgi sissemakset **vähendatakse** ainult puuduva summa võrra (`ajutineVahendus`, lõpeb ise tähtajal). Kui puudu kaetud → „eesmark“ koos ootele ridadega.
-  6. **„ei_jatku_ajaga“:** ka ootele panemisega jääb puudu (või sissemakseid pole). Planeerija ütleb, mitme kuuga see mahub (ootele panemisega ja ilma); nupud „N kuuga, eesmärgid ootel“ ja „N kuuga, ilma ooteta“.
-  7. **„pole_vaba“:** püsivat kasutamata raha pole ja eesmärkidel pole sissemakseid, mida ootele panna. Planeerija soovitab enne eelarve kategooriad üle vaadata. Muudatust pole.
-- **Arvutus:** `ost(soov, seis)` ja `pysivKasutamata()` failis `arvutused/planeerija.js` (kasutab `kuinePlaan()`, `kuuSumma()`, `valmisKuu()`). `soov = { summa, kuud, ootele }`, `seis = { vabaRaha, kategooriad, eesmargid, lisatulud, tana }`. Tagastab `{ tulemus, summa, kohe, kohetehingud, jaak, kasutamata, kuud, kuus, tahtaeg, puudu, kiireim, kiireimOotega, kandidaadid, ootele: [{ eesmarkId, nimi, praegu, uus, kuni }] }`.
-- **Kinnitamine:** `rakendaSoovitus()` reegliga R8 → uus eesmärk (`ikoon "buy"`, sihtsumma X, kuumakse, tähtaeg), lisatulu kohe sinna (`suunaTulu`), ootele read (peatus `peatatudKuni` või `ajutineVahendus`). Plaan „ost“ plaanide ajalukku; Teade „Eesmärk {nimi} loodud.“ + „Võta tagasi“.
-- **Võta tagasi:** lisatulu tagasi suunamata, ootele pandud eesmärgid tagasi, eesmärk kustutatakse.
-- **Plaani muutmine** (plaanide ajalugu → „Muuda“ → vestlus): sama arvutus eesmärgi ülejäänud summaga (sihtsumma − kogutud), uue aja ja ootele valikuga (`muuda_ostu_plaani`). Arvutuses pole selle eesmärgi enda kuumakset ega plaani varem ootele pandud eesmärkide ootel olekut; lisatulu enam ei kasutata. Kinnitamine muudab sama eesmärgi kuumakset ja tähtaega; plaan jätab eelmise kuju meelde ja „Võta tagasi“ taastab selle.
+  - **Vaba sääst** = suunamata lisatulud (R4 tehingud) + säästukonto jääk (`saastuKonto()`: suurima jäägiga mitte-põhikonto).
+  - **Kuine ülejääk** = püsiv kasutamata raha (`pysivKasutamata()`, vt „Mõisted“), alla 0 = 0.
+  - **Puhver** = iga tähtajata isiklik eesmärk.
+  - Puuduv allikas (säästukontot, eesmärki ega ülejääki pole) = 0, minnakse järgmise juurde.
+- **Ahel „kohe vaja“:** vaba sääst → tähtajata eesmärgid (kogu kogutud) → isiklikud tähtajaga eesmärgid (kaugem tähtaeg ees) → selle kuu ülejääk → **kärbe** (selle perioodi puutumata limiidid, mitte kaitstud, suurim puutumata ees) → ikka puudu: „puudu“ (kui palju ja kiireim aeg).
+- **Ahel „plaanin N kuuga“:** vaba sääst → kuine ülejääk × N (+ ootele pandud eesmärkide sissemaksed) → tähtajata eesmärgid (kuni pool, `PUHVRIST_OSA`) → isiklikud tähtajaga eesmärgid → ikka puudu: „pikem_aeg“ (kiireim aeg).
+- **Ühistest eesmärkidest ei võeta kunagi.** Tähtajaga eesmärgist võttes näidatakse tagajärge: nihe = ülesmurd(summa / kuumakse) kuud („Uus diivan lükkub +3 kuud“); kuumakseta eesmärgil „tähtaeg ohus“.
+- **Kuine ülejääk ≤ 0:** lause lisab „Sinu kulud ja sissemaksed on praegu suuremad kui püsiv tulu. Suurimad kulud: …“ (`suurimadKulud()`, 3 suurimat).
+- **Tulemus** (`ost()`): „vale_summa“, „kusi_aega“, „kohe“ (raha olemas, eesmärk täidetakse kohe), „eesmark“ (ülejäänu kuumaksega), „puudu“, „pikem_aeg“. **Olek:** „jouad“ ✅ (ainult vaba sääst ja ülejääk), „kui“ ⚠️ (eesmärkidest, kärbe või ootel), „ei“ ❌.
+- **Kaart** (SoovitusKaart, alati): üleval olekusilt (✅ „Jõuad“, ⚠️ „Jõuad, kui võtad eesmärkidest“ / „… kui kärbid limiite“ / „… kui eesmärk on ootel“, ❌ „Ei jõua“), read silt | summa (Vaja, Lisatulust, Kontolt …, Eesmärgist … (lükkub +N kuud), Selle kuu ülejäägist, Kärbe: … (see periood), Kuumakse (N kuud), ootel eesmärgid praegu → uus, Puudu), all vaba raha hoiatus või kiireim aeg. Nupud: **Kinnita** (kärbetega **„Kärbi“**) · Hiljem; ❌ kaardil Kinnita pole.
+- **Kinnitamine** (`rakendaSoovitus()` → `rakendaOst()`): uus eesmärk (`ikoon "buy"`, sihtsumma X), lisatulu suunatakse sinna, säästukontolt ja selle kuu ülejäägist kantakse sinna, eesmärkidest väljakanne põhikontole ja sealt uuele eesmärgile, kärbitud limiidid väiksemaks (kärbitud summa põhikontolt uuele eesmärgile), ootele read (peatus / ajutine vähendus); kuumaksega eesmärgil kuumakse ja tähtaeg. Plaan „ost“ (`allikad`, `karped` kuni järgmise palgapäevani) plaanide ajalukku; Teade „Eesmärk {nimi} loodud.“ + „Võta tagasi“. Kärbe lõpeb ise: uues perioodis saavad limiidid kärbitud summa tagasi (avamisel, `karpedTaastatud`).
+- **Võta tagasi:** lisatulu suunamata, iga allika kanne tagasi (eesmärkidele ja kontodele), limiidid tagasi, ootel eesmärgid tagasi, ostu eesmärk kustutatakse.
+- **Tagasilükkamine:** sama pakkumist kaks korda järjest ei saadeta (server võrdleb tulemust eelmisega): „Nende valikutega jääb pakkumine samaks“ / „Külmutamine aitab ainult siis, kui kogud raha kuude jooksul …“ / „Külmutamist pole vaja …“ + teised valikud. ⚠️ pakkumise nupud: „N kuuga, eesmärke puutumata“ (`kuustKiireim`), „Ära võta eesmärgist {esimene eesmärk}“.
+- **Plaani muutmine** (plaanide ajalugu → „Muuda“): eesmärgi ülejäänud summa uue ajaga ja ootele valikuga (`muuda_ostu_plaani`, `ilmaAllikateta`: lisatulu, säästukontot ega eesmärke enam ei kasutata). Kinnitamine muudab sama eesmärgi kuumakset ja tähtaega; plaan jätab eelmise kuju meelde.
 - **Tekstid** (tööriist annab lause valmis, Planeerija kasutab seda sõna-sõnalt):
-  - **„eesmark“:** „Teen sellest eesmärgi „{nimi}“ ({X} €). Lisatulust läheb kohe {kohe} €. Ülejäänud {jääk} € kogud {kuud} kuuga, {kuus} € kuus, nii on raha koos {kuuks aasta}. [Kuni selleni on eesmärgi {A} sissemaksed ootel ja eesmärgi {B} sissemakse {uus} € kuus (praegu {praegu} €).] Kuumakse mahub sinu püsivasse vabasse rahasse ({kasutamata} € kuus), nii jõuad seda ka järgmistel kuudel maksta.“
-  - **„eesmark“, vähe vaba raha:** „… nii on raha koos {kuuks aasta}. Kuumakse mahub sinu püsivasse vabasse rahasse ({kasutamata} € kuus), aga vabaks jääks ainult {jääb} € kuus. Kas tahad mõnda limiiti vähendada või koguda pikema ajaga?“
-  - **„kogu_vaba“:** „Lisatulust läheb kohe {kohe} €. Ülejäänud {jääk} € kogud {kuud} kuuga, {kuus} € kuus, nii on raha koos {kuuks aasta}. Siis ei jääks midagi teistele eesmärkidele.“ Nupud „Tee sellest eesmärk“, „Kuidas mu eesmärgid graafikus on?“.
-  - **„kohe“:** „Lisatulust saadud raha katab kogu ostu: teen eesmärgi „{nimi}“ ja kannan sinna kohe {kohe} €. Igakuist makset pole vaja.“
-  - **„kusi_prioriteeti“:** „Lisatulust läheb kohe {kohe} €. Ülejäänud {jääk} € {kuud} kuuga tähendaks {kuus} € kuus, aga püsivast vabast rahast jääb {kasutamata} € kuus. Kas mõne eesmärgi võiks selleks ajaks ootele panna? Ilma selleta kulub {kiireim} kuud.“
-  - **„ei_jatku_ajaga“:** „Ka siis jääks {kuud} kuuga puudu {puudu} € kuus. Nende eesmärkide ootele panemisega kulub {kiireim ootega} kuud. Ilma ootele panemata kulub {kiireim} kuud.“
-  - **„pole_vaba“:** „Praegu ei jää sul püsivast vabast rahast iga kuu midagi üle ja eesmärkidel pole sissemakseid, mida ootele panna. Vaata enne eelarve kategooriad üle: kui mõnest limiidist jääb raha üle, saame ostu planeerida.“
-  - Kaart: „Uus eesmärk {nimi}: {X} €, tähtaeg {kuu aasta}.“, read „{nimi} (kuus) 0 → {kuus}“ ja ootele eesmärgid (praegu → uus), kokkuvõte „Lisatulust läheb kohe {kohe}. Kuumakse mahub püsivasse vabasse rahasse ({kasutamata} kuus).“
-- **Kontrollnäited** (näidisandmed, tana 23.09.2026: püsiv vaba raha 2100 − 835 = 1265; kategooriad 940 + Väljas söömise ületus 40 = 980; sissemaksed diivan 100 + Lissabon 60 + Puhvrifond 0 = 160 → **püsiv kasutamata 125 €**; suunamata lisatulu Lisatöö 180 €):
-  - **300 € telefon:** kohe 180, jääk 120, 1 kuu, 120 € kuus, tähtaeg oktoober 2026 → „eesmark“; vabaks jääb 5 € (120 ≥ 90% × 125 = 112,5) → hoiatus, nupud „Vaata limiite“, „2 kuuga“.
-  - **300 € telefon 2 kuuga:** 60 € kuus, tähtaeg november 2026, vabaks jääb 65 € → hoiatust pole.
-  - **1000 €:** kohe 180, jääk 820, 7 kuud, 118 € kuus (820 / 7 = 117,1 → 118), tähtaeg aprill 2027; vabaks jääb 7 € → hoiatus.
-  - **1000 € 3 kuuga:** 274 € kuus, puudu 149 → „kusi_prioriteeti“ (nupud Uus diivan, Lissaboni reis, 7 kuuga, ilma ooteta).
-  - **… ootele „Uus diivan ja Lissaboni reis“:** diivan 100 → 0 (peatus kuni 01.12.2026), Lissabon 60 → 11 (vähendus 49) → „eesmark“, tähtaeg detsember 2026.
-  - **… ootele ainult „Uus diivan“:** puudu 49 → „ei_jatku_ajaga“, ootega 4 kuud, ilma 7 kuud.
-  - **100 € kingad:** lisatulu katab → „kohe“.
-  - **10 000 € auto:** kohe 180, jääk 9 820, 79 kuud (9 820 / 125 = 78,6 → 79), 125 € kuus (9 820 / 79 = 124,3 → 125) = kogu püsiv kasutamata → „kogu_vaba“, tähtaeg aprill 2033; „Tee sellest eesmärk“ → Auto voog sissemaksega 10 000 €.
-  - **Muuda (telefon 1 kuu → 2 kuuga):** jääk 120, 60 € kuus, tähtaeg november 2026; „Võta tagasi“ → 120 € kuus, oktoober 2026.
-- Vanad R8 plaanid (kärbitud limiidid, „Ost 300 €: limiidid väiksemaks“) jäävad ajalukku ja nende „Võta tagasi“ töötab edasi.
+  - **„kohe“:** „Saad selle kohe osta: raha tuleb {allikad}. Teen eesmärgi „{nimi}“ ja kannan raha sinna kohe.“ (allikad nt „lisatulust 180 € ja kontolt Säästukonto 299 €“, „eesmärgist Uus diivan 299 € (Uus diivan lükkub +3 kuud)“, „selle perioodi limiitide kärpest Riided 100 € ja Meelelahutus 74 €“)
+  - **„eesmark“:** „Teen sellest eesmärgi „{nimi}“ ({X} €). Kohe läheb sinna {allikad}. Ülejäänud {Y} € kogud {N} kuuga, {kuus} € kuus, nii on raha koos {kuuks aasta}. [Kuni selleni on …] Kuumakse mahub sinu püsivasse vabasse rahasse ({kasutamata} € kuus), nii jõuad seda ka järgmistel kuudel maksta.“ (vähe vaba raha: „… aga vabaks jääks ainult {jääb} € kuus. Kas tahad mõnda limiiti vähendada või koguda pikema ajaga?“; kogu vaba raha: „Kuumakse võtab kogu sinu püsiva vaba raha …, teistele eesmärkidele ei jääks midagi.“)
+  - **„puudu“ / „pikem_aeg“:** „Kohe ei jõua: {allikad} kokku jätab puudu {puudu} €. Kõige kiiremini on raha koos {kiireim} kuuga.“ („{N} kuuga ei jõua: …“; ülejäägita „Praegu ei jää sul püsivast tulust iga kuu midagi üle.“)
+- **Kontrollnäited** (näidisandmed, tana 23.09.2026: kuine ülejääk 125 €, lisatulu 180 €, Säästukonto 2 400 €, Puhvrifond 800 €, Uus diivan 1 560 € (100 € kuus), Lissaboni reis ühine):
+  - **479 € kohe:** 180 + Säästukonto 299 → „kohe“ ✅.
+  - **479 € kohe, säästukonto 0:** 180 + Puhvrifond 299 ⚠️; Puhvrifond välja → Uus diivan 299 (+3 kuud); eesmärgid välja → ülejääk 125 + kärbe Riided 100 → 0, Meelelahutus 120 → 46.
+  - **4 000 € kohe:** 180 + 2 400 + Puhvrifond 800 + Uus diivan 620 (+7 kuud) ⚠️.
+  - **6 000 € kohe:** 180 + 2 400 + 800 + 1 560 (+16 kuud) + 125 + kärbe 300 → puudu 635 €, kiireim 12 kuud ❌.
+  - **3 000 € 4 kuuga:** 180 + 2 400, ülejäänud 420 → 105 € kuus ✅; **2 kuuga:** 125 € kuus + Puhvrifond 170 ⚠️.
+  - **4 000 € 6 kuuga:** 180 + 2 400 + 750 kuudest (125 € kuus) + Puhvrifond 400 + Uus diivan 270 (+3 kuud) ⚠️.
+  - **479 € 2 kuuga, säästukonto 0, Lissabon ootele:** 180 + 299 kuudest → 150 € kuus, Lissabon 60 → 35 ⚠️.
+  - **479 € ilma ajata** → „kusi_aega“; **0 €** → „vale_summa“.
+- Vanad R8 plaanid (kärbitud limiidid, „Ost 300 €: limiidid väiksemaks“; ootele ostud ilma allikateta) jäävad ajalukku ja nende „Võta tagasi“ töötab edasi.
 
 ### Plaanid (plaanide ajalugu)
 - Plaane on kahte tüüpi:

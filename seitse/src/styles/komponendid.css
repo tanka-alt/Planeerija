@@ -3107,6 +3107,38 @@ button.tehingu-rida:focus {
   font-weight: 700;
 }
 
+/* R8 ostu kaart: olekusilt üleval (jõuad / jõuad, kui … / ei jõua), numbrid ridadena: silt vasakul, summa paremal */
+.soovitus-seis {
+  align-self: flex-start;
+}
+
+.soovitus-summad div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--eraldusjoon);
+  font-size: 14px;
+}
+
+.soovitus-summad div:last-child {
+  border-bottom: none;
+}
+
+.soovitus-summad,
+.soovitus-summad dd {
+  margin: 0;
+}
+
+.soovitus-summad dd {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.soovitus-summad .paks dt {
+  font-weight: 700;
+}
+
 .soovitus-kokkuvote {
   padding: 10px 12px;
   border-radius: 12px;
