@@ -96,7 +96,6 @@ function Konto() {
       <h3 className="konto-ruhm">{t("konto.ruhm_satted")}</h3>
       <div className="konto-read">
         <NimekirjaRida ikoon="kilp_linnuke" nimi={t("konto.privaatsus")} nool to="/konto/privaatsus" />
-        <NimekirjaRida ikoon="lae_alla" nimi={t("konto.ekspordi")} nool to="/konto/eksport" />
       </div>
 
       <div className="konto-read">
