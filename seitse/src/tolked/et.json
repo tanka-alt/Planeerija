@@ -51,7 +51,8 @@
     "telefon_vale": "Number pole õige kujuga. Näiteks 5123 4567",
     "suunakood_vale": "Algab +-märgiga, näiteks +372.",
     "neli_numbrit": "Sisesta täpselt 4 numbrit.",
-    "summa_arv": "Sisesta summa numbrina, näiteks 250."
+    "summa_arv": "Sisesta summa numbrina, näiteks 250.",
+    "paroolid_erinevad": "Paroolid ei ole samad."
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi",
@@ -332,6 +333,40 @@
     "konto_kustutatud": "Konto {{nimi}} kustutatud.",
     "kaart_kustutatud": "Kaart kustutatud.",
     "uus_pohikonto": "Põhikontoks saab {{nimi}}."
+  },
+  "turvalisus": {
+    "muuda_parooli": "Muuda parooli",
+    "muudetud": "Viimati muudetud märtsis",
+    "muudetud_tana": "Viimati muudetud täna",
+    "pin": "Ava äpp PIN-koodi või biomeetriaga",
+    "seadmed": "Aktiivsed seadmed",
+    "see_telefon": "See telefon",
+    "see_telefon_tekst": "iPhone · Tallinn · praegu",
+    "arvuti": "Arvuti",
+    "arvuti_tekst": "Chrome · Tallinn · eile",
+    "sylearvuti": "Sülearvuti",
+    "sylearvuti_tekst": "Safari · Tartu · 12. september",
+    "see_seade": "See seade",
+    "logi_valja_koigist": "Logi välja kõigist seadmetest",
+    "valja_pealkiri": "Logi välja kõigist seadmetest?",
+    "valja_tekst": "Pead igas seadmes uuesti sisse logima. See telefon jääb sisse.",
+    "valja_logitud": "Teistest seadmetest välja logitud.",
+    "vana": "Praegune parool",
+    "uus": "Uus parool",
+    "kordus": "Korda uut parooli",
+    "parool_muudetud": "Parool muudetud.",
+    "demo": "Näidis: paroole ega seadmeid päriselt ei salvestata."
+  },
+  "parool": {
+    "pealkiri": "Unustasid parooli?",
+    "tekst": "Sisesta oma e-post. Saadame lingi, millega saad luua uue parooli.",
+    "saada": "Saada link",
+    "tagasi": "Tagasi sisselogimisse",
+    "postkast": "Vaata oma postkasti",
+    "saatsime": "Saatsime lingi aadressile",
+    "uuesti": "Saada uuesti",
+    "uuesti_saadetud": "Link saadeti uuesti.",
+    "demo": "Näidis: e-kirja päriselt ei saadeta."
   },
   "kategooria": {
     "pealkiri": "Kategooria",

@@ -63,7 +63,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Sisselogimine (L6)
 
 - Backendi pole: parooli ei kontrollita, sobib iga täidetud parool. E-post on eeltäidetud näidiskasutaja e-postiga. Backendiga: päris kontroll ja vale parooli veateade.
-- „Unustasid parooli?“ on keelatud sildiga „Tulekul“ → parooli taastamine (3g, 3h), etapp 3.
+- Parooli taastamine (/parool) ja parooli muutmine (Turvalisus) on näidis: e-kirja ei saadeta, paroole ei salvestata ega kontrollita (vana parool võib olla mis tahes) → backend. Aktiivsed seadmed on näidisandmed, „Logi välja kõigist seadmetest“ kehtib ainult lehel kuni lahkumiseni.
 - `/naidised` lehel on „Logi välja“ demo jaoks alles (ilma kinnituseta). Päris väljalogimine on Konto lehel koos `KinnitusDialoog`iga.
 - Sisselogimine laeb alati Kertu näidisandmed (ka pärast registreerimist): backendi pole, kasutajaid ei eristata. Backendiga: iga kasutaja oma andmed.
 - Sisse logitud kasutaja näeb `/sisselogimine` aadressil ikka vormi (ei suunata Ülevaatele).
@@ -142,7 +142,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Konto (E2)
 
-- Read Turvalisus, Jagamine, Privaatsusrežiim ja „Kustuta konto“ (Privaatsus ja andmed) on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3). Disaini väärtused paremal (3, 10., 2, „Sees“) ja nool tulevad koos alamlehtedega. Kategooriate, püsikulude ning sissetuleku ja palgapäeva ridu Kontol pole (T6): kategooriad ning tulud ja palgapäev on Eelarve „…“ menüüs, püsikulud Eelarve lehel kategooriate all.
+- Read Jagamine, Privaatsusrežiim ja „Kustuta konto“ (Privaatsus ja andmed) on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3). Disaini väärtused paremal (3, 10., 2, „Sees“) ja nool tulevad koos alamlehtedega. Kategooriate, püsikulude ning sissetuleku ja palgapäeva ridu Kontol pole (T6): kategooriad ning tulud ja palgapäev on Eelarve „…“ menüüs, püsikulud Eelarve lehel kategooriate all.
 - Kontod ja kaardid (K3): kontosid ja kaarte saab lisada ja kustutada (rea ristike + kinnitus, „Võta tagasi“), aga mitte muuta; disainis on kaardiridadel nool ja päises „…“, need on ära (muutmist pole). Viimast kontot kustutada ei saa (ristikest pole); põhikonto kustutamisel saab põhikontoks nimekirjas järgmine. Kustutatud konto tehingud ja tuluallikad jäävad, nende konto nimi on tühi. Pankade valik on fikseeritud nimekiri. Disaini Lisa konto vormis on viimased numbrid kujul „·· 2210“, väljal on ainult numbrid.
 - Teavitused (K4) on ainult seadistus (localStorage `"teavitused"`): päris teavitusi ei saadeta → backend / push-teavitused.
 - Ekspordi andmed: disainis on tekst „Fail sisaldab tehinguid, kategooriaid ja eesmärkide kandeid.“, prompti järgi tuleb faili ainult tehingud (kuupäev, summa, tüüp, kategooria, märge), seega tekst ütleb seda ja tehingute arvu. Formaat on ainult CSV (valida pole).

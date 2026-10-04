@@ -111,6 +111,13 @@ function EelarveContextProvider({ children }) {
     });
   }
 
+  // PIN-kood või biomeetria (K5, ainult seadistus): localStorage võti "pinKood" (true / false)
+  const [pinKood, setPinKood] = useState(JSON.parse(localStorage.getItem("pinKood")) || false);
+  function muudaPinKoodi(uus) {
+    setPinKood(uus);
+    localStorage.setItem("pinKood", JSON.stringify(uus));
+  }
+
   // Aktiivsed soovitused (arvutused/assistent.js), arvutatakse iga kord, kui andmed muutuvad. Kui soovitused on seadetes
   // välja lülitatud, on nimekiri tühi: Planeeri soovituste aken, vihjeread ja mulli täpp kaovad (staatused jäävad)
   const aktiivsedSoovitused = planeerijaSeaded.naitaSoovitusi
@@ -879,6 +886,8 @@ function EelarveContextProvider({ children }) {
       muudaPlaneerijaSeadeid,
       teavitused,
       muudaTeavitusi,
+      pinKood,
+      muudaPinKoodi,
       aktiivsedSoovitused,
       lugemata,
       margiSoovitusedNahtuks,

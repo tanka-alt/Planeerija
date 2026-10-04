@@ -51,7 +51,8 @@
     "telefon_vale": "The number doesn’t look right. For example 5123 4567",
     "suunakood_vale": "Starts with +, for example +372.",
     "neli_numbrit": "Enter exactly 4 digits.",
-    "summa_arv": "Enter the amount as a number, for example 250."
+    "summa_arv": "Enter the amount as a number, for example 250.",
+    "paroolid_erinevad": "The passwords don’t match."
   },
   "sisselogimine": {
     "pealkiri": "Welcome back",
@@ -321,6 +322,40 @@
     "konto_kustutatud": "Account {{nimi}} deleted.",
     "kaart_kustutatud": "Card deleted.",
     "uus_pohikonto": "{{nimi}} becomes the main account."
+  },
+  "turvalisus": {
+    "muuda_parooli": "Change password",
+    "muudetud": "Last changed in March",
+    "muudetud_tana": "Last changed today",
+    "pin": "Open the app with PIN or biometrics",
+    "seadmed": "Active devices",
+    "see_telefon": "This phone",
+    "see_telefon_tekst": "iPhone · Tallinn · now",
+    "arvuti": "Computer",
+    "arvuti_tekst": "Chrome · Tallinn · yesterday",
+    "sylearvuti": "Laptop",
+    "sylearvuti_tekst": "Safari · Tartu · 12 September",
+    "see_seade": "This device",
+    "logi_valja_koigist": "Log out of all devices",
+    "valja_pealkiri": "Log out of all devices?",
+    "valja_tekst": "You will need to log in again on every device. This phone stays logged in.",
+    "valja_logitud": "Logged out of other devices.",
+    "vana": "Current password",
+    "uus": "New password",
+    "kordus": "Repeat new password",
+    "parool_muudetud": "Password changed.",
+    "demo": "Demo: passwords and devices are not really saved."
+  },
+  "parool": {
+    "pealkiri": "Forgot your password?",
+    "tekst": "Enter your email. We’ll send a link to create a new password.",
+    "saada": "Send link",
+    "tagasi": "Back to log in",
+    "postkast": "Check your inbox",
+    "saatsime": "We sent a link to",
+    "uuesti": "Send again",
+    "uuesti_saadetud": "Link sent again.",
+    "demo": "Demo: no email is actually sent."
   },
   "kategooria": {
     "pealkiri": "Category",

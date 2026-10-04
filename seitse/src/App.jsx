@@ -10,6 +10,7 @@ import Teade from "./components/Teade";
 import Taepiring from "./components/Taepiring";
 import Sisselogimine from "./pages/sisenemine/Sisselogimine";
 import Registreerimine from "./pages/sisenemine/Registreerimine";
+import Parool from "./pages/sisenemine/Parool";
 import Alustamine from "./pages/sisenemine/Alustamine";
 import Ylevaade from "./pages/ylevaade/Ylevaade";
 import Pysikulud from "./pages/ylevaade/Pysikulud";
@@ -33,6 +34,7 @@ import Teavitused from "./pages/konto/Teavitused";
 import Privaatsus from "./pages/konto/Privaatsus";
 import Eksport from "./pages/konto/Eksport";
 import Kontod from "./pages/konto/Kontod";
+import Turvalisus from "./pages/konto/Turvalisus";
 import Kategooriad from "./pages/eelarve/Kategooriad";
 
 function App() {
@@ -41,7 +43,7 @@ function App() {
   const { pathname } = useLocation();
 
   // Lehed, mis on avatud ka sisse logimata
-  const avalik = ["/sisselogimine", "/registreerimine", "/naidised"].includes(pathname);
+  const avalik = ["/sisselogimine", "/registreerimine", "/parool", "/naidised"].includes(pathname);
 
   // Päris voog (DEMOREZIIM = false, vt seaded.js); demorežiimis ei suunata kuhugi, iga aadress avaneb otse.
   // <Navigate> on react-router-dom komponent, mis vahetab aadressi kohe; replace = vale lehte ei jää ajalukku
@@ -65,6 +67,7 @@ function App() {
         {/* Sisenemine */}
         <Route path="/sisselogimine" element={<Sisselogimine />} />
         <Route path="/registreerimine" element={<Registreerimine />} />
+        <Route path="/parool" element={<Parool />} />
         <Route path="/alustamine" element={<Navigate to="/alustamine/1" replace />} />
         <Route path="/alustamine/:samm" element={<Alustamine />} />
 
@@ -92,6 +95,7 @@ function App() {
         <Route path="/konto/privaatsus" element={<Privaatsus />} />
         <Route path="/konto/eksport" element={<Eksport />} />
         <Route path="/konto/kontod" element={<Kontod />} />
+        <Route path="/konto/turvalisus" element={<Turvalisus />} />
         <Route path="/kategooriad" element={<Kategooriad />} />
 
         {/* Komponentide näidised (menüüs linki pole) */}

@@ -6,7 +6,6 @@ import { EelarveContext } from "../../context/EelarveContext";
 import { epostOnOige } from "../../arvutused/yldine";
 import Sisend from "../../components/Sisend";
 import Nupp from "../../components/Nupp";
-import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 
 function Sisselogimine() {
@@ -72,12 +71,9 @@ function Sisselogimine() {
             }
           />
 
-          {/* Parooli taastamine tuleb etapis 3 */}
+          {/* Parooli taastamine (/parool) */}
           <div className="sisselogimine-unustasid">
-            <Nupp variant="tekst" keelatud>
-              {t("sisselogimine.unustasid")}
-              <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
-            </Nupp>
+            <Nupp variant="tekst" to="/parool">{t("sisselogimine.unustasid")}</Nupp>
           </div>
 
           <Nupp variant="pohi" type="submit">{t("sisselogimine.logi_sisse")}</Nupp>

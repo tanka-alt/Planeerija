@@ -99,6 +99,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] K2 Konto: profiil (/konto/profiil: pilt (värv + esitäht, üleslaadimine, veebis lohistamine), nimi, e-post, telefon, Ülevaate bänner pilt või muster; Konto rida „Profiil“; uus eesnimi ka eesmärkide liikmetesse ja kannetesse; Teade + „Võta tagasi“)
 - [x] K4 Konto: teavitused ja andmed (/konto/teavitused 5 lülitit localStorage; /konto/privaatsus; /konto/eksport periood ja päris CSV-fail tehingutest; „Kustuta konto“ Tulekul)
 - [x] K3 Konto: kontod ja kaardid (/konto/kontod: KontoPakk virnas, puudutusega avaneb; kontode ja kaartide nimekiri; KontoVorm ja KaardiVorm, 4 numbrit, üks põhikonto; Teade + „Võta tagasi“)
+- [x] K5 Turvalisus ja parooli taastamine (/konto/turvalisus: parooli muutmine, PIN lüliti, aktiivsed seadmed, logi välja kõigist; /parool kahe olekuga; demorežiimi märkus)
 
 ---
 
@@ -108,11 +109,3 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 
 Tehakse ainult siis, kui etapp 2 (sh E9b) on valmis ja testitud. Järjekord on tähtsuse järgi: kui aeg saab otsa, jääb lõpp ära.
 Iga prompti juurde käib: vaata disainist (ekraanid leiad disain/0 Sisukord.dc.html failist); kasutaja viimased soovid kehtivad disaini ees; kui midagi on ebaselge, küsi enne. Kasutajale on assistent alati "Planeerija". Kasuta olemasolevaid komponente.
-
-### [ ] K5 Turvalisus ja parooli taastamine (ainult kui aega jääb)
-
-```
-- Turvalisus (disain/7 Profiil.dc.html): "Muuda parooli" (vana, uus, kordus; kontrollid), lüliti "Ava äpp PIN-koodi või biomeetriaga" (ainult seadistus), aken "Aktiivsed seadmed" näidisandmetega (see telefon, arvuti), tekstinupp "Logi välja kõigist seadmetest" + KinnitusDialoog.
-- Parooli taastamine (/parool, disain/7 Sisenemine.dc.html): e-posti väli, "Saada link"; teine olek Taepiringiga (ümbrik): "Saatsime lingi aadressile …". Sisselogimise "Unustasid parooli?" ei ole enam "Tulekul".
-Backendi pole: kõik on näidis, päris paroole ei salvestata. Ütle seda vajadusel lehel endal väikese tekstiga demorežiimis.
-```

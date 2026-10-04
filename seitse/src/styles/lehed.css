@@ -1376,6 +1376,45 @@
   gap: 8px;
 }
 
+/* Parooli taastamine (/parool, K5): vorm nagu registreerimisel; saadetud olek keskel (ümbrikuga Taepiring, tekst, nupud) */
+.parool-vorm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--akende-vahe);
+}
+
+.parool-vorm > .nupp-tekst {
+  align-self: center;
+}
+
+.parool-saadetud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 32px;
+  text-align: center;
+}
+
+.parool-saadetud p {
+  color: var(--tekst-hall);
+}
+
+.parool-saadetud strong {
+  color: var(--tekst);
+}
+
+.parool-saadetud .nupp-pohi {
+  align-self: stretch;
+  margin-top: 12px;
+}
+
+/* Demorežiimi märkus (näidis, midagi päriselt ei saadeta ega salvestata) */
+.demo-markus {
+  color: var(--tekst-hall);
+  text-align: center;
+}
+
 /* Parooli nõuded: linnuke ja hall tekst */
 .registreerimine-noue {
   display: flex;
@@ -2854,6 +2893,10 @@
   opacity: .6;
 }
 
+.turvalisus > .nupp-tekst {
+  align-self: center;
+}
+
 .konto-vorm {
   display: flex;
   flex-direction: column;
@@ -2898,7 +2941,8 @@
   .teavitused,
   .privaatsus,
   .eksport,
-  .kontod {
+  .kontod,
+  .turvalisus {
     max-width: 640px;
   }
 

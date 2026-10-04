@@ -74,7 +74,7 @@ function Konto() {
       <h3 className="konto-ruhm">{t("konto.ruhm_konto")}</h3>
       <div className="konto-read">
         <NimekirjaRida ikoon="konto" nimi={t("konto.profiil")} nool to="/konto/profiil" />
-        {tulekul("lukk", t("konto.turvalisus"))}
+        <NimekirjaRida ikoon="lukk" nimi={t("konto.turvalisus")} nool to="/konto/turvalisus" />
       </div>
 
       <h3 className="konto-ruhm">{t("konto.ruhm_vahendid")}</h3>
