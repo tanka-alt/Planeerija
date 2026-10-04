@@ -291,7 +291,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Planeerija vestlus ja server (K6a)
 
-- Vestluse mälu on serveri mälus (`Map`): serveri taaskäivitusel (ja Renderis magama jäämisel) Planeerija unustab varasema vestluse; front-endi sõnumid jäävad (sessionStorage).
+- Vestluse mälu on serveri mälus (`Map`): serveri taaskäivitusel (Renderis iga uue deploy järel) Planeerija unustab varasema vestluse (UptimeRobot hoiab serveri ärkvel, nii et magama ei jää).
 - Kiirvastused pakub mudel ise; mõni neist võib olla asi, mida äpp ei oska (nt „Tuleta palgapäeval meelde“) → nupp saadab selle lihtsalt küsimusena.
 - Vestluse eelvaate tabeli päises on alati „Kategooria“, ka R3, R4 ja R7 korral, kus read on eesmärgid (SoovitusKaart on tehtud limiitide jaoks).
 - Vestlus pakub muudatusi ainult reeglikihi tüüpidest (R1, R3, R4, R7 aktiivsete soovituste hulgast ja R8 ost). Kui soovitused on Planeerija seadetes välja lülitatud, ei paku vestlus R1–R7 muudatusi (R8 ost töötab).
@@ -315,7 +315,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kohe ostu kinnitamisel kantakse selle kuu ülejääk ja kärbitud summa põhikontolt ostu eesmärgile, aga eelarve vaba / kasutamata raha seda ühekordset kannet ei näe (ostu eesmärgi kuumakse on 0) → ühekordsed kanded perioodi arvestusse.
 - Kärbitud limiidid saavad summa tagasi alles siis, kui äpp avatakse uues perioodis (demorežiimis on täna külmutatud, seega seal ei tagastu); kui kasutaja vahepeal limiiti muutis, lisatakse kärbitud summa uuele limiidile.
 - Ostu eesmärk ostu kulu ei loo: pärast ostmist lisab kasutaja kulu ise.
-- Server mäletab sama vestluse viimast ostu (summa, nimi, kiirus, ootele, välja jäetud eesmärgid) mälus: Renderis magama jäämisel kaob, siis tuleb summa uuesti öelda.
+- Server mäletab sama vestluse viimast ostu (summa, nimi, kiirus, ootele, välja jäetud eesmärgid) mälus: serveri taaskäivitusel (uus deploy) kaob, siis tuleb summa uuesti öelda.
 - Mudel jätab mõnikord jutumärgid „…“ nime ümbert ära või vahetab nupu teksti (lause on muidu sõna-sõnalt).
 - Vestlus algab iga avamisel puhtalt (vanu sõnumeid ei näidata, mälu on serveris). Ka „Vaata limiite“ lingilt tagasi tulles on vestlus tühi → hiljem vestluste ajalugu (eraldi vaade, kust vana vestlust soovi korral avada; vestluse päise „…“ menüüs on rida „Vestluste ajalugu“ praegu „Tulekul“).
 - Eesmärkidest võtmise järjekord tähtajaga eesmärkidel on „kaugem tähtaeg ees“ (promptis järjekorda polnud).

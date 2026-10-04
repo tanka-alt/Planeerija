@@ -95,6 +95,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] K6a Planeerija vestlus ja server lokaalselt (server/: Express + Gemini, tööriistad arvutused/ kaudu; /planeeri/vestlus; reeglikihi muudatused R1, R3, R4, R7 ja uus R8 „Ost“; turvavõrk; TESTID_PLANEERIJA.md 15/15)
 - [x] K6a lisa: Planeerija plaanid (R8 ost → eesmärk püsivast rahast, lisatulu kohe, eesmärkide prioriteet ja ootele panek; plaanide ajalugu /planeeri/plaanid seadetest, „Muuda“ vestluses; reeglid eraldi failis PlaneerijaReeglid.md)
 - [x] K6a parandus: R8 allikate ahel (kohe vaja / plaanin; vaba sääst, eesmärgid, ülejääk, kärbe „Kärbi“; täpsustavad küsimused; jätkuküsimused mäletavad ostu, sama pakkumist ei korrata; kaardil olek ✅/⚠️/❌ ja read; külmutamise ja nime vead parandatud)
+- [x] K6b Server Renderisse (Render planeerija.onrender.com, Vercel VITE_PLANEERIJA_URL, CORS Verceli aadressiga, UptimeRobot /health; CLAUDE.md lõik „Server“)
 
 ---
 
@@ -104,21 +105,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 
 Tehakse ainult siis, kui etapp 2 (sh E9b) on valmis ja testitud. Järjekord on tähtsuse järgi: kui aeg saab otsa, jääb lõpp ära.
 Iga prompti juurde käib: vaata disainist (ekraanid leiad disain/0 Sisukord.dc.html failist); kasutaja viimased soovid kehtivad disaini ees; kui midagi on ebaselge, küsi enne. Kasutajale on assistent alati "Planeerija". Kasuta olemasolevaid komponente.
-
-### [ ] K6b Server Renderisse
-
-```
-Server töötab lokaalselt (K6a). Nüüd paneme selle internetti.
-- Kirjuta mulle samm-sammult juhend (lühike, üks samm korraga):
-  1. Render: uus Web Service repost tanka-alt/7-Front-end, Root Directory, build ja start käsk, keskkonnamuutuja GEMINI võti.
-  2. Vercel: keskkonnamuutuja VITE_PLANEERIJA_URL = Renderi aadress, uus deploy.
-  3. UptimeRobot: monitor /health aadressile (et server ei jääks magama).
-- Lisa CORS-i minu Verceli aadress.
-- CLAUDE.md: lõik "Server" (kus asub, kuidas käivitada, keskkonnamuutujad, aga mitte võtme väärtus).
-
-Test Verceli lehel telefonis ja arvutis: "Kas saan endale lubada 300 € telefoni?" → sama vastus nagu lokaalselt.
-
-
 
 ### [ ] K2 Konto: profiil
 
@@ -137,8 +123,7 @@ Konto alamlehed (disain/7 Profiil.dc.html).
 - Teavitused: lülitid "Limiit läheneb", "Palgapäev", "Eesmärgi edusammud", "Ühiste eesmärkide tegevus", "Vaikne aeg 22–08". Salvestatakse localStorage'isse (päris teavitusi ei saadeta, see on ainult seadistus).
 - Privaatsus ja andmed:
   - "Ekspordi andmed": periood (see periood / 3 kuud / kõik; "see periood" arvestab äpi "tänast"), "Laadi alla" teeb päris CSV-faili tehingutest: kuupäev, summa, tüüp (kulu/tulu), kategooria, märge. Konto veergu pole (kontosid ei tehta).
-  - "Kustuta konto": KinnitusDialoog "Kõik sinu andmed kustutatakse jäädavalt. Ühistest eesmärkidest lahkud automaatselt." Kinnitus tühjendab localStorage'i ja sessionStorage'i (ka Planeerija vestluse) ja viib sisselogimisele.
-  - Pärast kustutamist ei laeta näidisandmeid API-st automaatselt tagasi (T7 esimese avamise laadimine ei käivitu). Tagasi saab need ainult /naidised "Taasta näidisandmed" kaudu.
+  - "Kustuta konto" jääb reaks "Tulekul" sildiga (nagu Privaatsusrežiim), seda ei tehta.
 ```
 
 ### [ ] K3 Konto: kontod ja kaardid (ainult kui aega jääb)
