@@ -1,5 +1,5 @@
 // Eesmargid.jsx – kõikide eesmärkide nimekiri (Kõik / Minu / Ühised), all "Uus eesmärk"; eesmärkideta tühi olek kiirvalikutega (2j)
-import { Fragment, useContext, useState } from "react";
+import { useContext, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
@@ -73,30 +73,33 @@ function Eesmargid() {
         <TuhiOlek ikoon="buy" pealkiri={t("eesmargid.valikus_pole")} tekst={t("eesmargid.valikus_pole_tekst")} />
       }
 
-      {/* Valitud eesmärgid kaartidena, iga kaart viib detailile; kaardi all selle eesmärgi Planeerija soovitus (R3 või R7) */}
-      {naidatavad.map(eesmark => {
-        const soovitus = andmed.aktiivsedSoovitused.find(el => el.id === "r3-" + eesmark.id || el.id === "r7-" + eesmark.id);
-        return (
-          <Fragment key={eesmark.id}>
-            <EesmargiKaart
-              id={eesmark.id}
-              nimi={eesmark.nimi}
-              ikoon={eesmark.ikoon}
-              varv={eesmark.varv}
-              pilt={eesmark.pilt}
-              kogutud={eesmark.kogutud}
-              sihtsumma={eesmark.sihtsumma}
-              protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)}
-              tahtaeg={eesmark.tahtaeg}
-              staatus={eesmargiStaatus(eesmark, tana)}
-              peatatudKuni={onPeatatud(eesmark, tana) ? eesmark.peatatudKuni : null}
-              liikmed={eesmark.liikmed}
-              kutseid={(eesmark.kutsutud || []).length}
-            />
-            {soovitus && <PlaneerijaSoovitusKast soovitus={soovitus} />}
-          </Fragment>
-        )
-      })}
+      {/* Valitud eesmärgid kaartidena, iga kaart viib detailile; kaardi all selle eesmärgi Planeerija soovitus (R3 või R7).
+          Veebis kolm veergu (8 Veeb Eesmärgid), kaart ja soovitus on ühes plokis */}
+      <div className="eesmargid-kaardid">
+        {naidatavad.map(eesmark => {
+          const soovitus = andmed.aktiivsedSoovitused.find(el => el.id === "r3-" + eesmark.id || el.id === "r7-" + eesmark.id);
+          return (
+            <div key={eesmark.id} className="eesmargid-plokk">
+              <EesmargiKaart
+                id={eesmark.id}
+                nimi={eesmark.nimi}
+                ikoon={eesmark.ikoon}
+                varv={eesmark.varv}
+                pilt={eesmark.pilt}
+                kogutud={eesmark.kogutud}
+                sihtsumma={eesmark.sihtsumma}
+                protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)}
+                tahtaeg={eesmark.tahtaeg}
+                staatus={eesmargiStaatus(eesmark, tana)}
+                peatatudKuni={onPeatatud(eesmark, tana) ? eesmark.peatatudKuni : null}
+                liikmed={eesmark.liikmed}
+                kutseid={(eesmark.kutsutud || []).length}
+              />
+              {soovitus && <PlaneerijaSoovitusKast soovitus={soovitus} />}
+            </div>
+          )
+        })}
+      </div>
 
       {/* Uus eesmärk ainult mobiilis (veebis on päises "+"); kui eesmärke pole, on nupp tühja oleku all */}
       {eesmargid.length > 0 &&

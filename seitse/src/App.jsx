@@ -1,5 +1,5 @@
 // App.jsx – kõik lehed ja nende aadressid (Route'id) ning menüü
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "./context/EelarveContext";
@@ -42,7 +42,14 @@ import Kategooriad from "./pages/eelarve/Kategooriad";
 function App() {
   const { t } = useTranslation();
   const { sisselogitud, kasutaja, laeb } = useContext(EelarveContext);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+
+  // Lehe vahetusel algab uus leht ülevalt (brauser jätaks muidu kerimiskoha samaks); ankruga aadress (#soovitus-…) kerib ise
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
 
   // Lehed, mis on avatud ka sisse logimata
   const avalik = ["/sisselogimine", "/registreerimine", "/parool", "/naidised"].includes(pathname);

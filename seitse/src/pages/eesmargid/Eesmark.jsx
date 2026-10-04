@@ -314,86 +314,92 @@ function Eesmark() {
         </div>
       </div>
 
-      {/* Kogutud summa, protsent, riba vahepunktidega */}
-      <FookusAken seeme={eesmark.id}>
-        <div className="fookus-rida">
-          <div>
-            <p className="fookus-silt">{yhine ? t("eesmark.koos_kogutud") : t("eesmark.kogutud")}</p>
-            <p className="summa-l">{vormindaSumma(eesmark.kogutud, keel)}</p>
-          </div>
-          <p className="fookus-protsent">{Math.round(protsent(eesmark.kogutud, eesmark.sihtsumma))}%</p>
-        </div>
-        <Edenemisriba protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)} variant="valge" vahepunktid />
-        <p className="fookus-vaike">{fookusTekst}</p>
-      </FookusAken>
-
-      {/* Planeerija soovitus selle eesmärgi kohta (R3 või R7): silt, kollane hüüumärk, soovitus, vihjerida → vestlus */}
-      {vihje && <PlaneerijaSoovitusKast soovitus={vihje} />}
-
-      {/* Enne esimest kannet (kogutud 0): soovituslik sissemakse (kaks ruutu, selgitus); pärast seda Kuumakse
-          (soovitus või muu summa, Planeerija kommentaar). Mõlemas R7 info, peatus, assistendi vihje ja kandmise nupp */}
-      {eesmark.kogutud > 0
-        ? <Kuumakse eesmark={eesmark} kanna={kannaSumma} soovitusegaLehel={Boolean(vihje)}>{lisad}</Kuumakse>
-        : <Aken pealkiri={t("eesmark.soovituslik")}>
-            <div className="eesmark-ruudud">
-              {ruudud.map(ruut =>
-                <div key={ruut.silt} className="eesmark-ruut">
-                  <span className="vaike">{ruut.silt}</span>
-                  <span className="eesmark-ruut-summa">{vormindaSumma(ruut.summa, keel)}</span>
-                </div>
-              )}
-            </div>
-            <p className="eesmark-selgitus">{soovitusTekst}</p>
-            {lisad}
-            <Nupp variant="pohi" onClick={() => kannaSumma(null)}>{t("eesmark.kanna")}</Nupp>
-          </Aken>
-      }
-
-      {/* Kanded kohe "Kanna eesmärki" all: ühisel pealkiri "Kes kui palju pani" ja päises "+ Kutsu" (ka isiklikul, kui on kutsutuid).
-          Iga kanne: kuupäev, kes kandis (ühisel), mitu % eesmärk edasi liikus ja summa, uuemad ees; all kutsutud ja ootel väljakande taotlus */}
-      <Aken
-        pealkiri={yhine ? t("eesmark.kes_pani") : t("eesmark.kanded")}
-        tegevus={(yhine || kutsutud.length > 0) && <Nupp variant="tekst" onClick={() => setKutsuAvatud(true)}><Ikoon nimi="pluss" suurus={16} />{t("eesmark.kutsu")}</Nupp>}
-        sakk={yhine || kutsutud.length > 0}
-      >
-        {kanded.length === 0 && <p className="vaike">{t("eesmark.kandeid_pole")}</p>}
-        {kanded.map(kanne =>
-          <NimekirjaRida
-            key={kanne.id}
-            ikoon={kanne.summa < 0 ? "valja" : "kanna"}
-            nimi={vormindaKuupaev(kanne.kuupaev, keel)}
-            alltekst={(yhine ? (kanne.liige === kandja ? t("eesmark.sina", { nimi: kanne.liige }) : kanne.liige) + " · " : "") + (kanne.summa < 0 ? "−" : "+") + protsendiTekst(kanne.summa) + "%"}
-          >
-            <span className="rida-summa">{vormindaSumma(kanne.summa, keel)}</span>
-          </NimekirjaRida>
-        )}
-
-        {/* Kutsutud, kes pole veel liitunud: esitäht, nimi või e-post, silt "Kutsutud" */}
-        {kutsutud.map(kutsutu =>
-          <div key={kutsutu.nimi} className={"liikme-rida kutsutu id-" + kutsutu.varv}>
-            <span className="liikme-pilt">{kutsutu.nimi.charAt(0).toUpperCase()}</span>
-            <div className="liikme-rida-sisu">
-              <div className="liikme-rida-ylal">
-                <span className="kutsutu-nimi">{kutsutu.nimi}</span>
-                <Silt variant="hall">{t("kutse.kutsutud")}</Silt>
+      {/* Veebis kaks veergu (8 Veeb Eesmärgi detail): vasakul kogutud, soovitus ja kuumakse; paremal kanded ("Kes kui palju pani") */}
+      <div className="veerud pooled">
+        <div className="veerg">
+          {/* Kogutud summa, protsent, riba vahepunktidega */}
+          <FookusAken seeme={eesmark.id}>
+            <div className="fookus-rida">
+              <div>
+                <p className="fookus-silt">{yhine ? t("eesmark.koos_kogutud") : t("eesmark.kogutud")}</p>
+                <p className="summa-l">{vormindaSumma(eesmark.kogutud, keel)}</p>
               </div>
+              <p className="fookus-protsent">{Math.round(protsent(eesmark.kogutud, eesmark.sihtsumma))}%</p>
             </div>
-          </div>
-        )}
-        {!yhine && kutsutud.length > 0 && <p className="vaike">{t("eesmark.kutsutud_selgitus")}</p>}
+            <Edenemisriba protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)} variant="valge" vahepunktid />
+            <p className="fookus-vaike">{fookusTekst}</p>
+          </FookusAken>
 
-        {/* Ootel väljakande taotlus: silt, selgitus, tühistamine ja demorežiimis liikmete nõusolek */}
-        {taotlus &&
-          <div className="eesmark-ootel">
-            <Silt variant="hoiatus" ikoon="aeg">{t("eesmark.ootel")}</Silt>
-            <p>{t("eesmark.ootel_tekst", { summa: vormindaSumma(taotlus.summa, keel), konto: taotluseKonto ? taotluseKonto.nimi : "" })}</p>
-            <div className="eesmark-ootel-nupud">
-              {DEMOREZIIM && <Nupp variant="teisene" onClick={kinnitaDemo}>{t("eesmark.nousid_demo")}</Nupp>}
-              <Nupp variant="tekst" onClick={tyhistaTaotlus}>{t("eesmark.tyhista_taotlus")}</Nupp>
-            </div>
-          </div>
-        }
-      </Aken>
+          {/* Planeerija soovitus selle eesmärgi kohta (R3 või R7): silt, kollane hüüumärk, soovitus, vihjerida → vestlus */}
+          {vihje && <PlaneerijaSoovitusKast soovitus={vihje} />}
+
+          {/* Enne esimest kannet (kogutud 0): soovituslik sissemakse (kaks ruutu, selgitus); pärast seda Kuumakse
+              (soovitus või muu summa, Planeerija kommentaar). Mõlemas R7 info, peatus, assistendi vihje ja kandmise nupp */}
+          {eesmark.kogutud > 0
+            ? <Kuumakse eesmark={eesmark} kanna={kannaSumma} soovitusegaLehel={Boolean(vihje)}>{lisad}</Kuumakse>
+            : <Aken pealkiri={t("eesmark.soovituslik")}>
+                <div className="eesmark-ruudud">
+                  {ruudud.map(ruut =>
+                    <div key={ruut.silt} className="eesmark-ruut">
+                      <span className="vaike">{ruut.silt}</span>
+                      <span className="eesmark-ruut-summa">{vormindaSumma(ruut.summa, keel)}</span>
+                    </div>
+                  )}
+                </div>
+                <p className="eesmark-selgitus">{soovitusTekst}</p>
+                {lisad}
+                <Nupp variant="pohi" onClick={() => kannaSumma(null)}>{t("eesmark.kanna")}</Nupp>
+              </Aken>
+          }
+        </div>
+        <div className="veerg">
+          {/* Kanded kohe "Kanna eesmärki" all: ühisel pealkiri "Kes kui palju pani" ja päises "+ Kutsu" (ka isiklikul, kui on kutsutuid).
+              Iga kanne: kuupäev, kes kandis (ühisel), mitu % eesmärk edasi liikus ja summa, uuemad ees; all kutsutud ja ootel väljakande taotlus */}
+          <Aken
+            pealkiri={yhine ? t("eesmark.kes_pani") : t("eesmark.kanded")}
+            tegevus={(yhine || kutsutud.length > 0) && <Nupp variant="tekst" onClick={() => setKutsuAvatud(true)}><Ikoon nimi="pluss" suurus={16} />{t("eesmark.kutsu")}</Nupp>}
+            sakk={yhine || kutsutud.length > 0}
+          >
+            {kanded.length === 0 && <p className="vaike">{t("eesmark.kandeid_pole")}</p>}
+            {kanded.map(kanne =>
+              <NimekirjaRida
+                key={kanne.id}
+                ikoon={kanne.summa < 0 ? "valja" : "kanna"}
+                nimi={vormindaKuupaev(kanne.kuupaev, keel)}
+                alltekst={(yhine ? (kanne.liige === kandja ? t("eesmark.sina", { nimi: kanne.liige }) : kanne.liige) + " · " : "") + (kanne.summa < 0 ? "−" : "+") + protsendiTekst(kanne.summa) + "%"}
+              >
+                <span className="rida-summa">{vormindaSumma(kanne.summa, keel)}</span>
+              </NimekirjaRida>
+            )}
+
+            {/* Kutsutud, kes pole veel liitunud: esitäht, nimi või e-post, silt "Kutsutud" */}
+            {kutsutud.map(kutsutu =>
+              <div key={kutsutu.nimi} className={"liikme-rida kutsutu id-" + kutsutu.varv}>
+                <span className="liikme-pilt">{kutsutu.nimi.charAt(0).toUpperCase()}</span>
+                <div className="liikme-rida-sisu">
+                  <div className="liikme-rida-ylal">
+                    <span className="kutsutu-nimi">{kutsutu.nimi}</span>
+                    <Silt variant="hall">{t("kutse.kutsutud")}</Silt>
+                  </div>
+                </div>
+              </div>
+            )}
+            {!yhine && kutsutud.length > 0 && <p className="vaike">{t("eesmark.kutsutud_selgitus")}</p>}
+
+            {/* Ootel väljakande taotlus: silt, selgitus, tühistamine ja demorežiimis liikmete nõusolek */}
+            {taotlus &&
+              <div className="eesmark-ootel">
+                <Silt variant="hoiatus" ikoon="aeg">{t("eesmark.ootel")}</Silt>
+                <p>{t("eesmark.ootel_tekst", { summa: vormindaSumma(taotlus.summa, keel), konto: taotluseKonto ? taotluseKonto.nimi : "" })}</p>
+                <div className="eesmark-ootel-nupud">
+                  {DEMOREZIIM && <Nupp variant="teisene" onClick={kinnitaDemo}>{t("eesmark.nousid_demo")}</Nupp>}
+                  <Nupp variant="tekst" onClick={tyhistaTaotlus}>{t("eesmark.tyhista_taotlus")}</Nupp>
+                </div>
+              </div>
+            }
+          </Aken>
+        </div>
+      </div>
 
       {/* Liikme andmed (ühine eesmärk): pilt või esitäht, panus, osa kogutust, kannete arv ja viimane kanne */}
       <AlumineLeht avatud={liigeAvatud !== null} sulge={() => setLiigeAvatud(null)} pealkiri={liigeAvatud ? liigeAvatud.nimi : ""}>

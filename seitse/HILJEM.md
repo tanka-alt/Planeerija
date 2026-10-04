@@ -21,10 +21,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Eesmärkide tühi olek (2j) on disaini järgi (tume täpp käib ringiratast, keskel vahetuvad lõke, ostukorv ja kohvitass). Teised tühjad olekud (vale aadress, filtris pole) on endiselt ühe ikooniga ja täpid ilmuvad ükshaaval ("oota").
 - Ülevaate tühi olek (1b) on tehtud hallina FookusAknana („Alustame ühest kulust“), kui perioodis pole kulusid.
 
-## Teade, lisad
-
-- Teade kaob 5 sekundi pärast ka siis, kui kasutaja on sellel hiire või klaviatuuri fookusega („Võta tagasi“ poole teel). WCAG 2.2.1 järgi võiks taimer peatuda, kui teade on hiire all või fookuses → lisada, kui jääb aega.
-
 ## Tehingu lisamine (AlumineLehe sisu)
 
 - Konto rida: praegu brauseri `<select>` (paistab nagu disainis, aga avaneb brauseri nimekiri). Hiljem võib teha oma valiku paneeli.
@@ -35,7 +31,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Eelarve leht (L2)
 
 - Fookusaknas on disainis „Viis kategooriat kuuest“ sõnadega, praegu numbritega („5 kategooriat 6-st“), sest arvud tulevad andmetest.
-- Veebi paigutus (disain 8 Veeb Eelarve) pole veel tehtud, veebis on praegu mobiili paigutus laiemalt.
+- Veebis kaks veergu (2fr / 1fr): vasakul fookus, kategooriad ja püsikulud, paremal „Viimased 7 päeva“. Disainiga brauseris võrdlemata.
 
 ## Kategooria detail (L3)
 
@@ -45,7 +41,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Eesmärkide leht (L4)
 
-- Veebi paigutus (8 Veeb Eesmargid) pole veel tehtud.
+- Veebis kaardid kolmes veerus (iga kaart koos oma soovituskastiga). Disainiga brauseris võrdlemata.
 
 ## Eesmärgi detail ja kandmine (L5)
 
@@ -54,7 +50,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kanne muudab ainult eesmärgi kogutud summat (ja kasutaja panust) ning konto jääki. Tehingute nimekirja kannet ei lisata ja eelarve numbrid ei muutu.
 - Kandmise paneelis (`EesmargiPopup`) on konto valik brauseri `<select>` (nagu tehingu lisamisel). Hiljem võib teha oma valiku paneeli.
 - Ülevaate kandmise paneelis: kui nimekirjas vajutada „+“, kaob vajutatud nupp ja fookus ei liigu kuhugi kindlasse kohta (Tab viib paneeli esimese nupuni). Võiks viia fookuse pealkirjale või summa väljale.
-- Veebi paigutus (8 Veeb Eesmargid, eesmärgi detail) pole veel tehtud.
+- Veebis kaks võrdset veergu: vasakul kogutud, soovitus ja kuumakse, paremal kanded. Disainiga brauseris võrdlemata.
 
 ## Sisselogimine (L6)
 
@@ -81,10 +77,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Samm 4: fookusaknas on RingiMuster (FookusAken), disainis 2f mustrit pole.
 - Onboarding kirjutab üle palga (esimene püsiv tuluallikas), püsikulud ja kategooriate limiidid; tehingud ja olemasolevad eesmärgid jäävad alles. Püsikulude nimed on eesti keeles (nagu näidisandmetes).
 - Liising ja Kindlustus saavad sisse lülitades `maksepaev: null`; püsikulude lehel on neil „Maksepäev määramata“ ja muutmisel tuleb päev valida.
-
-## Ülevaate leht (Banner)
-
-- Ülevaate bänneri pilt `ulevaade-banner.jpg` → asendada `kertu-banner.jpg`-ga (mõlemad on kaustas `public/pildid/`). Bänner on kasutaja andmetes (`kasutaja.banner`, K2), vahetada ainult näidisandmetes.
 
 ## Valge riba fookusaknas, lisad
 
@@ -125,7 +117,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Tulud (E1)
 
-- Veebi paigutus (8 Veeb Eelarve, Tulud) pole tehtud, veebis on mobiili paigutus laiemalt (nagu Kulude vaates).
+- Veebis kaks veergu (2fr / 1fr): vasakul laekunud, tuluallikad ja suunamine, paremal „Järgmine palk“ ja „Viimased 6 kuud“. Disainiga brauseris võrdlemata.
 - Suunamise valikutes on eesmärgi enda illustratsioon eesmärgi värvis; disainis on joonikoonid kategooria toonis. Eesmärgid on andmete järjekorras (Uus diivan, Lissaboni reis, Puhvrifond); disainis on Puhvrifond enne Lissabonit (R4 järjekord: maas olevad, siis Puhvrifond) → kui vaja, järjestada nagu R4.
 - Tuluallikat saab muuta (Eelarve → „…“ → Tulud ja palgapäev), aga mitte kustutada; „Tuluallikas lisatud“ teatel pole „Võta tagasi“ nuppu.
 - Tulu lisamine ja kinnitamine ei muuda konto jääki (nagu kulude puhul). Suunamine eesmärgile vähendab konto jääki (sama `kanna()` nagu kandmisel).
@@ -227,10 +219,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - R4 kinnitamine Planeeris näitab teadet (nagu R1 ja R3), mitte Tulude kinnituslehte 3d.
 - Mitu R1 kaarti võivad pakkuda sama doonorit; pärast ühe kinnitamist arvutatakse teised uuesti.
 - Lugemata täpp: soovitus loetakse nähtuks, kui Planeeri leht on avatud (localStorage `"nahtudSoovitused"`). R6 täppi ei tekita.
-
-## VeebiPais
-
-- Disainis on „Lisa kulu“ kõrval profiilipilt (44px, ümar, valge ja hall rõngas) → lisada `pildiAadress(kasutaja.pilt)` (`components/pildiAadress.js`).
 
 ## Sisestuslahtrid (T1)
 

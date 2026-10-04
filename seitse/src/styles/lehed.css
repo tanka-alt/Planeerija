@@ -39,6 +39,51 @@
   }
 }
 
+/* Veebis kaks veergu (disain 8 Veeb): mobiilis on .veerud ja .veerg nähtamatud (display: contents, lapsed on otse lehe veerus
+   nagu enne), veebis vasak 2/3 ja parem 1/3; .pooled = pooleks (eesmärgi detail) */
+.veerud,
+.veerg {
+  display: contents;
+}
+
+/* Eelarve mobiilis: kokkuvõte, siis viimased 7 päeva (parem veerg), siis ülejäänu (kategooriad jne); veebis tavaline järjekord */
+.eelarve-veerud .veerg > * {
+  order: 3;
+}
+
+.eelarve-veerud .veerg:first-child > :first-child {
+  order: 1;
+}
+
+.eelarve-veerud .veerg:last-child > * {
+  order: 2;
+}
+
+@media (min-width: 1024px) {
+  .eelarve-veerud .veerg > *,
+  .eelarve-veerud .veerg:first-child > :first-child,
+  .eelarve-veerud .veerg:last-child > * {
+    order: 0;
+  }
+
+  .veerud {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .veerud.pooled {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .veerg {
+    display: flex;
+    flex-direction: column;
+    gap: var(--akende-vahe);
+  }
+}
+
 /* ========== 2. EELARVE ========== */
 /* Kokkuvõte: ülal periood ja päevi jäänud, paremal "Alles" */
 .eelarve-periood {
@@ -3279,6 +3324,17 @@
   }
 }
 
+/* Eesmärkide kaardid: mobiilis üksteise all (plokis kaart ja selle soovitus), veebis kolm veergu (8 Veeb Eesmärgid) */
+.eesmargid-kaardid {
+  display: contents;
+}
+
+.eesmargid-plokk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--akende-vahe);
+}
+
 /* Eesmärkide alumine "Uus eesmärk" ainult mobiilis (veebis on päises "+") */
 .eesmargid-uus {
   display: flex;
@@ -3286,6 +3342,13 @@
 }
 
 @media (min-width: 1024px) {
+  .eesmargid-kaardid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
   .eesmargid-uus {
     display: none;
   }

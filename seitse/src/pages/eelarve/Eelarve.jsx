@@ -122,95 +122,102 @@ function Eelarve() {
 
       {vaade === "kulud" &&
         <>
-          {/* Kokkuvõte: periood, kulutatud ja alles, riba, plaanis */}
-          <FookusAken seeme={2}>
-            <div className="eelarve-periood">
-              <span className="fookus-silt">{perioodTekst}</span>
-              <span className="fookus-vaike">{t("eelarve.paeva_jaanud", { count: paevi })}</span>
-            </div>
-            <div className="fookus-rida">
-              <div>
-                <p className="fookus-silt">{t("eelarve.kulutatud")}</p>
-                <p className="summa-l">{vormindaSumma(kulutatud, keel)}</p>
-              </div>
-              <div className="eelarve-alles">
-                <p className="fookus-vaike">{t("eelarve.alles")}</p>
-                <p className="eelarve-alles-summa">{vormindaSumma(alles, keel)}</p>
-              </div>
-            </div>
-            <Edenemisriba protsent={protsent(kulutatud, plaanis)} variant="valge" />
-            <p className="fookus-vaike">
-              {t("eelarve.plaanis", { summa: vormindaSumma(plaanis, keel) })}{" "}
-              {t("eelarve.piires", { count: piires, kokku: kategooriad.length })}
-            </p>
-          </FookusAken>
+          {/* Veebis kaks veergu (8 Veeb Eelarve): vasakul kokkuvõte, kategooriad, hoiatused, püsikulud; paremal viimased 7 päeva.
+              Mobiilis üks veerg, viimased 7 päeva kohe kokkuvõtte all (CSS order) */}
+          <div className="veerud eelarve-veerud">
+            <div className="veerg">
+              {/* Kokkuvõte: periood, kulutatud ja alles, riba, plaanis */}
+              <FookusAken seeme={2}>
+                <div className="eelarve-periood">
+                  <span className="fookus-silt">{perioodTekst}</span>
+                  <span className="fookus-vaike">{t("eelarve.paeva_jaanud", { count: paevi })}</span>
+                </div>
+                <div className="fookus-rida">
+                  <div>
+                    <p className="fookus-silt">{t("eelarve.kulutatud")}</p>
+                    <p className="summa-l">{vormindaSumma(kulutatud, keel)}</p>
+                  </div>
+                  <div className="eelarve-alles">
+                    <p className="fookus-vaike">{t("eelarve.alles")}</p>
+                    <p className="eelarve-alles-summa">{vormindaSumma(alles, keel)}</p>
+                  </div>
+                </div>
+                <Edenemisriba protsent={protsent(kulutatud, plaanis)} variant="valge" />
+                <p className="fookus-vaike">
+                  {t("eelarve.plaanis", { summa: vormindaSumma(plaanis, keel) })}{" "}
+                  {t("eelarve.piires", { count: piires, kokku: kategooriad.length })}
+                </p>
+              </FookusAken>
 
-          {/* Viimased 7 päeva: iga päeva kulu ribana, pikim riba on suurim päev; ↗ viib kõigi kulude lehele (/tehingud) */}
-          <Aken
-            pealkiri={t("eelarve.viimased_paevad", { count: viimased.paevad.length })}
-            alapealkiri={t("eelarve.kokku", { summa: vormindaSumma(Math.round(viimased.kokku), keel) })}
-            tegevus={<Nupp variant="ikoon" silt={t("eelarve.ava_paevad")} to="/tehingud"><Ikoon nimi="nool_yles" suurus={18} /></Nupp>}
-          >
-            <ul className="paevad">
-              {viimased.paevad.map((paev, i) => {
-                const kuupaev = new Date(paev.kuupaev);
-                const nadalapaev = kuupaev.toLocaleDateString(keel, { weekday: "long" });
-                // "23.9" (inglise keeles "9/23"): päev ja kuu ilma nullideta, järjekord tõlkest
-                const paevKuu = t("eelarve.paev_kuu", { paev: Number(paev.kuupaev.slice(8)), kuu: Number(paev.kuupaev.slice(5, 7)) });
-                return (
-                  <li key={paev.kuupaev} className={i === 0 ? "paev tana" : "paev"}>
-                    <span className="paev-nimi">
-                      <strong>{i === 0 ? t("yldine.tana") : nadalapaev}</strong>
-                      <span>{i === 0 ? nadalapaev + ", " + paevKuu : paevKuu}</span>
-                    </span>
-                    <span className="paev-rada">
-                      <span className="paev-taide" style={{ width: protsent(paev.summa, viimased.suurim) + "%" }}></span>
-                    </span>
-                    <span className="paev-summa">{vormindaSumma(Math.round(paev.summa), keel)}</span>
-                  </li>
-                )
+              {/* Kategooriad kahes veerus; päises "+ Lisa kategooria" (disain 1c) */}
+              <div className="eelarve-kategooriad-pais">
+                <h3>{t("eelarve.kategooriad")}</h3>
+                <Nupp variant="lisa" onClick={() => setLisaAvatud(true)}>{t("kategooriad_leht.lisa")}</Nupp>
+              </div>
+              <div className="kategooriad-ruudustik">
+                {read.map(rida =>
+                  <KategooriaRuut
+                    key={rida.id}
+                    id={rida.id}
+                    ikoon={rida.ikoon}
+                    nimi={rida.nimi}
+                    kulutatud={rida.kulutatud}
+                    limiit={rida.limiit}
+                    protsent={protsent(rida.kulutatud, rida.limiit)}
+                    ule={rida.ule}
+                  />
+                )}
+              </div>
+
+              {/* Üle plaani: iga kategooria oma aknas. Kui R1 soovitus on aktiivne, on see soovituse kast
+                  (silt "Soovitus", kollane hüüumärk, soovitus, vihjerida → vestlus), muidu ainult fakt. R2 (limiit läheneb) samuti kastina */}
+              {ulePlaanis.map(rida => {
+                const soovitus = aktiivsedSoovitused.find(el => el.id === "r1-" + rida.id);
+                return soovitus
+                  ? <PlaneerijaSoovitusKast key={rida.id} soovitus={soovitus} />
+                  : <Aken key={rida.id}>
+                      <HoiatusTeade>
+                        {t("eelarve.ule_plaani_tekst", { kategooria: rida.nimi, summa: vormindaSumma(rida.ule, keel) })}
+                      </HoiatusTeade>
+                    </Aken>
               })}
-            </ul>
-          </Aken>
+              {aktiivsedSoovitused.filter(soovitus => soovitus.reegel === "R2").map(soovitus =>
+                <PlaneerijaSoovitusKast key={soovitus.id} soovitus={soovitus} />
+              )}
 
-          {/* Kategooriad kahes veerus; päises "+ Lisa kategooria" (disain 1c) */}
-          <div className="eelarve-kategooriad-pais">
-            <h3>{t("eelarve.kategooriad")}</h3>
-            <Nupp variant="lisa" onClick={() => setLisaAvatud(true)}>{t("kategooriad_leht.lisa")}</Nupp>
+              {/* Püsikulud kategooriate all: päises "+ Lisa püsikulu", rida avab muutmise */}
+              <PysikuludNimekiri pealkiri={t("pysikulud.pealkiri")} />
+            </div>
+            <div className="veerg">
+              {/* Viimased 7 päeva: iga päeva kulu ribana, pikim riba on suurim päev; ↗ viib kõigi kulude lehele (/tehingud) */}
+              <Aken
+                pealkiri={t("eelarve.viimased_paevad", { count: viimased.paevad.length })}
+                alapealkiri={t("eelarve.kokku", { summa: vormindaSumma(Math.round(viimased.kokku), keel) })}
+                tegevus={<Nupp variant="ikoon" silt={t("eelarve.ava_paevad")} to="/tehingud"><Ikoon nimi="nool_yles" suurus={18} /></Nupp>}
+              >
+                <ul className="paevad">
+                  {viimased.paevad.map((paev, i) => {
+                    const kuupaev = new Date(paev.kuupaev);
+                    const nadalapaev = kuupaev.toLocaleDateString(keel, { weekday: "long" });
+                    // "23.9" (inglise keeles "9/23"): päev ja kuu ilma nullideta, järjekord tõlkest
+                    const paevKuu = t("eelarve.paev_kuu", { paev: Number(paev.kuupaev.slice(8)), kuu: Number(paev.kuupaev.slice(5, 7)) });
+                    return (
+                      <li key={paev.kuupaev} className={i === 0 ? "paev tana" : "paev"}>
+                        <span className="paev-nimi">
+                          <strong>{i === 0 ? t("yldine.tana") : nadalapaev}</strong>
+                          <span>{i === 0 ? nadalapaev + ", " + paevKuu : paevKuu}</span>
+                        </span>
+                        <span className="paev-rada">
+                          <span className="paev-taide" style={{ width: protsent(paev.summa, viimased.suurim) + "%" }}></span>
+                        </span>
+                        <span className="paev-summa">{vormindaSumma(Math.round(paev.summa), keel)}</span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </Aken>
+            </div>
           </div>
-          <div className="kategooriad-ruudustik">
-            {read.map(rida =>
-              <KategooriaRuut
-                key={rida.id}
-                id={rida.id}
-                ikoon={rida.ikoon}
-                nimi={rida.nimi}
-                kulutatud={rida.kulutatud}
-                limiit={rida.limiit}
-                protsent={protsent(rida.kulutatud, rida.limiit)}
-                ule={rida.ule}
-              />
-            )}
-          </div>
-
-          {/* Üle plaani: iga kategooria oma aknas. Kui R1 soovitus on aktiivne, on see soovituse kast
-              (silt "Soovitus", kollane hüüumärk, soovitus, vihjerida → vestlus), muidu ainult fakt. R2 (limiit läheneb) samuti kastina */}
-          {ulePlaanis.map(rida => {
-            const soovitus = aktiivsedSoovitused.find(el => el.id === "r1-" + rida.id);
-            return soovitus
-              ? <PlaneerijaSoovitusKast key={rida.id} soovitus={soovitus} />
-              : <Aken key={rida.id}>
-                  <HoiatusTeade>
-                    {t("eelarve.ule_plaani_tekst", { kategooria: rida.nimi, summa: vormindaSumma(rida.ule, keel) })}
-                  </HoiatusTeade>
-                </Aken>
-          })}
-          {aktiivsedSoovitused.filter(soovitus => soovitus.reegel === "R2").map(soovitus =>
-            <PlaneerijaSoovitusKast key={soovitus.id} soovitus={soovitus} />
-          )}
-
-          {/* Püsikulud kategooriate all: päises "+ Lisa püsikulu", rida avab muutmise */}
-          <PysikuludNimekiri pealkiri={t("pysikulud.pealkiri")} />
         </>
       }
 

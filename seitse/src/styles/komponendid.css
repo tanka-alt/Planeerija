@@ -455,6 +455,38 @@ input[inputmode="decimal"]:focus::placeholder {
   gap: 14px;
 }
 
+/* Profiilipilt päise paremas servas (disain 8 Veeb): 44px ümar, valge ja hall rõngas; pildita esitäht kasutaja värvis */
+.veebi-profiil {
+  display: flex;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--aken), 0 0 0 3px var(--katkendjoon);
+  overflow: hidden;
+}
+
+.veebi-profiil img,
+.veebi-profiil .konto-taht {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.veebi-profiil .konto-taht {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--id-pind);
+  font-family: var(--font-pealkiri);
+  font-weight: 700;
+}
+
+.veebi-profiil:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 4px;
+}
+
 /* Kuupäeva esimene täht suurena: "Kolmapäev, 23. september" */
 .veebi-kuupaev {
   color: var(--tekst-hall);

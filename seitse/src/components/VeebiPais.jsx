@@ -1,4 +1,4 @@
-// VeebiPais.jsx – veebi ülemine päis: logo ja kuupäev, menüü, "Lisa kulu" (nähtav alates 1024px)
+// VeebiPais.jsx – veebi ülemine päis: logo ja kuupäev, menüü, "Lisa kulu" ja profiilipilt (link Kontole) (nähtav alates 1024px)
 import { useContext, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -8,11 +8,12 @@ import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 import Taepiring from "./Taepiring";
 import LisaTehing from "./LisaTehing";
+import { pildiAadress } from "./pildiAadress";
 
 function VeebiPais() {
   const { t, i18n } = useTranslation();
   const { pathname } = useLocation();
-  const { tana, lugemata } = useContext(EelarveContext);
+  const { tana, lugemata, kasutaja } = useContext(EelarveContext);
 
   // "Lisa kulu" paneel avatud või kinni
   const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
@@ -59,9 +60,15 @@ function VeebiPais() {
             )}
           </nav>
 
-          {/* Paremal kiirtegevus */}
+          {/* Paremal kiirtegevus ja profiilipilt (pildita esitäht kasutaja värvis), mis viib Kontole */}
           <div className="veebi-pais-parem">
             <Nupp variant="lisa" onClick={() => setLisaKuluAvatud(true)}>{t("yldine.lisa_kulu")}</Nupp>
+            <Link to="/konto" className="veebi-profiil" aria-label={t("menyy.konto")}>
+              {kasutaja.pilt
+                ? <img src={pildiAadress(kasutaja.pilt)} alt="" />
+                : <span className={"konto-taht id-" + kasutaja.varv} aria-hidden="true">{kasutaja.nimi.slice(0, 1)}</span>
+              }
+            </Link>
           </div>
         </div>
       </header>

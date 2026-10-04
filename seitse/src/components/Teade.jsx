@@ -7,7 +7,7 @@ import Nupp from "./Nupp";
 
 function Teade() {
   const { t } = useTranslation();
-  const { teade, peidaTeade } = useContext(TeadeContext);
+  const { teade, peidaTeade, setPeatatud } = useContext(TeadeContext);
 
   // Võta tagasi: peida teade ja tee tagasivõtmine (see võib näidata uue teate)
   function votaTagasi() {
@@ -20,7 +20,8 @@ function Teade() {
   return (
     <div className="teade-ala" role="status" aria-live="polite">
       {teade &&
-        <div className="teade">
+        <div className="teade" onMouseEnter={() => setPeatatud(true)} onMouseLeave={() => setPeatatud(false)}
+          onFocus={() => setPeatatud(true)} onBlur={() => setPeatatud(false)}>
           <span className="teade-ikoon"><Ikoon nimi="linnuke" suurus={18} /></span>
           <p className="teade-tekst">{teade.tekst}</p>
           {teade.tagasi && <Nupp variant="tekst" onClick={votaTagasi}>{t("teade.vota_tagasi")}</Nupp>}
