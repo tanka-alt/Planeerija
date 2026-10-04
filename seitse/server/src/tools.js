@@ -44,7 +44,7 @@ export const tooriistad = [
   },
   {
     name: "kas_saan_osta",
-    description: "Reegel R8 (ost): kust tuleb raha ostuks. Kohe vaja: vaba sääst (lisatulu, säästukonto) → tähtajata eesmärgid → isiklikud tähtajaga eesmärgid → selle kuu ülejääk → limiitide kärbe. Plaanin N kuuga: vaba sääst → kuine ülejääk × kuud → eesmärgid. Tulemus kohe / eesmark (kaart Kinnita) / puudu / pikem_aeg (kaart, kinnitada ei saa) / kusi_aega (küsi, millal vaja) / vale_summa ning valmis lause ja nupud. Puuduvad väärtused (summa, nimi, kuud, kohe) võetakse sama vestluse eelmisest ostust.",
+    description: "Reegel R8 (ost või kogumine millegi jaoks, nt korteri sissemakse): kust tuleb raha ostuks. Kohe vaja: vaba sääst (lisatulu, säästukonto) → tähtajata eesmärgid → isiklikud tähtajaga eesmärgid → selle kuu ülejääk → limiitide kärbe. Plaanin N kuuga: vaba sääst → kuine ülejääk × kuud → eesmärgid. Tulemus kohe / eesmark (kaart Kinnita) / puudu / pikem_aeg (kaart, kinnitada ei saa) / kusi_aega (küsi, millal vaja) / vale_summa ning valmis lause ja nupud. Puuduvad väärtused (summa, nimi, kuud, kohe) võetakse sama vestluse eelmisest ostust.",
     parameters: {
       type: "object",
       properties: {
@@ -281,7 +281,7 @@ function kas_saan_osta(args, kokkuvote, lisad) {
   lisad.ost = { ...soov, nimi: (args.nimi || "").trim() || (sama && eelmine.nimi) || "" };
   // Summat pole veel öeldud: täpsustav küsimus (nimi ja kiirus jäävad meelde)
   if (!summa) {
-    return { lause: "Kui palju see maksab? Kirjuta summa eurodes, näiteks 479 €.", nupud: [], tulemus: "kusi_summat" };
+    return { lause: "Kui suur summa sul selleks vaja on? Kirjuta see eurodes, näiteks 479 €.", nupud: [], tulemus: "kusi_summat" };
   }
   const r = ost(soov, ostuSeis(kokkuvote, kokkuvote.eesmargid, kokkuvote.lisatulud || [], kokkuvote.saastud));
   const vastus = ostuLause(nimi, r, null);

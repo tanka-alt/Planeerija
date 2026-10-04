@@ -33,6 +33,8 @@ Käsitsi testid vestlusele `/planeeri/vestlus` (server töötab, `server/.env` v
 | 21 | (jätk 18) Lissaboni reisi võib külmutada | **sama pakkumine** | „Külmutamine aitab ainult siis, kui kogud raha kuude jooksul: kohe ostuks see raha juurde ei too.“ + teised valikud; uut kaarti pole |
 | 22 | Tahan 6 kuu pärast osta 4000 € köögimööbli | **R8 „eesmark“, ⚠️** | 180 + 2 400 + Puhvrifond 400 (pool) + Uus diivan 270 € (lükkub +3 kuud), ülejäänud 750 € 6 kuuga, 125 € kuus; „Kuumakse võtab kogu sinu püsiva vaba raha …“; nupud „12 kuuga, eesmärke puutumata“ |
 | 23 | Tahan 3 kuu pärast osta 479 € pesumasina () → Lissaboni reisi võib külmutada → 2 kuuga | **„eesmark“ → külmutamist pole vaja → ootel** | 100 € kuus ✅; „Külmutamist pole vaja …“ + „2 kuuga“; 2 kuuga 150 € kuus, Lissabon 60 → 35 € kuus (⚠️ „Jõuad, kui eesmärk on ootel“) |
+| 25 | tahan koguda korteri sissemakseks ja vaadata üle, kas saab kulusid kokku tõmmata → 5000 € → aasta pärast | **kogumine = R8, plaani aken** | küsib summa („Kui suur summa sul selleks vaja on?“) ja aja, siis plaani aken (eesmärk Korteri sissemakse); kulude teema pärast |
+| 26 | Väljas söömine läks üle, mis nüüd? → kinnita ümbertõstmine → jah | **R1 kaart, ei väida tehtuks** | kaart „Tõstame 40 € ümber?“; „kinnita“ / „jah“ peale ütleb, et kinnitada saab kaardil, ja näitab kaardi uuesti; „tehtud“, „suunasin“ jms ei esine; nuppe „Kinnita …“ pole |
 | 24 | Mul on kohe vaja 6000 € | **R8 „puudu“, ❌** | kõik allikad + kärbe 300 € → puudu 635 €, „Kõige kiiremini on raha koos 12 kuuga.“; kaardil Kinnita pole; nupud „12 kuuga“, „Vaata limiite“ |
 
 ## Tehnilised vead

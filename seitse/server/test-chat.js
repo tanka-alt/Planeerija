@@ -20,6 +20,7 @@ const kokkuvote = {
     { id: 2, nimi: "Lissaboni reis", sihtsumma: 2400, kogutud: 960, tahtaeg: "2027-05-01", plaanitudKuus: 60, liikmeid: 3, peatatudKuni: null },
     { id: 3, nimi: "Puhvrifond", sihtsumma: 2000, kogutud: 800, tahtaeg: null, plaanitudKuus: 0, liikmeid: 0, peatatudKuni: null }
   ],
+  soovitused: [{ id: "r1-valjas_soomine", reegel: "R1", tekst: "Väljas söömine läks plaanist üle 40 € võrra. Riided jäi sel perioodil 100 € puutumata. Tõstame 40 € ümber?" }],
   plaanid: JSON.parse(process.env.PLAANID || "[]")
 };
 

@@ -40,7 +40,8 @@ function eraldaNupud(tekst) {
   const indeks = read.findIndex(rida => /^\s*NUPUD\s*:/i.test(rida));
   let nupud = [];
   if (indeks >= 0) {
-    nupud = read[indeks].replace(/^\s*NUPUD\s*:/i, "").split("|").map(nupp => nupp.trim()).filter(Boolean).slice(0, 3);
+    // Kinnitamise nupud ("Kinnita …") eemaldatakse: kinnitada saab ainult kaardil, nupp saadaks lihtsalt teksti
+    nupud = read[indeks].replace(/^\s*NUPUD\s*:/i, "").split("|").map(nupp => nupp.trim()).filter(nupp => nupp && !/^kinnita/i.test(nupp)).slice(0, 3);
     read.splice(indeks);
   }
   return { tekst: read.join("\n").replace(/\*/g, "").trim(), nupud };
