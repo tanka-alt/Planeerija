@@ -66,10 +66,9 @@ function Ylevaade() {
 
   return (
     <div className="leht ylevaade">
-      {/* Mobiili päis: kuupäev ja menüü (veebis on kuupäev ülemises päises) */}
+      {/* Mobiili päis: kuupäev (veebis on kuupäev ülemises päises) */}
       <div className="ylevaade-pais">
         <span className="ylevaade-kuupaev">{tanaTekst}</span>
-        <Nupp variant="ikoon" silt={t("yldine.menyy")}><Ikoon nimi="menyy" suurus={20} /></Nupp>
       </div>
 
       {/* Tervitus ja päevi palgapäevani */}

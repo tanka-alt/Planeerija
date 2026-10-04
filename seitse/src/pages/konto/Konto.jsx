@@ -52,10 +52,7 @@ function Konto() {
 
   return (
     <div className="leht konto">
-      <Pais
-        pealkiri={t("konto.pealkiri")}
-        parem={<Nupp variant="ikoon" silt={t("yldine.menyy")}><Ikoon nimi="menyy" suurus={20} /></Nupp>}
-      />
+      <Pais pealkiri={t("konto.pealkiri")} />
 
       {/* Profiil: bänner, pilt, nimi ja e-post; muutmise nupud tulevad etapis 3 */}
       <section className="konto-profiil">

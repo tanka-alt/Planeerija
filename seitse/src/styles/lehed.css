@@ -295,11 +295,6 @@
   text-transform: uppercase;
 }
 
-.ylevaade-pais .nupp-ikoon {
-  background: var(--aken);
-  box-shadow: none;
-}
-
 /* Tervitus ja palgapäeva pill */
 .ylevaade-tervitus {
   display: flex;
