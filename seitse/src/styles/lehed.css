@@ -532,7 +532,7 @@
 .vestlus > .vestlus-sisend {
   position: sticky;
   bottom: 16px;
-  margin-top: 12px;
+  margin-top: 20px;
 }
 
 .vestlus-sisend:focus-within {

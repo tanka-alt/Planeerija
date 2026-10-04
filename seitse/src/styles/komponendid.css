@@ -969,6 +969,7 @@ input[inputmode="decimal"]:focus::placeholder {
 
 /* Kera ikooniga hingab vaikselt kogu aeg (disain corebreath), nagu laadijal */
 .taepiring-taitub .taepiring-kera {
+  will-change: transform;
   animation: taepiring-hingab 2.4s ease-in-out infinite;
 }
 
@@ -978,6 +979,7 @@ input[inputmode="decimal"]:focus::placeholder {
   position: absolute;
   display: flex;
   opacity: 0;
+  will-change: transform, opacity;
   animation: taepiring-vahetuv 7.2s linear infinite;
 }
 
@@ -1034,7 +1036,9 @@ input[inputmode="decimal"]:focus::placeholder {
   }
 }
 
+/* will-change: kera eraldi kihile, et väike suurenemine (4%) oleks sujuv, mitte pikslisammudega hakkiv */
 .taepiring-motleb .taepiring-kera {
+  will-change: transform;
   animation: taepiring-hingab 2.4s ease-in-out infinite;
 }
 

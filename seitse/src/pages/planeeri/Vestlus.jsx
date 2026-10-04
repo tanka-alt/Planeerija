@@ -282,7 +282,7 @@ function Vestlus() {
     kiirvastused: [t("vestlus.nupp_ost"), t("vestlus.nupp_eesmargid"), t("vestlus.nupp_lisatulu")]
   };
 
-  // Uus sõnum või mõtlemine: keri lõppu
+  // Uus sõnum või mõtlemine: keri lehe lõppu (sisestuskasti alla), et viimane sõnum jääks tervikuna kasti kohale
   useEffect(() => {
     lopuRef.current.scrollIntoView({ block: "end" });
   }, [vestlus.sonumid.length, motleb]);
@@ -319,7 +319,6 @@ function Vestlus() {
 
         {/* Mõtleb (ainult päringu ajal) */}
         {motleb && <VestluseSonum sonum={{ kes: "planeerija", olek: "motleb" }} />}
-        <div ref={lopuRef}></div>
       </div>
 
       {/* Sisestusväli ja saatmisnupp ekraani allservas */}
@@ -328,6 +327,7 @@ function Vestlus() {
         <input id="vestlus-sisend" ref={sisendRef} type="text" autoComplete="off" placeholder={t("vestlus.kirjuta")} />
         <Nupp variant="ikoon" type="submit" silt={t("vestlus.saada")}><Ikoon nimi="kanna" suurus={20} /></Nupp>
       </form>
+      <div ref={lopuRef}></div>
     </div>
   )
 }
