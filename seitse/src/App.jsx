@@ -28,6 +28,7 @@ import Vestlus from "./pages/planeeri/Vestlus";
 import Plaanid from "./pages/planeeri/Plaanid";
 import Naidised from "./pages/naidised/Naidised";
 import Konto from "./pages/konto/Konto";
+import Profiil from "./pages/konto/Profiil";
 import Kategooriad from "./pages/eelarve/Kategooriad";
 
 function App() {
@@ -82,6 +83,7 @@ function App() {
         <Route path="/planeeri/:teema" element={<PlaneerijaVoog />} />
         <Route path="/planeeri/:teema/:samm" element={<PlaneerijaVoog />} />
         <Route path="/konto" element={<Konto />} />
+        <Route path="/konto/profiil" element={<Profiil />} />
         <Route path="/kategooriad" element={<Kategooriad />} />
 
         {/* Komponentide näidised (menüüs linki pole) */}

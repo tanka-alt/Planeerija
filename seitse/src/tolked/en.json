@@ -222,6 +222,12 @@
     "valja_pealkiri": "Log out?",
     "valja_tekst": "You can log back in any time with the same email."
   },
+  "profiil": {
+    "pealkiri": "Edit profile",
+    "banner": "Overview banner",
+    "banner_tekst": "Image at the top of the Overview. Without an image, a pattern is shown.",
+    "salvestatud": "Profile saved."
+  },
   "kategooria": {
     "pealkiri": "Category",
     "tehingud": "Transactions",

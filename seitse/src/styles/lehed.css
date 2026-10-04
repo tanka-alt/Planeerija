@@ -2679,8 +2679,51 @@
   border-radius: 12px;
 }
 
+/* Konto bänner on Banner komponent: täidab raami (raam ja raadius on .konto-banner'il) */
+.konto-banner .banner {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+/* Profiili muutmine (K2): 112px pilt keskel, pliiats paremal all; nimi ja e-post aknas; bänneri eelvaade */
+.profiil-pilt {
+  position: relative;
+  align-self: center;
+  width: 112px;
+  height: 112px;
+  margin: 8px 0;
+}
+
+.profiil-pilt img,
+.profiil-pilt .konto-taht {
+  width: 112px;
+  height: 112px;
+  border: 4px solid var(--aken);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--katkendjoon);
+  object-fit: cover;
+}
+
+.profiil-pilt .pildi-nupp {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.profiil-valjad {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 @media (min-width: 1024px) {
-  .konto {
+  .konto,
+  .profiil {
     max-width: 640px;
   }
 }

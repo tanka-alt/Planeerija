@@ -10,6 +10,7 @@ const kasutaja = {
   palgapaev: 10,
   varv: "roosa",
   pilt: "kertu.jpg",
+  banner: "ulevaade-banner.jpg",
   alustatud: true
 };
 

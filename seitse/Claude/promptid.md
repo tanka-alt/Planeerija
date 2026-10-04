@@ -96,6 +96,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] K6a lisa: Planeerija plaanid (R8 ost → eesmärk püsivast rahast, lisatulu kohe, eesmärkide prioriteet ja ootele panek; plaanide ajalugu /planeeri/plaanid seadetest, „Muuda“ vestluses; reeglid eraldi failis PlaneerijaReeglid.md)
 - [x] K6a parandus: R8 allikate ahel (kohe vaja / plaanin; vaba sääst, eesmärgid, ülejääk, kärbe „Kärbi“; täpsustavad küsimused; jätkuküsimused mäletavad ostu, sama pakkumist ei korrata; kaardil olek ✅/⚠️/❌ ja read; külmutamise ja nime vead parandatud)
 - [x] K6b Server Renderisse (Render planeerija.onrender.com, Vercel VITE_PLANEERIJA_URL, CORS Verceli aadressiga, UptimeRobot /health; CLAUDE.md lõik „Server“)
+- [x] K2 Konto: profiil (/konto/profiil: pilt, nimi, e-post, Ülevaate bänner pilt või muster; Konto pliiatsid ja rida „Profiil“; uus eesnimi ka eesmärkide liikmetesse ja kannetesse; Teade + „Võta tagasi“)
 
 ---
 
@@ -105,16 +106,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 
 Tehakse ainult siis, kui etapp 2 (sh E9b) on valmis ja testitud. Järjekord on tähtsuse järgi: kui aeg saab otsa, jääb lõpp ära.
 Iga prompti juurde käib: vaata disainist (ekraanid leiad disain/0 Sisukord.dc.html failist); kasutaja viimased soovid kehtivad disaini ees; kui midagi on ebaselge, küsi enne. Kasutajale on assistent alati "Planeerija". Kasuta olemasolevaid komponente.
-
-### [ ] K2 Konto: profiil
-
-```
-Konto lehe profiil (disain/7 Profiil.dc.html). Profiili rida Konto lehel ei ole enam "Tulekul".
-- Profiil: pilt, nimi, e-post, bänneri pildi vahetus Ülevaate jaoks (banner on ainult visuaal: pilt või RingiMuster). "Salvesta" + Teade.
-- Muudetud nimi peab kajastuma ka seal, kus kasutaja nimi juba esineb (ühiste eesmärkide liikmed, kannete nimekiri).
-- Privaatsusrežiim jääb Konto lehel "Tulekul" sildiga, seda ei tehta.
-- Arvesta T6-ga: Kontos ei ole enam "Kategooriad" ega "Sissetulek ja palgapäev" (need on Eelarve "…" all), "Püsikulud" viib Eelarve → Kulud. Neid tagasi ei tooda.
-```
 
 ### [ ] K4 Konto: teavitused ja andmed
 

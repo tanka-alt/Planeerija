@@ -9,6 +9,7 @@ import { kutseOsa, muudetudPanus } from "../../arvutused/eesmargid";
 import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import Banner from "../../components/Banner";
+import { pildiAadress } from "../../components/pildiAadress";
 import Edenemisriba from "../../components/Edenemisriba";
 import FookusAken from "../../components/FookusAken";
 import Taepiring from "../../components/Taepiring";
@@ -89,7 +90,7 @@ function Kutse() {
       <div className="kutse-banner">
         <Banner pilt={eesmark.pilt} varv={eesmark.varv} seeme={eesmark.ikoon} />
         <span className="kutse-kutsuja">
-          <img src={"/pildid/" + kasutaja.pilt} alt="" />
+          {kasutaja.pilt && <img src={pildiAadress(kasutaja.pilt)} alt="" />}
           {t("kutse.kutsus", { nimi: kutsuja })}
         </span>
       </div>

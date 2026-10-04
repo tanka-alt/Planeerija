@@ -1,4 +1,5 @@
-// Konto.jsx – profiil ja seaded (disain 2u): pilt, nimi ja e-post, keele valik, logi välja; ülejäänud read on "Tulekul" (etapp 3)
+// Konto.jsx – profiil ja seaded (disain 2u): bänner, pilt, nimi ja e-post (muutmine /konto/profiil), keele valik, logi välja;
+// ülejäänud read on "Tulekul" (etapp 3)
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -10,6 +11,8 @@ import Ikoon from "../../components/Ikoon";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import AlumineLeht from "../../components/AlumineLeht";
 import KinnitusDialoog from "../../components/KinnitusDialoog";
+import Banner from "../../components/Banner";
+import { pildiAadress } from "../../components/pildiAadress";
 
 // Keeled, mida saab valida (nimi alati oma keeles)
 const keeled = [
@@ -54,18 +57,18 @@ function Konto() {
     <div className="leht konto">
       <Pais pealkiri={t("konto.pealkiri")} />
 
-      {/* Profiil: bänner, pilt, nimi ja e-post; muutmise nupud tulevad etapis 3 */}
+      {/* Profiil: bänner (sama mis Ülevaates), pilt, nimi ja e-post; pliiatsid viivad profiili muutmisele */}
       <section className="konto-profiil">
         <div className="konto-banner">
-          <img src="/pildid/ulevaade-banner.jpg" alt="" />
-          <span className="konto-muuda"><Nupp variant="ikoon" silt={t("konto.muuda_bannerit")} keelatud><Ikoon nimi="pliiats" suurus={16} /></Nupp></span>
+          <Banner pilt={kasutaja.banner} asetus="center 58%" varv={kasutaja.varv} seeme="kasutaja" />
+          <span className="konto-muuda"><Nupp variant="ikoon" silt={t("konto.muuda_bannerit")} to="/konto/profiil"><Ikoon nimi="pliiats" suurus={16} /></Nupp></span>
         </div>
         <div className="konto-pilt">
           {kasutaja.pilt
-            ? <img src={"/pildid/" + kasutaja.pilt} alt="" />
+            ? <img src={pildiAadress(kasutaja.pilt)} alt="" />
             : <span className={"konto-taht id-" + kasutaja.varv} aria-hidden="true">{kasutaja.nimi.slice(0, 1)}</span>
           }
-          <span className="konto-muuda"><Nupp variant="ikoon" silt={t("konto.muuda_pilti")} keelatud><Ikoon nimi="pliiats" suurus={16} /></Nupp></span>
+          <span className="konto-muuda"><Nupp variant="ikoon" silt={t("konto.muuda_pilti")} to="/konto/profiil"><Ikoon nimi="pliiats" suurus={16} /></Nupp></span>
         </div>
         <h2>{kasutaja.nimi}</h2>
         <p className="konto-epost">{kasutaja.epost}</p>
@@ -73,7 +76,7 @@ function Konto() {
 
       <h3 className="konto-ruhm">{t("konto.ruhm_konto")}</h3>
       <div className="konto-read">
-        {tulekul("konto", t("konto.profiil"))}
+        <NimekirjaRida ikoon="konto" nimi={t("konto.profiil")} nool to="/konto/profiil" />
         {tulekul("lukk", t("konto.turvalisus"))}
       </div>
 

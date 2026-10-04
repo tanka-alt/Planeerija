@@ -80,7 +80,7 @@ function Ylevaade() {
         </span>
       </div>
 
-      <Banner pilt="ulevaade-banner.jpg" asetus="center 58%" />
+      <Banner pilt={kasutaja.banner} asetus="center 58%" varv={kasutaja.varv} seeme="kasutaja" />
 
       {/* Veebis kaks veergu: vasakul "Sel perioodil", paremal kiirtegevused ja eesmärgid */}
       <div className="ylevaade-ruudustik">

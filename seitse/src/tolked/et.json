@@ -222,6 +222,12 @@
     "valja_pealkiri": "Logi välja?",
     "valja_tekst": "Saad igal ajal sama e-postiga tagasi sisse logida."
   },
+  "profiil": {
+    "pealkiri": "Muuda profiili",
+    "banner": "Ülevaate bänner",
+    "banner_tekst": "Pilt Ülevaate ülaosas. Ilma pildita on seal muster.",
+    "salvestatud": "Profiil salvestatud."
+  },
   "kategooria": {
     "pealkiri": "Kategooria",
     "tehingud": "Tehingud",

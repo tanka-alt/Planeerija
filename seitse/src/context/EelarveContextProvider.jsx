@@ -21,7 +21,8 @@ function EelarveContextProvider({ children }) {
   const tana = DEMOREZIIM ? naidisandmed.tana : isoKuupaev(nyyd.getFullYear(), nyyd.getMonth() + 1, nyyd.getDate());
 
   // Andmed localStorage'ist, kui neid seal pole, siis Kertu näidisandmed
-  const [kasutaja, setKasutaja] = useState(JSON.parse(localStorage.getItem("kasutaja")) || naidisandmed.kasutaja);
+  // Varem salvestatud kasutajal pole bänneri välja: siis näidisandmete bänner (null = muster)
+  const [kasutaja, setKasutaja] = useState({ banner: naidisandmed.kasutaja.banner, ...(JSON.parse(localStorage.getItem("kasutaja")) || naidisandmed.kasutaja) });
   const [kategooriad, setKategooriad] = useState(JSON.parse(localStorage.getItem("kategooriad")) || naidisandmed.kategooriad);
   const [pysikulud, setPysikulud] = useState(JSON.parse(localStorage.getItem("pysikulud")) || naidisandmed.pysikulud);
   const [tuluallikad, setTuluallikad] = useState(JSON.parse(localStorage.getItem("tuluallikad")) || naidisandmed.tuluallikad);
@@ -387,7 +388,7 @@ function EelarveContextProvider({ children }) {
   // Palgapäev 10 ja Palgakonto on vaikimisi, et lehed töötaksid; alustamine määrab palgapäeva, tulud, püsikulud ja limiidid
   function looKonto(nimi, epost) {
     const andmed = {
-      kasutaja: { nimi, epost, palgapaev: 10, varv: "roosa", pilt: null, alustatud: false },
+      kasutaja: { nimi, epost, palgapaev: 10, varv: "roosa", pilt: null, banner: null, alustatud: false },
       kategooriad: [],
       pysikulud: [],
       tuluallikad: [],
@@ -429,6 +430,31 @@ function EelarveContextProvider({ children }) {
       localStorage.setItem("tehingud", JSON.stringify(alles));
       return alles;
     });
+  }
+
+  // Profiili muutmine (K2): nimi, e-post, pilt, bänner. Eesmärkidel on kasutaja eesnimi (liikmed, kanded), seega uus eesnimi
+  // läheb ka sinna. Tagastab endised väärtused ("Võta tagasi" = muudaProfiili(endised))
+  function muudaProfiili(muutused) {
+    const endised = { nimi: kasutaja.nimi, epost: kasutaja.epost, pilt: kasutaja.pilt, banner: kasutaja.banner };
+    const vana = kasutaja.nimi.split(" ")[0];
+    const uus = muutused.nimi.split(" ")[0];
+    setKasutaja(vanaKasutaja => {
+      const uusKasutaja = { ...vanaKasutaja, ...muutused };
+      localStorage.setItem("kasutaja", JSON.stringify(uusKasutaja));
+      return uusKasutaja;
+    });
+    if (vana !== uus) {
+      setEesmargid(vanad => {
+        const uued = vanad.map(eesmark => ({
+          ...eesmark,
+          liikmed: eesmark.liikmed.map(liige => liige.nimi === vana ? { ...liige, nimi: uus } : liige),
+          kanded: (eesmark.kanded || []).map(kanne => kanne.liige === vana ? { ...kanne, liige: uus } : kanne)
+        }));
+        localStorage.setItem("eesmargid", JSON.stringify(uued));
+        return uued;
+      });
+    }
+    return endised;
   }
 
   // Kannab summa kontolt eesmärgile: eesmärgi kogutud (ühisel eesmärgil ka kasutaja panus) suureneb, konto jääk väheneb.
@@ -714,6 +740,7 @@ function EelarveContextProvider({ children }) {
       logiSisse,
       logiValja,
       looKonto,
+      muudaProfiili,
       lisaTehing,
       kustutaTehing,
       kanna,

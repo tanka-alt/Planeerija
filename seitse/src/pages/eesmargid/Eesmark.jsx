@@ -8,6 +8,7 @@ import { kuidTahtajani, plaanitudKokku, eesmargiStaatus, vahepunkt, puudu, soovi
 import { protsent, vormindaSumma, vormindaKuupaev, lisaKuid } from "../../arvutused/yldine";
 import { uuemEnne } from "../../arvutused/eelarve";
 import Pais from "../../components/Pais";
+import { pildiAadress } from "../../components/pildiAadress";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
 import PlaneerijaSoovitusKast from "../../components/PlaneerijaSoovitusKast";
@@ -400,7 +401,7 @@ function Eesmark() {
             <Aken>
               <div className={"liikme-info id-" + liigeAvatud.varv}>
                 <span className="liikme-pilt">
-                  {liigeAvatud.nimi === kandja ? <img src={"/pildid/" + kasutaja.pilt} alt="" /> : liigeAvatud.nimi.charAt(0)}
+                  {liigeAvatud.nimi === kandja && kasutaja.pilt ? <img src={pildiAadress(kasutaja.pilt)} alt="" /> : liigeAvatud.nimi.charAt(0)}
                 </span>
                 <div>
                   <p className="liikme-info-nimi">{liigeAvatud.nimi === kandja ? t("eesmark.sina", { nimi: liigeAvatud.nimi }) : liigeAvatud.nimi}</p>
