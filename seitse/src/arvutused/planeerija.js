@@ -1,7 +1,7 @@
 // planeerija.js – planeerija (Auto) arvutused: kasutamata raha, kuine summa, kärbete jaotus, variandid (Reacti koodi pole)
 // Reeglid on kirjas ka failis Claude/ASSISTENT.md ("Planeerija · Auto")
 import { umarda } from "./yldine.js";
-import { limiididKokku } from "./eelarve.js";
+import { limiididKokku, vabaRaha } from "./eelarve.js";
 import { kuinePlaan } from "./eesmargid.js";
 
 // Variandid: kuud ja nimi (tõlkevõti planeerija.variant_kiire jne)
@@ -169,6 +169,34 @@ export function pysivKasutamata(vabaRaha, kategooriad, eesmargid, tana) {
     sissemaksed = sissemaksed + kuinePlaan(eesmark, tana);
   });
   return umarda((vabaRaha || 0) - kategooriadKokku - sissemaksed);
+}
+
+// R8 seis koondnumbritest (serveri tööriist ja äpi plaani leht): püsiv vaba raha (ainult ette arvestatud tulu − püsikulud),
+// kategooriad, eesmärgid, suunamata lisatulud, säästukonto. Kontroll (Kertu): vabaRaha 2100 − 835 = 1265
+export function ostuSeis(kokkuvote, eesmargid, lisatulud, saastud) {
+  const sissetulek = kokkuvote.pysivSissetulek ?? kokkuvote.sissetulek;
+  return { vabaRaha: vabaRaha(sissetulek, kokkuvote.pysikulud), kategooriad: kokkuvote.kategooriad, eesmargid, lisatulud, saastud, tana: kokkuvote.tana };
+}
+
+// R8 teised variandid (plaani leht „Vaata teisi variante“), samad mis vestluse nupud: eesmärke puutumata (kogumine kuisest
+// ülejäägist), ilma esimese eesmärgita, millest raha võeti, kuu võrra pikem aeg; „ei jõua“ korral kiireim aeg.
+// Tagastab soovid (ost() arvutab need). Kontroll: 479 kohe, Puhvrifond 299 → [3 kuuga eesmärke puutumata, ilma Puhvrifondita]
+export function ostuAlternatiivid(soov, r, eesmargid) {
+  const tulemus = [];
+  const eesmargist = (r.allikad || []).find(rida => rida.tyyp === "eesmark");
+  if (eesmargist && r.kuustKiireim) {
+    tulemus.push({ ...soov, kohe: false, kuud: r.kuustKiireim, valista: eesmargid.map(eesmark => eesmark.nimi) });
+  }
+  if (eesmargist) {
+    tulemus.push({ ...soov, valista: (soov.valista || []).concat(eesmargist.nimi) });
+  }
+  if (!soov.kohe && soov.kuud > 0) {
+    tulemus.push({ ...soov, kuud: soov.kuud + 1 });
+  }
+  if (r.olek === "ei" && r.kiireim) {
+    tulemus.push({ ...soov, kohe: false, kuud: r.kiireim });
+  }
+  return tulemus;
 }
 
 // R8 plaanimisel võetakse tähtajata eesmärgist (puhvrist) kõige rohkem pool kogutud summast; kohe vaja korral kõik

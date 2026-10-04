@@ -10,7 +10,7 @@
 // ning paku_tagasivotmist (plaan tagasi)
 import { vabaRaha, allesPerioodis, paevarytm, ulePlaani } from "../../src/arvutused/eelarve.js";
 import { eesmargiStaatus, kuidTahtajani, vajalikSissemakse, puudu, plaanitudKokku } from "../../src/arvutused/eesmargid.js";
-import { ost } from "../../src/arvutused/planeerija.js";
+import { ost, ostuSeis } from "../../src/arvutused/planeerija.js";
 import { umarda, protsent, vormindaSumma } from "../../src/arvutused/yldine.js";
 
 // Reeglid, millel on muudatus (Kinnita): ülejäänud (R2, R5, R6) on ainult info
@@ -251,12 +251,6 @@ function ostuLause(nimi, r, muudetav) {
     nupud: puutumata.concat(r.vahaVaba || r.koguVaba ? [(r.kuud + 1) + " kuuga", LIMIIDID_NUPP] : []).slice(0, 3) };
 }
 
-// Seis ostu arvutuseks: püsiv vaba raha (ainult ette arvestatud tulu − püsikulud), kategooriad, eesmärgid, suunamata lisatulud, säästukonto
-function ostuSeis(kokkuvote, eesmargid, lisatulud, saastud) {
-  const sissetulek = kokkuvote.pysivSissetulek ?? kokkuvote.sissetulek;
-  return { vabaRaha: vabaRaha(sissetulek, kokkuvote.pysikulud), kategooriad: kokkuvote.kategooriad, eesmargid, lisatulud, saastud, tana: kokkuvote.tana };
-}
-
 // Front-endi muudatus: R8 kaart (olek, read, Kinnita / Kärbi; "puudu" ja "pikem_aeg" ainult vaade). lingid = [{ nupp, aadress }]:
 // need kiirvastuse nupud avavad front-endis aadressi (teised nupud saadavad teksti)
 function ostuMuudatus(nimi, r, lisa) {
@@ -305,7 +299,8 @@ function kas_saan_osta(args, kokkuvote, lisad) {
     return { lause: lause + (valikud.length > 0 ? " Vali allpool teine võimalus." : ""), nupud: valikud.length > 0 ? valikud : ["3 kuu pärast", "6 kuu pärast"],
       tulemus: "sama_pakkumine" };
   }
-  const muudatus = ostuMuudatus(nimi, r, {});
+  // soov läheb kaasa, et äpi plaani leht saaks teisi variante arvutada
+  const muudatus = ostuMuudatus(nimi, r, { soov: { ...soov, nimi } });
   if (muudatus) {
     lisad.muudatus = muudatus;
   }

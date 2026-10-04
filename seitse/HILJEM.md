@@ -316,5 +316,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Mudel jätab mõnikord jutumärgid „…“ nime ümbert ära või vahetab nupu teksti (lause on muidu sõna-sõnalt).
 - Vestlus algab iga avamisel puhtalt (vanu sõnumeid ei näidata, mälu on serveris). Ka „Vaata limiite“ lingilt tagasi tulles on vestlus tühi → hiljem vestluste ajalugu (eraldi vaade, kust vana vestlust soovi korral avada; vestluse päise „…“ menüüs on rida „Vestluste ajalugu“ praegu „Tulekul“).
 - Eesmärkidest võtmise järjekord tähtajaga eesmärkidel on „kaugem tähtaeg ees“ (promptis järjekorda polnud).
+- Uus ost avab vestlusest plaani lehe (/planeeri/plaan, 2r → plaan → 2t); plaani muutmine („Muuda“ plaanide ajaloost) näitab ikka kaarti vestluses. Plaani lehelt tagasi tulles on vestlus tühi (mälu serveris). Vana Auto voog (/planeeri/auto, autospetsiifilised küsimused, 3 kärbete varianti) on alles ainult AI-väljas olukorra jaoks → asendada üldise vooga või kustutada.
+- Plaani lehe teised variandid arvutab äpp (mitte server), seega Gemini neist ei tea; järgmine küsimus vestluses jätkab serveri viimasest ostust.
 - „Muuda“ arvutab ümber ainult ostu-eesmärgi plaani (R8). Auto ja korrektuuride (R1, R3, R4, R7) puhul pakub Planeerija ainult tagasivõtmist.
 - Plaani muutmise nupud („N kuuga“) on kuu võrra kiiremini või aeglasemalt; muud aega saab kasutaja kirjutada ise.

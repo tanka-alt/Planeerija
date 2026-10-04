@@ -1866,6 +1866,21 @@
   font-weight: 600;
 }
 
+/* Ostu plaan (/planeeri/plaan): vähe vaba raha (alla 100 €) = kollane hüüumärk; kontrolli linnuke ilmub (2r) */
+.planeerija-kontroll-ikoon.hoiatus {
+  background: var(--ikoonnupu-laige), var(--hoiatus);
+}
+
+.plaan .planeerija-motleb .planeerija-linnuke {
+  animation: taepiring-ilmub .35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plaan .planeerija-motleb .planeerija-linnuke {
+    animation: none;
+  }
+}
+
 /* Variandi detail (2s): kokkuvõte, muudatuste tabel, miks */
 .planeerija-variandi-silt {
   display: flex;
