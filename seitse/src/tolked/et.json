@@ -715,7 +715,9 @@
     "kantud_eesmargile": "Kantud eesmärgile",
     "limiidid_karbitud": "Limiidid kärbitud",
     "palgapaevani": "kuni palgapäevani",
-    "kuumakse": "Igakuine sissemakse {{summa}}"
+    "kuumakse": "Igakuine sissemakse {{summa}}",
+    "puudu_jaab": "Puudu jääb {{summa}}",
+    "vaata_teisi": "Vaata teisi variante: mõnega neist jõuad."
   },
   "soovitus": {
     "silt": "Soovitus",

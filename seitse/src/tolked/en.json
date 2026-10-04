@@ -704,7 +704,9 @@
     "kantud_eesmargile": "Moved to the goal",
     "limiidid_karbitud": "Limits trimmed",
     "palgapaevani": "until payday",
-    "kuumakse": "Monthly payment {{summa}}"
+    "kuumakse": "Monthly payment {{summa}}",
+    "puudu_jaab": "{{summa}} is missing",
+    "vaata_teisi": "See other options: some of them work."
   },
   "soovitus": {
     "silt": "Suggestion",

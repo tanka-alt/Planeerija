@@ -109,7 +109,8 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] HILJEM.md korrastus (tehtud ja aegunud read)
 - [x] Täpiringi animatsioonid (laadija sujuv, protsent: juhtiv täpp liigub kiirendades ja aeglustades protsendini ja tumedad täpid paljastuvad taga, täis täitub, linnuke joonistub, kera hingab, tühja oleku täpid ilmuvad)
 - [x] Tähtajata eesmärgi „Soovituslik kuumakse“ aknas ainult summa väli („Muu“ kast ära)
-- [x] Ostu plaan vestlusest (/planeeri/plaan: 2r kontrollid roheliste linnukestega, üks variant 1e + 2s koos „Miks just nii?“ ja vaba raha kastiga (alla 100 € kollane hüüumärk), „Vaata teisi variante“ järjekorras, 2t täisring linnukesega ja muudatuste nimekiri)
+- [x] Ostu plaan vestlusest (/planeeri/plaan: 2r kontrollid roheliste linnukestega, üks variant 1e + 2s koos „Miks just nii?“ ja vaba raha kastiga (alla 100 € kollane hüüumärk), „Vaata teisi variante“ järjekorras, 2t täisring linnukesega ja muudatuste nimekiri; „Kinnita plaan“ ja vaba raha kast alati, „ei jõua“ korral nupp keelatud ja kastis puuduv summa)
+- [x] Eesmärkide tühi olek (2j): tume täpp käib ringiratast, kera sees vahetuvad lõke, ostukorv ja kohvitass (uued ikoonid burn, caffeinate)
 - [x] Kande kinnitus (3d): KandeKinnitus komponent, kande järel avaneb aken /eesmargid/:id/kantud nagu suunamisel (täpiring eesmärgi värvis täitub üks kord, kera hingab, „Valmis“ / „Võta tagasi“)
 
 ---

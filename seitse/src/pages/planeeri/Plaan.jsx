@@ -157,28 +157,34 @@ function Plaan() {
             <p className="planeerija-miks">{ostuPohjendus(m, t, keel)}</p>
           </Aken>
 
-          {/* Vaba raha pärast ostu: roheline linnuke, alla 100 € (ühe- või kahekohaline summa) kollane hüüumärk */}
-          {m.olek !== "ei" &&
-            <Aken>
-              <div className="planeerija-kontroll">
-                <span className={vaba < 100 ? "planeerija-kontroll-ikoon hoiatus" : "planeerija-kontroll-ikoon"}>
-                  <Ikoon nimi={vaba < 100 ? "hyyumark" : "linnuke"} suurus={18} />
-                </span>
-                <div>
-                  <p className="planeerija-kontroll-pealkiri">{t("planeerija.parast_ostu", { summa: s(vaba) })}</p>
-                  <p className="vaike">
-                    {m.kuus > 0 ? t("plaan.kuumakse_arvestatud", { summa: s(m.kuus) }) : t("plaan.eelarve_ei_muutu")}
-                    {m.karped.length > 0 ? " " + t("plaan.karbe_periood") : ""}
-                  </p>
-                </div>
-              </div>
-            </Aken>
-          }
+          {/* Vaba raha pärast ostu: roheline linnuke, alla 100 € (ühe- või kahekohaline summa) kollane hüüumärk;
+              „ei jõua“ korral kollane hüüumärk ja puuduv summa (kast on alati, „Miks just nii?“ sakk ühendub sellega) */}
+          <Aken>
+            <div className="planeerija-kontroll">
+              <span className={m.olek === "ei" || vaba < 100 ? "planeerija-kontroll-ikoon hoiatus" : "planeerija-kontroll-ikoon"}>
+                <Ikoon nimi={m.olek === "ei" || vaba < 100 ? "hyyumark" : "linnuke"} suurus={18} />
+              </span>
+              {m.olek === "ei"
+                ? <div>
+                    <p className="planeerija-kontroll-pealkiri">{t("plaan.puudu_jaab", { summa: s(m.puudu) })}</p>
+                    <p className="vaike">{m.kiireim ? t("vestlus.r8_kiireim", { count: m.kiireim }) : t("plaan.vaata_teisi")}</p>
+                  </div>
+                : <div>
+                    <p className="planeerija-kontroll-pealkiri">{t("planeerija.parast_ostu", { summa: s(vaba) })}</p>
+                    <p className="vaike">
+                      {m.kuus > 0 ? t("plaan.kuumakse_arvestatud", { summa: s(m.kuus) }) : t("plaan.eelarve_ei_muutu")}
+                      {m.karped.length > 0 ? " " + t("plaan.karbe_periood") : ""}
+                    </p>
+                  </div>
+              }
+            </div>
+          </Aken>
 
+          {/* Nupud: „Kinnita plaan“ alati all ("ei jõua" korral keelatud), selle all „Vaata teisi variante“ */}
           <div className="planeerija-vahe"></div>
           <div className="planeerija-nupud">
-            {m.olek !== "ei" && <Nupp variant="pohi" onClick={kinnita}>{t("planeerija.kinnita")}</Nupp>}
-            <Nupp variant={m.olek === "ei" ? "pohi" : "tekst"} onClick={teineVariant}>{t("planeerija.teised_variandid")}</Nupp>
+            <Nupp variant="pohi" keelatud={m.olek === "ei"} onClick={kinnita}>{t("planeerija.kinnita")}</Nupp>
+            <Nupp variant="tekst" onClick={teineVariant}>{t("planeerija.teised_variandid")}</Nupp>
           </div>
         </>
       }

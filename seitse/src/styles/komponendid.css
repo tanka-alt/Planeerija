@@ -972,6 +972,37 @@ input[inputmode="decimal"]:focus::placeholder {
   animation: taepiring-hingab 2.4s ease-in-out infinite;
 }
 
+/* Vahetuvad ikoonid (eesmärkide tühi olek, disain ji1–ji3): 3 ikooni kera keskel üksteise peal, igaüks on näha 1/3 tsüklist
+   (7,2 s): kasvab põrkega sisse, püsib, tõmbub välja; järgmine algab 2,4 s hiljem */
+.taepiring-vahetuv {
+  position: absolute;
+  display: flex;
+  opacity: 0;
+  animation: taepiring-vahetuv 7.2s linear infinite;
+}
+
+@keyframes taepiring-vahetuv {
+  0% {
+    opacity: 0;
+    transform: scale(.7);
+    animation-timing-function: cubic-bezier(.2, .8, .3, 1.2);
+  }
+  4% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+    animation-timing-function: ease-in;
+  }
+  33.3%,
+  100% {
+    opacity: 0;
+    transform: scale(.85);
+  }
+}
+
 /* Ilmub (oota, tühi olek; disain tdotin): täpid ilmuvad üks kord ükshaaval ringi ümber */
 .taepiring-ilmub circle {
   animation: taepiring-ilmub .4s ease-out both;
@@ -1024,8 +1055,14 @@ input[inputmode="decimal"]:focus::placeholder {
   .taepiring-taitub .taepiring-kera,
   .taepiring .taepiring-mask,
   .taepiring-juht,
-  .taepiring-linnuke .taepiring-kera path {
+  .taepiring-linnuke .taepiring-kera path,
+  .taepiring-vahetuv {
     animation: none;
+  }
+
+  /* Vähendatud liikumisega on näha ainult esimene ikoon */
+  .taepiring-vahetuv:first-child {
+    opacity: 1;
   }
 }
 

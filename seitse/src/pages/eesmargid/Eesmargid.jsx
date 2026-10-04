@@ -56,7 +56,7 @@ function Eesmargid() {
 
       {/* Eesmärke pole üldse (2j): kiirvalikud ja "Loo esimene eesmärk" */}
       {eesmargid.length === 0 &&
-        <TuhiOlek ikoon="buy" pealkiri={t("eesmargid.tyhi_pealkiri")} tekst={t("eesmargid.tyhi_tekst")} nupp={t("eesmargid.loo_esimene")} to="/eesmargid/uus">
+        <TuhiOlek ikoonid={["burn", "buy", "caffeinate"]} pealkiri={t("eesmargid.tyhi_pealkiri")} tekst={t("eesmargid.tyhi_tekst")} nupp={t("eesmargid.loo_esimene")} to="/eesmargid/uus">
           <div className="eesmargid-kiirvalikud">
             {[["puhvrifond", "cover", "roosa"], ["reis", "fly", "eukalypt"], ["auto", "car", "mauve"]].map(([nimi, ikoon, varv]) =>
               <Link key={nimi} to={"/eesmargid/uus?nimi=" + t("valik." + nimi) + "&ikoon=" + ikoon} className={"eesmargid-kiirvalik id-" + varv}>

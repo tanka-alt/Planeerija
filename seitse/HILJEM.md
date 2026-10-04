@@ -18,7 +18,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## TuhiOlek, lisad
 
-- Disainis vahetuvad tühja oleku täpiringis keskel ikoonid ja tume täpp käib ringiratast (nagu "motleb"). Praegu ilmuvad täpid avamisel ükshaaval ja ring on siis paigal ("oota") ühe ikooniga, nagu kokku lepitud.
+- Eesmärkide tühi olek (2j) on disaini järgi (tume täpp käib ringiratast, keskel vahetuvad lõke, ostukorv ja kohvitass). Teised tühjad olekud (vale aadress, filtris pole) on endiselt ühe ikooniga ja täpid ilmuvad ükshaaval ("oota").
 - Ülevaate tühi olek (1b) on tehtud hallina FookusAknana („Alustame ühest kulust“), kui perioodis pole kulusid.
 
 ## Teade, lisad
@@ -45,7 +45,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Eesmärkide leht (L4)
 
-- Eesmärkide tühja oleku (2j) täpiringis on disainis lõkke ikoon („burn“); praegu ostukorv (`buy`), sest lõkke illustratsiooni pole `ikoonid.js`-is.
 - Veebi paigutus (8 Veeb Eesmargid) pole veel tehtud.
 
 ## Eesmärgi detail ja kandmine (L5)

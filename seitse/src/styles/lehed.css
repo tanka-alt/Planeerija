@@ -1968,8 +1968,10 @@
 
 /* Veeb: voog kitsas veerus keskel, et read ei veniks liiga pikaks */
 @media (min-width: 1024px) {
+  /* Ülevalt sama vahe nagu teistel lehtedel (ülemine menüü), muidu jääb päis menüü vastu */
   .planeerija {
     max-width: 640px;
+    padding-top: 80px;
   }
 }
 

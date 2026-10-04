@@ -14,8 +14,8 @@ function tapid(n, r, k) {
 }
 
 // Vaikimisi on Taepiring logo: väike, hall, 2/3 täidetud, ikoonita
-// ring: "puudub" | "oota" | "motleb" | "protsent" | "tais"
-function Taepiring({ suurus = 36, ikoon, varv = "hall", ring = "protsent", taidetud = 2 / 3, marge }) {
+// ring: "puudub" | "oota" | "motleb" | "protsent" | "tais"; ikoonid: valikuliselt 3 ikooni, mis vahetuvad kera sees (tühi olek 2j)
+function Taepiring({ suurus = 36, ikoon, ikoonid, varv = "hall", ring = "protsent", taidetud = 2 / 3, marge }) {
   // Väike ring (nagu logo): 16 suuremat täppi, suur ring: 40 väikest täppi
   const vaike = suurus < 64;
   const vaade = vaike ? 36 : 200;
@@ -108,15 +108,20 @@ function Taepiring({ suurus = 36, ikoon, varv = "hall", ring = "protsent", taide
         </svg>
       }
 
-      {/* Keskel kera, valikuliselt ikooniga (illustratsioon või joonikoon) */}
+      {/* Keskel kera, valikuliselt ikooniga (illustratsioon või joonikoon); ikoonid vahetuvad iga 2,4 s järel (kasvab sisse, tõmbub välja) */}
       <span className="taepiring-kera">
-        {ikoon &&
+        {ikoon && !ikoonid &&
           <Ikoon
             tyyp={illustratsioonid[ikoon] ? "illustratsioon" : "joon"}
             nimi={ikoon}
             suurus={Math.round(suurus * keraOsa * .45)}
           />
         }
+        {ikoonid && ikoonid.map((nimi, i) =>
+          <span key={nimi} className="taepiring-vahetuv" style={{ animationDelay: (i * 2.4) + "s" }}>
+            <Ikoon tyyp={illustratsioonid[nimi] ? "illustratsioon" : "joon"} nimi={nimi} suurus={Math.round(suurus * keraOsa * .45)} />
+          </span>
+        )}
       </span>
 
       {/* Märk nurgas, näiteks linnuke */}
