@@ -308,7 +308,18 @@
     "krediit": "Credit",
     "neli_numbrit": "Last 4 digits",
     "seotud_konto": "Linked account",
-    "limiit": "Credit limit"
+    "limiit": "Credit limit",
+    "kustuta": "Delete",
+    "kustuta_konto": "Delete account {{nimi}}",
+    "kustuta_kaart": "Delete card",
+    "kustuta_konto_pealkiri": "Delete account {{nimi}}?",
+    "kustuta_kaart_pealkiri": "Delete card?",
+    "kustuta_konto_tekst_zero": "The account will be removed from the app. Transactions stay.",
+    "kustuta_konto_tekst_one": "The account and its linked card will be removed from the app. Transactions stay.",
+    "kustuta_konto_tekst_other": "The account and its {{count}} linked cards will be removed from the app. Transactions stay.",
+    "kustuta_kaart_tekst": "The card will be removed from the app. The account and transactions stay.",
+    "konto_kustutatud": "Account {{nimi}} deleted.",
+    "kaart_kustutatud": "Card deleted."
   },
   "kategooria": {
     "pealkiri": "Category",

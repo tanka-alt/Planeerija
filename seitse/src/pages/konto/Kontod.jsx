@@ -1,6 +1,7 @@
 // Kontod.jsx – kontod ja kaardid /konto/kontod (disain „Kontod ja kaardid“, K3): kõigi kontode jääk kokku, KontoPakk, kontode nimekiri
 // + „Lisa konto“ (KontoVorm), pangakaardid + „Lisa kaart“ (KaardiVorm), info. Kontod on eraldiseisvad: tehinguid, eelarvet ega
-// arvutusi nendega ei siduta. Lisamisel Teade + „Võta tagasi“
+// arvutusi nendega ei siduta. Rea ristike kustutab konto (koos kaartidega; põhikontot mitte) või kaardi pärast kinnitust.
+// Lisamisel ja kustutamisel Teade + „Võta tagasi“
 import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
@@ -12,18 +13,22 @@ import KontoPakk from "../../components/KontoPakk";
 import KontoVorm from "../../components/KontoVorm";
 import KaardiVorm from "../../components/KaardiVorm";
 import AlumineLeht from "../../components/AlumineLeht";
+import KinnitusDialoog from "../../components/KinnitusDialoog";
 import Ikoon from "../../components/Ikoon";
 import Nupp from "../../components/Nupp";
 
 function Kontod() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
-  const { kontod, kaardid, lisaKonto, kustutaKonto, lisaKaart, kustutaKaart } = useContext(EelarveContext);
+  const { kontod, kaardid, lisaKonto, kustutaKonto, lisaKaart, kustutaKaart, eemaldaKonto, taastaKonto, taastaKaart } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Lisamise paneelid
   const [kontoAvatud, setKontoAvatud] = useState(false);
   const [kaartAvatud, setKaartAvatud] = useState(false);
+
+  // Kustutamise kinnitus: { konto } või { kaart }, null = kinni
+  const [kustutatav, setKustutatav] = useState(null);
 
   // Kõigi kontode jääk kokku; kontode arv sõnana („kolmel“), kui tõlkes on
   let kokku = 0;
@@ -50,6 +55,21 @@ function Kontod() {
     naitaTeadet(t("kontod.kaart_lisatud"), () => kustutaKaart(id));
   }
 
+  // Kustutamine pärast kinnitust; Teade + „Võta tagasi“ (konto samale kohale koos kaartidega)
+  function kustuta() {
+    if (kustutatav.konto) {
+      const tagasi = eemaldaKonto(kustutatav.konto.id);
+      naitaTeadet(t("kontod.konto_kustutatud", { nimi: tagasi.konto.nimi }), () => taastaKonto(tagasi));
+    } else {
+      kustutaKaart(kustutatav.kaart.id);
+      naitaTeadet(t("kontod.kaart_kustutatud"), () => taastaKaart(kustutatav.kaart));
+    }
+    setKustutatav(null);
+  }
+
+  // Kinnituse tekst: kontol mitu kaarti kaob koos sellega
+  const seotudKaarte = kustutatav && kustutatav.konto ? kaardid.filter(k => k.konto === kustutatav.konto.id).length : 0;
+
   return (
     <div className="leht kontod">
       <Pais pealkiri={t("kontod.pealkiri")} />
@@ -74,6 +94,11 @@ function Kontod() {
               </span>
             </span>
             <span className="rida-nimi">{vormindaSumma(konto.jaak, keel)}</span>
+            {!konto.pohikonto &&
+              <button type="button" className="kontod-kustuta" aria-label={t("kontod.kustuta_konto", { nimi: konto.nimi })} onClick={() => setKustutatav({ konto })}>
+                <Ikoon nimi="sulge" suurus={14} />
+              </button>
+            }
           </div>
         )}
         <Nupp variant="lisa" onClick={() => setKontoAvatud(true)}>{t("kontod.lisa_konto")}</Nupp>
@@ -93,6 +118,9 @@ function Kontod() {
                   {t("kontod.seotud", { konto: kontoNimi(kaart.konto) }) + (kaart.limiit ? " · " + t("kontod.limiit_tekst", { summa: vormindaSumma(kaart.limiit, keel) }) : "")}
                 </span>
               </span>
+              <button type="button" className="kontod-kustuta" aria-label={t("kontod.kustuta_kaart")} onClick={() => setKustutatav({ kaart })}>
+                <Ikoon nimi="sulge" suurus={14} />
+              </button>
             </div>
           )
         })}
@@ -108,6 +136,16 @@ function Kontod() {
       <AlumineLeht avatud={kontoAvatud} sulge={() => setKontoAvatud(false)} pealkiri={t("kontod.lisa_konto")}>
         {kontoAvatud && <KontoVorm salvesta={salvestaKonto} />}
       </AlumineLeht>
+      {/* Kustutamise kinnitus, pöördumatu tegevus: hoiatusikoon */}
+      <KinnitusDialoog
+        avatud={kustutatav !== null}
+        sulge={() => setKustutatav(null)}
+        pealkiri={kustutatav && kustutatav.konto ? t("kontod.kustuta_konto_pealkiri", { nimi: kustutatav.konto.nimi }) : t("kontod.kustuta_kaart_pealkiri")}
+        tekst={kustutatav && kustutatav.konto ? t("kontod.kustuta_konto_tekst", { count: seotudKaarte }) : t("kontod.kustuta_kaart_tekst")}
+        kinnitaSilt={t("kontod.kustuta")}
+        kinnita={kustuta}
+        hoiatus
+      />
       <AlumineLeht avatud={kaartAvatud} sulge={() => setKaartAvatud(false)} pealkiri={t("kontod.lisa_kaart")}>
         {kaartAvatud && <KaardiVorm salvesta={salvestaKaart} />}
       </AlumineLeht>

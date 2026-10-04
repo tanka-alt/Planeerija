@@ -512,6 +512,39 @@ function EelarveContextProvider({ children }) {
     });
   }
 
+  // Kustutab konto koos sellega seotud kaartidega (põhikontot lehel kustutada ei saa); tagastab { konto, indeks, kaardid }
+  // "Võta tagasi" jaoks. Tehingud ja tuluallikad jäävad (konto nimi jääb neil tühjaks)
+  function eemaldaKonto(id) {
+    const tagasi = { konto: kontod.find(k => k.id === id), indeks: kontod.findIndex(k => k.id === id), kaardid: kaardid.filter(k => k.konto === id) };
+    kustutaKonto(id, null);
+    setKaardid(vanad => {
+      const uued = vanad.filter(k => k.konto !== id);
+      localStorage.setItem("kaardid", JSON.stringify(uued));
+      return uued;
+    });
+    return tagasi;
+  }
+
+  // Taastab kustutatud konto samale kohale ja selle kaardid (kaardid id järjekorras)
+  function taastaKonto(tagasi) {
+    setKontod(vanad => {
+      const uued = vanad.slice();
+      uued.splice(tagasi.indeks, 0, tagasi.konto);
+      localStorage.setItem("kontod", JSON.stringify(uued));
+      return uued;
+    });
+    tagasi.kaardid.forEach(taastaKaart);
+  }
+
+  // Taastab kustutatud kaardi (id järjekorras)
+  function taastaKaart(kaart) {
+    setKaardid(vanad => {
+      const uued = vanad.concat(kaart).sort((a, b) => a.id - b.id);
+      localStorage.setItem("kaardid", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
   // Lisab pangakaardi (K3), id = suurim + 1; tagastab id. kustutaKaart(id) = "Võta tagasi"
   function lisaKaart(kaart) {
     const id = Math.max(0, ...kaardid.map(k => k.id)) + 1;
@@ -802,6 +835,9 @@ function EelarveContextProvider({ children }) {
       kustutaKonto,
       lisaKaart,
       kustutaKaart,
+      eemaldaKonto,
+      taastaKonto,
+      taastaKaart,
       lisaTehing,
       kustutaTehing,
       kanna,

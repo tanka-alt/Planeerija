@@ -319,7 +319,18 @@
     "krediit": "Krediit",
     "neli_numbrit": "Viimased 4 numbrit",
     "seotud_konto": "Seotud konto",
-    "limiit": "Krediidilimiit"
+    "limiit": "Krediidilimiit",
+    "kustuta": "Kustuta",
+    "kustuta_konto": "Kustuta konto {{nimi}}",
+    "kustuta_kaart": "Kustuta kaart",
+    "kustuta_konto_pealkiri": "Kustutame konto {{nimi}}?",
+    "kustuta_kaart_pealkiri": "Kustutame kaardi?",
+    "kustuta_konto_tekst_zero": "Konto kaob äpist. Tehingud jäävad alles.",
+    "kustuta_konto_tekst_one": "Konto ja sellega seotud kaart kaovad äpist. Tehingud jäävad alles.",
+    "kustuta_konto_tekst_other": "Konto ja sellega seotud {{count}} kaarti kaovad äpist. Tehingud jäävad alles.",
+    "kustuta_kaart_tekst": "Kaart kaob äpist. Konto ja tehingud jäävad alles.",
+    "konto_kustutatud": "Konto {{nimi}} kustutatud.",
+    "kaart_kustutatud": "Kaart kustutatud."
   },
   "kategooria": {
     "pealkiri": "Kategooria",
