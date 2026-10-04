@@ -118,6 +118,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Veebi paigutus (≥ 1024px): Eelarve kulud ja Tulud kahes veerus (2fr / 1fr), Eesmärgid kolmes veerus, eesmärgi detail kahes võrdses veerus (`.veerud` / `.veerg`, mobiilis muutmata)
 - [x] Eesmärgi loomise kinnitus (/eesmargid/:id/loodud): animatsioon nagu 2t (kõik täpid täituvad), värv ja ikoon eesmärgi omad nagu 3d, „Vaata eesmärki“ / „Võta tagasi“
 - [x] Liitumise kinnitus (4c): nurgas kasvab sisse roheline nupuke ja sinna joonistub linnuke
+- [x] Backendi plaan (Claude/BackendPlaan.md): Spring Boot + PostgreSQL tehingute API, promptid B1–B4
 
 ---
 
@@ -127,3 +128,11 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 
 Tehakse ainult siis, kui etapp 2 (sh E9b) on valmis ja testitud. Järjekord on tähtsuse järgi: kui aeg saab otsa, jääb lõpp ära.
 Iga prompti juurde käib: vaata disainist (ekraanid leiad disain/0 Sisukord.dc.html failist); kasutaja viimased soovid kehtivad disaini ees; kui midagi on ebaselge, küsi enne. Kasutajale on assistent alati "Planeerija". Kasuta olemasolevaid komponente.
+
+### 05.10 enne esitlust (tähtsuse järjekorras)
+
+06.10 on ettevalmistus, koodi vaatamine ja esitluse kirjutamine, seega 05.10 peab kõik valmis ja testitud olema. Alusta punktist 1 ja vaata pärast seda, kui palju aega üle jääb.
+
+- [ ] **1. Äpi testimine.** Koostame koos testimise järjekorra (kõik lehed mobiilis ja veebis, Planeerija testid failist TESTID_PLANEERIJA.md, uued kinnituslehed /eesmargid/:id/loodud ja 4c). Testides leitud vead parandatakse enne kõike muud.
+- [ ] **2. Mini Java backend (ainult siis, kui pärast testimist jääb umbes 2 tundi).** BackendPlaan.md punkt 7: prompt B1 + punktid 5.1–5.2. Java API loeb kulud ja tulud PostgreSQL-ist, äpp võtab need sealt ainult sinu arvutis (`.env.local`). Provideris ega Vercelis ei muutu midagi. Kui 2 tunniga ei tööta, jääb pooleli ja äpis ei muutu midagi.
+- [ ] **3. Kui aega ei jää, backendi ei tee.** Esitlusel: backend on Planeerija server (Node + Express, REST päringud, CORS, API-võti keskkonnamuutujas, Render + UptimeRobot); järgmine samm on Spring Boot + PostgreSQL (BackendPlaan.md).
