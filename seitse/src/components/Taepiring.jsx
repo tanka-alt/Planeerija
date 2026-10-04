@@ -40,7 +40,8 @@ function Taepiring({ suurus = 36, ikoon, varv = "hall", ring = "protsent", taide
 
   // Animatsioonid (disain jdot, pfill, tdotin, tchk): "motleb" – tume täpp käib ringiratast (tume kiht heledate peal, iga täpp
   // süttib ja kustub veidi hiljem kui eelmine); suurel ringil üks kord avamisel: "protsent" ja "tais" täituvad ülevalt päripäeva
-  // (tume kiht), "tais" + linnuke joonistab linnukese, "oota" täpid ilmuvad ükshaaval. Väike ring (logo) on muidu paigal
+  // (tume kiht) ja kera hingab siis edasi, "tais" + linnuke joonistab linnukese, "oota" täpid ilmuvad ükshaaval. Väike ring (logo)
+  // on muidu paigal
   const taitub = !vaike && (ring === "protsent" || ring === "tais");
   const kiht = ring === "motleb" || taitub;
   const punktid = tapid(n, vaike ? 14 : 84, vaade / 2);

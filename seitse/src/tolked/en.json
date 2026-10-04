@@ -813,7 +813,9 @@
     "taotlus_saadetud": "Request sent. Waiting for members' approval.",
     "taotlus_tyhistatud": "Request cancelled.",
     "tuluallikas_muudetud": "Income source updated.",
-    "palgapaev_muudetud": "Payday is now on day {{paev}}."
+    "palgapaev_muudetud": "Payday is now on day {{paev}}.",
+    "valmis": "Done",
+    "kanne_tagasi": "Transfer undone."
   },
   "naidised": {
     "pealkiri": "Samples",

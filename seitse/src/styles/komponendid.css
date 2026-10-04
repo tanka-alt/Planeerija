@@ -935,6 +935,11 @@ input[inputmode="decimal"]:focus::placeholder {
   }
 }
 
+/* Pärast täitumist (kinnituse aken jääb lahti): kera hingab vaikselt edasi, nagu laadijal */
+.taepiring-taitub .taepiring-kera {
+  animation: taepiring-hingab 2.4s ease-in-out 1.4s infinite;
+}
+
 /* Ilmub (oota, tühi olek; disain tdotin): täpid ilmuvad üks kord ükshaaval ringi ümber */
 .taepiring-ilmub circle {
   animation: taepiring-ilmub .4s ease-out both;
@@ -984,6 +989,7 @@ input[inputmode="decimal"]:focus::placeholder {
 @media (prefers-reduced-motion: reduce) {
   .taepiring circle,
   .taepiring-motleb .taepiring-kera,
+  .taepiring-taitub .taepiring-kera,
   .taepiring-linnuke .taepiring-kera path {
     animation: none;
   }

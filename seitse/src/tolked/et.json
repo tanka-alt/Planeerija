@@ -824,7 +824,9 @@
     "taotlus_saadetud": "Taotlus saadetud. Ootame liikmete nõusolekut.",
     "taotlus_tyhistatud": "Taotlus tühistatud.",
     "tuluallikas_muudetud": "Tuluallikas muudetud.",
-    "palgapaev_muudetud": "Palgapäev on nüüd {{paev}}. kuupäeval."
+    "palgapaev_muudetud": "Palgapäev on nüüd {{paev}}. kuupäeval.",
+    "valmis": "Valmis",
+    "kanne_tagasi": "Kanne võeti tagasi."
   },
   "naidised": {
     "pealkiri": "Näidised",

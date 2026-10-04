@@ -108,6 +108,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Profiil: pildi aken (värv + esitäht, üleslaadimine, veebis lohistamine), telefon suunakoodiga (+372 muudetav)
 - [x] HILJEM.md korrastus (tehtud ja aegunud read)
 - [x] Täpiringi animatsioonid (laadija sujuv, protsent/täis täituvad, linnuke joonistub, tühja oleku täpid ilmuvad)
+- [x] Kande kinnitus (3d): KandeKinnitus komponent, kande järel avaneb aken /eesmargid/:id/kantud nagu suunamisel (täpiring eesmärgi värvis täitub üks kord, kera hingab, „Valmis“ / „Võta tagasi“)
 
 ---
 

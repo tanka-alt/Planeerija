@@ -4,6 +4,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Taepiring, animatsioonid
 
+- Kande ja suunamise kinnitus (3d) on täpiring eesmärgi värvis (kasutaja otsus); disaini variantides A, B, C on pidev ring tumeda „enne“ ja roosa „uus“ kaarega ning riba all „· enne 1 560 €“ → praegu riba üheosaline, „enne“ summat pole.
 - Disainis korduvad täitumine (protsent, täis), linnukese joonistumine ja täppide ilmumine lõputult (demo); äpis toimuvad need üks kord ringi avamisel ja ainult suurel ringil (väike logo on paigal). Laadija ("motleb") käib ringiratast nii kaua, kui ring on ekraanil.
 
 ## NimekirjaRida, lisad (kui jõuame nende ekraanideni)

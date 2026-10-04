@@ -13,9 +13,9 @@ export const menyypunktid = [
 export const ilmaMenyyta = ["/sisselogimine", "/registreerimine", "/parool", "/alustamine", "/kutse"];
 
 // Mobiili menüü (TabRiba) on peidus ka planeerija voos (küsimused, mõtleb, variant, kinnitatud; näha tulemuse, Planeerija seadete ja plaanide ajaloo juures)
-// ja lisatulu suunamise kinnitusel (/eelarve/suunatud/15)
+// ja lisatulu suunamise ning kande kinnitusel (/eelarve/suunatud/15, /eesmargid/2/kantud)
 export function tabRibaPeidus(pathname) {
-  if (ilmaMenyyta.some(aadress => pathname.startsWith(aadress)) || pathname.startsWith("/eelarve/suunatud/")) {
+  if (ilmaMenyyta.some(aadress => pathname.startsWith(aadress)) || pathname.startsWith("/eelarve/suunatud/") || pathname.endsWith("/kantud")) {
     return true;
   }
   return pathname.startsWith("/planeeri/") && !pathname.endsWith("/tulemus") && pathname !== "/planeeri/seaded" && pathname !== "/planeeri/plaanid";

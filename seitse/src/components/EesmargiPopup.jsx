@@ -3,6 +3,7 @@
 // valja = väljakanne: raha eesmärgilt kontole (kiirvalik "kõik", konto "Kuhu"); ühisel eesmärgil, kus on teisi liikmeid, saadetakse taotlus
 // Leht paneb selle AlumineLehte ainult avatud ajal ({avatud && <EesmargiPopup ... />}), siis on väljad igal avamisel algseisus
 import { useContext, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
 import { TeadeContext } from "../context/TeadeContext";
@@ -15,6 +16,7 @@ import Edenemisriba from "./Edenemisriba";
 function EesmargiPopup({ eesmarkId, sulge, valja, algSumma }) {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
+  const navigate = useNavigate();
   const { tana, kasutaja, eesmargid, kontod, kanna, taotleValjakannet } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
@@ -116,10 +118,10 @@ function EesmargiPopup({ eesmarkId, sulge, valja, algSumma }) {
       return;
     }
 
-    // Kanne, paneel kinni, teade; "Võta tagasi" kannab summa tagasi
+    // Kanne, paneel kinni, kinnituse aken (Kantud.jsx: täpiring eesmärgi värvis, uus seis, "Võta tagasi")
     kanna(eesmark.id, konto.id, loetud);
     sulge();
-    naitaTeadet(t("teade.kanne_tehtud", { summa: vormindaSumma(loetud, keel), eesmark: eesmark.nimi }), () => kanna(eesmark.id, konto.id, -loetud));
+    navigate("/eesmargid/" + eesmark.id + "/kantud", { state: { summa: loetud, konto: konto.id } });
   }
 
   return (
