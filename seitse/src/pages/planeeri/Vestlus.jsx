@@ -181,9 +181,10 @@ function Vestlus() {
   }
 
   // Kinnitamine: sama rakendaSoovitus() nagu Planeeri lehel; Teade + "Võta tagasi" (votaPlaanTagasi, kaart tagasi eelvaateks)
+  // R8 loodud eesmärgi aadress jääb sõnumile (kinnitatud kaardil nupp „Ava eesmärk“)
   function kinnita(sonum, soovitus) {
     const plaan = rakendaSoovitus(soovitus);
-    muudaSonumit(sonum.id, { muudatuseOlek: "kinnitatud" });
+    muudaSonumit(sonum.id, { muudatuseOlek: "kinnitatud", eesmargiAadress: soovitus.reegel === "R8" ? plaan.aadress : null });
     naitaTeadet(kinnituseTeade(soovitus, plaan, t, vormindaSumma, vormindaKuupaev, keel), () => {
       votaPlaanTagasi(plaan);
       muudaSonumit(sonum.id, { muudatuseOlek: "eelvaade" });
@@ -232,7 +233,13 @@ function Vestlus() {
   // Muudatuse kaart: eelvaade (tekst, read, R8 kokkuvõte) Kinnita / Hiljem; plaani tagasivõtmine; kinnitatud kaart; soovitust pole enam → midagi
   function muudatuseKaart(sonum) {
     if (sonum.muudatuseOlek === "kinnitatud") {
-      return <SoovitusKaart olek="kinnitatud" tekst={t("vestlus.kinnitatud")} />
+      return (
+        <SoovitusKaart
+          olek="kinnitatud"
+          tekst={t("vestlus.kinnitatud")}
+          pohi={sonum.eesmargiAadress ? { silt: t("vestlus.ava_eesmark"), onClick: () => navigate(sonum.eesmargiAadress) } : null}
+        />
+      )
     }
     const soovitus = sonum.muudatuseOlek === "eelvaade" ? muudatuseSoovitus(sonum.muudatus) : null;
     if (!soovitus) {
