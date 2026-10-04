@@ -10,7 +10,7 @@ import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
 import { planeerijaKokkuvote } from "../../api/planeerija";
 import { ost, ostuSeis, ostuAlternatiivid } from "../../arvutused/planeerija";
-import { vormindaSumma } from "../../arvutused/yldine";
+import { umarda, vormindaSumma } from "../../arvutused/yldine";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
 import { ostuKaart, ostuPohjendus, vabaParastOstu, ostuMuudatused } from "../../components/ostuPlaan";
 import Taepiring from "../../components/Taepiring";
@@ -112,6 +112,7 @@ function Plaan() {
 
   const kaart = ostuKaart(m, t, keel);
   const vaba = vabaParastOstu(m);
+  const lisatuluga = m.tulemus === "alusta" && m.kuus === 0;
   const s = summa => vormindaSumma(summa, keel);
 
   return (
@@ -157,17 +158,17 @@ function Plaan() {
             <p className="planeerija-miks">{ostuPohjendus(m, t, keel)}</p>
           </Aken>
 
-          {/* Vaba raha pärast ostu: roheline linnuke, alla 100 € (ühe- või kahekohaline summa) kollane hüüumärk;
-              „ei jõua“ korral kollane hüüumärk ja puuduv summa (kast on alati, „Miks just nii?“ sakk ühendub sellega) */}
+          {/* Vaba raha pärast ostu: roheline linnuke, alla 100 € (ühe- või kahekohaline summa) kollane hüüumärk (ainult info).
+              Alustame ilma kuumakseta: kui palju läheb kohe eesmärgile ja lisatulu meeldetuletus. Kast on alati („Miks just nii?“ sakk) */}
           <Aken>
             <div className="planeerija-kontroll">
-              <span className={m.olek === "ei" || vaba < 100 ? "planeerija-kontroll-ikoon hoiatus" : "planeerija-kontroll-ikoon"}>
-                <Ikoon nimi={m.olek === "ei" || vaba < 100 ? "hyyumark" : "linnuke"} suurus={18} />
+              <span className={!lisatuluga && vaba < 100 ? "planeerija-kontroll-ikoon hoiatus" : "planeerija-kontroll-ikoon"}>
+                <Ikoon nimi={!lisatuluga && vaba < 100 ? "hyyumark" : "linnuke"} suurus={18} />
               </span>
-              {m.olek === "ei"
+              {lisatuluga
                 ? <div>
-                    <p className="planeerija-kontroll-pealkiri">{t("plaan.puudu_jaab", { summa: s(m.puudu) })}</p>
-                    <p className="vaike">{m.kiireim ? t("vestlus.r8_kiireim", { count: m.kiireim }) : t("plaan.vaata_teisi")}</p>
+                    <p className="planeerija-kontroll-pealkiri">{t("plaan.kohe_eesmargile", { summa: s(umarda(m.summa - m.puudu)) })}</p>
+                    <p className="vaike">{t("plaan.lisatulu_vihje")}</p>
                   </div>
                 : <div>
                     <p className="planeerija-kontroll-pealkiri">{t("planeerija.parast_ostu", { summa: s(vaba) })}</p>
@@ -180,10 +181,10 @@ function Plaan() {
             </div>
           </Aken>
 
-          {/* Nupud: „Kinnita plaan“ alati all ("ei jõua" korral keelatud), selle all „Vaata teisi variante“ */}
+          {/* Nupud: „Kinnita plaan“ alati all, selle all „Vaata teisi variante“ */}
           <div className="planeerija-vahe"></div>
           <div className="planeerija-nupud">
-            <Nupp variant="pohi" keelatud={m.olek === "ei"} onClick={kinnita}>{t("planeerija.kinnita")}</Nupp>
+            <Nupp variant="pohi" onClick={kinnita}>{t("planeerija.kinnita")}</Nupp>
             <Nupp variant="tekst" onClick={teineVariant}>{t("planeerija.teised_variandid")}</Nupp>
           </div>
         </>
@@ -199,7 +200,7 @@ function Plaan() {
             <Taepiring suurus={200} ikoon="linnuke" ring="tais" />
             <div className="planeerija-keskel-tekst">
               <h1 className="tervitus">{t("planeerija.paigas")}</h1>
-              <p>{m.kuus > 0 ? t("plaan.esimene", { summa: s(m.kuus) }) : t("plaan.void_osta")}</p>
+              <p>{m.kuus > 0 ? t("plaan.esimene", { summa: s(m.kuus) }) : lisatuluga ? t("plaan.alustatud") : t("plaan.void_osta")}</p>
             </div>
           </div>
 

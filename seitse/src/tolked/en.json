@@ -706,7 +706,17 @@
     "palgapaevani": "until payday",
     "kuumakse": "Monthly payment {{summa}}",
     "puudu_jaab": "{{summa}} is missing",
-    "vaata_teisi": "See other options: some of them work."
+    "vaata_teisi": "See other options: some of them work.",
+    "miks_pikendatud_one": "In {{count}} month you would need {{vajalik}} a month, but {{kasutamata}} is left each month. So I don’t take from other goals (it wouldn’t be enough) and make the goal with a longer time.",
+    "miks_pikendatud_other": "In {{count}} months you would need {{vajalik}} a month, but {{kasutamata}} is left each month. So I don’t take from other goals (it wouldn’t be enough) and make the goal with a longer time.",
+    "miks_kiiremini": "Cutting costs gets you there faster: review your limits.",
+    "lisatulu_vihje": "If you get extra income, put it towards the goal to get there faster. I’ll remind you when extra income arrives.",
+    "miks_alustame": "The full amount isn’t available right now, so we start with what is free. I don’t touch other goals or limits, it wouldn’t be enough.",
+    "miks_lisatuluga": "There is no monthly surplus right now, so the rest is filled with extra income. Cutting costs adds a monthly payment.",
+    "lisatuluga_rida": "The remaining {{summa}} comes from extra income",
+    "tuletan_meelde": "I’ll remind you when extra income arrives",
+    "alustatud": "The goal is created and the money is on its way. Put extra income there when it arrives.",
+    "kohe_eesmargile": "{{summa}} goes to the goal right away"
   },
   "soovitus": {
     "silt": "Suggestion",
@@ -1139,6 +1149,10 @@
     "r8_kui_karbe": "You can, if you trim limits",
     "r8_kui_eesmark": "You can, if you take from goals",
     "r8_jouad": "You can make it",
-    "r8_kaart_ei": "{{nimi}}: {{summa}}"
+    "r8_kaart_ei": "{{nimi}}: {{summa}}",
+    "r8_kui_kauem": "You can, if you save longer",
+    "r8_alustame": "Let’s start",
+    "r8_kaart_lisatuluga": "New goal {{nimi}}: {{summa}}, filled with extra income.",
+    "r8_lisatuluga": "Filled with extra income"
   }
 }

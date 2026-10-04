@@ -104,6 +104,8 @@ function App() {
 
         {/* Komponentide näidised (menüüs linki pole) */}
         <Route path="/naidised" element={<Naidised />} />
+        {/* Tundmatu aadress (nt kirjaviga) → avaleht, mitte tühi leht */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       {/* Mobiili menüü */}

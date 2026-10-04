@@ -220,12 +220,19 @@ function ostuLause(nimi, r, muudetav) {
     return { lause: "Saad selle kohe osta: raha tuleb " + allikadLause(r) + ". Teen eesmärgi „" + nimi + "“ ja kannan raha sinna kohe." + suurimad,
       nupud: puutumata };
   }
-  if (r.tulemus === "puudu" || r.tulemus === "pikem_aeg") {
-    const algus = r.tulemus === "puudu" ? "Kohe ei jõua" : r.kuud + " kuuga ei jõua";
-    const kokku = allikadLause(r);
-    const kiireim = r.kiireim ? " Kõige kiiremini on raha koos " + r.kiireim + " kuuga." : " Praegu ei jää sul püsivast tulust iga kuu midagi üle.";
-    return { lause: algus + ": " + (kokku ? kokku + " kokku jätab" : "jääb") + " puudu " + s(r.puudu) + "." + kiireim + suurimad,
-      nupud: (r.kiireim ? [r.kiireim + " kuuga"] : []).concat(LIMIIDID_NUPP) };
+  // "Alustame": kõike kohe või soovitud ajaga kokku ei saa – eesmärk tehakse ikka, ausalt kui palju oleks vaja, lisatulu võimalus
+  if (r.tulemus === "alusta") {
+    const algus = r.soovitud
+      ? r.soovitud + " kuuga ei jõua: selleks oleks vaja " + s(r.vajalikKuus) + " kuus, aga püsivast vabast rahast jääb " + s(Math.max(r.kasutamata, 0)) + " kuus."
+      : "Kogu summat kohe kokku ei saa.";
+    const kohe = allikadLause(r);
+    const jaak = umarda(r.summa - r.kohe - r.allikad.reduce((summa, rida) => summa + rida.summa, 0));
+    const edasi = r.kuus > 0
+      ? (kohe ? " Ülejäänud " : " ") + s(jaak) + " kogud " + r.kuud + " kuuga, " + s(r.kuus) + " kuus, nii on raha koos " + kuuks(r.tahtaeg) + "."
+      : (kohe ? " Ülejäänud " : " ") + s(jaak) + " täitub lisatuluga.";
+    return { lause: algus + " Alustame: teen eesmärgi „" + nimi + "“ (" + s(r.summa) + ")." + (kohe ? " Kohe läheb sinna " + kohe + "." : "") + edasi
+        + " Kui saad lisatulu, suuna see eesmärgile, siis jõuad kiiremini. Tuletan seda meelde, kui lisatulu laekub." + suurimad,
+      nupud: [LIMIIDID_NUPP] };
   }
   // "eesmark": kohe minev raha, ülejäänu kuumaksetega, ootel eesmärgid, kuumakse ja püsiv vaba raha
   const ootel = r.ootele.map(rida => rida.uus === 0
@@ -251,14 +258,14 @@ function ostuLause(nimi, r, muudetav) {
     nupud: puutumata.concat(r.vahaVaba || r.koguVaba ? [(r.kuud + 1) + " kuuga", LIMIIDID_NUPP] : []).slice(0, 3) };
 }
 
-// Front-endi muudatus: R8 kaart (olek, read, Kinnita / Kärbi; "puudu" ja "pikem_aeg" ainult vaade). lingid = [{ nupp, aadress }]:
+// Front-endi muudatus: R8 kaart (olek, read, Kinnita / Kärbi; "alusta" samuti kinnitatav). lingid = [{ nupp, aadress }]:
 // need kiirvastuse nupud avavad front-endis aadressi (teised nupud saadavad teksti)
 function ostuMuudatus(nimi, r, lisa) {
   if (r.tulemus === "vale_summa" || r.tulemus === "kusi_aega") {
     return null;
   }
   return { tyyp: "ost", tulemus: r.tulemus, olek: r.olek, nimi, summa: r.summa, kohe: r.kohe, kohetehingud: r.kohetehingud, allikad: r.allikad,
-    karped: r.karped, kuud: r.kuud, kuus: r.kuus, tahtaeg: r.tahtaeg, ootele: r.ootele, kasutamata: r.kasutamata, puudu: r.puudu, kiireim: r.kiireim,
+    karped: r.karped, kuud: r.kuud, kuus: r.kuus, tahtaeg: r.tahtaeg, ootele: r.ootele, kasutamata: r.kasutamata, puudu: r.puudu, kiireim: r.kiireim, soovitud: r.soovitud || null, vajalikKuus: r.vajalikKuus || null,
     vabaJaab: r.vahaVaba ? r.vabaJaab : null, lingid: [{ nupp: LIMIIDID_NUPP, aadress: "/eelarve" }], ...lisa };
 }
 

@@ -179,7 +179,7 @@ export function ostuSeis(kokkuvote, eesmargid, lisatulud, saastud) {
 }
 
 // R8 teised variandid (plaani leht „Vaata teisi variante“), samad mis vestluse nupud: eesmärke puutumata (kogumine kuisest
-// ülejäägist), ilma esimese eesmärgita, millest raha võeti, kuu võrra pikem aeg; „ei jõua“ korral kiireim aeg.
+// ülejäägist), ilma esimese eesmärgita, millest raha võeti, kuu võrra pikem aeg.
 // Tagastab soovid (ost() arvutab need). Kontroll: 479 kohe, Puhvrifond 299 → [3 kuuga eesmärke puutumata, ilma Puhvrifondita]
 export function ostuAlternatiivid(soov, r, eesmargid) {
   const tulemus = [];
@@ -192,9 +192,6 @@ export function ostuAlternatiivid(soov, r, eesmargid) {
   }
   if (!soov.kohe && soov.kuud > 0) {
     tulemus.push({ ...soov, kuud: soov.kuud + 1 });
-  }
-  if (r.olek === "ei" && r.kiireim) {
-    tulemus.push({ ...soov, kohe: false, kuud: r.kiireim });
   }
   return tulemus;
 }
@@ -261,19 +258,22 @@ export function suurimadKulud(kategooriad) {
 // seis = { vabaRaha (püsiv tulu − püsikulud), kategooriad [{ id, nimi, limiit, kulutatud, kaitstud }], eesmargid,
 // lisatulud [{ tehingId, summa }] (suunamata), saastud { kontoId, nimi, jaak } (säästukonto, võib puududa), tana }.
 // Ahel (iga puuduv allikas = 0, minnakse edasi):
-//   kohe:    vaba sääst (lisatulu, säästukonto) → eesmärgid (tähtajata, siis isiklikud tähtajaga) → selle kuu ülejääk → kärbe → puudu
-//   plaanin: vaba sääst → kuine ülejääk × kuud → eesmärgid (tähtajata kuni pool, siis isiklikud tähtajaga) → pikem aeg
+//   kohe:    vaba sääst (lisatulu, säästukonto) → eesmärgid (tähtajata, siis isiklikud tähtajaga) → selle kuu ülejääk → kärbe → "Alustame"
+//   plaanin: vaba sääst → kuine ülejääk × kuud → eesmärgid (tähtajata kuni pool, siis isiklikud tähtajaga; ainult kui nendega jõuab) → "Alustame"
 // Tulemus: "vale_summa", "kusi_aega" (pole kohe ega kuid), "kohe" (raha olemas, eesmärk täidetakse kohe), "eesmark" (kuumaksega),
-// "puudu" (kohe ei jõua), "pikem_aeg" (kuudega ei jõua). olek: "jouad", "kui" (eesmärgist, kärbe, ootel), "ei".
+// "alusta" (kõike kohe või soovitud ajaga kokku ei saa: eesmärk tehakse ikka, vaba sääst kohe, ülejäänu kuisest ülejäägist kiireima
+// ajaga või ülejäägita lisatuluga; soovitud, vajalikKuus). olek: "jouad", "kui" (eesmärgist, kärbe, ootel), "alustame". Keelavat olekut pole.
 // kiireim = lühim kuude arv plaanimise ahelaga; kuustKiireim = ainult vabast säästust ja kuisest ülejäägist (eesmärke puutumata)
 // Kontroll (Kertu: püsiv kasutamata 125, lisatulu 180, säästukonto 2 400, Puhvrifond 800, Uus diivan 1 560):
 //   479 kohe → "kohe", "jouad": lisatulu 180, säästukonto 299
 //   4 000 kohe → "kohe", "kui": 180, 2 400, Puhvrifond 800, Uus diivan 620 (nihe 7)
-//   6 000 kohe → "puudu": 180 + 2 400 + 800 + 1 560 + ülejääk 125 + kärbe 300 (Riided 100, Meelelahutus 80, Muu 65, Transport 55),
-//     puudu 635, kiireim 12 kuud (Uus diivan nihe 16)
+//   6 000 kohe → ka kõigi allikate ja kärbetega ei piisa → "alusta": 180 + 2 400 kohe, 3 420 / 125 → 28 kuud, 123 € kuus (eesmärke ei puudutata)
 //   3 000, 4 kuuga → "eesmark", "jouad": 180 + 2 400, ülejäänud 420 → 105 € kuus; 3 000, 2 kuuga → "kui": 250 kuudest (125 € kuus),
 //     Puhvrifond 170; 4 000, 6 kuuga → "kui": 180 + 2 400, 750 kuudest (125 € kuus), Puhvrifond 400, Uus diivan 270 (nihe 3)
-//   479, 2 kuuga, ilma säästukontota, eesmärgid tühjad → "pikem_aeg" puudu 49 (kiireim 3); + ootele Lissabon → 150 € kuus, Lissabon 60 → 35
+//   479, 2 kuuga, ilma säästukontota, eesmärgid tühjad → 2 kuuga ei jõua: "alusta", soovitud 2, 3 kuuga 100 € kuus (vaja oleks 150);
+//     + ootele Lissabon → 2 kuuga 150 € kuus, Lissabon 60 → 35
+//   15 000, 12 kuuga → eesmärkidest ei piisa: "alusta", 180 + 2 400 kohe, 12 420 / 125 → 100 kuud, soovitud 12 (vaja 1 035 € kuus);
+//     kuist ülejääki pole → "alusta" kuumakseta, puudu = täitub lisatuluga
 //   479 kohe, ilma säästukontota → Puhvrifond 299; valista Puhvrifond → Uus diivan 299 (nihe 3); valista mõlemad → ülejääk 125 + kärbe 174
 //   479 ilma ajata → "kusi_aega"; 0 → "vale_summa"
 export function ost(soov, seis) {
@@ -310,10 +310,20 @@ export function ost(soov, seis) {
   const kuid = jaak => kuuJaak > 0 ? Math.max(Math.ceil(umarda(Math.max(jaak, 0) / kuuJaak)), 1) : null;
   const tulemus = { summa, kohe, kohetehingud, allikad, karped: [], kasutamata, kuud: 0, kuus: 0, tahtaeg: null, ootele: [], puudu: 0,
     kiireim: kuid(summa - vaba - eesmarkideMax), kuustKiireim: kuid(summa - vaba), suurimad: kasutamata <= 0 ? suurimadKulud(seis.kategooriad) : [] };
-  const olek = (puudu, ootele) => puudu > 0 ? "ei"
-    : allikad.some(rida => rida.tyyp === "eesmark") || tulemus.karped.length > 0 || ootele.length > 0 ? "kui" : "jouad";
+  const olek = ootele => allikad.some(rida => rida.tyyp === "eesmark") || tulemus.karped.length > 0 || ootele.length > 0 ? "kui" : "jouad";
 
-  // 2. Kohe vaja: eesmärgid, selle kuu ülejääk, kärbe; ikka puudu → "puudu"
+  // "Alustame": kõike kohe või soovitud ajaga kokku ei saa, eesmärk tehakse ikka. Kohe läheb vaba sääst (lisatulu, säästukonto),
+  // ülejäänu kuisest ülejäägist kiireima ajaga; ülejääki pole → kuumakseta (puudu = täitub lisatuluga). Teisi eesmärke ega limiite
+  // ei puudutata (sellest ei piisaks). soovitud = soovitud kuud (kogumisel), vajalikKuus = mis oleks selle ajaga vaja
+  const alustame = (kuuRaha, soovitud) => {
+    const jaak = umarda(summa - vaba);
+    const kuud = kuuRaha > 0 ? Math.max(Math.ceil(umarda(jaak / kuuRaha)), 1) : 0;
+    return { ...tulemus, allikad: allikad.filter(rida => rida.tyyp === "saastud"), karped: [], tulemus: "alusta", olek: "alustame",
+      kuud, kuus: kuud > 0 ? kuuSumma(jaak, kuud) : 0, tahtaeg: kuud > 0 ? valmisKuu(seis.tana, kuud) : null, puudu: kuud > 0 ? 0 : jaak,
+      soovitud: soovitud || null, vajalikKuus: soovitud ? kuuSumma(jaak, soovitud) : null };
+  };
+
+  // 2. Kohe vaja: eesmärgid, selle kuu ülejääk, kärbe; ikka puudu → "Alustame"
   if (soov.kohe) {
     let jaanud = umarda(summa - vaba);
     eesmarkidestOstuks(seis.eesmargid, seis.tana, jaanud, true, soov.valista).forEach(rida => {
@@ -327,28 +337,25 @@ export function ost(soov, seis) {
     }
     tulemus.karped = ostuKarped(seis.kategooriad, jaanud);
     jaanud = umarda(jaanud - tulemus.karped.reduce((kokku, rida) => kokku + rida.praegu - rida.uus, 0));
-    return { ...tulemus, tulemus: jaanud > 0 ? "puudu" : "kohe", olek: olek(jaanud, []), puudu: jaanud };
+    return jaanud > 0 ? alustame(kuuJaak, null) : { ...tulemus, tulemus: "kohe", olek: olek([]) };
   }
 
-  // 3. Plaanin: kuine ülejääk × kuud (ootele pandud eesmärkide sissemaksed tulevad juurde), siis eesmärgid; ikka puudu → "pikem_aeg"
+  // 3. Plaanin (kogumine): kuine ülejääk × kuud (ootele pandud eesmärkide sissemaksed tulevad juurde), siis eesmärgid – ainult siis,
+  // kui nendega jõuab soovitud ajaga; ei jõua → "Alustame" (pikema ajaga või lisatuluga)
   const kuud = Math.round(soov.kuud);
   const ootel = (soov.ootele || [])
     .map(nimi => seis.eesmargid.find(eesmark => eesmark.nimi === nimi && kuinePlaan(eesmark, seis.tana) > 0))
     .filter(Boolean);
   const kuuRaha = kuuJaak + ootel.reduce((kokku, eesmark) => kokku + kuinePlaan(eesmark, seis.tana), 0);
   const kuust = Math.min(umarda(summa - vaba), kuuRaha * kuud);
-  let jaanud = umarda(summa - vaba - kuust);
-  if (!soov.ilmaAllikateta) {
-    eesmarkidestOstuks(seis.eesmargid, seis.tana, jaanud, false, soov.valista).forEach(rida => {
-      allikad.push(rida);
-      jaanud = umarda(jaanud - rida.summa);
-    });
+  const jaanud = umarda(summa - vaba - kuust);
+  const eesmargist = soov.ilmaAllikateta ? [] : eesmarkidestOstuks(seis.eesmargid, seis.tana, jaanud, false, soov.valista);
+  if (jaanud > 0 && eesmargist.reduce((kokku, rida) => kokku + rida.summa, 0) < jaanud) {
+    return alustame(kuuRaha, kuud);
   }
-  if (jaanud > 0) {
-    return { ...tulemus, tulemus: "pikem_aeg", olek: "ei", kuud, puudu: jaanud };
-  }
+  eesmargist.forEach(rida => allikad.push(rida));
   if (kuust === 0) {
-    return { ...tulemus, tulemus: "kohe", olek: olek(0, []) };
+    return { ...tulemus, tulemus: "kohe", olek: olek([]) };
   }
 
   // Kuumakse; püsivast ülejäägist puudu jääv osa tuleb ootele pandud eesmärkidest (vähem tähtis ees, viimane ainult vajaliku võrra)
@@ -365,6 +372,6 @@ export function ost(soov, seis) {
     }
   });
   const vabaJaab = umarda(kasutamata - kuus);
-  return { ...tulemus, tulemus: "eesmark", olek: olek(0, ootele), kuud, kuus, tahtaeg, ootele, vabaJaab,
+  return { ...tulemus, tulemus: "eesmark", olek: olek(ootele), kuud, kuus, tahtaeg, ootele, vabaJaab,
     koguVaba: ootele.length === 0 && kuus >= kasutamata, vahaVaba: ootele.length === 0 && vabaJaab > 0 && kuus >= kasutamata * VABA_HOIATUS };
 }

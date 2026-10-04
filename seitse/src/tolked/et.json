@@ -717,7 +717,17 @@
     "palgapaevani": "kuni palgapäevani",
     "kuumakse": "Igakuine sissemakse {{summa}}",
     "puudu_jaab": "Puudu jääb {{summa}}",
-    "vaata_teisi": "Vaata teisi variante: mõnega neist jõuad."
+    "vaata_teisi": "Vaata teisi variante: mõnega neist jõuad.",
+    "miks_pikendatud_one": "Soovitud {{count}} kuuga oleks vaja {{vajalik}} kuus, aga sul jääb iga kuu {{kasutamata}}. Seepärast ei võta ma teistest eesmärkidest (sellest ei piisaks) ja teen eesmärgi pikema ajaga.",
+    "miks_pikendatud_other": "Soovitud {{count}} kuuga oleks vaja {{vajalik}} kuus, aga sul jääb iga kuu {{kasutamata}}. Seepärast ei võta ma teistest eesmärkidest (sellest ei piisaks) ja teen eesmärgi pikema ajaga.",
+    "miks_kiiremini": "Kulusid kokku tõmmates jõuad kiiremini: vaata limiidid üle.",
+    "lisatulu_vihje": "Kui saad lisatulu, suuna see eesmärgile, siis jõuad kiiremini. Tuletan seda meelde, kui lisatulu laekub.",
+    "miks_alustame": "Kogu summat kohe kokku ei saa, seega alustame sellega, mis on vabalt olemas. Teisi eesmärke ja limiite ma ei puutu, sest sellest ei piisaks.",
+    "miks_lisatuluga": "Igakuist ülejääki praegu pole, seega täitub ülejäänu lisatuluga. Kulusid kokku tõmmates saad kuumakse juurde.",
+    "lisatuluga_rida": "Ülejäänud {{summa}} täitub lisatuluga",
+    "tuletan_meelde": "Tuletan meelde, kui lisatulu laekub",
+    "alustatud": "Eesmärk on loodud ja raha on teel. Suuna sinna lisatulu, kui see laekub.",
+    "kohe_eesmargile": "Kohe läheb eesmärgile {{summa}}"
   },
   "soovitus": {
     "silt": "Soovitus",
@@ -1150,6 +1160,10 @@
     "r8_kui_karbe": "Jõuad, kui kärbid limiite",
     "r8_kui_eesmark": "Jõuad, kui võtad eesmärkidest",
     "r8_jouad": "Jõuad",
-    "r8_kaart_ei": "{{nimi}}: {{summa}}"
+    "r8_kaart_ei": "{{nimi}}: {{summa}}",
+    "r8_kui_kauem": "Jõuad, kui kogud kauem",
+    "r8_alustame": "Alustame",
+    "r8_kaart_lisatuluga": "Uus eesmärk {{nimi}}: {{summa}}, täitub lisatuluga.",
+    "r8_lisatuluga": "Täitub lisatuluga"
   }
 }

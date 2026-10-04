@@ -112,6 +112,8 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Ostu plaan vestlusest (/planeeri/plaan: 2r kontrollid roheliste linnukestega, üks variant 1e + 2s koos „Miks just nii?“ ja vaba raha kastiga (alla 100 € kollane hüüumärk), „Vaata teisi variante“ järjekorras, 2t täisring linnukesega ja muudatuste nimekiri; „Kinnita plaan“ ja vaba raha kast alati, „ei jõua“ korral nupp keelatud ja kastis puuduv summa)
 - [x] Eesmärkide tühi olek (2j): tume täpp käib ringiratast, kera sees vahetuvad lõke, ostukorv ja kohvitass (uued ikoonid burn, caffeinate)
 - [x] Planeerija ei väida enam muudatusi tehtuks (ainult kaardi „Kinnita“), „Kinnita …“ nupud eemaldatakse, „tahan koguda … jaoks“ läheb kogumise arvutusse (plaani aken)
+- [x] „Alustame“ keelamise asemel: kui kohe või soovitud ajaga kokku ei saa, tehakse eesmärk ikka (vaba sääst kohe, ülejäänu kuisest ülejäägist või lisatuluga, teisi eesmärke ja limiite ei puudutata, aus „N kuuga ei jõua: vaja oleks X kuus“ + lisatulu meeldetuletus), „Kinnita plaan“ alati
+- [x] Üldkontroll (tõlked, aadressid, surnud nupud, vormid, riskikohtade koodiülevaade); tundmatu aadress → avaleht
 - [x] Kande kinnitus (3d): KandeKinnitus komponent, kande järel avaneb aken /eesmargid/:id/kantud nagu suunamisel (täpiring eesmärgi värvis täitub üks kord, kera hingab, „Valmis“ / „Võta tagasi“)
 
 ---
