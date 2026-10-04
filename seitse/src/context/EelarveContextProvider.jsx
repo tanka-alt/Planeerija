@@ -486,6 +486,51 @@ function EelarveContextProvider({ children }) {
     });
   }
 
+  // Lisab konto (K3; kontod on eraldiseisvad, arvutusi ei muuda); id on "konto-1", "konto-2" … Uus põhikonto võtab teistelt
+  // põhikonto märke ära (põhikonto on ainult üks). Tagastab { id, endinePohikonto } "Võta tagasi" jaoks
+  function lisaKonto(konto) {
+    let n = 1;
+    while (kontod.some(k => k.id === "konto-" + n)) {
+      n++;
+    }
+    const id = "konto-" + n;
+    const endine = kontod.find(k => k.pohikonto);
+    setKontod(vanad => {
+      const uued = vanad.map(k => konto.pohikonto ? { ...k, pohikonto: false } : k).concat({ ...konto, id });
+      localStorage.setItem("kontod", JSON.stringify(uued));
+      return uued;
+    });
+    return { id, endinePohikonto: konto.pohikonto && endine ? endine.id : null };
+  }
+
+  // Kustutab konto ("Võta tagasi" uuele kontole); endinePohikonto saab põhikonto märke tagasi
+  function kustutaKonto(id, endinePohikonto) {
+    setKontod(vanad => {
+      const uued = vanad.filter(k => k.id !== id).map(k => k.id === endinePohikonto ? { ...k, pohikonto: true } : k);
+      localStorage.setItem("kontod", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Lisab pangakaardi (K3), id = suurim + 1; tagastab id. kustutaKaart(id) = "Võta tagasi"
+  function lisaKaart(kaart) {
+    const id = Math.max(0, ...kaardid.map(k => k.id)) + 1;
+    setKaardid(vanad => {
+      const uued = vanad.concat({ ...kaart, id });
+      localStorage.setItem("kaardid", JSON.stringify(uued));
+      return uued;
+    });
+    return id;
+  }
+
+  function kustutaKaart(id) {
+    setKaardid(vanad => {
+      const uued = vanad.filter(k => k.id !== id);
+      localStorage.setItem("kaardid", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
   // Lisab kategooria ja salvestab; id on "oma-1", "oma-2" … (vaikimisi kategooriate id-d on tõlkevõtmed, nt "toit"). Tagastab id
   function lisaKategooria(kategooria) {
     let n = 1;
@@ -753,6 +798,10 @@ function EelarveContextProvider({ children }) {
       logiValja,
       looKonto,
       muudaProfiili,
+      lisaKonto,
+      kustutaKonto,
+      lisaKaart,
+      kustutaKaart,
       lisaTehing,
       kustutaTehing,
       kanna,

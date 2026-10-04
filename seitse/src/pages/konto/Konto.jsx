@@ -22,7 +22,7 @@ const keeled = [
 function Konto() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { kasutaja, logiValja } = useContext(EelarveContext);
+  const { kasutaja, kontod, logiValja } = useContext(EelarveContext);
 
   // Keele valiku paneel ja väljalogimise kinnitus
   const [keelAvatud, setKeelAvatud] = useState(false);
@@ -79,7 +79,9 @@ function Konto() {
 
       <h3 className="konto-ruhm">{t("konto.ruhm_vahendid")}</h3>
       <div className="konto-read">
-        {tulekul("kaart", t("konto.kontod"))}
+        <NimekirjaRida ikoon="kaart" nimi={t("konto.kontod")} nool to="/konto/kontod">
+          <span className="konto-vaartus">{kontod.length}</span>
+        </NimekirjaRida>
         {tulekul("kasutajad", t("konto.jagamine"))}
       </div>
 

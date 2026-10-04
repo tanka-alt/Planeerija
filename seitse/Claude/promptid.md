@@ -98,6 +98,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] K6b Server Renderisse (Render planeerija.onrender.com, Vercel VITE_PLANEERIJA_URL, CORS Verceli aadressiga, UptimeRobot /health; CLAUDE.md lõik „Server“)
 - [x] K2 Konto: profiil (/konto/profiil: pilt (värv + esitäht, üleslaadimine, veebis lohistamine), nimi, e-post, telefon, Ülevaate bänner pilt või muster; Konto rida „Profiil“; uus eesnimi ka eesmärkide liikmetesse ja kannetesse; Teade + „Võta tagasi“)
 - [x] K4 Konto: teavitused ja andmed (/konto/teavitused 5 lülitit localStorage; /konto/privaatsus; /konto/eksport periood ja päris CSV-fail tehingutest; „Kustuta konto“ Tulekul)
+- [x] K3 Konto: kontod ja kaardid (/konto/kontod: KontoPakk virnas, puudutusega avaneb; kontode ja kaartide nimekiri; KontoVorm ja KaardiVorm, 4 numbrit, üks põhikonto; Teade + „Võta tagasi“)
 
 ---
 
@@ -107,17 +108,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 
 Tehakse ainult siis, kui etapp 2 (sh E9b) on valmis ja testitud. Järjekord on tähtsuse järgi: kui aeg saab otsa, jääb lõpp ära.
 Iga prompti juurde käib: vaata disainist (ekraanid leiad disain/0 Sisukord.dc.html failist); kasutaja viimased soovid kehtivad disaini ees; kui midagi on ebaselge, küsi enne. Kasutajale on assistent alati "Planeerija". Kasuta olemasolevaid komponente.
-
-### [ ] K3 Konto: kontod ja kaardid (ainult kui aega jääb)
-
-```
-Kontode leht (disain/7 Profiil.dc.html ekraan 2x jt).
-- KontoPakk komponent (CLAUDE.md tabelis): virnastatud kontokaardid identiteedivärvides, puudutusega avaneb pakk. Kaardil konto nimi, pank, viimased numbrid, jääk. Kaardinumbreid ei näidata.
-- Lisa konto (AlumineLeht): nimi, tüüp (pangakonto / käsitsi), pank ja viimased numbrid (pangakonto puhul), algjääk, identiteedivärv (vaba valik nagu eesmärkidel), lüliti "Põhikonto".
-- Lisa kaart (AlumineLeht): deebet / krediit, viimased 4 numbrit, seotud konto, krediitkaardil limiit.
-- Kontrollid: viimased numbrid täpselt 4 numbrit; põhikonto saab olla ainult üks.
-- Kontod on eraldiseisvad: tehinguid, eelarvet ega arvutusi kontodega ei siduta.
-```
 
 ### [ ] K5 Turvalisus ja parooli taastamine (ainult kui aega jääb)
 

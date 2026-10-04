@@ -32,6 +32,7 @@ import Profiil from "./pages/konto/Profiil";
 import Teavitused from "./pages/konto/Teavitused";
 import Privaatsus from "./pages/konto/Privaatsus";
 import Eksport from "./pages/konto/Eksport";
+import Kontod from "./pages/konto/Kontod";
 import Kategooriad from "./pages/eelarve/Kategooriad";
 
 function App() {
@@ -90,6 +91,7 @@ function App() {
         <Route path="/konto/teavitused" element={<Teavitused />} />
         <Route path="/konto/privaatsus" element={<Privaatsus />} />
         <Route path="/konto/eksport" element={<Eksport />} />
+        <Route path="/konto/kontod" element={<Kontod />} />
         <Route path="/kategooriad" element={<Kategooriad />} />
 
         {/* Komponentide näidised (menüüs linki pole) */}
