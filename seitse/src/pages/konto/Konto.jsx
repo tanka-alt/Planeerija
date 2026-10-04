@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import Pais from "../../components/Pais";
-import Nupp from "../../components/Nupp";
 import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import NimekirjaRida from "../../components/NimekirjaRida";
@@ -57,18 +56,16 @@ function Konto() {
     <div className="leht konto">
       <Pais pealkiri={t("konto.pealkiri")} />
 
-      {/* Profiil: bänner (sama mis Ülevaates), pilt, nimi ja e-post; pliiatsid viivad profiili muutmisele */}
+      {/* Profiil: bänner (sama mis Ülevaates), pilt, nimi ja e-post; muutmine rea „Profiil“ kaudu */}
       <section className="konto-profiil">
         <div className="konto-banner">
           <Banner pilt={kasutaja.banner} asetus="center 58%" varv={kasutaja.varv} seeme="kasutaja" />
-          <span className="konto-muuda"><Nupp variant="ikoon" silt={t("konto.muuda_bannerit")} to="/konto/profiil"><Ikoon nimi="pliiats" suurus={16} /></Nupp></span>
         </div>
         <div className="konto-pilt">
           {kasutaja.pilt
             ? <img src={pildiAadress(kasutaja.pilt)} alt="" />
             : <span className={"konto-taht id-" + kasutaja.varv} aria-hidden="true">{kasutaja.nimi.slice(0, 1)}</span>
           }
-          <span className="konto-muuda"><Nupp variant="ikoon" silt={t("konto.muuda_pilti")} to="/konto/profiil"><Ikoon nimi="pliiats" suurus={16} /></Nupp></span>
         </div>
         <h2>{kasutaja.nimi}</h2>
         <p className="konto-epost">{kasutaja.epost}</p>

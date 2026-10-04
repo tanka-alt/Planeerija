@@ -47,7 +47,8 @@
     "valja_isiklik": "The goal only has {{summa}}.",
     "valja_panus": "Your contribution is {{summa}}.",
     "juba_kutsutud": "This address has already been invited.",
-    "maksepaev_puudub": "Choose a payment day."
+    "maksepaev_puudub": "Choose a payment day.",
+    "telefon_vale": "The phone number doesn’t look right. For example +372 5123 4567"
   },
   "sisselogimine": {
     "pealkiri": "Welcome back",
@@ -226,7 +227,13 @@
     "pealkiri": "Edit profile",
     "banner": "Overview banner",
     "banner_tekst": "Image at the top of the Overview. Without an image, a pattern is shown.",
-    "salvestatud": "Profile saved."
+    "salvestatud": "Profile saved.",
+    "telefon": "Phone",
+    "pilt_pealkiri": "Profile picture",
+    "varv": "Colour",
+    "varv_tekst": "Instead of a picture, the first letter of your name in this colour.",
+    "laadi": "Upload a picture",
+    "lohista": "or drag a picture here"
   },
   "kategooria": {
     "pealkiri": "Category",

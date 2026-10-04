@@ -7,6 +7,7 @@ const tana = "2026-09-23";
 const kasutaja = {
   nimi: "Kertu Tammepuu",
   epost: "kertutammepuu@naide.ee",
+  telefon: "+372 5234 5678",
   palgapaev: 10,
   varv: "roosa",
   pilt: "kertu.jpg",

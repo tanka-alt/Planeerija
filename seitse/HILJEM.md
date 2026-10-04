@@ -143,7 +143,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Konto (E2)
 
 - Read Turvalisus, Kontod, Jagamine, Privaatsusrežiim, Teavitused, Privaatsus ja andmed, Ekspordi andmed on sildiga „Tulekul“ ja ei ole vajutatavad → Konto alamlehed (etapp 3). Disaini väärtused paremal (3, 10., 2, „Sees“) ja nool tulevad koos alamlehtedega. Kategooriate, püsikulude ning sissetuleku ja palgapäeva ridu Kontol pole (T6): kategooriad ning tulud ja palgapäev on Eelarve „…“ menüüs, püsikulud Eelarve lehel kategooriate all.
-- Profiilipilti saab vahetada, aga mitte eemaldada (disainis on ainult pliiats); pildita kasutajal (registreerimine) on esitäht.
+- Profiili pildi aken (värv / üleslaadimine / lohistamine) ja telefoni väli on kasutaja soovil, disainis neid pole. Telefoni numbrit hoitakse ainult profiilis: SMS-kutsed (KontaktiValik) on näidis ja ei kasuta seda.
 - Nime muutmisel saavad uue eesnime kõik eesmärgi liikmed ja kanded, mille nimi oli kasutaja vana eesnimi (liikmeid hoitakse eesnime järgi; sama eesnimega teine liige saaks samuti uue nime).
 - Keele valik on `AlumineLeht` (prompti järgi); disainis on see eraldi leht 3v.
 - Veebi paigutus (8 Veeb Profiil) pole tehtud; veebis on leht 640px veerus keskel.

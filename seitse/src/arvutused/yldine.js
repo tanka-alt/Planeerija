@@ -50,6 +50,13 @@ export function epostOnOige(epost) {
   return osad.length === 2 && osad[0] !== "" && osad[1].includes(".") && !osad[1].endsWith(".") && !epost.includes(" ");
 }
 
+// Kas telefoninumber on õige kujuga: valikuline + alguses, siis ainult numbrid ja tühikud, numbreid 7–15
+// Kontroll: "+372 5123 4567" → true, "51234567" → true, "5123" → false, "+372 5123 abc" → false
+export function telefonOnOige(telefon) {
+  const numbrid = telefon.replace(/^\+/, "").replace(/ /g, "");
+  return /^[0-9]{7,15}$/.test(numbrid);
+}
+
 // Nimed üheks tekstiks: "Sandra", "Sandra ja Jaan", "Sandra, Jaan ja Liis" (sidesõna tuleb tõlkest: "ja" / "and")
 // Kontroll: ["Sandra"] → "Sandra", ["Sandra", "Jaan"] → "Sandra ja Jaan", ["Sandra", "Jaan", "Liis"] → "Sandra, Jaan ja Liis", [] → ""
 export function nimekiri(nimed, ja) {

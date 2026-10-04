@@ -388,7 +388,7 @@ function EelarveContextProvider({ children }) {
   // Palgapäev 10 ja Palgakonto on vaikimisi, et lehed töötaksid; alustamine määrab palgapäeva, tulud, püsikulud ja limiidid
   function looKonto(nimi, epost) {
     const andmed = {
-      kasutaja: { nimi, epost, palgapaev: 10, varv: "roosa", pilt: null, banner: null, alustatud: false },
+      kasutaja: { nimi, epost, telefon: "", palgapaev: 10, varv: "roosa", pilt: null, banner: null, alustatud: false },
       kategooriad: [],
       pysikulud: [],
       tuluallikad: [],
@@ -432,10 +432,11 @@ function EelarveContextProvider({ children }) {
     });
   }
 
-  // Profiili muutmine (K2): nimi, e-post, pilt, bänner. Eesmärkidel on kasutaja eesnimi (liikmed, kanded), seega uus eesnimi
-  // läheb ka sinna. Tagastab endised väärtused ("Võta tagasi" = muudaProfiili(endised))
+  // Profiili muutmine (K2): nimi, e-post, telefon, pilt, värv (pildita esitähe taust), bänner. Eesmärkidel on kasutaja eesnimi ja värv
+  // (liikmed, kanded), seega uus eesnimi ja värv lähevad ka sinna. Tagastab endised väärtused ("Võta tagasi" = muudaProfiili(endised))
   function muudaProfiili(muutused) {
-    const endised = { nimi: kasutaja.nimi, epost: kasutaja.epost, pilt: kasutaja.pilt, banner: kasutaja.banner };
+    const endised = { nimi: kasutaja.nimi, epost: kasutaja.epost, telefon: kasutaja.telefon || "", pilt: kasutaja.pilt, varv: kasutaja.varv,
+      banner: kasutaja.banner };
     const vana = kasutaja.nimi.split(" ")[0];
     const uus = muutused.nimi.split(" ")[0];
     setKasutaja(vanaKasutaja => {
@@ -443,11 +444,11 @@ function EelarveContextProvider({ children }) {
       localStorage.setItem("kasutaja", JSON.stringify(uusKasutaja));
       return uusKasutaja;
     });
-    if (vana !== uus) {
+    if (vana !== uus || muutused.varv !== kasutaja.varv) {
       setEesmargid(vanad => {
         const uued = vanad.map(eesmark => ({
           ...eesmark,
-          liikmed: eesmark.liikmed.map(liige => liige.nimi === vana ? { ...liige, nimi: uus } : liige),
+          liikmed: eesmark.liikmed.map(liige => liige.nimi === vana ? { ...liige, nimi: uus, varv: muutused.varv } : liige),
           kanded: (eesmark.kanded || []).map(kanne => kanne.liige === vana ? { ...kanne, liige: uus } : kanne)
         }));
         localStorage.setItem("eesmargid", JSON.stringify(uued));

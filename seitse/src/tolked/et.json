@@ -47,7 +47,8 @@
     "valja_isiklik": "Eesmärgil on ainult {{summa}}.",
     "valja_panus": "Sinu panus on {{summa}}.",
     "juba_kutsutud": "See aadress on juba kutsutud.",
-    "maksepaev_puudub": "Vali maksepäev."
+    "maksepaev_puudub": "Vali maksepäev.",
+    "telefon_vale": "Telefoninumber pole õige kujuga. Näiteks +372 5123 4567"
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi",
@@ -226,7 +227,13 @@
     "pealkiri": "Muuda profiili",
     "banner": "Ülevaate bänner",
     "banner_tekst": "Pilt Ülevaate ülaosas. Ilma pildita on seal muster.",
-    "salvestatud": "Profiil salvestatud."
+    "salvestatud": "Profiil salvestatud.",
+    "telefon": "Telefon",
+    "pilt_pealkiri": "Profiilipilt",
+    "varv": "Värv",
+    "varv_tekst": "Pildi asemel on sinu nime esitäht selles värvis.",
+    "laadi": "Laadi pilt üles",
+    "lohista": "või lohista pilt siia"
   },
   "kategooria": {
     "pealkiri": "Kategooria",
