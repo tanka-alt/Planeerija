@@ -738,7 +738,10 @@
     "lisatuluga_rida": "Ülejäänud {{summa}} täitub lisatuluga",
     "tuletan_meelde": "Tuletan meelde, kui lisatulu laekub",
     "alustatud": "Eesmärk on loodud ja raha on teel. Suuna sinna lisatulu, kui see laekub.",
-    "kohe_eesmargile": "Kohe läheb eesmärgile {{summa}}"
+    "kohe_eesmargile": "Kohe läheb eesmärgile {{summa}}",
+    "miks_kuud_one": "Kogun kuude kaupa sinu igakuisest vabast rahast: {{count}} kuuga, {{kuus}} kuus.",
+    "miks_kuud_other": "Kogun kuude kaupa sinu igakuisest vabast rahast: {{count}} kuuga, {{kuus}} kuus.",
+    "miks_vaba_lisaks": "Kuudest üksi ei piisanud, seega võtsin ülejäänu rahast, mis on sul juba olemas: suunamata lisatulu ja säästukonto."
   },
   "soovitus": {
     "silt": "Soovitus",

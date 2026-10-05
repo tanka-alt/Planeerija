@@ -126,7 +126,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
   - **Puhver** = iga tähtajata isiklik eesmärk.
   - Puuduv allikas (säästukontot, eesmärki ega ülejääki pole) = 0, minnakse järgmise juurde.
 - **Ahel „kohe vaja“:** vaba sääst → tähtajata eesmärgid (kogu kogutud) → isiklikud tähtajaga eesmärgid (kaugem tähtaeg ees) → selle kuu ülejääk → **kärbe** (selle perioodi puutumata limiidid, mitte kaitstud, suurim puutumata ees) → ikka puudu: **„Alustame“** (vt allpool).
-- **Ahel „plaanin N kuuga“ (kogumine):** vaba sääst → kuine ülejääk × N (+ ootele pandud eesmärkide sissemaksed) → tähtajata eesmärgid (kuni pool, `PUHVRIST_OSA`) → isiklikud tähtajaga eesmärgid, **ainult siis, kui nendega jõuab N kuuga**; ei jõua → **„Alustame“**.
+- **Ahel „plaanin N kuuga“ (kogumine):** kuine ülejääk × N → vaba sääst → ootele pandud eesmärkide sissemaksed × N → tähtajata eesmärgid (kuni pool, `PUHVRIST_OSA`) → isiklikud tähtajaga eesmärgid, **ainult siis, kui nendega jõuab N kuuga**; ei jõua → **„Alustame“**. Kes tahab koguda, kogub kuude kaupa: lisatulu ja säästukontot ei puututa, kui kuudest piisab (kasutaja otsus 05.10; enne oli vaba sääst esimene ja „300 € 3 kuuga“ andis „Saad selle kohe osta“).
 - **„Alustame“ (tulemus „alusta“, olek „alustame“):** kõike kohe või soovitud ajaga kokku ei saa, aga Planeerija ei keela: eesmärk tehakse ikka. Kohe läheb vaba sääst (lisatulu, säästukonto), ülejäänu kogutakse kuisest ülejäägist kiireima ajaga; ülejääki pole → kuumakseta, ülejäänu (`puudu`) täitub lisatuluga. Teisi eesmärke ega limiite ei puudutata (sellest ei piisaks). Kogumisel ütleb lause ausalt: „N kuuga ei jõua: selleks oleks vaja X kuus, aga püsivast vabast rahast jääb Y kuus.“ (`soovitud`, `vajalikKuus`), kohe ostul „Kogu summat kohe kokku ei saa.“; siis „Alustame: teen eesmärgi … Kui saad lisatulu, suuna see eesmärgile, siis jõuad kiiremini. Tuletan seda meelde, kui lisatulu laekub.“ (R4 soovitus teebki seda), nupp „Vaata limiite“. Kontroll: 15 000 € 12 kuuga → 2 580 kohe, 125 € kuus, 100 kuud (vaja oleks 1 035 € kuus); 6 000 € kohe → 2 580 kohe, 123 € kuus, 28 kuud; kuist ülejääki pole → kuumakseta, täitub lisatuluga.
 - **Ühistest eesmärkidest ei võeta kunagi.** Tähtajaga eesmärgist võttes näidatakse tagajärge: nihe = ülesmurd(summa / kuumakse) kuud („Uus diivan lükkub +3 kuud“); kuumakseta eesmärgil „tähtaeg ohus“.
 - **Kuine ülejääk ≤ 0:** lause lisab „Sinu kulud ja sissemaksed on praegu suuremad kui püsiv tulu. Suurimad kulud: …“ (`suurimadKulud()`, 3 suurimat).
@@ -145,7 +145,8 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
   - **479 € kohe, säästukonto 0:** 180 + Puhvrifond 299 ⚠️; Puhvrifond välja → Uus diivan 299 (+3 kuud); eesmärgid välja → ülejääk 125 + kärbe Riided 100 → 0, Meelelahutus 120 → 46.
   - **4 000 € kohe:** 180 + 2 400 + Puhvrifond 800 + Uus diivan 620 (+7 kuud) ⚠️.
   - **6 000 € kohe:** ka kõigi allikate ja kärbetega ei piisa → „Alustame“: 180 + 2 400 kohe, 123 € kuus, 28 kuud (eesmärke ega limiite ei puudutata).
-  - **3 000 € 4 kuuga:** 180 + 2 400, ülejäänud 420 → 105 € kuus ✅; **2 kuuga:** 125 € kuus + Puhvrifond 170 ⚠️.
+  - **300 € 3 kuuga:** 100 € kuus kuudest, lisatulu ja Säästukonto puutumata ✅; **500 € 3 kuuga:** 125 € kuus + lisatulust 125 ✅.
+  - **3 000 € 4 kuuga:** 125 € kuus (500) + lisatulu 180 + Säästukonto 2 320 ✅; **2 kuuga:** 125 € kuus + 180 + 2 400 + Puhvrifond 170 ⚠️.
   - **4 000 € 6 kuuga:** 180 + 2 400 + 750 kuudest (125 € kuus) + Puhvrifond 400 + Uus diivan 270 (+3 kuud) ⚠️.
   - **479 € 2 kuuga, säästukonto 0, Lissabon ootele:** 180 + 299 kuudest → 150 € kuus, Lissabon 60 → 35 ⚠️.
   - **479 € ilma ajata** → „kusi_aega“; **0 €** → „vale_summa“.

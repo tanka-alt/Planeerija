@@ -129,3 +129,4 @@ Vaja kohalikku serverit (`cd server`, `npm run dev`) ja `.env.local`-is `VITE_PL
 | 17 | „ei leitud“ lehed (kutse, eesmärk, eelarve) | tumedad täpid näitavad nagu täitumist | ✅ Taepiring `ring="tyhi"`: kõik täpid helehallid |
 | 18 | „Taasta näidisandmed“ laadija | ringi sees Planeerija vestlusmullid | ✅ tühi kera (`Taepiring ring="motleb"` ikoonita) |
 | 19 | Ühine eesmärk, väljakanne | sai välja võtta ainult oma panuse | ✅ kogu kogutud summa (kõigi nõusolekul); kõigepealt oma panusest, ülejäänu teiste panustest proportsionaalselt; „Võta tagasi“ taastab panused |
+| 20 | Planeerija, „tahan koguda 300 € 3 kuuga“ | võttis lisatulust ja Säästukontolt ja ütles „osta kohe“ | ✅ kogumisel kõigepealt kuine ülejääk (100 € kuus), vaba sääst alles siis, kui kuudest ei piisa; „Miks just nii?“ uues järjekorras |

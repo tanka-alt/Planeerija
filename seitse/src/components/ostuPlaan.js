@@ -44,7 +44,8 @@ function allikaSilt(rida, t) {
   return rida.nihe > 0 ? t("vestlus.r8_eesmargist_nihe", { eesmark: rida.nimi, count: rida.nihe }) : t("vestlus.r8_eesmargist", { eesmark: rida.nimi });
 }
 
-// „Miks just nii?“: lause iga allika ja sammu kohta ahela järjekorras (vaba sääst, eesmärgid, ülejääk, kärbe, kuumakse, ootel, puudu)
+// „Miks just nii?“: lause iga allika ja sammu kohta ahela järjekorras (kohe: vaba sääst, eesmärgid, ülejääk, kärbe;
+// kogumine: kuud, vaba sääst, eesmärgid, ootel; "Alustame": vaba sääst, kuumakse)
 export function ostuPohjendus(m, t, keel) {
   const s = summa => vormindaSumma(summa, keel);
   const laused = [];
@@ -53,8 +54,13 @@ export function ostuPohjendus(m, t, keel) {
       ? t("plaan.miks_pikendatud", { count: m.soovitud, vajalik: s(m.vajalikKuus), kasutamata: s(Math.max(m.kasutamata, 0)) })
       : t("plaan.miks_alustame"));
   }
+  // Kogumine ("eesmark"): kõigepealt kuude kaupa igakuisest vabast rahast, vaba sääst alles siis, kui kuudest ei piisa
+  const kogumine = m.tulemus === "eesmark";
+  if (kogumine) {
+    laused.push(t("plaan.miks_kuud", { count: m.kuud, kuus: s(m.kuus) }));
+  }
   if (m.kohe > 0 || m.allikad.some(rida => rida.tyyp === "saastud")) {
-    laused.push(t("plaan.miks_vaba"));
+    laused.push(t(kogumine ? "plaan.miks_vaba_lisaks" : "plaan.miks_vaba"));
   }
   const eesmargist = m.allikad.filter(rida => rida.tyyp === "eesmark");
   if (eesmargist.length > 0) {
@@ -68,7 +74,7 @@ export function ostuPohjendus(m, t, keel) {
   if (m.karped.length > 0) {
     laused.push(t("plaan.miks_karbe"));
   }
-  if (m.kuus > 0) {
+  if (m.kuus > 0 && !kogumine) {
     laused.push(t("plaan.miks_kuumakse", { count: m.kuud, kuus: s(m.kuus) }));
   }
   if (m.ootele.length > 0) {

@@ -727,7 +727,10 @@
     "lisatuluga_rida": "The remaining {{summa}} comes from extra income",
     "tuletan_meelde": "I’ll remind you when extra income arrives",
     "alustatud": "The goal is created and the money is on its way. Put extra income there when it arrives.",
-    "kohe_eesmargile": "{{summa}} goes to the goal right away"
+    "kohe_eesmargile": "{{summa}} goes to the goal right away",
+    "miks_kuud_one": "I collect month by month from your monthly free money: {{kuus}} a month for {{count}} month.",
+    "miks_kuud_other": "I collect month by month from your monthly free money: {{kuus}} a month for {{count}} months.",
+    "miks_vaba_lisaks": "Months alone weren't enough, so I took the rest from money you already have: unallocated extra income and the savings account."
   },
   "soovitus": {
     "silt": "Suggestion",

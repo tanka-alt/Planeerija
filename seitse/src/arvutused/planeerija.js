@@ -287,22 +287,24 @@ export function ost(soov, seis) {
   const kasutamata = pysivKasutamata(seis.vabaRaha, seis.kategooriad, seis.eesmargid, seis.tana);
   const kuuJaak = Math.max(kasutamata, 0);
 
-  // 1. Vaba sääst: suunamata lisatulud järjest (viimasest ainult vajalik osa), siis säästukonto
-  const kohetehingud = [];
-  let kohe = 0;
-  (seis.lisatulud || []).forEach(tulu => {
-    const osa = Math.min(tulu.summa, summa - kohe);
-    if (osa > 0) {
-      kohetehingud.push({ tehingId: tulu.tehingId, summa: umarda(osa) });
-      kohe = umarda(kohe + osa);
-    }
-  });
-  const allikad = [];
-  const saastud = seis.saastud ? Math.min(Math.max(seis.saastud.jaak, 0), umarda(summa - kohe)) : 0;
-  if (saastud > 0) {
-    allikad.push({ tyyp: "saastud", kontoId: seis.saastud.kontoId, nimi: seis.saastud.nimi, summa: umarda(saastud) });
-  }
-  const vaba = umarda(kohe + saastud);
+  // Vaba sääst kuni summani "vaja": suunamata lisatulud järjest (viimasest ainult vajalik osa), siis säästukonto
+  const vabaSaast = vaja => {
+    const tehingud = [];
+    let lisatulust = 0;
+    (seis.lisatulud || []).forEach(tulu => {
+      const osa = Math.min(tulu.summa, vaja - lisatulust);
+      if (osa > 0) {
+        tehingud.push({ tehingId: tulu.tehingId, summa: umarda(osa) });
+        lisatulust = umarda(lisatulust + osa);
+      }
+    });
+    const kontolt = seis.saastud ? Math.min(Math.max(seis.saastud.jaak, 0), umarda(vaja - lisatulust)) : 0;
+    const read = kontolt > 0 ? [{ tyyp: "saastud", kontoId: seis.saastud.kontoId, nimi: seis.saastud.nimi, summa: umarda(kontolt) }] : [];
+    return { kohetehingud: tehingud, kohe: lisatulust, allikad: read, vaba: umarda(lisatulust + kontolt) };
+  };
+
+  // 1. Vaba sääst kogu summa ulatuses (kohe vaja, "Alustame" ja lühim aeg)
+  const { kohetehingud, kohe, allikad, vaba } = vabaSaast(summa);
 
   // Lühim aeg plaanimise ahelaga ja ainult kuisest ülejäägist (kuuJaak 0 → null)
   const eesmarkideMax = soov.ilmaAllikateta ? 0
@@ -310,7 +312,7 @@ export function ost(soov, seis) {
   const kuid = jaak => kuuJaak > 0 ? Math.max(Math.ceil(umarda(Math.max(jaak, 0) / kuuJaak)), 1) : null;
   const tulemus = { summa, kohe, kohetehingud, allikad, karped: [], kasutamata, kuud: 0, kuus: 0, tahtaeg: null, ootele: [], puudu: 0,
     kiireim: kuid(summa - vaba - eesmarkideMax), kuustKiireim: kuid(summa - vaba), suurimad: kasutamata <= 0 ? suurimadKulud(seis.kategooriad) : [] };
-  const olek = ootele => allikad.some(rida => rida.tyyp === "eesmark") || tulemus.karped.length > 0 || ootele.length > 0 ? "kui" : "jouad";
+  const olek = (read, ootele) => read.some(rida => rida.tyyp === "eesmark") || tulemus.karped.length > 0 || ootele.length > 0 ? "kui" : "jouad";
 
   // "Alustame": kõike kohe või soovitud ajaga kokku ei saa, eesmärk tehakse ikka. Kohe läheb vaba sääst (lisatulu, säästukonto),
   // ülejäänu kuisest ülejäägist kiireima ajaga; ülejääki pole → kuumakseta (puudu = täitub lisatuluga). Teisi eesmärke ega limiite
@@ -337,25 +339,34 @@ export function ost(soov, seis) {
     }
     tulemus.karped = ostuKarped(seis.kategooriad, jaanud);
     jaanud = umarda(jaanud - tulemus.karped.reduce((kokku, rida) => kokku + rida.praegu - rida.uus, 0));
-    return jaanud > 0 ? alustame(kuuJaak, null) : { ...tulemus, tulemus: "kohe", olek: olek([]) };
+    return jaanud > 0 ? alustame(kuuJaak, null) : { ...tulemus, tulemus: "kohe", olek: olek(allikad, []) };
   }
 
-  // 3. Plaanin (kogumine): kuine ülejääk × kuud (ootele pandud eesmärkide sissemaksed tulevad juurde), siis eesmärgid – ainult siis,
-  // kui nendega jõuab soovitud ajaga; ei jõua → "Alustame" (pikema ajaga või lisatuluga)
+  // 3. Plaanin (kogumine): kõigepealt kuine ülejääk × kuud, siis vaba sääst (lisatulu, säästukonto), siis ootele pandud eesmärkide
+  // sissemaksed × kuud, siis eesmärgid – kes tahab koguda, see kogub kuude kaupa ja säästu ei tühjendata, kui kuudest piisab.
+  // Eesmärgid ainult siis, kui nendega jõuab soovitud ajaga; ei jõua → "Alustame" (pikema ajaga või lisatuluga)
+  // Kontroll: 300 € 3 kuuga → kuine ülejääk 125 ≥ 100 → 100 € kuus, lisatulu ja Säästukonto puutumata;
+  // 500 € 3 kuuga → 125 × 3 = 375 kuudest, 125 lisatulust; 479 € 2 kuuga (säästukonto 0, Lissabon ootele) → 250 kuudest, 180 lisatulust,
+  // 49 Lissaboni sissemaksetest → 150 € kuus, Lissabon 60 → 35
   const kuud = Math.round(soov.kuud);
   const ootel = (soov.ootele || [])
     .map(nimi => seis.eesmargid.find(eesmark => eesmark.nimi === nimi && kuinePlaan(eesmark, seis.tana) > 0))
     .filter(Boolean);
-  const kuuRaha = kuuJaak + ootel.reduce((kokku, eesmark) => kokku + kuinePlaan(eesmark, seis.tana), 0);
-  const kuust = Math.min(umarda(summa - vaba), kuuRaha * kuud);
-  const jaanud = umarda(summa - vaba - kuust);
+  const ootelKuus = ootel.reduce((kokku, eesmark) => kokku + kuinePlaan(eesmark, seis.tana), 0);
+  const kuuRaha = kuuJaak + ootelKuus;
+  const omastKuudest = Math.min(summa, umarda(kuuJaak * kuud));
+  const saast = vabaSaast(umarda(summa - omastKuudest));
+  const ootelEesmarkidest = Math.min(umarda(summa - omastKuudest - saast.vaba), umarda(ootelKuus * kuud));
+  const kuust = umarda(omastKuudest + ootelEesmarkidest);
+  const jaanud = umarda(summa - kuust - saast.vaba);
   const eesmargist = soov.ilmaAllikateta ? [] : eesmarkidestOstuks(seis.eesmargid, seis.tana, jaanud, false, soov.valista);
   if (jaanud > 0 && eesmargist.reduce((kokku, rida) => kokku + rida.summa, 0) < jaanud) {
     return alustame(kuuRaha, kuud);
   }
-  eesmargist.forEach(rida => allikad.push(rida));
+  const plaaniAllikad = saast.allikad.concat(jaanud > 0 ? eesmargist : []);
+  const plaan = { ...tulemus, kohe: saast.kohe, kohetehingud: saast.kohetehingud, allikad: plaaniAllikad };
   if (kuust === 0) {
-    return { ...tulemus, tulemus: "kohe", olek: olek([]) };
+    return { ...plaan, tulemus: "kohe", olek: olek(plaaniAllikad, []) };
   }
 
   // Kuumakse; püsivast ülejäägist puudu jääv osa tuleb ootele pandud eesmärkidest (vähem tähtis ees, viimane ainult vajaliku võrra)
@@ -372,6 +383,6 @@ export function ost(soov, seis) {
     }
   });
   const vabaJaab = umarda(kasutamata - kuus);
-  return { ...tulemus, tulemus: "eesmark", olek: olek(ootele), kuud, kuus, tahtaeg, ootele, vabaJaab,
+  return { ...plaan, tulemus: "eesmark", olek: olek(plaaniAllikad, ootele), kuud, kuus, tahtaeg, ootele, vabaJaab,
     koguVaba: ootele.length === 0 && kuus >= kasutamata, vahaVaba: ootele.length === 0 && vabaJaab > 0 && kuus >= kasutamata * VABA_HOIATUS };
 }
