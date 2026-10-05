@@ -614,8 +614,6 @@
     "motleb_2": "Adding the car’s monthly costs",
     "motleb_3": "Putting together three options…",
     "pealkiri_voog": "Planner",
-    "soov_auto": "I want to buy a car",
-    "soov_summa": "Down payment {{summa}}",
     "tulemus_pealkiri": "A car is within reach",
     "tulemus_tekst": "Right now {{kasutamata}} a month goes unused. Trim a couple of categories a little and you’ll have {{summa}} in 6 to 12 months. Pick the pace that suits you.",
     "variant_kiire": "Fast",
@@ -684,7 +682,9 @@
     "muuda_kusimus": "I want to change the plan “{{plaan}}”.",
     "plaan_ostueesmark": "New goal: {{eesmark}}",
     "ost_teade": "Goal {{eesmark}} created.",
-    "ost_muudetud_teade": "Plan {{eesmark}} changed."
+    "ost_muudetud_teade": "Plan {{eesmark}} changed.",
+    "kulud_selgitus": "These costs only start after you buy and don't change the amount you save. On the result page you'll see how much is left each month after buying, so you know whether you can afford to keep the car. For the lease, enter what you expect to pay (€0 if you buy with cash).",
+    "muuda_vastuseid": "Change answers"
   },
   "plaan": {
     "kontroll_1": "Checking your free savings and extra income",

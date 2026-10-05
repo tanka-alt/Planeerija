@@ -10,7 +10,7 @@ Iga lehe juures:
 
 Leitud viga kirjuta kohe Claude'ile (leht + mis juhtus). See parandatakse enne, kui järgmise osaga edasi minnakse, ja lisatakse alla „Leitud vead“.
 
-**Seis (06.10):** osad 0–3, 5 ja 6 on läbi, 24 viga parandatud (lint ja build läbivad). Pooleli: 4 Planeeri (küsimustega planeerimine). Tegemata: 7 sisselogimine ja parool (jäetud kõrvale), 8 vestlus (arenduses, esitlusel nii öeldakse), 9 Vercel.
+**Seis (06.10):** osad 0–6 on läbi, 27 viga parandatud (lint ja build läbivad). Tegemata: 7 sisselogimine ja parool (jäetud kõrvale), 8 vestlus (arenduses, esitlusel nii öeldakse), 9 Vercel.
 
 **Pärast parandusi brauseris üle vaadata:**
 - [x] Tab-fookus nimekirja ridadel (viga 22): Konto, eesmärgi „…“ menüü, Eelarve menüü
@@ -60,14 +60,14 @@ Leitud viga kirjuta kohe Claude'ile (leht + mis juhtus). See parandatakse enne, 
 - [x] **`/kutse/lissabon`**: osa − / +, „Liitu“ → **liitumise kinnitus 4c** (roheline nupuke ja linnuke), „Mitte praegu“
 - [x] Vale aadress (`/eesmargid/999`, `/kutse/vale`)
 
-## 4. Planeeri (ilma vestluseta) – pooleli (küsimustega planeerimine tegemata)
+## 4. Planeeri (ilma vestluseta)
 
 - [x] `/planeeri`: soovitus (R1 „Vaatame koos“ → Tõstame raha ümber / Muudan ise, R3, R4, R7 → Peatame ajutiselt), „Hiljem“, „Võta tagasi“
 - [x] `/planeeri?olek=korras` (R5) ja `/planeeri?olek=uus` (R6)
 - [x] Lugemata täpp Planeeri mullil (mobiil ja veeb)
 - [x] `/planeeri/seaded`: „Näita soovitusi“ väljas (vihjed ja täpp kaovad), AI väljas, „Mida Planeerija näeb“, „Lähtesta peidetud soovitused“
 - [x] `/planeeri/plaanid`: Vaata, Võta tagasi, tühi olek
-- [ ] Küsimustega planeerimine `/planeeri/auto/1`–`5` → mõtleb → tulemus (variandid) → variant → kinnitatud → „Võta tagasi“
+- [x] Küsimustega planeerimine `/planeeri/auto/1`–`5` → mõtleb → tulemus (variandid) → variant → kinnitatud → „Võta tagasi“
 
 ## 5. Konto
 
@@ -144,3 +144,6 @@ Vaja kohalikku serverit (`cd server`, `npm run dev`) ja `.env.local`-is `VITE_PL
 | 22 | Konto (Tab) | ridade fookusrõngas üleval ja all üle ääre, külgedelt kitsas | ✅ kõigil vajutatavatel NimekirjaRida ridadel rõngas `::before`: üleval/all rea sees, külgedel 10px akna sisse |
 | 23 | Eelarve (Tab) | „Viimased 7 päeva“ noolele jõudis Tab alles lõpus (ekraanil üleval) | ✅ koodis järjekord kokkuvõte → viimased 7 päeva → ülejäänu, veebis grid paigutab paremale; CSS `order` ära |
 | 24 | Ülevaade (Tab) | „Vaata kõiki“ fookusrõngas kandiline | ✅ kõigil tekstinuppudel ümarad nurgad (`border-radius: 10px`) |
+| 25 | Küsimustega planeerimine, küsimus 4/5 | raske aru saada, mida küsimus tahab | ✅ aknas selgitus (kulud pärast ostu, kogumise summat ei muuda, liisingu kohale oodatav makse / sularahaga 0 €) |
+| 26 | Küsimustega planeerimine, tulemus | soovi mull „Tahan osta auto · Sissemakse 3 000 €“ (näitas 3 000 €, kuigi sisestati 5 000 €: vastused lähtestusid, kui faili muudeti voo ajal) | ✅ mull ära, tulemus algab Planeerija aknaga |
+| 27 | Küsimustega planeerimine, tulemus | ainult „Vali see plaan“, teiste andmetega proovida ei saanud | ✅ tekstinupp „Muuda vastuseid“ → küsimus 1, vastused alles |

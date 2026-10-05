@@ -625,8 +625,6 @@
     "motleb_2": "Arvestan auto igakuiseid kulusid",
     "motleb_3": "Panen kokku kolm varianti…",
     "pealkiri_voog": "Planeerija",
-    "soov_auto": "Tahan osta auto",
-    "soov_summa": "Sissemakse {{summa}}",
     "tulemus_pealkiri": "Auto on käeulatuses",
     "tulemus_tekst": "Praegu jääb sul iga kuu {{kasutamata}} kasutamata. Kui paari kategooriat veidi koomale tõmmata, saad {{summa}} kokku 6 kuni 12 kuuga. Vali tempo, mis sulle sobib.",
     "variant_kiire": "Kiire",
@@ -695,7 +693,9 @@
     "muuda_kusimus": "Tahan muuta plaani „{{plaan}}“.",
     "plaan_ostueesmark": "Uus eesmärk: {{eesmark}}",
     "ost_teade": "Eesmärk {{eesmark}} loodud.",
-    "ost_muudetud_teade": "Plaan {{eesmark}} muudetud."
+    "ost_muudetud_teade": "Plaan {{eesmark}} muudetud.",
+    "kulud_selgitus": "Need kulud algavad alles pärast ostu ja kogumise summat ei muuda. Tulemuse lehel näed, kui palju jääb sul pärast ostu igas kuus üle, ehk kas jõuad autot ka pidada. Liisingu kohale pane summa, mida arvad maksma hakkavat (sularahaga ostes 0 €).",
+    "muuda_vastuseid": "Muuda vastuseid"
   },
   "plaan": {
     "kontroll_1": "Vaatan vaba säästu ja lisatulu",

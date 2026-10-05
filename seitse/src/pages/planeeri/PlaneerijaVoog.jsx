@@ -303,6 +303,8 @@ function PlaneerijaVoog() {
               {t("planeerija.nutikas")}
             </p>
             <p className="planeerija-kysimus-tekst">{t("planeerija.kulud_kysimus")}</p>
+            {/* Selgitus: kulud tulevad pärast ostu, kogumise summat ei muuda, tulemuses on kontroll "pärast ostu jääb" */}
+            <p className="vaike">{t("planeerija.kulud_selgitus")}</p>
           </Aken>
           <div className="pysikulu-read planeerija-kulud">
             {autoKulud.map(kulu =>
@@ -379,20 +381,13 @@ function PlaneerijaVoog() {
         </div>
       }
 
-      {/* Tulemus (1e): kasutaja soov, assistendi kokkuvõte, kolm varianti, kontroll pärast ostu */}
+      {/* Tulemus (1e): Planeerija kokkuvõte, kolm varianti, kontroll pärast ostu (kasutaja soovi mulli pole: summa on juba küsimustes) */}
       {samm === "tulemus" &&
         <>
           <div className="planeerija-pais">
             <Nupp variant="ikoon" silt={t("yldine.tagasi")} onClick={() => mine(5)}><Ikoon nimi="tagasi" suurus={20} /></Nupp>
             <span className="planeerija-pais-pealkiri suur">{t("planeerija.pealkiri_voog")}</span>
             <span className="planeerija-pais-tyhi"></span>
-          </div>
-
-          <div className="planeerija-soov">
-            <p className="planeerija-soov-mull">
-              <b>{t("planeerija.soov_auto")}</b>
-              <span>{t("planeerija.soov_summa", { summa: vormindaSumma(summa, keel) })}</span>
-            </p>
           </div>
 
           <FookusAken silt={t("planeerija.pealkiri_voog")}>
@@ -447,6 +442,8 @@ function PlaneerijaVoog() {
           <div className="planeerija-nupud">
             <Nupp variant="pohi" keelatud={!variant || !variant.lubatud} onClick={() => mine("variant")}>{t("planeerija.vali_plaan")}</Nupp>
             <p className="vaike planeerija-keskel">{t("planeerija.midagi_ei_muutu")}</p>
+            {/* Teiste andmetega proovimiseks tagasi esimese küsimuse juurde; vastused jäävad alles ja neid saab muuta */}
+            <Nupp variant="tekst" onClick={() => mine(1)}>{t("planeerija.muuda_vastuseid")}</Nupp>
           </div>
         </>
       }

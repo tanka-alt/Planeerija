@@ -100,7 +100,7 @@ Voog: `/planeeri/auto/1`–`/5` (küsimused) → `/motleb` (~1,5 s) → `/tulemu
 1. Sissemakse summa (vaikimisi 3 000 €).
 2. Millal: 6 / 9 / 12 kuu pärast või „Paindlik“ (vaikimisi 9).
 3. Millest oleksid nõus vähem kulutama: kõik mittekaitstud kategooriad (Väljas söömine, Transport, Meelelahutus, Riided, Muu) oma limiitidega, mitu valikut (vaikimisi Väljas söömine, Meelelahutus, Riided). Lukus: Toit ja Püsikulud.
-4. Auto igakuised kulud (liising 220, kütus 90, kindlustus 35 = 345 €, muudetavad): „Jah, arvesta sisse“ / „Ainult sissemakse“.
+4. Auto igakuised kulud (liising 220, kütus 90, kindlustus 35 = 345 €, muudetavad): „Jah, arvesta sisse“ / „Ainult sissemakse“. Aknas selgitus: kulud algavad pärast ostu, kogumise summat ei muuda, tulemuses on kontroll „Pärast ostu jääb …“; liisingu kohale oodatav makse (sularahaga 0 €).
 5. Säästud: „Ei“ (vaikimisi, annab disaini numbrid) või „Jah, kasuta 500 € säästudest“ (suurima jäägiga mittepõhikontolt, Kertul Säästukonto).
 
 **Reeglid:**

@@ -1801,30 +1801,6 @@
   border-radius: 50%;
 }
 
-/* Tulemus (1e): kasutaja soov mullina paremal */
-.planeerija-soov {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.planeerija-soov-mull {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  max-width: 260px;
-  padding: 12px 16px;
-  border-radius: 20px 20px 6px 20px;
-  background: var(--soovitame);
-}
-
-.planeerija-soov-mull b {
-  font-weight: 600;
-}
-
-.planeerija-soov-mull span {
-  font-size: var(--vaike);
-}
-
 /* Variandi kaart: vajutatav; valitud tume rõngas, keelatud hall tekst */
 .variant-kaart {
   display: flex;
