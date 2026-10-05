@@ -141,11 +141,13 @@
   font-size: 16px;
 }
 
-/* Tekstinupp: link-värvi tekst ilma allajoonimiseta (klaviatuuriga on fookus nähtav .nupp:focus-visible rõngaga) */
+/* Tekstinupp: link-värvi tekst ilma allajoonimiseta (klaviatuuriga on fookus nähtav .nupp:focus-visible rõngaga,
+   ümarad nurgad nagu teistel nuppudel; rõngas järgib border-radius'i) */
 .nupp-tekst {
   gap: 6px;
   height: var(--tekstinupp);
   padding: 0 4px;
+  border-radius: 10px;
   color: var(--tekst-link);
   font-size: 15px;
   text-decoration: none;

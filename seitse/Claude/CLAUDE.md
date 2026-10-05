@@ -275,7 +275,7 @@ function vajalikSissemakse(sihtsumma, kogutud, kuid) { ... }
   - Erand: raadionupu ja linnukese kasti enda piirjoon (`.valik-margis`) on alati olemas, valitud olekus muutub ainult värv.
   - Disaini hele `#D4DBDC` (`--katkendjoon`) oli valgel taustal peaaegu nähtamatu; katkendjoone tooni kasutatakse ainult katkendjoonte ja passiivsete elementide jaoks.
 
-- Tekstinupud (`.nupp-tekst`, nt „Vaata kõiki“, „+ Kutsu“, „Muuda limiiti“) on ilma allajoonimiseta; klaviatuuriga on fookus nähtav `.nupp:focus-visible` rõngaga. Ümaratel valikunuppudel (ikoonid, kontaktid) on oma `:focus-visible` rõngas.
+- Tekstinupud (`.nupp-tekst`, nt „Vaata kõiki“, „+ Kutsu“, „Muuda limiiti“) on ilma allajoonimiseta; klaviatuuriga on fookus nähtav `.nupp:focus-visible` rõngaga, mis on ümarate nurkadega (`border-radius: 10px`). Ümaratel valikunuppudel (ikoonid, kontaktid) on oma `:focus-visible` rõngas.
 
 ## Disainisüsteem
 
@@ -328,7 +328,7 @@ Allikas: Claude Designi fail "7 Disainisusteem". Musta värvi ei ole.
 
 **Paigutus:**
 - Mobiil: ujuv tabiriba all (Ülevaade, Eelarve, Planeeri, Eesmärgid, Konto), ikoonid 24px, tekst 12.5px, aktiivne punkt töötoonis ja bold. Planeeri on keskmine mull, lugemata soovituste korral väike täpp.
-- Veeb (≥ 1024px): tabiriba asemel ülemine päis 96px (vasakul logo, keskel menüü, paremal "Lisa kulu"), sisu max-laius 1320px, külgvahe 40px, ruudustik 2fr / 1fr, vahe 24px. **Samad komponendid, ainult teine paigutus.** Veergudeks `<div className="veerud">` + `<div className="veerg">` (lehed.css): mobiilis `display: contents` (järjekord nagu enne), veebis grid; `.pooled` = 1fr / 1fr. Kasutusel Eelarve, Tulud, eesmärgi detail; Eesmärkide kaardid `.eesmargid-kaardid` 3 veerus.
+- Veeb (≥ 1024px): tabiriba asemel ülemine päis 96px (vasakul logo, keskel menüü, paremal "Lisa kulu"), sisu max-laius 1320px, külgvahe 40px, ruudustik 2fr / 1fr, vahe 24px. **Samad komponendid, ainult teine paigutus.** Veergudeks `<div className="veerud">` + `<div className="veerg">` (lehed.css): mobiilis `display: contents` (järjekord nagu enne), veebis grid; `.pooled` = 1fr / 1fr. Kasutusel Eelarve (kolm veergu-plokki koodis järjekorras kokkuvõte, viimased 7 päeva, ülejäänu; veebis `grid-template-areas`, et Tab-järjekord oleks sama mis ekraanil), Tulud, eesmärgi detail; Eesmärkide kaardid `.eesmargid-kaardid` 3 veerus.
 
 **Ikoonid:** äpis on kahte tüüpi ikoone. Mõlemaid joonistab üks komponent `Ikoon` ja tüüp valitakse propsiga `tyyp`.
 

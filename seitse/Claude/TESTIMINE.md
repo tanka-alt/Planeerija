@@ -10,10 +10,10 @@ Iga lehe juures:
 
 Leitud viga kirjuta kohe Claude'ile (leht + mis juhtus). See parandatakse enne, kui järgmise osaga edasi minnakse, ja lisatakse alla „Leitud vead“.
 
-**Seis (06.10):** osad 0–3, 5 Konto ja inglise keel on läbi, 22 viga parandatud (lint ja build läbivad). Pooleli: 4 Planeeri (küsimustega planeerimine), 6 üldine. Tegemata: 7 sisselogimine ja parool (jäetud kõrvale), 8 vestlus (arenduses, esitlusel nii öeldakse), 9 Vercel.
+**Seis (06.10):** osad 0–3, 5 ja 6 on läbi, 24 viga parandatud (lint ja build läbivad). Pooleli: 4 Planeeri (küsimustega planeerimine). Tegemata: 7 sisselogimine ja parool (jäetud kõrvale), 8 vestlus (arenduses, esitlusel nii öeldakse), 9 Vercel.
 
 **Pärast parandusi brauseris üle vaadata:**
-- [ ] Tab-fookus nimekirja ridadel (viga 22): Konto, eesmärgi „…“ menüü, Eelarve menüü
+- [x] Tab-fookus nimekirja ridadel (viga 22): Konto, eesmärgi „…“ menüü, Eelarve menüü
 - [ ] Vestluses „Tahan koguda 300 € prillide jaoks 3 kuuga“ → 100 € kuus, sääste ei puututa (viga 20, TESTID_PLANEERIJA.md test 27); kohalik server taaskäivitada, kui see muudatust ise ei laadinud
 - [ ] Enne Verceli kontrolli: git push (Render saab `src/arvutused/` muudatused: periood 1–31, vaba raha koos lisatuluga, R8 kogumine, ühine väljakanne)
 
@@ -83,9 +83,9 @@ Leitud viga kirjuta kohe Claude'ile (leht + mis juhtus). See parandatakse enne, 
 
 - [x] Konto → Keel → English: kogu äpp kiirelt läbi (summad €1,265.50, kuupäevad pp/kk/aaaa, puuduvad tõlked)
 - [x] Tagasi eesti keelele
-- [ ] Tundmatu aadress → avaleht
-- [ ] Lehe vahetusel leht algab ülevalt
-- [ ] Tab-klahviga fookus põhivormides (tehing, kandmine, eesmärgi vorm) – Konto read parandatud (viga 22), vormid veel vaatamata
+- [x] Tundmatu aadress → avaleht
+- [x] Lehe vahetusel leht algab ülevalt
+- [x] Tab-klahviga fookus põhivormides (tehing, kandmine, eesmärgi vorm) (vead 22–24 parandatud)
 
 ## 7. Sisenemine (portfoolio jaoks, madalam prioriteet) – sisselogimine ja parool jäetud kõrvale
 
@@ -142,3 +142,5 @@ Vaja kohalikku serverit (`cd server`, `npm run dev`) ja `.env.local`-is `VITE_PL
 | 20 | Planeerija, „tahan koguda 300 € 3 kuuga“ | võttis lisatulust ja Säästukontolt ja ütles „osta kohe“ | ✅ kogumisel kõigepealt kuine ülejääk (100 € kuus), vaba sääst alles siis, kui kuudest ei piisa; „Miks just nii?“ uues järjekorras |
 | 21 | inglise keel | „free money“ kõlab lohakalt | ✅ kõikjal „available funds“ (22 teksti, grammatika mitmuses) |
 | 22 | Konto (Tab) | ridade fookusrõngas üleval ja all üle ääre, külgedelt kitsas | ✅ kõigil vajutatavatel NimekirjaRida ridadel rõngas `::before`: üleval/all rea sees, külgedel 10px akna sisse |
+| 23 | Eelarve (Tab) | „Viimased 7 päeva“ noolele jõudis Tab alles lõpus (ekraanil üleval) | ✅ koodis järjekord kokkuvõte → viimased 7 päeva → ülejäänu, veebis grid paigutab paremale; CSS `order` ära |
+| 24 | Ülevaade (Tab) | „Vaata kõiki“ fookusrõngas kandiline | ✅ kõigil tekstinuppudel ümarad nurgad (`border-radius: 10px`) |

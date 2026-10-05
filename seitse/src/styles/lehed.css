@@ -46,24 +46,26 @@
   display: contents;
 }
 
-/* Eelarve mobiilis: kokkuvõte, siis viimased 7 päeva (parem veerg), siis ülejäänu (kategooriad jne); veebis tavaline järjekord */
-.eelarve-veerud .veerg > * {
-  order: 3;
-}
-
-.eelarve-veerud .veerg:first-child > :first-child {
-  order: 1;
-}
-
-.eelarve-veerud .veerg:last-child > * {
-  order: 2;
-}
-
 @media (min-width: 1024px) {
-  .eelarve-veerud .veerg > *,
-  .eelarve-veerud .veerg:first-child > :first-child,
-  .eelarve-veerud .veerg:last-child > * {
-    order: 0;
+  /* Eelarve veebis: vasakul kokkuvõte ja selle all ülejäänu, paremal viimased 7 päeva üle mõlema rea. Esimene rida ainult
+     kokkuvõtte kõrgune, nii et ülejäänu on kohe selle all (koodis ja Tab-klahviga järjekord: kokkuvõte, viimased 7 päeva, ülejäänu) */
+  .eelarve-veerud {
+    grid-template-areas:
+      "kokkuvote paevad"
+      "muu paevad";
+    grid-template-rows: auto 1fr;
+  }
+
+  .eelarve-kokkuvote {
+    grid-area: kokkuvote;
+  }
+
+  .eelarve-paevad-veerg {
+    grid-area: paevad;
+  }
+
+  .eelarve-muu {
+    grid-area: muu;
   }
 
   .veerud {
