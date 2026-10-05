@@ -1360,13 +1360,24 @@ input[inputmode="decimal"]:focus::placeholder {
 
 /* Link või nupp: kogu rida vajutatav */
 .nimekirja-rida.vajutatav {
+  position: relative;
   cursor: pointer;
 }
 
+/* Fookus (Tab): read on üksteise all, seega rõngas üleval ja all rea sees (ei lähe naabri eraldusjoone ega akna serva peale)
+   ja külgedel 10px akna sisse, et ikooni ja rõnga vahel oleks õhku (nagu .tehingu-rida) */
 .nimekirja-rida.vajutatav:focus-visible {
-  outline: 2px solid var(--ikoon);
-  outline-offset: 2px;
+  outline: none;
+}
+
+.nimekirja-rida.vajutatav:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: 2px -10px;
   border-radius: 12px;
+  outline: 2px solid var(--ikoon);
+  outline-offset: -2px;
+  pointer-events: none;
 }
 
 /* Ümar hall ikoonimull, ikoon kategooria tooniga */

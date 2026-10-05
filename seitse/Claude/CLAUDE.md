@@ -260,7 +260,7 @@ function vajalikSissemakse(sihtsumma, kogutud, kuid) { ... }
 - Kontrast vähemalt WCAG AA, puutealad vähemalt 44px, igal väljal `<label>`.
 - **Fookus (aktiivne olek):** alati `outline: 2px solid var(--ikoon)`, aga asukoht sõltub elemendist, et rõngas ei läheks kunagi naabri, sildi ega teksti peale:
   - **sisestusväljad ja valikuväljad** (`.sisend-vali`, `.summa-kaart`, `.tehingu-rida`, `.kanne-summa`, `.kanne-konto`, `.pysikulu-summa`), **kõrvuti segmendid** (`.lulitus-valik`), **üksteise all olevad read** (`.valikud-rida`) ja **keritavas reas olevad nupud** (`.palgapaev`): rõngas elemendi sees, `outline-offset: -2px` (samas kohas kui veaoleku ääris);
-  - erand `.tehingu-rida` (tehingu Konto, Kuupäev, Märge): rõngas on `::before` peal ja ulatub 10px rea servast välja akna sisse (`inset: 0 -10px`), et ikooni ja rõnga vahel oleks õhku; eraldusjooned jäävad samaks;
+  - erand `.tehingu-rida` (tehingu Konto, Kuupäev, Märge) ja vajutatav `.nimekirja-rida` (Konto read, menüüd, tuluallikad jne): rõngas on `::before` peal, üleval ja all rea sees ning külgedel 10px akna sisse (`inset: 0 -10px` / `2px -10px`), et see ei läheks naabri eraldusjoone ega akna serva peale ja ikooni ja rõnga vahel oleks õhku;
   - summa väljadel (`inputmode="decimal"`) kaob kohatäide „0,00“ fookuses (lahter on tühi ja kursor valmis), lahkudes tuleb tagasi;
   - veaolekus väli fookuses: rõngas `var(--viga)` (`.sisend-vali-viga:focus-within`), et vea ääris jääks punaseks;
   - eraldi seisvad nupud, lülitid, kaardid ja linnukesed: rõngas väljas, `outline-offset: 2px`. Siis peab elemendi ja järgmise teksti vahel olema vähemalt 12px (nt nõustumise ruut ja tekst 16px, reavahe 24px).
