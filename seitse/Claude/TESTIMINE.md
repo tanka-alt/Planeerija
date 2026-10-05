@@ -41,17 +41,17 @@ Leitud viga kirjuta kohe Claude'ile (leht + mis juhtus). See parandatakse enne, 
 
 ## 3. Eesmärgid
 
-- [ ] `/eesmargid`: filtrid Kõik / Minu / Ühised
-- [ ] `/eesmargid?olek=tyhi` (tühi olek animatsiooniga)
-- [ ] Isiklik eesmärk (Uus diivan): kandmine → `/kantud` (Valmis, Võta tagasi), väljakanne, kanded
-- [ ] Soovituslik kuumakse aken (soovitus / Muu, Planeerija kommentaar)
-- [ ] Ühine eesmärk (Lissaboni reis): liikmete mullid ja liikme aken, „Kes kui palju pani“, väljakande taotlus (Liikmed nõustusid (demo), Tühista)
-- [ ] Peatamine (1/2/3 kuud) ja „Jätka sissemakseid“
-- [ ] Uus eesmärk (`/eesmargid/uus`): ikoonid, värvid, pilt, tähtaeg, kutsutud, vead → **`/eesmargid/:id/loodud`** (Vaata eesmärki, Võta tagasi)
-- [ ] Muuda eesmärki, kustuta (isiklik, ühine)
-- [ ] Kutsumine: kopeeri link, e-post, kontaktid äpist
-- [ ] **`/kutse/lissabon`**: osa − / +, „Liitu“ → **liitumise kinnitus 4c** (roheline nupuke ja linnuke), „Mitte praegu“
-- [ ] Vale aadress (`/eesmargid/999`, `/kutse/vale`)
+- [x] `/eesmargid`: filtrid Kõik / Minu / Ühised
+- [x] `/eesmargid?olek=tyhi` (tühi olek animatsiooniga)
+- [x] Isiklik eesmärk (Uus diivan): kandmine → `/kantud` (Valmis, Võta tagasi), väljakanne, kanded
+- [x] Soovituslik kuumakse aken (soovitus / Muu, Planeerija kommentaar)
+- [x] Ühine eesmärk (Lissaboni reis): liikmete mullid ja liikme aken, „Kes kui palju pani“, väljakande taotlus (Liikmed nõustusid (demo), Tühista)
+- [x] Peatamine (1/2/3 kuud) ja „Jätka sissemakseid“
+- [x] Uus eesmärk (`/eesmargid/uus`): ikoonid, värvid, pilt, tähtaeg, kutsutud, vead → **`/eesmargid/:id/loodud`** (Vaata eesmärki, Võta tagasi)
+- [x] Muuda eesmärki, kustuta (isiklik, ühine)
+- [x] Kutsumine: kopeeri link, e-post, kontaktid äpist
+- [x] **`/kutse/lissabon`**: osa − / +, „Liitu“ → **liitumise kinnitus 4c** (roheline nupuke ja linnuke), „Mitte praegu“
+- [x] Vale aadress (`/eesmargid/999`, `/kutse/vale`)
 
 ## 4. Planeeri (ilma vestluseta)
 
