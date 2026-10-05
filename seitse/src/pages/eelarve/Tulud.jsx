@@ -25,8 +25,9 @@ function Tulud() {
   const { tana, kasutaja, tuluallikad, tehingud, kontod, lisaTehing, kustutaTehing, aktiivsedSoovitused } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
-  // Tuluallika lisamise paneel ja kinnitatav oodatud tuluallikas (null = kinnituse aken on kinni)
+  // Tuluallika lisamise paneel, muudetav tuluallikas (null = muutmise paneel on kinni) ja kinnitatav oodatud tuluallikas (null = kinnituse aken on kinni)
   const [lisaAvatud, setLisaAvatud] = useState(false);
+  const [muudetav, setMuudetav] = useState(null);
   const [kinnitatav, setKinnitatav] = useState(null);
   const [kinnitusViga, setKinnitusViga] = useState("");
   const kinnitusSummaRef = useRef();
@@ -177,7 +178,7 @@ function Tulud() {
             </div>
           </FookusAken>
 
-          {/* Tuluallikad: päises "+ Lisa tuluallikas"; oodatud rida avab kinnituse akna */}
+          {/* Tuluallikad: päises "+ Lisa tuluallikas"; oodatud rida avab kinnituse akna, teised muutmise (ja kustutamise) paneeli */}
           <Aken
             pealkiri={t("tulud.tuluallikad")}
             tegevus={<Nupp variant="lisa" onClick={() => setLisaAvatud(true)}>{t("tulud.lisa_tuluallikas")}</Nupp>}
@@ -194,7 +195,7 @@ function Tulud() {
                       ikoon={allikas ? ikoon(allikas) : "pluss"}
                       nimi={allikas ? allikas.nimi : t("tehing.muu_tulu")}
                       alltekst={allikas ? alltekst(allikas) : t("tulud.ebaregulaarne") + " · " + t("tulud.ei_arvestata_ette")}
-                      onClick={allikas && olek.olek === "oodatud" ? () => setKinnitatav(allikas) : undefined}
+                      onClick={allikas ? () => (olek.olek === "oodatud" ? setKinnitatav(allikas) : setMuudetav(allikas)) : undefined}
                     >
                       <span className="rida-summa">{summa ? vormindaSumma(summa, keel) : "—"}</span>
                       <Silt variant={olek.olek === "laekunud" ? "edu" : "hall"} ikoon={olek.olek === "laekunud" ? "linnuke" : null}>
@@ -280,6 +281,11 @@ function Tulud() {
       {/* Tuluallika lisamine (3b); vorm on olemas ainult avatud ajal, et väljad oleksid tühjad */}
       <AlumineLeht avatud={lisaAvatud} sulge={() => setLisaAvatud(false)} pealkiri={t("tulud.uus_tuluallikas")}>
         {lisaAvatud && <LisaTuluallikas sulge={() => setLisaAvatud(false)} />}
+      </AlumineLeht>
+
+      {/* Tuluallika muutmine ja kustutamine (sama vorm, nagu Eelarve menüüs "Tulud ja palgapäev") */}
+      <AlumineLeht avatud={muudetav !== null} sulge={() => setMuudetav(null)} pealkiri={t("tulud.muuda_tuluallikat")}>
+        {muudetav && <LisaTuluallikas key={muudetav.id} allikas={muudetav} sulge={() => setMuudetav(null)} />}
       </AlumineLeht>
 
       {/* Oodatud tulu kinnitamine (3c): väike aken keskel */}

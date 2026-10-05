@@ -173,9 +173,8 @@
     "oodatud_kuupaev": "Oodatud {{kuupaev}}",
     "oodatud_tana": "Oodatud täna, {{kuupaev}}",
     "kuupaev_ades": "{{paev}}. {{kuu}}",
-    "kuhu_suunata": "Said {{summa}} lisatulu. Kuhu see suunata?",
+    "kuhu_suunata": "Said {{summa}} lisatulu. Kas suunad osa eesmärgile?",
     "vaba_raha": "Vaba raha",
-    "enne_valikut": "Enne valikut ei arvesta me seda eelarvesse.",
     "jargmine_palk": "Järgmine palk",
     "paeva_parast_one": "päev pärast",
     "paeva_parast_other": "päeva pärast",
@@ -206,12 +205,15 @@
     "kui_palju": "Kui palju suunata?",
     "muu": "Muu",
     "sisesta_ise": "sisesta ise",
-    "ylejaanu_summa": "Ülejäänud {{summa}} jääb suunamata, selle saad suunata hiljem.",
-    "ylejaanu": "Ülejäänud summa jääb suunamata, selle saad suunata hiljem.",
+    "ylejaanu_summa": "Ülejäänud {{summa}} jääb vabaks rahaks.",
+    "ylejaanu": "Ülejäänud summa jääb vabaks rahaks.",
     "liiga_suur": "Summa ei saa olla suurem kui {{summa}}.",
     "naita_koiki": "Näita kõiki ({{count}})",
     "peida": "Peida",
-    "muuda_tuluallikat": "Muuda tuluallikat"
+    "muuda_tuluallikat": "Muuda tuluallikat",
+    "kustuta_tuluallikas": "Kustuta tuluallikas",
+    "juba_vabas_rahas": "See on juba sinu vabas rahas.",
+    "jatan_vabaks": "Jätan vabaks rahaks"
   },
   "konto": {
     "pealkiri": "Profiil",
@@ -870,7 +872,7 @@
     "kanne_tehtud": "{{summa}} kanti eesmärgile {{eesmark}}.",
     "tuluallikas_lisatud": "Tuluallikas lisatud.",
     "tulu_lisatud": "Tulu lisatud.",
-    "vaba_rahale": "{{summa}} lisati vabale rahale.",
+    "vaba_rahale": "{{summa}} jääb vabaks rahaks.",
     "suunamine_tagasi": "Suunamine võeti tagasi.",
     "valjakanne_tehtud": "{{summa}} kanti kontole {{konto}}.",
     "taotlus_saadetud": "Taotlus saadetud. Ootame liikmete nõusolekut.",
@@ -878,7 +880,8 @@
     "tuluallikas_muudetud": "Tuluallikas muudetud.",
     "palgapaev_muudetud": "Palgapäev on nüüd {{paev}}. kuupäeval.",
     "valmis": "Valmis",
-    "kanne_tagasi": "Kanne võeti tagasi."
+    "kanne_tagasi": "Kanne võeti tagasi.",
+    "tuluallikas_kustutatud": "Tuluallikas {{nimi}} kustutatud."
   },
   "naidised": {
     "pealkiri": "Näidised",

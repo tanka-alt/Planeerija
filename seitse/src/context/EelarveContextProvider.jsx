@@ -11,6 +11,11 @@ import { jargminePalgapaev } from "../arvutused/eelarve";
 import { soovitused } from "../arvutused/assistent";
 import { DEMOREZIIM } from "../seaded";
 
+// Kategooriate järjekord: vaikekategooria "Muu" alati viimane, teised oma järjekorras (uus kategooria läheb "Muu" ette)
+function muuLopus(kategooriad) {
+  return kategooriad.filter(kategooria => kategooria.id !== "muu").concat(kategooriad.filter(kategooria => kategooria.id === "muu"));
+}
+
 function EelarveContextProvider({ children }) {
   const { t } = useTranslation();
   const { naitaTeadet } = useContext(TeadeContext);
@@ -23,7 +28,8 @@ function EelarveContextProvider({ children }) {
   // Andmed localStorage'ist, kui neid seal pole, siis Kertu näidisandmed
   // Varem salvestatud kasutajal pole bänneri välja: siis näidisandmete bänner (null = muster)
   const [kasutaja, setKasutaja] = useState({ banner: naidisandmed.kasutaja.banner, ...(JSON.parse(localStorage.getItem("kasutaja")) || naidisandmed.kasutaja) });
-  const [kategooriad, setKategooriad] = useState(JSON.parse(localStorage.getItem("kategooriad")) || naidisandmed.kategooriad);
+  // Kategooriad: "Muu" alati viimane (ka varem salvestatud andmetes, kus lisatud kategooria võis olla selle järel)
+  const [kategooriad, setKategooriad] = useState(muuLopus(JSON.parse(localStorage.getItem("kategooriad")) || naidisandmed.kategooriad));
   const [pysikulud, setPysikulud] = useState(JSON.parse(localStorage.getItem("pysikulud")) || naidisandmed.pysikulud);
   const [tuluallikad, setTuluallikad] = useState(JSON.parse(localStorage.getItem("tuluallikad")) || naidisandmed.tuluallikad);
   const [kontod, setKontod] = useState(JSON.parse(localStorage.getItem("kontod")) || naidisandmed.kontod);
@@ -593,7 +599,7 @@ function EelarveContextProvider({ children }) {
     }
     const id = "oma-" + n;
     setKategooriad(vanad => {
-      const uued = vanad.concat({ ...kategooria, id, kaitstud: false });
+      const uued = muuLopus(vanad.concat({ ...kategooria, id, kaitstud: false }));
       localStorage.setItem("kategooriad", JSON.stringify(uued));
       return uued;
     });
@@ -690,6 +696,39 @@ function EelarveContextProvider({ children }) {
     setTuluallikad(uued);
     localStorage.setItem("tuluallikad", JSON.stringify(uued));
     return id;
+  }
+
+  // Kustutab tuluallika. Juba laekunud raha jääb: selle allika tehingud lähevad "Muu tulu" alla (tuluallikas: null), kontod ei muutu.
+  // Tagastab andmed "Võta tagasi" jaoks: allikas, selle koht nimekirjas ja tehingud, mis olid selle allikaga
+  function kustutaTuluallikas(allikas) {
+    const indeks = tuluallikad.findIndex(olemasolev => olemasolev.id === allikas.id);
+    const tehinguIdd = tehingud.filter(tehing => tehing.tuluallikas === allikas.id).map(tehing => tehing.id);
+    setTuluallikad(vanad => {
+      const uued = vanad.filter(olemasolev => olemasolev.id !== allikas.id);
+      localStorage.setItem("tuluallikad", JSON.stringify(uued));
+      return uued;
+    });
+    setTehingud(vanad => {
+      const uued = vanad.map(tehing => tehinguIdd.includes(tehing.id) ? { ...tehing, tuluallikas: null } : tehing);
+      localStorage.setItem("tehingud", JSON.stringify(uued));
+      return uued;
+    });
+    return { allikas, indeks, tehinguIdd };
+  }
+
+  // "Võta tagasi": tuluallikas tagasi samale kohale ja tema tehingud jälle selle allika alla
+  function taastaTuluallikas(tagasi) {
+    setTuluallikad(vanad => {
+      const uued = vanad.slice();
+      uued.splice(tagasi.indeks, 0, tagasi.allikas);
+      localStorage.setItem("tuluallikad", JSON.stringify(uued));
+      return uued;
+    });
+    setTehingud(vanad => {
+      const uued = vanad.map(tehing => tagasi.tehinguIdd.includes(tehing.id) ? { ...tehing, tuluallikas: tagasi.allikas.id } : tehing);
+      localStorage.setItem("tehingud", JSON.stringify(uued));
+      return uued;
+    });
   }
 
   // Suunab laekunud lisatulu: eesmarkId = eesmärk (summa kantakse tulu kontolt eesmärgile) või null (vaba raha).
@@ -863,6 +902,8 @@ function EelarveContextProvider({ children }) {
       kustutaTehing,
       kanna,
       lisaTuluallikas,
+      kustutaTuluallikas,
+      taastaTuluallikas,
       muudaTuluallikat,
       muudaPalgapaeva,
       lisaKategooria,

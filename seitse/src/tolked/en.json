@@ -173,9 +173,8 @@
     "oodatud_kuupaev": "Expected {{kuupaev}}",
     "oodatud_tana": "Expected today, {{kuupaev}}",
     "kuupaev_ades": "{{kuu}} {{paev}}",
-    "kuhu_suunata": "You received {{summa}} extra income. Where should it go?",
+    "kuhu_suunata": "You received {{summa}} extra income. Move some of it to a goal?",
     "vaba_raha": "Free money",
-    "enne_valikut": "We won't count it in your budget until you choose.",
     "jargmine_palk": "Next salary",
     "paeva_parast_one": "day to go",
     "paeva_parast_other": "days to go",
@@ -206,12 +205,15 @@
     "kui_palju": "How much to allocate?",
     "muu": "Other",
     "sisesta_ise": "enter amount",
-    "ylejaanu_summa": "The remaining {{summa}} stays unallocated, you can allocate it later.",
-    "ylejaanu": "The remaining amount stays unallocated, you can allocate it later.",
+    "ylejaanu_summa": "The remaining {{summa}} stays in your free money.",
+    "ylejaanu": "The remaining amount stays in your free money.",
     "liiga_suur": "The amount can't be more than {{summa}}.",
     "naita_koiki": "Show all ({{count}})",
     "peida": "Hide",
-    "muuda_tuluallikat": "Edit income source"
+    "muuda_tuluallikat": "Edit income source",
+    "kustuta_tuluallikas": "Delete income source",
+    "juba_vabas_rahas": "It's already in your free money.",
+    "jatan_vabaks": "Keep it as free money"
   },
   "konto": {
     "pealkiri": "Profile",
@@ -859,7 +861,7 @@
     "kanne_tehtud": "{{summa}} added to {{eesmark}}.",
     "tuluallikas_lisatud": "Income source added.",
     "tulu_lisatud": "Income added.",
-    "vaba_rahale": "{{summa}} added to free money.",
+    "vaba_rahale": "{{summa}} stays in your free money.",
     "suunamine_tagasi": "Allocation undone.",
     "valjakanne_tehtud": "{{summa}} moved to {{konto}}.",
     "taotlus_saadetud": "Request sent. Waiting for members' approval.",
@@ -867,7 +869,8 @@
     "tuluallikas_muudetud": "Income source updated.",
     "palgapaev_muudetud": "Payday is now on day {{paev}}.",
     "valmis": "Done",
-    "kanne_tagasi": "Transfer undone."
+    "kanne_tagasi": "Transfer undone.",
+    "tuluallikas_kustutatud": "Income source {{nimi}} deleted."
   },
   "naidised": {
     "pealkiri": "Samples",

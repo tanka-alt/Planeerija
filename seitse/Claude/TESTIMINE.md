@@ -34,7 +34,7 @@ Leitud viga kirjuta kohe Claude'ile (leht + mis juhtus). See parandatakse enne, 
 - [ ] „+ Lisa kategooria“ ja `/kategooriad` (lisamine, muutmine, ikoonid „+“ alt)
 - [ ] Eelarve püsikulude nimekiri
 - [ ] Menüü „…“ → „Tulud ja palgapäev“: palgapäeva vahetus (periood muutub kõikjal), tuluallika muutmine, „+ Lisa tulu“
-- [ ] `/eelarve?vaade=tulud`: tuluallikad, „Näita kõiki“, „Muu tulu“
+- [ ] `/eelarve?vaade=tulud`: tuluallikad, „Näita kõiki“, „Muu tulu“, rida → muuda / kustuta tuluallikas (laekunud raha läheb „Muu tulu“ alla), „Võta tagasi“
 - [ ] Oodatud palk → „Kas palk laekus?“ (Jah, laekus / Summa oli teine)
 - [ ] Lisatulu suunamine: 40% / Muu, vaba raha alla, eesmärgile → `/eelarve/suunatud/:id` → „Võta tagasi“
 - [ ] Planeerija vihjerida suunamata tulu all
@@ -121,3 +121,6 @@ Vaja kohalikku serverit (`cd server`, `npm run dev`) ja `.env.local`-is `VITE_PL
 | 9 | `/` veeb, uus kasutaja | eesmärkide aken ripub õhus | ✅ esimene rida ainult kiirtegevuste kõrgune (`grid-template-rows: auto 1fr`) |
 | 10 | Kanna eesmärki | „Kust“ konto jääk 0 €, kuigi tulu lisati | ✅ tulu ja kulu muudavad konto jääki („Võta tagasi“ ka) |
 | 11 | `/` Lisa tulu „Muu tulu“ | vaba raha ei arvesta lisatulu | ✅ suunamata lisatulu on kohe perioodi vaba rahas (`lisatuluVabaRahas()`), eesmärgile suunamine võtab maha; Kertu Ülevaade 725 € → 905 €, ≈ 53 € päevas |
+| 12 | Uus tehing | uue eelarve mull „Muu“ järel, rida kerib lehelt välja | ✅ „Muu“ alati viimane (Provider, kõikjal); mullid murduvad järgmisele reale |
+| 13 | Tulud | tuluallikat ei saa kustutada, muuta saab ainult Eelarve menüüst | ✅ „Kustuta tuluallikas“ muutmise paneelis (laekunud tehingud → „Muu tulu“); Tulude lehel rida avab muutmise |
+| 14 | Tulud, suunamise aken | „Vaba raha“ valik, kuigi lisatulu on juba vabas rahas; „Enne valikut ei arvesta…“ vale | ✅ ainult eesmärgid + „Jätan vabaks rahaks“ (paneb akna kinni), tekst „See on juba sinu vabas rahas.“ |

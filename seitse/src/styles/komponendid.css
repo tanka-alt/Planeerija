@@ -2089,24 +2089,21 @@ input[inputmode="decimal"]:focus::placeholder {
 }
 
 /* --- Mullid (tehingu kategooria, 2h): kõrvale keritav rida ümaraid nuppe --- */
+/* Mullid ruudustikus: mis reale ei mahu, läheb järgmisele (mobiilis 4 reas, veebi paneelis rohkem); kerimist pole,
+   seega fookusrõngast (5px mullist väljas) miski ei lõika */
 .valikud-mull .valikud-vabad {
-  display: flex;
-  overflow-x: auto;
-  /* Keritav rida lõikab kõik, mis jääb tema sisemusest välja. Fookusrõngas ulatub mullist 5px välja (2px + 3px vahe),
-     seega on igal pool 6px ruumi; negatiivne margin hoiab mullid samas kohas */
-  margin: -2px calc(-1 * var(--mobiil-kylg)) -2px -4px;
-  padding: 6px var(--mobiil-kylg) 6px 6px;
-  align-items: flex-start;
-  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 14px 4px;
+  align-items: start;
 }
 
 /* Ring on alati üleval: sildi pikkus (üks või kaks rida) ei mõjuta ringi asukohta */
 .valikud-mull .valik-kaart {
-  flex: none;
   flex-direction: column;
   justify-content: flex-start;
   gap: 6px;
-  width: 76px;
+  min-width: 0;
 }
 
 .valikud-mull .valik-ikoon {
@@ -3644,8 +3641,9 @@ button.tehingu-rida:focus {
   gap: 10px;
 }
 
-/* Kustutamine: tekstinupp keskel, hoiatuse toonis */
-.pysikulu-vorm > .nupp-tekst {
+/* Kustutamine (püsikulu, tuluallikas): tekstinupp keskel, hoiatuse toonis */
+.pysikulu-vorm > .nupp-tekst,
+.tulu-vorm > .nupp-tekst {
   align-self: center;
   gap: 6px;
   color: var(--viga);

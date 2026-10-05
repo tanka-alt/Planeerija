@@ -1,6 +1,6 @@
 // LisaTuluallikas.jsx – tuluallika vorm (disain 3b), pannakse AlumineLehe sisse ainult avatud ajal:
 // nimi, tüüp (püsiv / ebaregulaarne), summa, sagedus, laekumise kuupäev, konto, "Arvesta eelarves ette".
-// allikas = muudetav tuluallikas (väljad täidetud, salvestamine muudab seda, tulu tehingut ei lisata); puudub = uus
+// allikas = muudetav tuluallikas (väljad täidetud, salvestamine muudab seda, tulu tehingut ei lisata; all "Kustuta tuluallikas"); puudub = uus
 import { useContext, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
@@ -17,7 +17,7 @@ import Ikoon from "./Ikoon";
 
 function LisaTuluallikas({ sulge, allikas }) {
   const { t, i18n } = useTranslation();
-  const { tana, kontod, lisaTuluallikas, muudaTuluallikat, lisaTehing } = useContext(EelarveContext);
+  const { tana, kontod, lisaTuluallikas, muudaTuluallikat, kustutaTuluallikas, taastaTuluallikas, lisaTehing } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Väljad loetakse useRef abil, valikud on olekus
@@ -121,6 +121,13 @@ function LisaTuluallikas({ sulge, allikas }) {
     naitaTeadet(t("teade.tuluallikas_lisatud"));
   }
 
+  // Kustutab muudetava tuluallika (laekunud raha jääb "Muu tulu" alla), paneel sulgub, Teade + "Võta tagasi"
+  function kustuta() {
+    const tagasi = kustutaTuluallikas(allikas);
+    sulge();
+    naitaTeadet(t("teade.tuluallikas_kustutatud", { nimi: allikas.nimi }), () => taastaTuluallikas(tagasi));
+  }
+
   return (
     <form className="tulu-vorm" onSubmit={salvesta} noValidate>
       <Aken>
@@ -183,6 +190,9 @@ function LisaTuluallikas({ sulge, allikas }) {
       </Aken>
 
       <Nupp variant="pohi" type="submit">{t("tulud.salvesta")}</Nupp>
+      {allikas &&
+        <Nupp variant="tekst" onClick={kustuta}><Ikoon nimi="kustuta" suurus={18} />{t("tulud.kustuta_tuluallikas")}</Nupp>
+      }
     </form>
   )
 }
