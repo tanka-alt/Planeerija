@@ -281,12 +281,15 @@ export function laekumisedPerioodis(tehingud, allikaId, perioodiAlgus, perioodiL
     .sort(uuemEnne);
 }
 
-// Perioodis vaba raha alla suunatud lisatulu (suunatud: true, eesmärgita). See lisandub selle perioodi vabale rahale
-// Kontroll: näidisandmetes 0; kui Lisatöö 180 suunata vaba raha alla → 180 (vaba raha 1265 + 180 = 1445, alles 725 → 905)
-export function suunatudVabaRahasse(tehingud, perioodiAlgus, perioodiLopp) {
+// Perioodis laekunud lisatulu, mis on vaba raha: suunamata (suunatud: false) või vaba raha alla suunatud (suunatud: true, eesmärgita).
+// See lisandub selle perioodi vabale rahale; eesmärgile suunatud lisatulu mitte (suunamine võtab selle vabast rahast maha).
+// Ette arvestatud tulul (palk) suunatud välja pole, see on juba sissetulek()-is.
+// Kontroll: näidisandmetes Lisatöö 180 (suunamata) → 180 (vaba raha 1265 + 180 = 1445, alles 1445 − 540 = 905); Lisatöö suunatud diivanile → 0
+export function lisatuluVabaRahas(tehingud, perioodiAlgus, perioodiLopp) {
   let kokku = 0;
   (tehingud || []).forEach(tehing => {
-    if (tehing.tyyp === "tulu" && tehing.suunatud === true && !tehing.eesmark && tehing.kuupaev >= perioodiAlgus && tehing.kuupaev <= perioodiLopp) {
+    const vabaRahas = tehing.suunatud === false || (tehing.suunatud === true && !tehing.eesmark);
+    if (tehing.tyyp === "tulu" && vabaRahas && tehing.kuupaev >= perioodiAlgus && tehing.kuupaev <= perioodiLopp) {
       kokku = kokku + (tehing.summa || 0);
     }
   });

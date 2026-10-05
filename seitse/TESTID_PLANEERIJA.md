@@ -1,6 +1,6 @@
 # Planeerija testid (vestlus)
 
-Käsitsi testid vestlusele `/planeeri/vestlus` (server töötab, `server/.env` võtmega). Andmed: Kertu näidisandmed („Taasta näidisandmed“), täna 23.09.2026: alles 725 €, palgapäevani 17 päeva, ≈ 43 € päevas.
+Käsitsi testid vestlusele `/planeeri/vestlus` (server töötab, `server/.env` võtmega). Andmed: Kertu näidisandmed („Taasta näidisandmed“), täna 23.09.2026: alles 905 € (05.10 alates on suunamata Lisatöö 180 € vaba raha sees; enne 725 €), palgapäevani 17 päeva, ≈ 53 € päevas. Allpool vanemates tulemustes on veel 725 €.
 
 Üldreegel igale vastusele: **kasutaja ei näe kunagi toorest errorit**, Planeerija ei mõtle numbreid välja (kõik numbrid tulevad tööriistadest / reeglitest R1–R8), vastus on eesti keeles ja lühike.
 

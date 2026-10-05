@@ -437,17 +437,29 @@ function EelarveContextProvider({ children }) {
     const uued = tehingud.concat({ ...tehing, id });
     setTehingud(uued);
     localStorage.setItem("tehingud", JSON.stringify(uued));
+    muudaJaaki(tehing.konto, tehing.tyyp === "tulu" ? tehing.summa : -tehing.summa);
     return id;
   }
 
-  // Kustutab tehingu id järgi ja salvestab. setTehingud(vanad => ...) saab alati kõige värskemad tehingud,
-  // ka siis, kui funktsioon kutsutakse hiljem (näiteks teate "Võta tagasi" nupust)
-  function kustutaTehing(id) {
+  // Konto jääk muutub tehingu summa võrra (tulu +, kulu −); setKontod(vanad => ...) nagu kanna() juures
+  function muudaJaaki(kontoId, summa) {
+    setKontod(vanad => {
+      const uued = vanad.map(konto => konto.id === kontoId ? { ...konto, jaak: umarda(konto.jaak + summa) } : konto);
+      localStorage.setItem("kontod", JSON.stringify(uued));
+      return uued;
+    });
+  }
+
+  // Kustutab tehingu ("Võta tagasi") ja võtab konto jäägi muutuse tagasi. Tehing antakse kaasa tervikuna (id, summa, tyyp, konto),
+  // sest teate nupust kutsudes ei pruugi lehe tehingute nimekirjas uut tehingut veel olla. setTehingud(vanad => ...) saab alati
+  // kõige värskemad tehingud
+  function kustutaTehing(tehing) {
     setTehingud(vanad => {
-      const alles = vanad.filter(tehing => tehing.id !== id);
+      const alles = vanad.filter(olemasolev => olemasolev.id !== tehing.id);
       localStorage.setItem("tehingud", JSON.stringify(alles));
       return alles;
     });
+    muudaJaaki(tehing.konto, tehing.tyyp === "tulu" ? -tehing.summa : tehing.summa);
   }
 
   // Profiili muutmine (K2): nimi, e-post, telefon, pilt, värv (pildita esitähe taust), bänner. Eesmärkidel on kasutaja eesnimi ja värv

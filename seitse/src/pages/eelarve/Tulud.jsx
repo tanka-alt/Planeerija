@@ -137,7 +137,7 @@ function Tulud() {
     }
     const id = lisaTehing(tehing);
     sulgeKinnitus();
-    naitaTeadet(t("teade.tulu_lisatud"), () => kustutaTehing(id));
+    naitaTeadet(t("teade.tulu_lisatud"), () => kustutaTehing({ ...tehing, id }));
   }
 
   function sulgeKinnitus() {

@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
-import { periood, paeviPalgapaevani, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis, allesPerioodis, paevarytm, kulutatudKategoorias, ulePlaani, suunatudVabaRahasse } from "../../arvutused/eelarve";
+import { periood, paeviPalgapaevani, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis, allesPerioodis, paevarytm, kulutatudKategoorias, ulePlaani, lisatuluVabaRahas } from "../../arvutused/eelarve";
 import { eesmargiStaatus, onPeatatud } from "../../arvutused/eesmargid";
 import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
@@ -63,7 +63,7 @@ function Ylevaade() {
   // Periood, vaba raha, kulutatud ja päevarütm (kõik arvutused failist arvutused/eelarve.js).
   // Vaba raha alla suunatud lisatulu lisandub selle perioodi sissetulekule
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
-  const vaba = vabaRaha(sissetulek(tuluallikad) + suunatudVabaRahasse(tehingud, algus, lopp), pysikuludKokku(pysikulud));
+  const vaba = vabaRaha(sissetulek(tuluallikad) + lisatuluVabaRahas(tehingud, algus, lopp), pysikuludKokku(pysikulud));
   const alles = allesPerioodis(vaba, kulutatudPerioodis(tehingud, algus, lopp));
   const paevi = paeviPalgapaevani(tana, kasutaja.palgapaev);
 

@@ -117,3 +117,7 @@ Vaja kohalikku serverit (`cd server`, `npm run dev`) ja `.env.local`-is `VITE_PL
 | 5 | püsikulu vorm | ikoonivalikus ainult 7 ikooni | ✅ `IkooniValik` (üks rida + „+“ kõik), sama mis eelarve vormis |
 | 7 | `/` pärast onboardingut | „Alustame ühest kulust“ kordas onboardingu „Alustame“; eelarveid polnud kuskilt lihtne juurde lisada | ✅ pealkiri „Lisa oma esimene kulu“; Ülevaate „Eelarved“ kõrval „+ Lisa eelarve“ |
 | 6 | kogu äpp | „kategooria“ ja „eelarve“ segamini | ✅ kasutajale „eelarve“: „+ Lisa eelarve“, Ülevaate ja Eelarve lehe „Eelarved“, „Halda eelarveid“, /kategooriad pealkiri „Eelarved“ |
+| 8 | veebipäis | profiili esitäht ringist suurem | ✅ päises oma 18px täht (Konto lehe 84px pildi stiil ei kehti) |
+| 9 | `/` veeb, uus kasutaja | eesmärkide aken ripub õhus | ✅ esimene rida ainult kiirtegevuste kõrgune (`grid-template-rows: auto 1fr`) |
+| 10 | Kanna eesmärki | „Kust“ konto jääk 0 €, kuigi tulu lisati | ✅ tulu ja kulu muudavad konto jääki („Võta tagasi“ ka) |
+| 11 | `/` Lisa tulu „Muu tulu“ | vaba raha ei arvesta lisatulu | ✅ suunamata lisatulu on kohe perioodi vaba rahas (`lisatuluVabaRahas()`), eesmärgile suunamine võtab maha; Kertu Ülevaade 725 € → 905 €, ≈ 53 € päevas |

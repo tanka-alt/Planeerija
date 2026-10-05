@@ -425,6 +425,9 @@
     grid-template-areas:
       "periood kiir"
       "periood eesmargid";
+    /* Esimene rida ainult kiirtegevuste kõrgune, ülejäänu teisele reale: eesmärgid on kohe kiirtegevuste all,
+       ka siis, kui "Sel perioodil" on pikk (muidu jagatakse lisaruum ridade vahel ja eesmärgid jäävad õhku) */
+    grid-template-rows: auto 1fr;
     align-items: start;
     gap: var(--veeb-vahe);
   }

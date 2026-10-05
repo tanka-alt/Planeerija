@@ -8,7 +8,7 @@
 // protsent on arv, kategooriad kujul { id, nimi } (nimi tõlgitakse lehel), eesmärgi nimi tekstina.
 import { umarda, protsent, lisaKuid } from "./yldine.js";
 import { periood, paeviPalgapaevani, paevPerioodis, jargminePalgapaev, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis,
-  allesPerioodis, paevarytm, kulutatudKategoorias, viimasedPaevad, limiididKokku, suunamataTulud, suunatudVabaRahasse } from "./eelarve.js";
+  allesPerioodis, paevarytm, kulutatudKategoorias, viimasedPaevad, limiididKokku, suunamataTulud, lisatuluVabaRahas } from "./eelarve.js";
 import { kuidTahtajani, vajalikSissemakse, plaanitudKokku, staatus, puudu, onYhine, onPeatatud, ajutineLisa, kuinePlaan } from "./eesmargid.js";
 import { kasutamataRaha } from "./planeerija.js";
 
@@ -316,7 +316,7 @@ export function soovitused(andmed, tana, peidetud = {}) {
   const paevi = paeviPalgapaevani(tana, kasutaja.palgapaev);
   const kuuVaba = vabaRaha(sissetulek(tuluallikad), pysikuludKokku(pysikulud));
   const kasutamata = kasutamataRaha(kuuVaba, kategooriad, eesmargid, tana);
-  const alles = allesPerioodis(vabaRaha(sissetulek(tuluallikad) + suunatudVabaRahasse(tehingud, algus, lopp), pysikuludKokku(pysikulud)),
+  const alles = allesPerioodis(vabaRaha(sissetulek(tuluallikad) + lisatuluVabaRahas(tehingud, algus, lopp), pysikuludKokku(pysikulud)),
     kulutatudPerioodis(tehingud, algus, lopp));
 
   const nahtav = soovitus => !(peidetud[soovitus.id] && peidetud[soovitus.id] > tana);

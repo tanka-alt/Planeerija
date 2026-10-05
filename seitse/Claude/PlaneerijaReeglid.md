@@ -89,7 +89,7 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Tingimus:** viimase 7 päeva keskmine kulu päevas < päevarütm (perioodis alles olev raha / päevi palgapäevani).
 - **Tekst:** "Viimased 7 päeva kulutasid keskmiselt {keskmine} € päevas. See on alla sinu {päevarütm} € päevarütmi. Hästi läheb!"
 - **Tegevused:** puuduvad (ainult teade), saab sulgeda.
-- **Kontrollnäide:** 263 € / 7 = 37,57, ehk 38 € päevas. Päevarütm 725 / 17 = 42,65, ehk 43 €. 38 < 43, seega teade kuvatakse.
+- **Kontrollnäide:** 263 € / 7 = 37,57, ehk 38 € päevas. Päevarütm 905 / 17 = 53,24, ehk 53 € (perioodi vaba raha koos suunamata Lisatööga 180 €; enne 05.10 oli 725 / 17 ≈ 43). 38 < 53, seega teade kuvatakse.
 
 ### R6 · Liiga vähe andmeid
 - **Kaart:** Planeeri aknas "Planeerija soovitab". Vihjeid teistel ekraanidel pole.

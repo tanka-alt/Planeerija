@@ -1,7 +1,7 @@
 // planeerija.js – vestlus Planeerija serveriga (server/, K6a): koondnumbrid ja küsimus serverisse, vastus tagasi
 import { PLANEERIJA_URL } from "../seaded";
 import { saastuKonto } from "../arvutused/planeerija";
-import { periood, paeviPalgapaevani, sissetulek, suunatudVabaRahasse, pysikuludKokku, kulutatudPerioodis, kulutatudKategoorias, suunamataTulud } from "../arvutused/eelarve";
+import { periood, paeviPalgapaevani, sissetulek, lisatuluVabaRahas, pysikuludKokku, kulutatudPerioodis, kulutatudKategoorias, suunamataTulud } from "../arvutused/eelarve";
 
 // Koondnumbrid serverile: perioodi summad, püsiv sissetulek (ainult ette arvestatud tuluallikad, R8), suunamata lisatulude summad,
 // säästukonto jääk (R8 vaba sääst), kategooriate summad, eesmärkide seis, palgapäev, reeglikihi aktiivsed soovitused (id, reegel, tekst) ja plaanide ajalugu.
@@ -16,7 +16,7 @@ export function planeerijaKokkuvote(andmed, nimi, tekst, plaaniTekst) {
     tana,
     palgapaev: kasutaja.palgapaev,
     paevi: paeviPalgapaevani(tana, kasutaja.palgapaev),
-    sissetulek: sissetulek(tuluallikad) + suunatudVabaRahasse(tehingud, algus, lopp),
+    sissetulek: sissetulek(tuluallikad) + lisatuluVabaRahas(tehingud, algus, lopp),
     pysivSissetulek: sissetulek(tuluallikad),
     lisatulud: suunamataTulud(tehingud).map(tehing => ({ tehingId: tehing.id, summa: tehing.summa })),
     saastud: saastukonto ? { kontoId: saastukonto.id, nimi: saastukonto.nimi, jaak: saastukonto.jaak } : null,

@@ -501,12 +501,17 @@ input[inputmode="decimal"]:focus::placeholder {
   object-fit: cover;
 }
 
+/* Esitäht 44px ringis: Konto lehe 84px pildi (lehed.css .konto-taht) suurus, ääris ja 32px täht siin ei kehti */
 .veebi-profiil .konto-taht {
   display: flex;
   align-items: center;
   justify-content: center;
+  border: none;
+  box-shadow: none;
   background: var(--id-pind);
+  color: var(--id-tume);
   font-family: var(--font-pealkiri);
+  font-size: 18px;
   font-weight: 700;
 }
 

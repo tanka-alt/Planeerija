@@ -89,7 +89,7 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
     summaRef.current.value = "";
     margeRef.current.value = "";
     sulgeJaTaasta();
-    naitaTeadet(t(tyyp === "kulu" ? "teade.kulu_lisatud" : "teade.tulu_lisatud"), () => kustutaTehing(id));
+    naitaTeadet(t(tyyp === "kulu" ? "teade.kulu_lisatud" : "teade.tulu_lisatud"), () => kustutaTehing({ ...tehing, id }));
   }
 
   return (
