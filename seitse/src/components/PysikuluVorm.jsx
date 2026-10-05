@@ -1,5 +1,5 @@
 // PysikuluVorm.jsx – püsikulu lisamise ja muutmise vorm (disain 3k, 3i), pannakse AlumineLehe sisse ainult avatud ajal (väljad algseisus).
-// Valges aknas Nimi, Ikoon (üldine arve või püsikulude ikoonid disainist 2d), Summa ja Maksepäev (1.–28. kuupäev),
+// Valges aknas Nimi, Ikoon (IkooniValik: arve, püsikulude ikoonid disainist 2d, siis kategooriate ikoonid), Summa ja Maksepäev (1.–31. kuupäev),
 // all "Lisa püsikulu" või "Salvesta"; muutmisel ka "Kustuta püsikulu".
 // pysikulu = muudetav püsikulu (puudub = uus); salvesta({ nimi, ikoon, summa, maksepaev }); kustuta = valikuline funktsioon
 import { useRef, useState } from "react";
@@ -10,13 +10,16 @@ import Aken from "./Aken";
 import Sisend from "./Sisend";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
+import IkooniValik from "./IkooniValik";
+import { kategooriaIkoonid } from "../assets/ikoonid";
 
-// Valitavad ikoonid: esimene on üldine (arve, vaikimisi uuel), teised vaikimisi püsikulude ikoonid (joonikoonid failis assets/ikoonid.js)
-const IKOONID = ["kviitung", "yyr", "kommunaalid", "telefon", "tellimused", "liising", "kindlustus"];
+// Valitavad ikoonid: esimene on üldine (arve, vaikimisi uuel), siis püsikulude ikoonid ja kategooriate ikoonid (assets/ikoonid.js)
+const PYSIKULU_IKOONID = ["kviitung", "yyr", "kommunaalid", "telefon", "tellimused", "liising", "kindlustus"];
+const IKOONID = PYSIKULU_IKOONID.concat(kategooriaIkoonid.filter(nimi => !PYSIKULU_IKOONID.includes(nimi)));
 
-// Maksepäeva valik 1–28 (hilisemad päevad pole igas kuus olemas, nagu palgapäeval)
+// Maksepäeva valik 1–31 nagu palgapäeval
 const paevad = [];
-for (let i = 1; i <= 28; i++) {
+for (let i = 1; i <= 31; i++) {
   paevad.push(i);
 }
 
@@ -32,8 +35,11 @@ function PysikuluVorm({ pysikulu, salvesta, kustuta }) {
   const [summaViga, setSummaViga] = useState("");
   const [paevViga, setPaevViga] = useState("");
 
-  // Ikoon olekus (valitud ruut muutub kohe); vanal püsikulul, mille ikooni nimekirjas pole (näiteks "muu"), alguses arve
-  const [ikoon, setIkoon] = useState(pysikulu && IKOONID.includes(pysikulu.ikoon) ? pysikulu.ikoon : IKOONID[0]);
+  // Ikoon olekus (valitud muutub kohe); vanal püsikulul, mille ikooni nimekirjas pole (näiteks "muu"), alguses arve.
+  // Algne ikoon on valikus esimesena, et see oleks kinnises reas näha
+  const algIkoon = pysikulu && IKOONID.includes(pysikulu.ikoon) ? pysikulu.ikoon : IKOONID[0];
+  const [ikoon, setIkoon] = useState(algIkoon);
+  const valikud = [algIkoon].concat(IKOONID.filter(nimi => nimi !== algIkoon));
 
   // Muutmisel väljad eeltäidetud (vaikimisi püsikulu nimi valitud keeles); maksepäevata (Liising, Kindlustus) tuleb päev valida
   const nimi = pysikulu ? pysikuluNimi(pysikulu, t) : "";
@@ -84,18 +90,8 @@ function PysikuluVorm({ pysikulu, salvesta, kustuta }) {
       <Aken>
         <Sisend ref={nimiRef} silt={t("vorm.nimi")} vaartus={nimi} kohatait={t("pysikulud.nimi_naide")} viga={nimiViga} />
 
-        {/* Ikoon: ümarad nupud nagu nimekirja ridadel, valitul õhuke tume rõngas sees */}
-        <div className="sisend">
-          <span className="sisend-silt">{t("pysikulud.ikoon")}</span>
-          <div className="pysikulu-ikoonid" role="group" aria-label={t("pysikulud.ikoon")}>
-            {IKOONID.map(nimi =>
-              <button key={nimi} type="button" className={nimi === ikoon ? "pysikulu-ikoon valitud" : "pysikulu-ikoon"} aria-pressed={nimi === ikoon}
-                aria-label={t("pysikulud.ikoonid." + nimi)} onClick={() => setIkoon(nimi)}>
-                <Ikoon nimi={nimi} suurus={20} />
-              </button>
-            )}
-          </div>
-        </div>
+        {/* Ikoon: üks rida (püsikulu algne ikoon esimesena), lõpus "+" näitab kõiki nagu kategooria vormis */}
+        <IkooniValik ikoonid={valikud} valitud={ikoon} muuda={setIkoon} silt={t("pysikulud.ikoon")} nimed="pysikulud.ikoonid." />
         <div className="pysikulu-vorm-read">
           <Sisend ref={summaRef} silt={t("vorm.summa")} klaviatuur="decimal" lopp="€" vaartus={summa} viga={summaViga} />
 

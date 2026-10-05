@@ -13,6 +13,7 @@ import ValikKaart from "./ValikKaart";
 import Luliti from "./Luliti";
 import Nupp from "./Nupp";
 import Aken from "./Aken";
+import Ikoon from "./Ikoon";
 
 function LisaTuluallikas({ sulge, allikas }) {
   const { t, i18n } = useTranslation();
@@ -166,6 +167,7 @@ function LisaTuluallikas({ sulge, allikas }) {
               <select ref={kontoRef} defaultValue={allikas ? allikas.konto : pohikonto ? pohikonto.id : ""}>
                 {kontod.map(konto => <option key={konto.id} value={konto.id}>{konto.nimi}</option>)}
               </select>
+              <span className="sisend-lopp"><Ikoon nimi="alla" suurus={18} /></span>
             </span>
           </label>
         </div>

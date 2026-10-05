@@ -3,6 +3,7 @@
 // sihtsumma, tähtaeg (valikuline, pp.kk.aaaa). Soovituslik sissemakse uueneb kirjutamise ajal.
 // "Kutsu kaasa" on alati nähtav (valikuline): nimi ja e-post või kontaktidest; kutse läheb salvestamisel. Eesmärk ei ole "ühine" valikuna,
 // vaid muutub ühiseks, kui keegi liitub (onYhine). Paneelid on vormist väljas, sest kutsutu vorm on omaette <form>
+// valmis = onboardingu samm 3 ("Lisa"): vorm on AlumineLehes ilma päiseta ja annab andmed lehele (eesmärk luuakse "Alustame" vajutamisel)
 import { useContext, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -25,17 +26,16 @@ import TuhiOlek from "../../components/TuhiOlek";
 import KontaktiValik from "../../components/KontaktiValik";
 import KutsutuVorm from "../../components/KutsutuVorm";
 import KuupaevaSisend from "../../components/KuupaevaSisend";
+import { eesmargiIkoonid } from "../../assets/ikoonid";
 
-// Eesmärgi ikoonid (illustratsioonid failist assets/ikoonid.js, vestlusmull "chat" ei sobi eesmärgiks).
-// Vormis on korraga näha esimesed 9, "+" avab paneeli kõigi ikoonidega
-const IKOONID = ["fly", "home", "car", "cover", "pay", "buy", "travel", "give", "celebrate", "love", "photograph", "teach",
-  "sing", "climb", "medicate", "bloom", "eat", "win"];
+// Eesmärgi ikoonid (assets/ikoonid.js). Vormis on korraga näha esimesed 9, "+" avab paneeli kõigi ikoonidega
+const IKOONID = eesmargiIkoonid;
 const NAHTAVAID = 9;
 
 // Identiteedivärvid järjekorras (CLAUDE.md)
 const VARVID = ["eukalypt", "roosa", "mauve", "sinine", "lilla", "roheline", "kollane"];
 
-function EesmargiVorm() {
+function EesmargiVorm({ valmis }) {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const navigate = useNavigate();
@@ -180,6 +180,10 @@ function EesmargiVorm() {
     }
 
     const andmed = { nimi, ikoon, varv, pilt, sihtsumma: summa, tahtaeg: kehtivTahtaeg || null, kutsutud };
+    if (valmis) {
+      valmis({ ...andmed, plaanitudKuus: soovitus.kuus });
+      return;
+    }
     if (vana) {
       // Muutmisel jääb plaanitud sissemakse samaks (soovitus on ainult info, vt HILJEM.md)
       muudaEesmarki(vana.id, andmed);
@@ -196,8 +200,8 @@ function EesmargiVorm() {
 
   return (
     <>
-      <form className="leht eesmargi-vorm" onSubmit={salvesta} noValidate>
-        <Pais pealkiri={vana ? t("eesmargivorm.muuda_pealkiri") : t("eesmargivorm.uus_pealkiri")} />
+      <form className={valmis ? "eesmargi-vorm eesmargi-vorm-paneelis" : "leht eesmargi-vorm"} onSubmit={salvesta} noValidate>
+        {!valmis && <Pais pealkiri={vana ? t("eesmargivorm.muuda_pealkiri") : t("eesmargivorm.uus_pealkiri")} />}
 
         <Aken>
           <Sisend ref={nimiRef} silt={t("vorm.nimi")} vaartus={vana ? vana.nimi : otsing.get("nimi") || ""} kohatait={t("eesmargivorm.nimi_naide")} viga={nimiViga} />

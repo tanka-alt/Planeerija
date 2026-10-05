@@ -1,17 +1,16 @@
-// Alustamine.jsx – onboarding 4 sammus (/alustamine/1–4): sissetulek ja palgapäev, püsikulud, esimene eesmärk, kokkuvõte
+// Alustamine.jsx – onboarding 5 sammus (/alustamine/1–5): sissetulek ja palgapäev, püsikulud, eelarved, esimene eesmärk, kokkuvõte
 // Iga samm on otse avatav: kui eelmiste sammude andmeid pole, kasutatakse näidisväärtusi (sissetulek 2100, palgapäev 10)
 import { useContext, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
-import { sissetulek, pysikuludKokku, vabaRaha, limiididKokku, jaotaLimiidid, jaabEesmarkidele } from "../../arvutused/eelarve";
+import { sissetulek, pysikuludKokku, vabaRaha, limiididKokku, jaabEesmarkidele } from "../../arvutused/eelarve";
 import { vabaVarv } from "../../arvutused/eesmargid";
 import { loeSumma, vormindaSumma } from "../../arvutused/yldine";
 import naidisandmed from "../../andmed/naidisandmed";
 import Aken from "../../components/Aken";
 import PalgapaevaValik from "../../components/PalgapaevaValik";
 import Nupp from "../../components/Nupp";
-import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import Sisend from "../../components/Sisend";
 import Luliti from "../../components/Luliti";
@@ -20,8 +19,10 @@ import ValikKaart from "../../components/ValikKaart";
 import FookusAken from "../../components/FookusAken";
 import AlumineLeht from "../../components/AlumineLeht";
 import PysikuluVorm from "../../components/PysikuluVorm";
+import KategooriaVorm from "../../components/KategooriaVorm";
 import { pysikuluNimi } from "../../components/pysikuluNimi";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
+import EesmargiVorm from "../eesmargid/EesmargiVorm";
 
 // Eeltäidetud püsikulud (samad mis näidisandmetes), Liising ja Kindlustus alguses väljas
 const algusPysikulud = [
@@ -31,6 +32,13 @@ const algusPysikulud = [
   { id: 4, nimi: "Tellimused", ikoon: "tellimused", summa: 30, maksepaev: 5, sees: true },
   { id: 5, nimi: "Liising", ikoon: "liising", summa: null, maksepaev: null, sees: false },
   { id: 6, nimi: "Kindlustus", ikoon: "kindlustus", summa: null, maksepaev: null, sees: false }
+];
+
+// Eeltäidetud eelarved (kategooriad): Toit sees (näidisandmete limiit), Transport ja Meelelahutus alguses väljas; teised lisab kasutaja ise
+const algusEelarved = [
+  { id: "toit", nimi: "Toit", ikoon: "toit", limiit: 350, kaitstud: true, sees: true },
+  { id: "transport", nimi: "Transport", ikoon: "transport", limiit: null, kaitstud: false, sees: false },
+  { id: "meelelahutus", nimi: "Meelelahutus", ikoon: "meelelahutus", limiit: null, kaitstud: false, sees: false }
 ];
 
 // Esimese eesmärgi valikud: ikoon, värv ruudul ja vaikimisi sihtsumma (saab kohe muuta)
@@ -46,7 +54,7 @@ function Alustamine() {
   const navigate = useNavigate();
   const { kasutaja, tuluallikad, eesmargid, alusta } = useContext(EelarveContext);
 
-  // Mitmes samm (1–4) tuleb aadressist; sammude vahel olek säilib, sest leht jääb samaks
+  // Mitmes samm (1–5) tuleb aadressist; sammude vahel olek säilib, sest leht jääb samaks
   const samm = Number(useParams().samm);
 
   // 1. Sissetulek (loetakse "Edasi" vajutamisel olekusse) ja palgapäev; alguses olemasolevad andmed (uuel kasutajal tühi)
@@ -60,19 +68,38 @@ function Alustamine() {
   const [pysikuluViga, setPysikuluViga] = useState("");
   const [lisaAvatud, setLisaAvatud] = useState(false);
 
-  // 3. Esimene eesmärk ("" = jätsin vahele) ja selle sihtsumma
+  // 3. Eelarved (sees/väljas ja limiidid) ning oma eelarve lisamise paneel (sama vorm mis Eelarve lehel "+ Lisa eelarve")
+  const [eelarved, setEelarved] = useState(algusEelarved);
+  const [eelarveViga, setEelarveViga] = useState("");
+  const [eelarveLisaAvatud, setEelarveLisaAvatud] = useState(false);
+
+  // 4. Esimene eesmärk ("" = jätsin vahele, "oma" = "Lisa" kaudu eesmärgi vormis tehtud) ja selle sihtsumma
   const sihtsummaRef = useRef();
   const [eesmarkValik, setEesmarkValik] = useState("reis");
   const [sihtsumma, setSihtsumma] = useState(1000);
   const [sihtsummaViga, setSihtsummaViga] = useState("");
 
-  // Kokkuvõtte numbrid (kõik arvutused failist arvutused/eelarve.js). Kui samm 4 avati otse ja sissetulekut pole
+  // 4. Oma eesmärk: "Lisa" avab paneelis sama vormi mis "Uus eesmärk" (nimi, ikoon, värv, pilt, summa, tähtaeg, kutsutud)
+  const [vormAvatud, setVormAvatud] = useState(false);
+  const [omaEesmark, setOmaEesmark] = useState(null);
+
+  // Kokkuvõtte numbrid (kõik arvutused failist arvutused/eelarve.js). Kui samm 5 avati otse ja sissetulekut pole
   // sisestatud, kasutatakse näidisandmete sissetulekut (2100), et leht näeks õige välja
   const sissetulekKokku = sissetulekSumma > 0 ? sissetulekSumma : sissetulek(naidisandmed.tuluallikad);
   const sees = pysikulud.filter(pysikulu => pysikulu.sees);
   const vaba = vabaRaha(sissetulekKokku, pysikuludKokku(sees));
-  const limiidid = jaotaLimiidid(naidisandmed.kategooriad, vaba);
-  const valitudEesmark = eesmargiValikud.find(valik => valik.vaartus === eesmarkValik);
+  const limiidid = eelarved.filter(eelarve => eelarve.sees);
+
+  // Valikud: Reis, Kodu, Auto ja pärast "Lisa" ka oma eesmärk (vormis valitud ikoon ja värv)
+  const valikud = omaEesmark
+    ? eesmargiValikud.concat({ vaartus: "oma", ikoon: omaEesmark.ikoon, varv: omaEesmark.varv, sihtsumma: omaEesmark.sihtsumma })
+    : eesmargiValikud;
+  const valitudEesmark = valikud.find(valik => valik.vaartus === eesmarkValik);
+
+  // Eesmärgi nimi: oma eesmärgil vormis kirjutatud, muidu tõlge (Reis, Kodu, Auto)
+  function eesmargiNimi(valik) {
+    return valik.vaartus === "oma" ? omaEesmark.nimi : t("valik." + valik.vaartus);
+  }
 
   // Järgmisele või eelmisele sammule (uus aadress), leht üles
   function mineSammule(uus) {
@@ -116,6 +143,29 @@ function Alustamine() {
     mineSammule(3);
   }
 
+  // 3. Muudab ühte eelarvet (limiit või sees/väljas)
+  function muudaEelarvet(id, muutus) {
+    setEelarved(eelarved.map(eelarve => eelarve.id === id ? { ...eelarve, ...muutus } : eelarve));
+    setEelarveViga("");
+  }
+
+  // 3. Igal sisse lülitatud eelarvel peab olema limiit
+  function edasiEelarvetest() {
+    if (limiidid.some(eelarve => !(eelarve.limiit > 0))) {
+      setEelarveViga(t("vead.eelarve_limiit"));
+      return;
+    }
+    mineSammule(4);
+  }
+
+  // 3. Oma eelarve (KategooriaVorm: nimi, ikoon, limiit), kohe sees; id nagu Provideri lisaKategooria() ("oma-1", "oma-2" …)
+  function lisaEelarve(andmed) {
+    const omad = eelarved.filter(eelarve => eelarve.id.startsWith("oma-")).length;
+    setEelarved(eelarved.concat({ ...andmed, id: "oma-" + (omad + 1), kaitstud: false, sees: true }));
+    setEelarveViga("");
+    setEelarveLisaAvatud(false);
+  }
+
   // 2. Oma püsikulu lisamine paneelist: nimi ja summa kohustuslikud
   // 2. Oma püsikulu (sama vorm mis püsikulude lehel, ikoon valitakse vormis), kohe sees
   function lisaPysikulu(andmed) {
@@ -125,9 +175,9 @@ function Alustamine() {
     setLisaAvatud(false);
   }
 
-  // 3. Teise eesmärgi valimisel vahetub sihtsumma selle vaikesumma vastu
+  // 4. Teise eesmärgi valimisel vahetub sihtsumma selle vaikesumma vastu
   function valiEesmark(vaartus) {
-    const valik = eesmargiValikud.find(el => el.vaartus === vaartus);
+    const valik = valikud.find(el => el.vaartus === vaartus);
     setEesmarkValik(vaartus);
     setSihtsumma(valik.sihtsumma);
     setSihtsummaViga("");
@@ -137,9 +187,17 @@ function Alustamine() {
     }
   }
 
-  // 3. Kontrollib sihtsummat (kui eesmärk on valitud)
+  // 4. Eesmärgi vormis "Loo eesmärk": oma eesmärk tuleb valikute hulka ja on kohe valitud (uus "Lisa" asendab selle)
+  function lisaOmaEesmark(andmed) {
+    setOmaEesmark(andmed);
+    setEesmarkValik("oma");
+    setSihtsummaViga("");
+    setVormAvatud(false);
+  }
+
+  // 4. Kontrollib sihtsummat (Reis, Kodu, Auto; oma eesmärgi väljad kontrollis juba vorm)
   function edasiEesmargist() {
-    if (eesmarkValik !== "") {
+    if (eesmarkValik !== "" && eesmarkValik !== "oma") {
       const summa = loeSumma(sihtsummaRef.current.value);
       if (summa === null || summa <= 0) {
         setSihtsummaViga(t("vead.summa_positiivne"));
@@ -147,16 +205,16 @@ function Alustamine() {
       }
       setSihtsumma(summa);
     }
-    mineSammule(4);
+    mineSammule(5);
   }
 
-  // 3. "Jätan vahele": eesmärki ei looda
+  // 4. "Jätan vahele": eesmärki ei looda
   function jataVahele() {
     setEesmarkValik("");
-    mineSammule(4);
+    mineSammule(5);
   }
 
-  // 4. "Alustame": salvestab kõik Contexti, märgib alustamise tehtuks ja viib Ülevaatele
+  // 5. "Alustame": salvestab kõik Contexti, märgib alustamise tehtuks ja viib Ülevaatele
   function alustame() {
     // Püsiv tulu (palk) saab uue summa ja palgapäeva; kui seda pole, lisatakse
     const palk = tuluallikad.find(allikas => allikas.tyyp === "pysiv");
@@ -165,11 +223,14 @@ function Alustamine() {
       : tuluallikad.concat({ id: Math.max(0, ...tuluallikad.map(allikas => allikas.id)) + 1, nimi: "Palk", tyyp: "pysiv", summa: sissetulekKokku,
           sagedus: "kuu", paev: palgapaev, konto: "palgakonto", arvestaEtte: true });
 
-    // Esimene eesmärk vaikesumma või kasutaja summaga, järgmine vaba värv
+    // Esimene eesmärk: oma eesmärk vormi andmetega või valik vaikesumma / kasutaja summaga ja järgmise vaba värviga
+    const uusId = Math.max(0, ...eesmargid.map(eesmark => eesmark.id)) + 1;
     let uuedEesmargid = eesmargid;
-    if (valitudEesmark) {
+    if (eesmarkValik === "oma") {
+      uuedEesmargid = eesmargid.concat({ ...omaEesmark, id: uusId, kogutud: 0, liikmed: [] });
+    } else if (valitudEesmark) {
       uuedEesmargid = eesmargid.concat({
-        id: Math.max(0, ...eesmargid.map(eesmark => eesmark.id)) + 1,
+        id: uusId,
         nimi: t("valik." + valitudEesmark.vaartus),
         ikoon: valitudEesmark.ikoon,
         varv: vabaVarv(eesmargid),
@@ -186,14 +247,14 @@ function Alustamine() {
       kasutaja: { ...kasutaja, palgapaev, alustatud: true },
       tuluallikad: uuedTulud,
       pysikulud: sees.map(pysikulu => ({ id: pysikulu.id, nimi: pysikulu.nimi, ikoon: pysikulu.ikoon, summa: pysikulu.summa, maksepaev: pysikulu.maksepaev })),
-      kategooriad: limiidid,
+      kategooriad: limiidid.map(eelarve => ({ id: eelarve.id, nimi: eelarve.nimi, ikoon: eelarve.ikoon, limiit: eelarve.limiit, kaitstud: eelarve.kaitstud })),
       eesmargid: uuedEesmargid
     });
     navigate("/");
   }
 
   // Vale samm aadressis (nt /alustamine/9) → esimene samm
-  if (!(samm >= 1 && samm <= 4)) {
+  if (!(samm >= 1 && samm <= 5)) {
     return <Navigate to="/alustamine/1" replace />
   }
 
@@ -203,11 +264,11 @@ function Alustamine() {
       <div className="sisselogimine-pilt alustamine-pilt" aria-hidden="true"></div>
 
       <div className="alustamine-sisu">
-        {/* Päis: tagasi, sammunäidik ja "1/4" */}
+        {/* Päis: tagasi, sammunäidik ja "1/5" */}
         <div className="alustamine-pais">
           <Nupp variant="ikoon" silt={t("yldine.tagasi")} onClick={tagasi}><Ikoon nimi="tagasi" suurus={20} /></Nupp>
-          <Sammunaidik samm={samm} kokku={4} />
-          <span className="alustamine-samm" aria-hidden="true">{samm}/4</span>
+          <Sammunaidik samm={samm} kokku={5} />
+          <span className="alustamine-samm" aria-hidden="true">{samm}/5</span>
         </div>
 
         {/* 1. Sissetulek ja palgapäev (2b, 2c) */}
@@ -248,6 +309,7 @@ function Alustamine() {
                   <p className="alustamine-miks-pealkiri">{t("alustamine.miks_pealkiri")}</p>
                   <p className="alustamine-miks-tekst">
                     {palgapaev === 1 ? t("alustamine.miks_tekst_1") : t("alustamine.miks_tekst", { algus: palgapaev, lopp: palgapaev - 1 })}
+                    {palgapaev > 28 && " " + t("alustamine.miks_lyhem")}
                   </p>
                 </div>
               </div>
@@ -309,8 +371,64 @@ function Alustamine() {
           </>
         }
 
-        {/* 3. Esimene eesmärk (2e) ja selle sihtsumma */}
+        {/* 3. Eelarved: nagu püsikulud (lülitid ja muudetavad limiidid), "+ Lisa eelarve", all kokku ja eesmärkidele jääv raha */}
         {samm === 3 &&
+          <>
+            <div className="alustamine-pealkiri">
+              <h1>{t("alustamine.eelarved_pealkiri")}</h1>
+              <p>{t("alustamine.eelarved_tekst")}</p>
+            </div>
+
+            <div className="pysikulu-read">
+              {eelarved.map(eelarve =>
+                <div key={eelarve.id} className={eelarve.sees ? "pysikulu-rida" : "pysikulu-rida valjas"}>
+                  <span className="rida-ikoon"><Ikoon nimi={eelarve.ikoon} suurus={20} /></span>
+                  <span className="pysikulu-nimi">{kategooriaNimi(eelarve, t)}</span>
+                  <label className="pysikulu-summa">
+                    <span className="peidetud">{t("alustamine.limiit_silt", { nimi: kategooriaNimi(eelarve, t) })}</span>
+                    <input
+                      inputMode="decimal"
+                      placeholder="—"
+                      disabled={!eelarve.sees}
+                      defaultValue={eelarve.limiit === null ? "" : eelarve.limiit.toLocaleString(keel, { useGrouping: false })}
+                      onChange={e => muudaEelarvet(eelarve.id, { limiit: loeSumma(e.target.value) })}
+                    />
+                    €
+                    {eelarve.sees && <Ikoon nimi="pliiats" suurus={14} />}
+                  </label>
+                  <Luliti sees={eelarve.sees} silt={kategooriaNimi(eelarve, t)} muuda={uus => muudaEelarvet(eelarve.id, { sees: uus })} />
+                </div>
+              )}
+            </div>
+            {eelarveViga && <p className="sisend-viga" role="alert"><Ikoon nimi="viga" suurus={16} />{eelarveViga}</p>}
+
+            <div className="alustamine-lisa">
+              <Nupp variant="tekst" onClick={() => setEelarveLisaAvatud(true)}><Ikoon nimi="pluss" suurus={18} />{t("kategooriad_leht.lisa")}</Nupp>
+            </div>
+
+            <div className="alustamine-vahe"></div>
+            <Aken>
+              <div className="alustamine-kokku">
+                <span>{t("alustamine.eelarved_kokku")}</span>
+                <span className="alustamine-kokku-summa">{vormindaSumma(limiididKokku(limiidid), keel)}</span>
+              </div>
+              <p className={limiididKokku(limiidid) > vaba ? "vaike alustamine-hoiatus" : "vaike"}>
+                {limiididKokku(limiidid) > vaba
+                  ? t("alustamine.eelarved_ule", { vaba: vormindaSumma(vaba, keel) })
+                  : t("alustamine.eelarved_jaab", { vaba: vormindaSumma(vaba, keel), summa: vormindaSumma(jaabEesmarkidele(vaba, limiidid), keel) })}
+              </p>
+              <Nupp variant="pohi" onClick={edasiEelarvetest}>{t("alustamine.edasi")}</Nupp>
+            </Aken>
+
+            {/* Oma eelarve lisamine (sama vorm mis Eelarve lehel), eelvaateta, sest Contextis pole veel kasutaja numbreid */}
+            <AlumineLeht avatud={eelarveLisaAvatud} sulge={() => setEelarveLisaAvatud(false)} pealkiri={t("kategooriad_leht.lisa")}>
+              {eelarveLisaAvatud && <KategooriaVorm eelvaateta salvesta={lisaEelarve} />}
+            </AlumineLeht>
+          </>
+        }
+
+        {/* 4. Esimene eesmärk (2e) ja selle sihtsumma */}
+        {samm === 4 &&
           <>
             <div className="alustamine-pealkiri">
               <h1>{t("alustamine.eesmargi_kysimus")}</h1>
@@ -320,19 +438,19 @@ function Alustamine() {
             <ValikKaart
               nimi="esimene-eesmark"
               silt={t("alustamine.eesmargi_kysimus")}
-              valikud={eesmargiValikud.map(valik => ({ vaartus: valik.vaartus, silt: t("valik." + valik.vaartus), ikoon: valik.ikoon, varv: valik.varv }))}
+              valikud={valikud.map(valik => ({ vaartus: valik.vaartus, silt: eesmargiNimi(valik), ikoon: valik.ikoon, varv: valik.varv }))}
               valitud={eesmarkValik}
               muuda={valiEesmark}
             >
-              {/* Oma eesmärgi lisamine tuleb koos uue eesmärgi vormiga (etapp 2) */}
-              <button type="button" className="valik-lisa" disabled>
+              {/* Oma eesmärk: avab paneelis eesmärgi vormi (nagu Eesmärgid → Uus eesmärk) */}
+              <button type="button" className="valik-lisa" onClick={() => setVormAvatud(true)}>
                 <Ikoon nimi="pluss" suurus={22} />
                 {t("alustamine.lisa")}
-                <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
               </button>
             </ValikKaart>
 
-            {valitudEesmark &&
+            {/* Sihtsumma Reisil, Kodul ja Autol (oma eesmärgi summa on vormis) */}
+            {valitudEesmark && eesmarkValik !== "oma" &&
               <Aken>
                 <Sisend
                   ref={sihtsummaRef}
@@ -350,11 +468,16 @@ function Alustamine() {
               <Nupp variant="pohi" onClick={edasiEesmargist}>{t("alustamine.edasi")}</Nupp>
               <Nupp variant="tekst" onClick={jataVahele}>{t("alustamine.jatan_vahele")}</Nupp>
             </div>
+
+            {/* Oma eesmärgi vorm (sama mis /eesmargid/uus), olemas ainult avatud ajal, et väljad oleksid tühjad */}
+            <AlumineLeht avatud={vormAvatud} sulge={() => setVormAvatud(false)} pealkiri={t("eesmargivorm.uus_pealkiri")}>
+              {vormAvatud && <EesmargiVorm valmis={lisaOmaEesmark} />}
+            </AlumineLeht>
           </>
         }
 
-        {/* 4. Kokkuvõte: vaba raha, kategooriate jaotus, eesmärk (2f) */}
-        {samm === 4 &&
+        {/* 5. Kokkuvõte: vaba raha, kasutaja eelarved, eesmärk (2f) */}
+        {samm === 5 &&
           <>
             <div className="alustamine-pealkiri">
               <h1>{t("alustamine.valmis_pealkiri")}</h1>
@@ -372,31 +495,36 @@ function Alustamine() {
               </div>
             </FookusAken>
 
-            <div className="alustamine-jaotus-pais">
-              <h3>{t("alustamine.jaotus")}</h3>
-              <span className="vaike">{t("alustamine.kuludeks", { summa: vormindaSumma(limiididKokku(limiidid), keel) })}</span>
-            </div>
-            <div className="alustamine-jaotus">
-              {limiidid.map(kategooria =>
-                <div key={kategooria.id} className="alustamine-kategooria">
-                  <span className="rida-ikoon"><Ikoon nimi={kategooria.ikoon} suurus={20} /></span>
-                  <span className="rida-tekst">
-                    <span className="vaike">{kategooriaNimi(kategooria, t)}</span>
-                    <span className="alustamine-kategooria-summa">{vormindaSumma(kategooria.limiit, keel)}</span>
-                  </span>
+            {/* Sammus 3 sisse lülitatud eelarved (kui ühtegi pole, siis seda osa pole) */}
+            {limiidid.length > 0 &&
+              <>
+                <div className="alustamine-jaotus-pais">
+                  <h3>{t("alustamine.jaotus")}</h3>
+                  <span className="vaike">{t("alustamine.kuludeks", { summa: vormindaSumma(limiididKokku(limiidid), keel) })}</span>
                 </div>
-              )}
-            </div>
+                <div className="alustamine-jaotus">
+                  {limiidid.map(kategooria =>
+                    <div key={kategooria.id} className="alustamine-kategooria">
+                      <span className="rida-ikoon"><Ikoon nimi={kategooria.ikoon} suurus={20} /></span>
+                      <span className="rida-tekst">
+                        <span className="vaike">{kategooriaNimi(kategooria, t)}</span>
+                        <span className="alustamine-kategooria-summa">{vormindaSumma(kategooria.limiit, keel)}</span>
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </>
+            }
 
             {/* Eesmärkidele jääv raha ja esimene eesmärk (värv on see, mille eesmärk saab) */}
-            <div className={"alustamine-eesmark id-" + vabaVarv(eesmargid)}>
+            <div className={"alustamine-eesmark id-" + (eesmarkValik === "oma" ? omaEesmark.varv : vabaVarv(eesmargid))}>
               {valitudEesmark &&
                 <span className="alustamine-eesmark-ikoon"><Ikoon tyyp="illustratsioon" nimi={valitudEesmark.ikoon} suurus={28} /></span>
               }
               <span className="rida-tekst">
                 <span className="rida-nimi">{t("alustamine.eesmarkidele", { summa: vormindaSumma(jaabEesmarkidele(vaba, limiidid), keel) })}</span>
                 <span className="rida-alltekst">
-                  {valitudEesmark ? t("alustamine.esimene_eesmark", { nimi: t("valik." + valitudEesmark.vaartus) }) : t("alustamine.eesmark_hiljem")}
+                  {valitudEesmark ? t("alustamine.esimene_eesmark", { nimi: eesmargiNimi(valitudEesmark) }) : t("alustamine.eesmark_hiljem")}
                 </span>
               </span>
             </div>

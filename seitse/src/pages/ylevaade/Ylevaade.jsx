@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
+import { TeadeContext } from "../../context/TeadeContext";
 import { periood, paeviPalgapaevani, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis, allesPerioodis, paevarytm, kulutatudKategoorias, ulePlaani, suunatudVabaRahasse } from "../../arvutused/eelarve";
 import { eesmargiStaatus, onPeatatud } from "../../arvutused/eesmargid";
 import { protsent, vormindaSumma } from "../../arvutused/yldine";
@@ -20,12 +21,14 @@ import EesmargiKaart from "../../components/EesmargiKaart";
 import LisaTehing from "../../components/LisaTehing";
 import AlumineLeht from "../../components/AlumineLeht";
 import EesmargiPopup from "../../components/EesmargiPopup";
+import KategooriaVorm from "../../components/KategooriaVorm";
 
 function Ylevaade() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const andmed = useContext(EelarveContext);
-  const { tana, kasutaja, kategooriad, tuluallikad, pysikulud } = andmed;
+  const { tana, kasutaja, kategooriad, tuluallikad, pysikulud, lisaKategooria, kustutaKategooria } = andmed;
+  const { naitaTeadet } = useContext(TeadeContext);
 
   // Demorežiimis näitab aadress /?olek=tyhi tühja olekut (tehinguid ja eesmärke pole), andmeid ei muudeta.
   // useSearchParams loeb aadressi ?-järgse osa (otsing.get("olek") → "tyhi")
@@ -35,10 +38,11 @@ function Ylevaade() {
   const eesmargid = tyhi ? [] : andmed.eesmargid;
   const pysikuludPole = tyhi || andmed.pysikulud.length === 0;
 
-  // Tehingu lisamise (kulu või tulu) ja kandmise paneel avatud või kinni
+  // Tehingu lisamise (kulu või tulu), kandmise ja eelarve lisamise paneel avatud või kinni
   const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
   const [lisaTuluAvatud, setLisaTuluAvatud] = useState(false);
   const [kanneAvatud, setKanneAvatud] = useState(false);
+  const [lisaEelarveAvatud, setLisaEelarveAvatud] = useState(false);
 
   // Kandmise paneelis valitud eesmärgi id; null = paneelis on eesmärkide nimekiri
   const [kanneEesmark, setKanneEesmark] = useState(null);
@@ -47,6 +51,13 @@ function Ylevaade() {
   function sulgeKanne() {
     setKanneAvatud(false);
     setKanneEesmark(null);
+  }
+
+  // Uus eelarve (kategooria): paneel sulgub, Teade + "Võta tagasi" (nagu Eelarve lehel)
+  function lisaEelarve(uus) {
+    const id = lisaKategooria(uus);
+    setLisaEelarveAvatud(false);
+    naitaTeadet(t("kategooriad_leht.lisatud", { nimi: uus.nimi }), () => kustutaKategooria(id));
   }
 
   // Periood, vaba raha, kulutatud ja päevarütm (kõik arvutused failist arvutused/eelarve.js).
@@ -102,7 +113,7 @@ function Ylevaade() {
             <FookusAken>
               <h2 className="fookus-pealkiri">{t("ylevaade.alustame")}</h2>
               <p>{t("ylevaade.alusta_kulust")}</p>
-              <Nupp variant="lisa" onClick={() => setLisaKuluAvatud(true)}>{t("ylevaade.lisa_esimene_kulu")}</Nupp>
+              <Nupp variant="lisa" onClick={() => setLisaKuluAvatud(true)}>{t("yldine.lisa_kulu")}</Nupp>
             </FookusAken>
           }
 
@@ -135,8 +146,11 @@ function Ylevaade() {
                 <Edenemisriba protsent={protsent(alles, vaba)} variant="valge" />
               </FookusAken>
 
-              {/* Kategooriad ridadena (veebis kahes veerus); üle plaani rea all assistendi vihje (R1) */}
-              <p className="ylevaade-alapealkiri">{t("ylevaade.kategooriad")}</p>
+              {/* Eelarved (kategooriad) ridadena (veebis kahes veerus); päises "+ Lisa eelarve" nagu Eelarve lehel */}
+              <div className="ylevaade-eelarved-pais">
+                <p className="ylevaade-alapealkiri">{t("ylevaade.kategooriad")}</p>
+                <Nupp variant="lisa" onClick={() => setLisaEelarveAvatud(true)}>{t("kategooriad_leht.lisa")}</Nupp>
+              </div>
               <div className="ylevaade-kategooriad">
                 {kategooriad.map(kategooria => {
                   const kulutatud = kulutatudKategoorias(tehingud, kategooria.id, algus, lopp);
@@ -229,6 +243,11 @@ function Ylevaade() {
           </Aken>
         }
         {kanneAvatud && kanneEesmark !== null && <EesmargiPopup eesmarkId={kanneEesmark} sulge={sulgeKanne} />}
+      </AlumineLeht>
+
+      {/* Uue eelarve paneel (sama mis Eelarve lehel "+ Lisa eelarve") */}
+      <AlumineLeht avatud={lisaEelarveAvatud} sulge={() => setLisaEelarveAvatud(false)} pealkiri={t("kategooriad_leht.lisa")}>
+        {lisaEelarveAvatud && <KategooriaVorm salvesta={lisaEelarve} />}
       </AlumineLeht>
     </div>
   )

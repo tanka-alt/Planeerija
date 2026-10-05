@@ -1,0 +1,119 @@
+# Äpi testimine (05.10)
+
+Testitakse kohalikult (`npm run dev`). Kui mingi osa on läbi ja vead parandatud, lähevad muudatused gitti. Lõpus vaadatakse üks kord ka Vercel üle.
+
+Iga lehe juures:
+- mobiil 390px (DevTools) ja veeb ≥ 1024px;
+- kõik nupud teevad midagi (tühja nuppu pole);
+- numbrid klapivad disainiga (näidisandmed, „täna“ 23.09.2026);
+- Teade ja „Võta tagasi“ töötavad.
+
+Leitud viga kirjuta kohe Claude'ile (leht + mis juhtus). See parandatakse enne, kui järgmise osaga edasi minnakse, ja lisatakse alla „Leitud vead“.
+
+---
+
+## 0. Ettevalmistus
+
+- [ ] `/naidised` → „Taasta näidisandmed“
+- [x] `npm run lint` ja `npm run build` läbivad (05.10: vigu pole, ainult hoiatus „chunk > 500 kB“, see ei sega)
+
+## 1. Ülevaade
+
+- [ ] `/` (mobiil ja veeb)
+- [ ] `/?olek=tyhi` (tühi olek)
+- [ ] Kiirtegevused (Lisa kulu, Lisa tulu, Kanna eesmärki)
+- [ ] Tehingu lisamine: kulu ja tulu, vead (tühi summa, kategooria valimata), kuupäev kalendriga
+- [ ] Veebipäise „Lisa kulu“
+- [ ] `/pysikulud`: lisamine, muutmine, kustutamine, „Võta tagasi“
+
+## 2. Eelarve ja tulud
+
+- [ ] `/eelarve`: kategooriad, üle plaani aknad, „Viimased 7 päeva“ → `/tehingud`
+- [ ] `/tehingud`: „Vaata veel“
+- [ ] Kategooria detail (`/eelarve/valjas_soomine`): „+“, „Muuda limiiti“, tehingud päevade kaupa
+- [ ] „+ Lisa kategooria“ ja `/kategooriad` (lisamine, muutmine, ikoonid „+“ alt)
+- [ ] Eelarve püsikulude nimekiri
+- [ ] Menüü „…“ → „Tulud ja palgapäev“: palgapäeva vahetus (periood muutub kõikjal), tuluallika muutmine, „+ Lisa tulu“
+- [ ] `/eelarve?vaade=tulud`: tuluallikad, „Näita kõiki“, „Muu tulu“
+- [ ] Oodatud palk → „Kas palk laekus?“ (Jah, laekus / Summa oli teine)
+- [ ] Lisatulu suunamine: 40% / Muu, vaba raha alla, eesmärgile → `/eelarve/suunatud/:id` → „Võta tagasi“
+- [ ] Planeerija vihjerida suunamata tulu all
+
+## 3. Eesmärgid
+
+- [ ] `/eesmargid`: filtrid Kõik / Minu / Ühised
+- [ ] `/eesmargid?olek=tyhi` (tühi olek animatsiooniga)
+- [ ] Isiklik eesmärk (Uus diivan): kandmine → `/kantud` (Valmis, Võta tagasi), väljakanne, kanded
+- [ ] Soovituslik kuumakse aken (soovitus / Muu, Planeerija kommentaar)
+- [ ] Ühine eesmärk (Lissaboni reis): liikmete mullid ja liikme aken, „Kes kui palju pani“, väljakande taotlus (Liikmed nõustusid (demo), Tühista)
+- [ ] Peatamine (1/2/3 kuud) ja „Jätka sissemakseid“
+- [ ] Uus eesmärk (`/eesmargid/uus`): ikoonid, värvid, pilt, tähtaeg, kutsutud, vead → **`/eesmargid/:id/loodud`** (Vaata eesmärki, Võta tagasi)
+- [ ] Muuda eesmärki, kustuta (isiklik, ühine)
+- [ ] Kutsumine: kopeeri link, e-post, kontaktid äpist
+- [ ] **`/kutse/lissabon`**: osa − / +, „Liitu“ → **liitumise kinnitus 4c** (roheline nupuke ja linnuke), „Mitte praegu“
+- [ ] Vale aadress (`/eesmargid/999`, `/kutse/vale`)
+
+## 4. Planeeri (ilma vestluseta)
+
+- [ ] `/planeeri`: soovitus (R1 „Vaatame koos“ → Tõstame raha ümber / Muudan ise, R3, R4, R7 → Peatame ajutiselt), „Hiljem“, „Võta tagasi“
+- [ ] `/planeeri?olek=korras` (R5) ja `/planeeri?olek=uus` (R6)
+- [ ] Lugemata täpp Planeeri mullil (mobiil ja veeb)
+- [ ] `/planeeri/seaded`: „Näita soovitusi“ väljas (vihjed ja täpp kaovad), AI väljas, „Mida Planeerija näeb“, „Lähtesta peidetud soovitused“
+- [ ] `/planeeri/plaanid`: Vaata, Võta tagasi, tühi olek
+- [ ] Küsimustega planeerimine `/planeeri/auto/1`–`5` → mõtleb → tulemus (variandid) → variant → kinnitatud → „Võta tagasi“
+
+## 5. Konto
+
+- [ ] `/konto`: kõik read (töötavad või „Tulekul“)
+- [ ] Profiil: pilt (värv, üleslaadimine, veebis lohistamine), nimi, e-post, telefon (vead), bänner, „Võta tagasi“
+- [ ] Kontod ja kaardid: pakk avaneb, lisa konto / kaart, kustuta (põhikonto, viimane konto), „Võta tagasi“
+- [ ] Turvalisus: parooli muutmine (vead), PIN lüliti, logi välja kõigist
+- [ ] Teavitused (lülitid jäävad meelde)
+- [ ] Privaatsus → Eksport: periood, „Laadi alla“, CSV avaneb Excelis õigete täpitähtedega
+- [ ] Logi välja (kinnitus)
+
+## 6. Inglise keel ja üldine
+
+- [ ] Konto → Keel → English: kogu äpp kiirelt läbi (summad €1,265.50, kuupäevad pp/kk/aaaa, puuduvad tõlked)
+- [ ] Tagasi eesti keelele
+- [ ] Tundmatu aadress → avaleht
+- [ ] Lehe vahetusel leht algab ülevalt
+- [ ] Tab-klahviga fookus põhivormides (tehing, kandmine, eesmärgi vorm)
+
+## 7. Sisenemine (portfoolio jaoks, madalam prioriteet)
+
+- [ ] `/sisselogimine`: vead, silma nupp, „Unustasid parooli?“, „Loo konto“
+- [ ] `/registreerimine`: vead, parooli nõuded, nõustumine
+- [ ] `/parool`: mõlemad olekud, „Saada uuesti“
+- [ ] `/alustamine/1`–`5`: sissetulek ja palgapäev, püsikulud (lisa oma), eelarved (lisa oma), eesmärk (Lisa → eesmärgi vorm), kokkuvõte → „Alustame“
+- [ ] Päris voog: `seaded.js` `DEMOREZIIM = false` → sisse logimata suunab sisselogimisele, uus konto → alustamine (pärast testi tagasi `true`)
+
+## 8. Planeerija vestlus (viimasena)
+
+Vaja kohalikku serverit (`cd server`, `npm run dev`) ja `.env.local`-is `VITE_PLANEERIJA_URL=http://localhost:3000`.
+
+- [ ] Planeeri „Küsi Planeerijalt“ väli → vestlus
+- [ ] TESTID_PLANEERIJA.md testid 3 ja 24 (brauseris veel tegemata)
+- [ ] Ostu plaani leht `/planeeri/plaan`: mõtleb, „Miks just nii?“, „Vaata teisi variante“, „Kinnita plaan“, kinnitatud, „Võta tagasi“
+- [ ] Esitluse jaoks tähtsad: 1, 2, 6, 7, 8, 19
+- [ ] Ülejäänud TESTID_PLANEERIJA.md testid
+- [ ] Soovituse kastist vestlusesse (Eelarve R1, Eesmärgid R3)
+- [ ] Server maas / internetita → „Proovi uuesti“
+
+## 9. Lõppkontroll Vercelis
+
+- [ ] `planeerija.vercel.app`: avaneb, andmed laevad API-st, vestlus Renderi serveriga töötab
+
+---
+
+## Leitud vead
+
+| # | Leht | Viga | Parandatud |
+|---|---|---|---|
+| 1 | `/alustamine/1` | palgapäevi ainult 1–28 | ✅ 1–31 (lühemas kuus kuu viimane päev, `periood()`); ka püsikulu maksepäev 1–31 |
+| 2 | `/alustamine/2` „Lisa püsikulu“ | maksepäeva valik ei avane noolest | ✅ valik katab kogu kasti (kõik valikuväljad: maksepäev, tuluallika konto, pank, seotud konto; tehingu Konto rida) |
+| 3 | `/alustamine/3` | „+ Lisa“ keelatud | ✅ avab paneelis kogu „Uus eesmärk“ vormi (nimi, ikoon, värv, pilt, summa, tähtaeg, kutsu kaasa); „Loo eesmärk“ lisab selle neljanda kaardina |
+| 4 | `/alustamine/4` | „Soovitatud jaotus“ näitab kategooriaid, mida kasutaja pole lisanud | ✅ uus samm 3 „Eelarved“ (nagu püsikulud: Toit sees, Transport ja Meelelahutus väljas, „+ Lisa eelarve“); kokkuvõte (samm 5) näitab kasutaja eelarveid |
+| 5 | püsikulu vorm | ikoonivalikus ainult 7 ikooni | ✅ `IkooniValik` (üks rida + „+“ kõik), sama mis eelarve vormis |
+| 7 | `/` pärast onboardingut | „Alustame ühest kulust“ kordas onboardingu „Alustame“; eelarveid polnud kuskilt lihtne juurde lisada | ✅ pealkiri „Lisa oma esimene kulu“; Ülevaate „Eelarved“ kõrval „+ Lisa eelarve“ |
+| 6 | kogu äpp | „kategooria“ ja „eelarve“ segamini | ✅ kasutajale „eelarve“: „+ Lisa eelarve“, Ülevaate ja Eelarve lehe „Eelarved“, „Halda eelarveid“, /kategooriad pealkiri „Eelarved“ |

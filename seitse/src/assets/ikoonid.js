@@ -78,6 +78,14 @@ export const jooned = {
   kingitus: "M4 8h16a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"
 };
 
+// Kategooriate ja püsikulude joonikoonid valikus (IkooniValik). "muu" (kolm täppi) pole valikus, aga vaikekategooria "Muu" näitab seda edasi
+export const kategooriaIkoonid = ["toit", "valjas_soomine", "transport", "meelelahutus", "riided", "yyr", "aed", "remont", "majapidamine", "tehnika", "moobel",
+  "haridus", "tervis", "lemmikloomad", "sport", "kingitus", "liising", "telefon", "kviitung", "silt", "raha"];
+
+// Eesmärgi jaoks valitavad illustratsioonid (eesmärgi vorm ja onboardingu "Lisa"; vestlusmull "chat" ei sobi eesmärgiks)
+export const eesmargiIkoonid = ["fly", "home", "car", "cover", "pay", "buy", "travel", "give", "celebrate", "love", "photograph", "teach",
+  "sing", "climb", "medicate", "bloom", "eat", "win"];
+
 // Illustratsioonid (32×32, svgrepo.com): tume ja hele osa
 export const illustratsioonid = {
   pay: {

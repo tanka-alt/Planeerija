@@ -12,10 +12,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Kategooria detail (2g): disainis on tehingute all link „Näita varasemaid“ (eelmiste perioodide tehingud) → praegu pole, näidatakse ainult selle perioodi tehinguid.
 - Tehingu ikoon: disainis on tehingutel erinevad ikoonid (nt kohv), andmetes tehingul ikooni pole → praegu kategooria ikoon.
 
-## ValikKaart, lisad (kui jõuame onboardingu ja planeerijani)
-
-- Onboardingu eesmärgi valikus (2e) on neljas ruut „Lisa“ keelatud sildiga „Tulekul“. Uue eesmärgi vorm on olemas (`/eesmargid/uus`), aga onboardingust seda ei avata.
-
 ## TuhiOlek, lisad
 
 - Eesmärkide tühi olek (2j) on disaini järgi (tume täpp käib ringiratast, keskel vahetuvad lõke, ostukorv ja kohvitass). Teised tühjad olekud (vale aadress, filtris pole) on endiselt ühe ikooniga ja täpid ilmuvad ükshaaval ("oota").
@@ -71,7 +67,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 ## Alustamine (L7)
 
-- Palgapäeva saab valida 1–28. 29–31 pole igas kuus olemas ja `periood()` ei oska neid veel („kuu viimane päev“) → kui vaja, lisada see valik ja arvutus.
 - Samm 1: „Miks palgapäev loeb?“ aken on disainis ainult veaolekus (2c), aga näidatakse alati (sama samm, kasulik info).
 - Samm 3: esimese eesmärgi sihtsumma väli on lisatud (kasutaja otsus: vaikesumma, mida saab kohe muuta). Disainis seda pole. Tähtaega ei küsita (tahtaeg null); selle saab lisada eesmärgi muutmise vormis.
 - Samm 4: fookusaknas on RingiMuster (FookusAken), disainis 2f mustrit pole.

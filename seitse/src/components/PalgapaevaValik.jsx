@@ -1,4 +1,4 @@
-// PalgapaevaValik.jsx – palgapäeva valik: kõrvale keritav rida päevadest 1–28 (hilisemad päevad pole igas kuus olemas),
+// PalgapaevaValik.jsx – palgapäeva valik: kõrvale keritav rida päevadest 1–31 (lühemas kuus on palgapäev kuu viimane päev, vt periood()),
 // valitud päev roosal; rea otstes nooled kerimiseks (rea alguses / lõpus on vastav nool keelatud).
 // Avamisel keritakse valitud päev nähtavale. Onboardingu samm 1 ja Eelarve "Tulud ja palgapäev"
 // valitud = päev, muuda(paev), silt = rühma nimi ekraanilugejale
@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import Ikoon from "./Ikoon";
 
 const paevad = [];
-for (let i = 1; i <= 28; i++) {
+for (let i = 1; i <= 31; i++) {
   paevad.push(i);
 }
 

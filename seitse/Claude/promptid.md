@@ -119,6 +119,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Eesmärgi loomise kinnitus (/eesmargid/:id/loodud): animatsioon nagu 2t (kõik täpid täituvad), värv ja ikoon eesmärgi omad nagu 3d, „Vaata eesmärki“ / „Võta tagasi“
 - [x] Liitumise kinnitus (4c): nurgas kasvab sisse roheline nupuke ja sinna joonistub linnuke
 - [x] Backendi plaan (Claude/BackendPlaan.md): Spring Boot + PostgreSQL tehingute API, promptid B1–B4
+- [x] Testimise parandused (Claude/TESTIMINE.md): palgapäev ja maksepäev 1–31 (`periood()` lühemas kuus kuu viimane päev), valikuväljad avanevad kogu kastist, onboarding 5 sammu (uus samm „Eelarved“, „+ Lisa“ avab eesmärgi vormi), `IkooniValik` (ka püsikulu vormis kõik ikoonid), kasutajale „eelarve“ kategooria asemel; Ülevaates „+ Lisa eelarve“ ja tühja oleku pealkiri „Lisa oma esimene kulu“
 
 ---
 

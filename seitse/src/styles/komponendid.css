@@ -263,6 +263,34 @@ input[inputmode="decimal"]:focus::placeholder {
   font-size: 16px;
 }
 
+/* Valikuväli (püsikulu maksepäev, tuluallika konto, pank, seotud konto): brauseri raam ja nool peidetud,
+   valik katab kogu halli kasti, et klõps ka noolel või kasti serval avaks selle; oma nool paremal */
+.sisend-vali:has(select) {
+  position: relative;
+}
+
+.sisend-vali select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0 44px 0 16px;
+  border: none;
+  border-radius: inherit;
+  outline: none;
+  background: none;
+  color: var(--tekst);
+  font: inherit;
+  font-size: 16px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.sisend-vali:has(select) .sisend-lopp {
+  display: flex;
+  margin-left: auto;
+  pointer-events: none;
+}
+
 /* Ikoon välja ees (nt ümbrik) */
 .sisend-ikoon {
   display: flex;
@@ -2548,9 +2576,20 @@ input[inputmode="decimal"]:focus::placeholder {
   text-align: right;
 }
 
+/* Konto valik katab kogu rea (ka ikooni, sildi ja noole), et klõps ükskõik kus reas avaks valiku; nimi paremal noole ees */
 .tehingu-rida select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding-right: 30px;
+  text-align-last: right;
   appearance: none;
   cursor: pointer;
+}
+
+.tehingu-rida select ~ .tehingu-rida-nool {
+  margin-left: auto;
+  pointer-events: none;
 }
 
 .tehingu-rida-nool {
@@ -2951,18 +2990,6 @@ button.tehingu-rida:focus {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
-}
-
-.tulu-vorm select {
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  border: none;
-  outline: none;
-  background: none;
-  color: var(--tekst);
-  font-size: 16px;
-  cursor: pointer;
 }
 
 /* Arvesta ette: hall plokk, tekst vasakul, lüliti paremal */
@@ -3612,57 +3639,6 @@ button.tehingu-rida:focus {
   gap: 10px;
 }
 
-/* Ikooni valik: 38px ümarad nupud nimekirja rea ikooni stiilis; valitul 1,5px tume rõngas sees (box-shadow, suurus ei muutu), lisavarju pole */
-.pysikulu-ikoonid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.pysikulu-ikoon {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  aspect-ratio: 1;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: var(--ikoonnupu-laige), var(--taust);
-  box-shadow: var(--vari-ikoonnupp);
-  color: var(--ikoon-kategooria);
-  cursor: pointer;
-}
-
-.pysikulu-ikoon svg {
-  stroke-width: 1.8;
-}
-
-.pysikulu-ikoon.valitud {
-  box-shadow: inset 0 0 0 1.5px var(--ikoon);
-}
-
-/* Maksepäeva valik: brauseri nool peidetud, oma nool paremal */
-.pysikulu-vorm select {
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  border: none;
-  outline: none;
-  background: none;
-  color: var(--tekst);
-  font: inherit;
-  appearance: none;
-  cursor: pointer;
-}
-
-.pysikulu-vorm .sisend-lopp {
-  display: flex;
-  pointer-events: none;
-}
-
 /* Kustutamine: tekstinupp keskel, hoiatuse toonis */
 .pysikulu-vorm > .nupp-tekst {
   align-self: center;
@@ -3685,14 +3661,14 @@ button.tehingu-rida:focus {
 
 /* Ikoonid: rida murdub; kinnises olekus on näha ainult esimene rida (64px = ring 52 + 6px fookuse ruumi üles ja alla),
    "+" on rea lõpus eraldi */
-.kategooriavorm-ikoonid {
+.ikoonivalik {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   padding: 6px 0 2px;
 }
 
-.kategooriavorm-ikoonid-rida {
+.ikoonivalik-rida {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
@@ -3700,14 +3676,14 @@ button.tehingu-rida:focus {
   min-width: 0;
 }
 
-.kategooriavorm-ikoonid.kinni .kategooriavorm-ikoonid-rida {
+.ikoonivalik.kinni .ikoonivalik-rida {
   height: 64px;
   margin: -6px;
   padding: 6px;
   overflow: hidden;
 }
 
-.kategooriavorm-ikoon {
+.ikoonivalik-ikoon {
   display: flex;
   flex: none;
   align-items: center;
@@ -3725,18 +3701,18 @@ button.tehingu-rida:focus {
   cursor: pointer;
 }
 
-.kategooriavorm-ikoon svg {
+.ikoonivalik-ikoon svg {
   stroke-width: 1.8;
 }
 
 /* Valitud: täiesti nähtav, 1,5px tume rõngas sees (box-shadow, suurus ei muutu), lisavarju pole */
-.kategooriavorm-ikoon.valitud {
+.ikoonivalik-ikoon.valitud {
   box-shadow: inset 0 0 0 1.5px var(--ikoon);
   opacity: 1;
 }
 
 /* "+": valge katkendjoonega ring */
-.kategooriavorm-ikoon.lisa {
+.ikoonivalik-ikoon.lisa {
   border: 1.5px dashed var(--katkendjoon);
   background: var(--aken);
   box-shadow: none;
@@ -3790,8 +3766,7 @@ button.tehingu-rida:focus {
 }
 
 /* Fookus klaviatuuriga: ümarad valiku- ja ikoonnupud (kategooria, püsikulu, kontaktid, kutsumine) */
-.kategooriavorm-ikoon:focus-visible,
-.pysikulu-ikoon:focus-visible,
+.ikoonivalik-ikoon:focus-visible,
 .kontakt:focus-visible,
 .kontakti-kiip button:focus-visible,
 .kutsu-nupp:focus-visible {

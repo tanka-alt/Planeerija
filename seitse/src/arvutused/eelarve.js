@@ -1,15 +1,23 @@
 // eelarve.js – eelarve arvutused: periood, vaba raha, kulutatud summa, päevarütm, limiidi ületus, tulud (Reacti koodi pole)
 import { umarda } from "./yldine.js";
 
+// Palgapäev antud kuus (kuu 1–12): lühemas kuus kuu viimane päev. Date.UTC(aasta, kuu, 0) = kuu viimane päev
+// Kontroll: 2026, 9, palgapaev 31 → 30; 2027, 2, palgapaev 30 → 28; palgapaev 10 → 10
+function palgapaevKuus(aasta, kuu, palgapaev) {
+  return Math.min(palgapaev, new Date(Date.UTC(aasta, kuu, 0)).getUTCDate());
+}
+
 // Palgaperiood, kuhu tänane päev kuulub: palgapäevast järgmise palgapäeva eelse päevani
 // Kontroll: tana "2026-09-23", palgapaev 10 → { algus: "2026-09-10", lopp: "2026-10-09" }
 // Kontroll: tana "2026-09-05", palgapaev 10 → { algus: "2026-08-10", lopp: "2026-09-09" }
+// Kontroll: tana "2026-09-23", palgapaev 31 → { algus: "2026-08-31", lopp: "2026-09-29" } (septembris on palgapäev 30.)
 export function periood(tana, palgapaev) {
   const [aasta, kuu, paev] = tana.split("-").map(Number);
 
-  // Kui selle kuu palgapäev pole veel käes, algas periood eelmisel kuul (Date.UTC kuud on 0–11)
-  const algus = new Date(Date.UTC(aasta, paev >= palgapaev ? kuu - 1 : kuu - 2, palgapaev));
-  const lopp = new Date(Date.UTC(algus.getUTCFullYear(), algus.getUTCMonth() + 1, palgapaev - 1));
+  // Kui selle kuu palgapäev pole veel käes, algas periood eelmisel kuul (Date.UTC kuud on 0–11 ja oskab üle aasta piiri)
+  const algusKuu = paev >= palgapaevKuus(aasta, kuu, palgapaev) ? kuu : kuu - 1;
+  const algus = new Date(Date.UTC(aasta, algusKuu - 1, palgapaevKuus(aasta, algusKuu, palgapaev)));
+  const lopp = new Date(Date.UTC(aasta, algusKuu, palgapaevKuus(aasta, algusKuu + 1, palgapaev) - 1));
 
   return { algus: algus.toISOString().slice(0, 10), lopp: lopp.toISOString().slice(0, 10) };
 }
@@ -310,8 +318,10 @@ export function tuluallikaOlek(allikas, tehingud, perioodiAlgus, perioodiLopp) {
     return { olek: "oodatud", kuupaev: null, summa: allikas.summa };
   }
   // Päev perioodi esimeses kuus (kui see pole enne perioodi algust), muidu teises kuus
+  // (lühemas kuus kuu viimane päev, nt paev 31 → 30.09)
   const kuu = allikas.paev >= Number(perioodiAlgus.slice(8)) ? perioodiAlgus.slice(0, 7) : perioodiLopp.slice(0, 7);
-  return { olek: "oodatud", kuupaev: kuu + "-" + (allikas.paev < 10 ? "0" : "") + allikas.paev, summa: allikas.summa };
+  const paev = palgapaevKuus(Number(kuu.slice(0, 4)), Number(kuu.slice(5)), allikas.paev);
+  return { olek: "oodatud", kuupaev: kuu + "-" + (paev < 10 ? "0" : "") + paev, summa: allikas.summa };
 }
 
 // Tulud kalendrikuude kaupa (praegune kuu ees): kokku ja püsivad tulud (palk)

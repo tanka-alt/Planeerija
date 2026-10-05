@@ -386,6 +386,23 @@
   font-weight: 600;
 }
 
+/* Eelarved: pealkiri vasakul, väike katkendjoonega "+ Lisa eelarve" pill paremal (nagu Eelarve lehel) */
+.ylevaade-eelarved-pais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ylevaade-eelarved-pais .ylevaade-alapealkiri {
+  padding-top: 0;
+}
+
+.ylevaade-eelarved-pais .nupp-lisa {
+  height: 40px;
+  padding: 0 16px;
+}
+
 .ylevaade-kategooriad {
   display: flex;
   flex-direction: column;
@@ -1292,7 +1309,12 @@
   line-height: 30px;
 }
 
-/* 4. Kokkuvõte: vaba raha fookusaknas, all arvutus joone all */
+/* 3. Eelarved: kui limiidid kokku on üle vaba raha, tekst hoiatuse toonis (salvestada saab) */
+.alustamine-hoiatus {
+  color: var(--hoiatus-tekst);
+}
+
+/* 5. Kokkuvõte: vaba raha fookusaknas, all arvutus joone all */
 .alustamine-vaba {
   font-size: var(--summa-m);
   line-height: var(--summa-m-rida);
@@ -2973,33 +2995,6 @@
   gap: 12px;
 }
 
-/* Valik (pank, seotud konto): brauseri raam ja nool peidetud, valik katab kogu halli välja (klõps ka noolel avab selle), oma nool paremal */
-.konto-vorm .sisend-vali:has(select) {
-  position: relative;
-}
-
-.konto-vorm select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  padding: 0 44px 0 16px;
-  border: none;
-  border-radius: inherit;
-  outline: none;
-  background: none;
-  color: var(--tekst);
-  font: inherit;
-  font-size: 16px;
-  appearance: none;
-  cursor: pointer;
-}
-
-.konto-vorm .sisend-vali:has(select) .sisend-lopp {
-  display: flex;
-  margin-left: auto;
-  pointer-events: none;
-}
-
 /* Pank ja viimased numbrid kõrvuti (sama ruudustik mis telefonil, pank laiem) */
 .kontod-pank {
   grid-template-columns: 1fr 1fr;
@@ -3038,6 +3033,13 @@
 /* Vorm (2k, 2z): väljad valges aknas, soovitus eesmärgi värvis, all põhinupp */
 .eesmargi-vorm .aken {
   gap: 16px;
+}
+
+/* Onboardingus AlumineLehes (samm 3 "Lisa"): aknad üksteise all nagu lehel */
+.eesmargi-vorm-paneelis {
+  display: flex;
+  flex-direction: column;
+  gap: var(--akende-vahe);
 }
 
 /* Rea pealkiri: silt vasakul, väike tekst paremal ("valikuline", värvi nimi) */
