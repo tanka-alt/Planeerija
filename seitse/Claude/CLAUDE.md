@@ -139,7 +139,7 @@ Erand: `arvutused/` failides on iga funktsiooni juures ka üks kontrollnäide (v
 | Püsikulu | `pysikulu` / `pysikulud` |
 | Tuluallikas | `tuluallikas` / `tuluallikad` |
 | Konto, pangakaart | `konto` / `kontod`, `jaak`, `kaart` / `kaardid` |
-| Vaba raha | `vabaRaha` |
+| Vaba raha (en „available funds“, mitte „free money“) | `vabaRaha` |
 | Eesmärk | `eesmark` / `eesmargid`, `sihtsumma`, `kogutud`, `tahtaeg`, `sissemakse` |
 | Liige, panus | `liige` / `liikmed`, `panus` |
 | Planeerija variant | `variant` / `variandid` |
