@@ -100,6 +100,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] K4 Konto: teavitused ja andmed (/konto/teavitused 5 lülitit localStorage; /konto/privaatsus; /konto/eksport periood ja päris CSV-fail tehingutest; „Kustuta konto“ Tulekul)
 - [x] K3 Konto: kontod ja kaardid (/konto/kontod: KontoPakk virnas, puudutusega avaneb; kontode ja kaartide nimekiri; KontoVorm ja KaardiVorm, 4 numbrit, üks põhikonto; kustutamine rea ristikesega + kinnitus (põhikonto asemele järgmine, viimast kontot mitte); Teade + „Võta tagasi“)
 - [x] K5 Turvalisus ja parooli taastamine (/konto/turvalisus: parooli muutmine, PIN lüliti, aktiivsed seadmed, logi välja kõigist; /parool kahe olekuga; demorežiimi märkus)
+- [x] Äpi testimine 05.–06.10 (Claude/TESTIMINE.md): vajalikud testid tehtud, osad 0–6 läbi, 27 viga parandatud ja gitis; sisselogimine ja parool jäeti kõrvale, Planeerija vestlus on esitlusel „arenduses“; mini Java backend jäi ära (aega ei jäänud)
 
 ### Parandused väljaspool prompte
 
@@ -130,10 +131,6 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 Tehakse ainult siis, kui etapp 2 (sh E9b) on valmis ja testitud. Järjekord on tähtsuse järgi: kui aeg saab otsa, jääb lõpp ära.
 Iga prompti juurde käib: vaata disainist (ekraanid leiad disain/0 Sisukord.dc.html failist); kasutaja viimased soovid kehtivad disaini ees; kui midagi on ebaselge, küsi enne. Kasutajale on assistent alati "Planeerija". Kasuta olemasolevaid komponente.
 
-### 05.10 enne esitlust (tähtsuse järjekorras)
+### 07.10 esitlus
 
-06.10 on ettevalmistus, koodi vaatamine ja esitluse kirjutamine, seega 05.10 peab kõik valmis ja testitud olema. Alusta punktist 1 ja vaata pärast seda, kui palju aega üle jääb.
-
-- [ ] **1. Äpi testimine.** Koostame koos testimise järjekorra (kõik lehed mobiilis ja veebis, Planeerija testid failist TESTID_PLANEERIJA.md, uued kinnituslehed /eesmargid/:id/loodud ja 4c). Testides leitud vead parandatakse enne kõike muud.
-- [ ] **2. Mini Java backend (ainult siis, kui pärast testimist jääb umbes 2 tundi).** BackendPlaan.md punkt 7: prompt B1 + punktid 5.1–5.2. Java API loeb kulud ja tulud PostgreSQL-ist, äpp võtab need sealt ainult sinu arvutis (`.env.local`). Provideris ega Vercelis ei muutu midagi. Kui 2 tunniga ei tööta, jääb pooleli ja äpis ei muutu midagi.
-- [ ] **3. Kui aega ei jää, backendi ei tee.** Esitlusel: backend on Planeerija server (Node + Express, REST päringud, CORS, API-võti keskkonnamuutujas, Render + UptimeRobot); järgmine samm on Spring Boot + PostgreSQL (BackendPlaan.md).
+- [ ] **1. Esitluskava.** Koostame koos esitluse kava. Esitluse teemad: minu AI töövoog (Claude Code, CLAUDE.md, promptid.md, testimine ja parandused), kalkulatsioonisüsteem (`src/arvutused/`: puhtad funktsioonid, kontrollnäited, `tana` parameetrina ja demorežiimi fikseeritud kuupäev, kaks vaba raha) ja Planeerija (reeglikiht R1–R8, server Node + Express + Gemini, vestlus „arenduses“). Lisaks koolitaja võimalikud küsimused koodi kohta (nt „mida see funktsioon arvutab?“) ja vastused. Backend: Planeerija server (REST, CORS, API-võti keskkonnamuutujas, Render + UptimeRobot), järgmine samm Spring Boot + PostgreSQL (BackendPlaan.md). Enne alustamist vaata üle, kas Vercel (`planeerija.vercel.app`) ja Render töötavad pärast viimast git push'i (TESTIMINE.md osa 9).
