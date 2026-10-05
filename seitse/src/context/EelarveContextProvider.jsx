@@ -5,7 +5,7 @@ import { EelarveContext } from "./EelarveContext";
 import { TeadeContext } from "./TeadeContext";
 import { laeKulud, laeTulud, teisendaTehingud } from "../api/andmed";
 import naidisandmed from "../andmed/naidisandmed";
-import { parastKannet, onYhine, uuedKanded, jaotaKanneteks, vabaVarv } from "../arvutused/eesmargid";
+import { parastKannet, parastValjakannet, onYhine, uuedKanded, jaotaKanneteks, vabaVarv } from "../arvutused/eesmargid";
 import { umarda, isoKuupaev } from "../arvutused/yldine";
 import { jargminePalgapaev } from "../arvutused/eelarve";
 import { soovitused } from "../arvutused/assistent";
@@ -443,17 +443,9 @@ function EelarveContextProvider({ children }) {
     const uued = tehingud.concat({ ...tehing, id });
     setTehingud(uued);
     localStorage.setItem("tehingud", JSON.stringify(uued));
-    muudaJaaki(tehing.konto, tehing.tyyp === "tulu" ? tehing.summa : -tehing.summa);
+    // Konto jääk muutub tehingu summa võrra (tulu +, kulu −)
+    muudaKontoJaaki(tehing.konto, tehing.tyyp === "tulu" ? tehing.summa : -tehing.summa);
     return id;
-  }
-
-  // Konto jääk muutub tehingu summa võrra (tulu +, kulu −); setKontod(vanad => ...) nagu kanna() juures
-  function muudaJaaki(kontoId, summa) {
-    setKontod(vanad => {
-      const uued = vanad.map(konto => konto.id === kontoId ? { ...konto, jaak: umarda(konto.jaak + summa) } : konto);
-      localStorage.setItem("kontod", JSON.stringify(uued));
-      return uued;
-    });
   }
 
   // Kustutab tehingu ("Võta tagasi") ja võtab konto jäägi muutuse tagasi. Tehing antakse kaasa tervikuna (id, summa, tyyp, konto),
@@ -465,7 +457,7 @@ function EelarveContextProvider({ children }) {
       localStorage.setItem("tehingud", JSON.stringify(alles));
       return alles;
     });
-    muudaJaaki(tehing.konto, tehing.tyyp === "tulu" ? -tehing.summa : tehing.summa);
+    muudaKontoJaaki(tehing.konto, tehing.tyyp === "tulu" ? -tehing.summa : tehing.summa);
   }
 
   // Profiili muutmine (K2): nimi, e-post, telefon, pilt, värv (pildita esitähe taust), bänner. Eesmärkidel on kasutaja eesnimi ja värv
@@ -496,11 +488,14 @@ function EelarveContextProvider({ children }) {
 
   // Kannab summa kontolt eesmärgile: eesmärgi kogutud (ühisel eesmärgil ka kasutaja panus) suureneb, konto jääk väheneb.
   // Negatiivne summa võtab kande tagasi ("Võta tagasi") või kannab raha eesmärgilt kontole (väljakanne), setX(vanad => ...) nagu kustutaTehing juures.
-  // Kanne läheb ka eesmärgi kannete nimekirja (uuedKanded: "Võta tagasi" kustutab viimase kande)
+  // Kanne läheb ka eesmärgi kannete nimekirja (uuedKanded: "Võta tagasi" kustutab viimase kande).
+  // Väljakanne (negatiivne summa) võtab kõigepealt kasutaja panusest, ülejäänu teiste panustest (parastValjakannet)
   function kanna(eesmarkId, kontoId, summa) {
     const kandja = kasutaja.nimi.split(" ")[0];
     setEesmargid(vanad => {
-      const uued = vanad.map(eesmark => eesmark.id === eesmarkId ? { ...parastKannet(eesmark, summa, kandja), kanded: uuedKanded(eesmark.kanded, summa, kandja, tana) } : eesmark);
+      const uued = vanad.map(eesmark => eesmark.id === eesmarkId
+        ? { ...(summa < 0 ? parastValjakannet(eesmark, -summa, kandja) : parastKannet(eesmark, summa, kandja)), kanded: uuedKanded(eesmark.kanded, summa, kandja, tana) }
+        : eesmark);
       localStorage.setItem("eesmargid", JSON.stringify(uued));
       return uued;
     });

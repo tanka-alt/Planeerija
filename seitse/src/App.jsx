@@ -123,10 +123,10 @@ function App() {
       {/* Kinnitusteated (naitaTeadet igalt lehelt) */}
       <Teade />
 
-      {/* Andmed tulevad API-st: laadija (ring, keskel chat ikoon) kogu ekraani peal */}
+      {/* Andmed tulevad API-st: laadija (täpiring tühja keraga; vestlusmullid on ainult Planeerija mõtlemisel) kogu ekraani peal */}
       {laeb &&
         <div className="laadija-kate" role="status">
-          <Taepiring suurus={96} ikoon="chat" ring="motleb" />
+          <Taepiring suurus={96} ring="motleb" />
           <span className="peidetud">{t("api.laeb")}</span>
         </div>
       }

@@ -46,7 +46,7 @@ function Kutse() {
     return (
       <div className="leht kutse">
         {sulge}
-        <TuhiOlek ikoon="viga" pealkiri={t("kutse.ei_leitud")} tekst={t("kutse.ei_leitud_tekst")} />
+        <TuhiOlek ikoon="viga" ring="tyhi" pealkiri={t("kutse.ei_leitud")} tekst={t("kutse.ei_leitud_tekst")} />
         <Nupp variant="teisene" to="/">{t("kutse.avalehele")}</Nupp>
       </div>
     )

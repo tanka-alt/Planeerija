@@ -205,14 +205,14 @@ export function vabaVarv(eesmargid) {
   return vaba || varvid[eesmargid.length % varvid.length];
 }
 
-// Kui palju saab kasutaja eesmärgilt välja võtta: isiklikul kogu kogutud summa, ühisel ainult oma panus
-// Kontroll: diivan (isiklik, kogutud 1560) → 1560; Lissabon, Kertu panus 420 → 420; Lissabon, nimi mida liikmetes pole → 0
+// Kui palju saab kasutaja eesmärgilt välja võtta: kogu kogutud summa. Ühisel eesmärgil kõigi liikmete nõusolekul
+// (taotlus), sest tihti ostab üks liige ühised asjad (piletid, majutus) ja majandab kogu rahaga
+// Kontroll: diivan (isiklik, kogutud 1560) → 1560; Lissabon (kogutud 960, Kertu panus 420) → 960; Lissabon, nimi mida liikmetes pole → 0
 export function maxValjakanne(eesmark, kandja) {
-  if (eesmark.liikmed.length === 0) {
-    return umarda(eesmark.kogutud || 0);
+  if (eesmark.liikmed.length > 0 && !eesmark.liikmed.some(l => l.nimi === kandja)) {
+    return 0;
   }
-  const liige = eesmark.liikmed.find(l => l.nimi === kandja);
-  return liige ? umarda(liige.panus) : 0;
+  return umarda(eesmark.kogutud || 0);
 }
 
 // Kas väljakanne vajab teiste liikmete nõusolekut: ainult siis, kui ühisel eesmärgil on peale kasutaja veel liikmeid
@@ -221,10 +221,27 @@ export function vajabNousolekut(eesmark) {
   return eesmark.liikmed.length > 1;
 }
 
-// Eesmärk pärast väljakannet: kogutud väheneb, ühisel eesmärgil väheneb ka kasutaja panus (kanne vastupidises suunas)
-// Kontroll: Lissabon 960 − 420 = 540, Kertu panus 420 − 420 = 0, teiste panus ei muutu; diivan 1560 − 560 = 1000
+// Eesmärk pärast väljakannet: kogutud väheneb. Ühisel väheneb kõigepealt kasutaja panus; mis sellest üle jääb, võetakse teiste
+// panustest nende panuse suhtes (viimane saab sendid, mis ümardamisest üle jäävad), nii et panused kokku = kogutud
+// Kontroll: Lissabon 960 (Kertu 420, Sandra 320, Jaan 220), väljakanne 420 → 540, Kertu 0, teised samad
+// Kontroll: väljakanne 690 → Kertu 0, ülejäänud 270 teiste 540-st (50%): Sandra 160, Jaan 110 → kokku 270 = 960 − 690
+// Kontroll: väljakanne 960 → kõigi panus 0; diivan (isiklik) 1560 − 560 = 1000
 export function parastValjakannet(eesmark, summa, kandja) {
-  return parastKannet(eesmark, -summa, kandja);
+  const minu = eesmark.liikmed.find(liige => liige.nimi === kandja);
+  const omast = minu ? Math.min(summa, minu.panus) : 0;
+  const teised = eesmark.liikmed.filter(liige => liige.nimi !== kandja);
+  const teisteKokku = teised.reduce((kokku, liige) => kokku + liige.panus, 0);
+  let jaanud = umarda(summa - omast);
+  const liikmed = eesmark.liikmed.map(liige => {
+    if (liige.nimi === kandja) {
+      return { ...liige, panus: umarda(liige.panus - omast) };
+    }
+    const viimane = liige === teised[teised.length - 1];
+    const maha = viimane ? jaanud : (teisteKokku > 0 ? umarda((summa - omast) * liige.panus / teisteKokku) : 0);
+    jaanud = umarda(jaanud - maha);
+    return { ...liige, panus: umarda(liige.panus - maha) };
+  });
+  return { ...eesmark, kogutud: umarda((eesmark.kogutud || 0) - summa), liikmed };
 }
 
 // Kas eesmärk on ühine: peale kasutaja on vähemalt üks liitunud liige (liikmed = liitunud, kasutaja ise on esimene).

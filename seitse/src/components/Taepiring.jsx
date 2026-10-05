@@ -14,7 +14,7 @@ function tapid(n, r, k) {
 }
 
 // Vaikimisi on Taepiring logo: väike, hall, 2/3 täidetud, ikoonita
-// ring: "puudub" | "oota" | "motleb" | "protsent" | "tais"; ikoonid: valikuliselt 3 ikooni, mis vahetuvad kera sees (tühi olek 2j)
+// ring: "puudub" | "oota" | "tyhi" (kõik täpid heledad: sisu pole, nt "ei leitud") | "motleb" | "protsent" | "tais"; ikoonid: valikuliselt 3 ikooni, mis vahetuvad kera sees (tühi olek 2j)
 function Taepiring({ suurus = 36, ikoon, ikoonid, varv = "hall", ring = "protsent", taidetud = 2 / 3, marge }) {
   // Väike ring (nagu logo): 16 suuremat täppi, suur ring: 40 väikest täppi
   const vaike = suurus < 64;
@@ -22,7 +22,7 @@ function Taepiring({ suurus = 36, ikoon, ikoonid, varv = "hall", ring = "protsen
   const n = vaike ? 16 : 40;
 
   // Mitu täppi on tumedad, ülevalt päripäeva
-  // Kontroll: 16 täppi, "protsent" 2/3 → 16 * 2/3 = 10,67 → 11; "oota" 3/8 → 6; "tais" → 16
+  // Kontroll: 16 täppi, "protsent" 2/3 → 16 * 2/3 = 10,67 → 11; "oota" 3/8 → 6; "tais" → 16; "tyhi" → 0
   let osa = 0;
   if (ring === "oota") {
     osa = 3 / 8;
@@ -58,7 +58,7 @@ function Taepiring({ suurus = 36, ikoon, ikoonid, varv = "hall", ring = "protsen
     + (ring === "motleb" ? " taepiring-motleb" : "")
     + (taitub ? " taepiring-taitub" : "")
     + (taitub && ring === "tais" ? " taepiring-tais" : "")
-    + (!vaike && ring === "oota" ? " taepiring-ilmub" : "")
+    + (!vaike && (ring === "oota" || ring === "tyhi") ? " taepiring-ilmub" : "")
     + (!vaike && ring === "tais" && ikoon === "linnuke" ? " taepiring-linnuke" : "");
 
 

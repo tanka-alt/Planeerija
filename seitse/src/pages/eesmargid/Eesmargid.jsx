@@ -93,7 +93,7 @@ function Eesmargid() {
                 staatus={eesmargiStaatus(eesmark, tana)}
                 peatatudKuni={onPeatatud(eesmark, tana) ? eesmark.peatatudKuni : null}
                 liikmed={eesmark.liikmed}
-                kutseid={(eesmark.kutsutud || []).length}
+                kutseid={(eesmark.kutsutud || []).filter(kutsutu => kutsutu.olek !== "tagasi_lykatud").length}
               />
               {soovitus && <PlaneerijaSoovitusKast soovitus={soovitus} />}
             </div>

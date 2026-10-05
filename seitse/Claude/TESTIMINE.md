@@ -14,30 +14,30 @@ Leitud viga kirjuta kohe Claude'ile (leht + mis juhtus). See parandatakse enne, 
 
 ## 0. Ettevalmistus
 
-- [ ] `/naidised` → „Taasta näidisandmed“
+- [x] `/naidised` → „Taasta näidisandmed“
 - [x] `npm run lint` ja `npm run build` läbivad (05.10: vigu pole, ainult hoiatus „chunk > 500 kB“, see ei sega)
 
 ## 1. Ülevaade
 
-- [ ] `/` (mobiil ja veeb)
-- [ ] `/?olek=tyhi` (tühi olek)
-- [ ] Kiirtegevused (Lisa kulu, Lisa tulu, Kanna eesmärki)
-- [ ] Tehingu lisamine: kulu ja tulu, vead (tühi summa, kategooria valimata), kuupäev kalendriga
-- [ ] Veebipäise „Lisa kulu“
-- [ ] `/pysikulud`: lisamine, muutmine, kustutamine, „Võta tagasi“
+- [x] `/` (mobiil ja veeb)
+- [x] `/?olek=tyhi` (tühi olek)
+- [x] Kiirtegevused (Lisa kulu, Lisa tulu, Kanna eesmärki)
+- [x] Tehingu lisamine: kulu ja tulu, vead (tühi summa, kategooria valimata), kuupäev kalendriga
+- [x] Veebipäise „Lisa kulu“
+- [x] `/pysikulud`: lisamine, muutmine, kustutamine, „Võta tagasi“
 
 ## 2. Eelarve ja tulud
 
-- [ ] `/eelarve`: kategooriad, üle plaani aknad, „Viimased 7 päeva“ → `/tehingud`
-- [ ] `/tehingud`: „Vaata veel“
-- [ ] Kategooria detail (`/eelarve/valjas_soomine`): „+“, „Muuda limiiti“, tehingud päevade kaupa
-- [ ] „+ Lisa kategooria“ ja `/kategooriad` (lisamine, muutmine, ikoonid „+“ alt)
-- [ ] Eelarve püsikulude nimekiri
-- [ ] Menüü „…“ → „Tulud ja palgapäev“: palgapäeva vahetus (periood muutub kõikjal), tuluallika muutmine, „+ Lisa tulu“
-- [ ] `/eelarve?vaade=tulud`: tuluallikad, „Näita kõiki“, „Muu tulu“, rida → muuda / kustuta tuluallikas (laekunud raha läheb „Muu tulu“ alla), „Võta tagasi“
-- [ ] Oodatud palk → „Kas palk laekus?“ (Jah, laekus / Summa oli teine)
-- [ ] Lisatulu suunamine: 40% / Muu, vaba raha alla, eesmärgile → `/eelarve/suunatud/:id` → „Võta tagasi“
-- [ ] Planeerija vihjerida suunamata tulu all
+- [x] `/eelarve`: kategooriad, üle plaani aknad, „Viimased 7 päeva“ → `/tehingud`
+- [x] `/tehingud`: „Vaata veel“
+- [x] Kategooria detail (`/eelarve/valjas_soomine`): „+“, „Muuda limiiti“, tehingud päevade kaupa
+- [x] „+ Lisa eelarve“ (Eelarve ja Ülevaade) ja `/kategooriad` „Eelarved“ (lisamine, muutmine, ikoonid „+“ alt, „Muu“ viimane)
+- [x] Eelarve püsikulude nimekiri
+- [x] Menüü „…“ → „Tulud ja palgapäev“: palgapäeva vahetus (periood muutub kõikjal), tuluallika muutmine, „+ Lisa tulu“
+- [x] `/eelarve?vaade=tulud`: tuluallikad, „Näita kõiki“, „Muu tulu“, rida → muuda / kustuta tuluallikas (laekunud raha läheb „Muu tulu“ alla), „Võta tagasi“
+- [x] Oodatud palk → „Kas palk laekus?“ (Jah, laekus / Summa oli teine)
+- [x] Lisatulu suunamine: 40% / Muu eesmärgile, „Jätan vabaks rahaks“ → `/eelarve/suunatud/:id` → „Võta tagasi“
+- [x] Planeerija vihjerida suunamata tulu all
 
 ## 3. Eesmärgid
 
@@ -124,3 +124,8 @@ Vaja kohalikku serverit (`cd server`, `npm run dev`) ja `.env.local`-is `VITE_PL
 | 12 | Uus tehing | uue eelarve mull „Muu“ järel, rida kerib lehelt välja | ✅ „Muu“ alati viimane (Provider, kõikjal); mullid murduvad järgmisele reale |
 | 13 | Tulud | tuluallikat ei saa kustutada, muuta saab ainult Eelarve menüüst | ✅ „Kustuta tuluallikas“ muutmise paneelis (laekunud tehingud → „Muu tulu“); Tulude lehel rida avab muutmise |
 | 14 | Tulud, suunamise aken | „Vaba raha“ valik, kuigi lisatulu on juba vabas rahas; „Enne valikut ei arvesta…“ vale | ✅ ainult eesmärgid + „Jätan vabaks rahaks“ (paneb akna kinni), tekst „See on juba sinu vabas rahas.“ |
+| 15 | Eesmärk, kutsumine | kutsutu oli „Kes kui palju pani“ aknas | ✅ kutsutud hallide mullidena liikmete juures; aknas „Ootab vastust“ / „Lükkas kutse tagasi“, demos vastu / tagasi, tühista / kustuta kutse |
+| 16 | Eesmärk, kustuta | rahaga eesmärgi sai kustutada (raha jäi „õhku“) | ✅ „Kustuta eesmärk“ passiivne „Eesmärki saab kustutada pärast väljakannet“, kuni kasutaja raha on eesmärgil (isiklik: kogutud 0; ühine: oma panus 0) |
+| 17 | „ei leitud“ lehed (kutse, eesmärk, eelarve) | tumedad täpid näitavad nagu täitumist | ✅ Taepiring `ring="tyhi"`: kõik täpid helehallid |
+| 18 | „Taasta näidisandmed“ laadija | ringi sees Planeerija vestlusmullid | ✅ tühi kera (`Taepiring ring="motleb"` ikoonita) |
+| 19 | Ühine eesmärk, väljakanne | sai välja võtta ainult oma panuse | ✅ kogu kogutud summa (kõigi nõusolekul); kõigepealt oma panusest, ülejäänu teiste panustest proportsionaalselt; „Võta tagasi“ taastab panused |

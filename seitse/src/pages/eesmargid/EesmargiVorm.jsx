@@ -67,7 +67,7 @@ function EesmargiVorm({ valmis }) {
     return (
       <div className="leht">
         <Pais pealkiri={t("eesmargivorm.muuda_pealkiri")} />
-        <TuhiOlek ikoon="viga" pealkiri={t("eesmark.ei_leitud")} tekst={t("eesmark.ei_leitud_tekst")} />
+        <TuhiOlek ikoon="viga" ring="tyhi" pealkiri={t("eesmark.ei_leitud")} tekst={t("eesmark.ei_leitud_tekst")} />
         <Nupp variant="teisene" to="/eesmargid">{t("eesmark.tagasi_eesmarkidesse")}</Nupp>
       </div>
     )

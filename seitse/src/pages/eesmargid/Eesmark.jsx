@@ -46,8 +46,9 @@ function Eesmark() {
   const [kanneSumma, setKanneSumma] = useState(null);
   const [valjaAvatud, setValjaAvatud] = useState(false);
   const [kutsuAvatud, setKutsuAvatud] = useState(false);
-  // Ühise eesmärgi liige, kelle andmed on hüpikaknas (null = kinni)
+  // Ühise eesmärgi liige, kelle andmed on hüpikaknas, ja kutsutu, kelle kutse olek on hüpikaknas (null = kinni)
   const [liigeAvatud, setLiigeAvatud] = useState(null);
+  const [kutsutuAvatud, setKutsutuAvatud] = useState(null);
   const [kustutaAvatud, setKustutaAvatud] = useState(false);
 
   // Käsitsi peatamise paneel ja valitud kuud (1–3)
@@ -62,7 +63,7 @@ function Eesmark() {
     return (
       <div className="leht">
         <Pais pealkiri={t("eesmark.pealkiri")} />
-        <TuhiOlek ikoon="viga" pealkiri={t("eesmark.ei_leitud")} tekst={t("eesmark.ei_leitud_tekst")} />
+        <TuhiOlek ikoon="viga" ring="tyhi" pealkiri={t("eesmark.ei_leitud")} tekst={t("eesmark.ei_leitud_tekst")} />
         <Nupp variant="teisene" to="/eesmargid">{t("eesmark.tagasi_eesmarkidesse")}</Nupp>
       </div>
     )
@@ -232,14 +233,40 @@ function Eesmark() {
     naitaTeadet(t("teade.taotlus_tyhistatud"), () => taotleValjakannet(eesmark.id, taotlus));
   }
 
-  // Demo: liikmed nõustusid, raha läheb kontole; "Võta tagasi" kannab summa eesmärgile tagasi ja taotlus on jälle ootel
+  // Demo: liikmed nõustusid, raha läheb kontole; "Võta tagasi" kannab summa eesmärgile tagasi, liikmete panused on jälle
+  // endised (väljakanne võis võtta ka teiste panustest) ja taotlus on jälle ootel
   function kinnitaDemo() {
+    const endisedLiikmed = eesmark.liikmed;
     const vana = kinnitaValjakanne(eesmark);
     const konto = kontod.find(k => k.id === vana.konto);
     naitaTeadet(t("teade.valjakanne_tehtud", { summa: vormindaSumma(vana.summa, keel), konto: konto ? konto.nimi : "" }), () => {
       kanna(eesmark.id, vana.konto, vana.summa);
+      muudaEesmarki(eesmark.id, { liikmed: endisedLiikmed });
       taotleValjakannet(eesmark.id, vana);
     });
+  }
+
+  // Demo: kutsutu võttis kutse vastu → liitunud liige (eesnimi, sama värv, panus 0); isiklik eesmärk saab ka kasutaja liikmeks
+  // (kogu senine raha on tema panus) ja muutub ühiseks. Teade + "Võta tagasi"
+  function kutseVastu(kutsutu) {
+    const eesnimi = kutsutu.nimi.split(" ")[0];
+    const liikmed = eesmark.liikmed.length > 0 ? eesmark.liikmed : [{ nimi: kandja, varv: kasutaja.varv, panus: eesmark.kogutud }];
+    muudaEesmarki(eesmark.id, { liikmed: liikmed.concat({ nimi: eesnimi, varv: kutsutu.varv, panus: 0 }), kutsutud: kutsutud.filter(k => k !== kutsutu) });
+    setKutsutuAvatud(null);
+    naitaTeadet(t("kutse.liitus", { nimi: eesnimi }), () => muudaEesmarki(eesmark.id, { liikmed: eesmark.liikmed, kutsutud }));
+  }
+
+  // Demo: kutsutu lükkas kutse tagasi → mull jääb halliks, aknas "Lükkas kutse tagasi" ja "Kustuta kutse"
+  function kutseTagasi(kutsutu) {
+    muudaEesmarki(eesmark.id, { kutsutud: kutsutud.map(k => k === kutsutu ? { ...k, olek: "tagasi_lykatud" } : k) });
+    setKutsutuAvatud(null);
+  }
+
+  // Kutse tühistamine (ootel) või kustutamine (tagasi lükatud); Teade + "Võta tagasi"
+  function kustutaKutse(kutsutu) {
+    muudaEesmarki(eesmark.id, { kutsutud: kutsutud.filter(k => k !== kutsutu) });
+    setKutsutuAvatud(null);
+    naitaTeadet(t("kutse.kustutatud", { nimi: kutsutu.nimi }), () => muudaEesmarki(eesmark.id, { kutsutud }));
   }
 
   // Kustutamine: isiklikul läheb kogutud summa põhikontole, ühisel jääb teistele liikmetele; eesmärkide lehele, Teade + "Võta tagasi"
@@ -256,16 +283,12 @@ function Eesmark() {
     naitaTeadet(t("eesmark.pilt_vahetatud"), () => muudaEesmarki(eesmark.id, { pilt: vanaPilt }));
   }
 
-  const pohikonto = kontod.find(konto => konto.pohikonto);
   const taotluseKonto = taotlus ? kontod.find(konto => konto.id === taotlus.konto) : null;
 
-  // Kustutamise kinnituse tekst: isiklikul raha läheb põhikontole, ühisel jääb liikmetele (disain 4b), tühjal kontod ei muutu
+  // Kustutamise kinnituse tekst (disain 4b): kasutaja raha on alati juba välja kantud; ühisel jääb teiste liikmete raha neile
   let kustutaTekst = t("eesmark.kustuta_tyhi");
   if (eesmark.kogutud > 0 && yhine) {
     kustutaTekst = t("eesmark.kustuta_yhine", { summa: vormindaSumma(eesmark.kogutud, keel) });
-  }
-  if (eesmark.kogutud > 0 && !yhine) {
-    kustutaTekst = t("eesmark.kustuta_raha", { summa: vormindaSumma(eesmark.kogutud, keel), konto: pohikonto ? pohikonto.nimi : "" });
   }
 
   // Menüü "Võta raha välja" alltekst: isiklikul kontole, ühisel liikmete loal; raha pole või taotlus on juba ootel
@@ -299,12 +322,17 @@ function Eesmark() {
           <span className="eesmark-silt varviline">
             {yhine ? t("eesmark.yhine_liikmeid", { count: eesmark.liikmed.length }) : t("eesmark.isiklik")}
           </span>
-          {/* Ühisel: liikmete mullid, vajutades avaneb liikme andmetega aken */}
-          {yhine &&
+          {/* Ühisel liikmete mullid (vajutades liikme andmed), nende järel kutsutute hallid mullid (vajutades kutse olek) */}
+          {(yhine || kutsutud.length > 0) &&
             <span className="liikmed eesmark-liikmed">
-              {eesmark.liikmed.map(liige =>
+              {yhine && eesmark.liikmed.map(liige =>
                 <button key={liige.nimi} type="button" className="eesmark-liige-nupp" aria-label={t("eesmark.vaata_liiget", { nimi: liige.nimi })} onClick={() => setLiigeAvatud(liige)}>
                   <LiikmeMull nimi={liige.nimi} varv={liige.varv} />
+                </button>
+              )}
+              {kutsutud.map(kutsutu =>
+                <button key={kutsutu.epost || kutsutu.nimi} type="button" className="eesmark-liige-nupp" aria-label={t("eesmark.vaata_kutset", { nimi: kutsutu.nimi })} onClick={() => setKutsutuAvatud(kutsutu)}>
+                  <LiikmeMull nimi={kutsutu.nimi} varv="hall" />
                 </button>
               )}
             </span>
@@ -354,7 +382,8 @@ function Eesmark() {
         </div>
         <div className="veerg">
           {/* Kanded kohe "Kanna eesmärki" all: ühisel pealkiri "Kes kui palju pani" ja päises "+ Kutsu" (ka isiklikul, kui on kutsutuid).
-              Iga kanne: kuupäev, kes kandis (ühisel), mitu % eesmärk edasi liikus ja summa, uuemad ees; all kutsutud ja ootel väljakande taotlus */}
+              Iga kanne: kuupäev, kes kandis (ühisel), mitu % eesmärk edasi liikus ja summa, uuemad ees; all ootel väljakande taotlus
+              (kutsutud on hallide mullidena sildireal) */}
           <Aken
             pealkiri={yhine ? t("eesmark.kes_pani") : t("eesmark.kanded")}
             tegevus={(yhine || kutsutud.length > 0) && <Nupp variant="tekst" onClick={() => setKutsuAvatud(true)}><Ikoon nimi="pluss" suurus={16} />{t("eesmark.kutsu")}</Nupp>}
@@ -371,20 +400,6 @@ function Eesmark() {
                 <span className="rida-summa">{vormindaSumma(kanne.summa, keel)}</span>
               </NimekirjaRida>
             )}
-
-            {/* Kutsutud, kes pole veel liitunud: esitäht, nimi või e-post, silt "Kutsutud" */}
-            {kutsutud.map(kutsutu =>
-              <div key={kutsutu.nimi} className={"liikme-rida kutsutu id-" + kutsutu.varv}>
-                <span className="liikme-pilt">{kutsutu.nimi.charAt(0).toUpperCase()}</span>
-                <div className="liikme-rida-sisu">
-                  <div className="liikme-rida-ylal">
-                    <span className="kutsutu-nimi">{kutsutu.nimi}</span>
-                    <Silt variant="hall">{t("kutse.kutsutud")}</Silt>
-                  </div>
-                </div>
-              </div>
-            )}
-            {!yhine && kutsutud.length > 0 && <p className="vaike">{t("eesmark.kutsutud_selgitus")}</p>}
 
             {/* Ootel väljakande taotlus: silt, selgitus, tühistamine ja demorežiimis liikmete nõusolek */}
             {taotlus &&
@@ -432,6 +447,39 @@ function Eesmark() {
         }
       </AlumineLeht>
 
+      {/* Kutsutu (pole liitunud): hall esitäht, olek "Ootab vastust" või "Lükkas kutse tagasi"; demorežiimis vastuse nupud,
+          ootel kutse saab tühistada, tagasi lükatud kutse kustutada */}
+      <AlumineLeht avatud={kutsutuAvatud !== null} sulge={() => setKutsutuAvatud(null)} pealkiri={kutsutuAvatud ? kutsutuAvatud.nimi : ""}>
+        {kutsutuAvatud &&
+          <Aken>
+            <div className="liikme-info id-hall">
+              <span className="liikme-pilt">{kutsutuAvatud.nimi.charAt(0).toUpperCase()}</span>
+              <div>
+                <p className="liikme-info-nimi">{kutsutuAvatud.nimi}</p>
+                {kutsutuAvatud.olek === "tagasi_lykatud"
+                  ? <Silt variant="hall" ikoon="sulge">{t("kutse.tagasi_lykatud")}</Silt>
+                  : <Silt variant="hoiatus" ikoon="aeg">{t("kutse.ootab")}</Silt>
+                }
+              </div>
+            </div>
+            <p className="vaike">
+              {kutsutuAvatud.olek === "tagasi_lykatud"
+                ? t("kutse.tagasi_lykatud_tekst", { nimi: kutsutuAvatud.nimi.split(" ")[0] })
+                : t("kutse.ootab_tekst", { nimi: kutsutuAvatud.nimi.split(" ")[0] }) + (yhine ? "" : " " + t("eesmark.kutsutud_selgitus"))}
+            </p>
+            {kutsutuAvatud.olek !== "tagasi_lykatud" && DEMOREZIIM &&
+              <div className="eesmark-ootel-nupud">
+                <Nupp variant="teisene" onClick={() => kutseVastu(kutsutuAvatud)}>{t("kutse.vastu_demo")}</Nupp>
+                <Nupp variant="teisene" onClick={() => kutseTagasi(kutsutuAvatud)}>{t("kutse.tagasi_demo")}</Nupp>
+              </div>
+            }
+            <Nupp variant="tekst" onClick={() => kustutaKutse(kutsutuAvatud)}>
+              {kutsutuAvatud.olek === "tagasi_lykatud" ? t("kutse.kustuta") : t("kutse.tyhista")}
+            </Nupp>
+          </Aken>
+        }
+      </AlumineLeht>
+
       {/* Menüü (2y): muuda, kanna, võta raha välja, kutsu; eraldi aknas kustuta */}
       <AlumineLeht avatud={menyyAvatud} sulge={() => setMenyyAvatud(false)} pealkiri={t("eesmark.pealkiri")}>
         <div className="eesmargi-menyy">
@@ -449,8 +497,9 @@ function Eesmark() {
           <NimekirjaRida ikoon="kutsu" nimi={t("eesmark.kutsu_liikmeid")} alltekst={t("eesmark.kutsu_tekst")} nool onClick={avaKutsu} />
         </div>
         <div className="eesmargi-menyy kustuta">
-          {/* Isiklikku saab kustutada kohe; ühist alles siis, kui kasutaja panus on välja kantud (0) */}
-          {yhine && maxValja > 0
+          {/* Kustutada saab alles siis, kui kasutaja raha on välja kantud (isiklikul kogutud 0, ühisel oma panus 0; teiste raha jääb neile),
+              muidu jääks raha justkui õhku rippuma */}
+          {maxValja > 0
             ? <NimekirjaRida ikoon="kustuta" nimi={t("eesmark.kustuta")} alltekst={t("eesmark.kustuta_enne_valja")} />
             : <NimekirjaRida ikoon="kustuta" nimi={t("eesmark.kustuta")} alltekst={yhine ? t("eesmark.kustuta_tekst") : t("eesmark.kustuta_isiklik_tekst")} nool
                 onClick={() => { setMenyyAvatud(false); setKustutaAvatud(true); }} />

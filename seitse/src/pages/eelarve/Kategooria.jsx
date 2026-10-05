@@ -69,7 +69,7 @@ function Kategooria() {
     return (
       <div className="leht">
         <Pais pealkiri={t("kategooria.pealkiri")} />
-        <TuhiOlek ikoon="viga" pealkiri={t("kategooria.ei_leitud")} tekst={t("kategooria.ei_leitud_tekst")} />
+        <TuhiOlek ikoon="viga" ring="tyhi" pealkiri={t("kategooria.ei_leitud")} tekst={t("kategooria.ei_leitud_tekst")} />
         <Nupp variant="teisene" to="/eelarve">{t("kategooria.tagasi_eelarvesse")}</Nupp>
       </div>
     )
