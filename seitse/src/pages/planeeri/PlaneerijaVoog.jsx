@@ -24,6 +24,9 @@ import Taepiring from "../../components/Taepiring";
 const KYSIMUSI = 5;
 const SAMMUD = ["1", "2", "3", "4", "5", "motleb", "tulemus", "variant", "kinnitatud"];
 
+// Mida Planeerija mõtlemise ajal kontrollib (2r); iga kontroll võtab 0,7 s
+const KONTROLLID = ["planeerija.motleb_1", "planeerija.motleb_2", "planeerija.motleb_3"];
+
 function PlaneerijaVoog() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
@@ -52,6 +55,9 @@ function PlaneerijaVoog() {
   const [valitudVariant, setValitudVariant] = useState(null);
   const [kinnitus, setKinnitus] = useState(null);
 
+  // Mõtlemise ajal: mitu kontrolli on tehtud (linnukesed)
+  const [tehtud, setTehtud] = useState(0);
+
   // Numbrid (kõik arvutused failidest arvutused/eelarve.js ja planeerija.js)
   const vaba = vabaRaha(sissetulek(tuluallikad), pysikuludKokku(pysikulud));
   const kasutamata = kasutamataRaha(vaba, kategooriad, eesmargid, tana);
@@ -67,14 +73,25 @@ function PlaneerijaVoog() {
     autoKokku = autoKokku + (kulu.summa || 0);
   });
 
-  // Mõtleb: umbes 1,5 sekundi pärast tulemus (replace: tagasi-nupp ei vii mõtlemise juurde tagasi)
+  // Mõtleb: iga 0,7 s järel üks linnuke juurde (nagu ostu plaani lehel); kui kõik on tehtud, tulemus
+  // (replace: tagasi-nupp ei vii mõtlemise juurde tagasi). Lahkudes loendur algusesse, et järgmine kord algaks tühjalt
   useEffect(() => {
     if (samm !== "motleb") {
       return;
     }
-    const taimer = setTimeout(() => navigate("/planeeri/" + teema + "/tulemus", { replace: true }), 1500);
+    let tehtudSamme = 0;
+    const taimer = setInterval(() => {
+      tehtudSamme = tehtudSamme + 1;
+      if (tehtudSamme <= KONTROLLID.length) {
+        setTehtud(tehtudSamme);
+      } else {
+        clearInterval(taimer);
+        navigate("/planeeri/" + teema + "/tulemus", { replace: true });
+      }
+    }, 700);
     return () => {
-      clearTimeout(taimer);
+      clearInterval(taimer);
+      setTehtud(0);
     };
   }, [samm, teema, navigate]);
 
@@ -365,7 +382,7 @@ function PlaneerijaVoog() {
         </>
       }
 
-      {/* Mõtleb (2r): täpiring, tekst ja sammud */}
+      {/* Mõtleb (2r): täpiring, tekst, kontrollid; tehtud kontrolli ette ilmub roheline linnuke, käimasolev on paksus kirjas */}
       {samm === "motleb" &&
         <div className="planeerija-motleb" role="status">
           <Taepiring suurus={200} ikoon="chat" ring="motleb" />
@@ -374,9 +391,15 @@ function PlaneerijaVoog() {
             <p>{t("planeerija.motleb_tekst")}</p>
           </div>
           <div className="planeerija-sammud">
-            <p><span className="planeerija-linnuke"><Ikoon nimi="linnuke" suurus={14} /></span>{t("planeerija.motleb_1")}</p>
-            <p><span className="planeerija-linnuke"><Ikoon nimi="linnuke" suurus={14} /></span>{t("planeerija.motleb_2")}</p>
-            <p className="kaib"><span className="planeerija-ootel"></span>{t("planeerija.motleb_3")}</p>
+            {KONTROLLID.map((kontroll, i) =>
+              <p key={kontroll} className={i === tehtud ? "kaib" : undefined}>
+                {i < tehtud
+                  ? <span className="planeerija-linnuke"><Ikoon nimi="linnuke" suurus={14} /></span>
+                  : <span className="planeerija-ootel"></span>
+                }
+                {t(kontroll)}
+              </p>
+            )}
           </div>
         </div>
       }
