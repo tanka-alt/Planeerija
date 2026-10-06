@@ -65,7 +65,7 @@ export const jooned = {
   meelelahutus: "M9 18V5l12-2v13M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M15 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
   riided: "M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z",
   muu: "M4.1 12a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0M11.1 12a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0M18.1 12a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0",
-  // Kategooriate lisaikoonid (Lucide stiilis): aed, remont, majapidamine, tehnika, mööbel, haridus, tervis, lemmikloomad, sport, kingitus
+  // Kategooriate lisaikoonid: Lucide ikoonid (lucide.dev, ISC litsents, vt README): aed, remont, majapidamine, tehnika, mööbel, haridus, tervis, lemmikloomad, sport, kingitus
   aed: "M7 20h10M10 20c5.5-2.5.8-6.4 3-10M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8zM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z",
   remont: "M15 12l-8.373 8.373a1 1 0 1 1-3-3L12 9M18 15l4-4M21.5 11.5l-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5",
   majapidamine: "M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM3 6h3M17 6h.01M7 13a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5",
@@ -86,7 +86,7 @@ export const kategooriaIkoonid = ["toit", "valjas_soomine", "transport", "meelel
 export const eesmargiIkoonid = ["fly", "home", "car", "cover", "pay", "buy", "travel", "give", "celebrate", "love", "photograph", "teach",
   "sing", "climb", "medicate", "bloom", "eat", "win"];
 
-// Illustratsioonid (32×32, svgrepo.com): tume ja hele osa
+// Illustratsioonid (32×32, SVG Repo „Duotone Action Icons“, autor Carol Liao, CC Attribution, vt README): tume ja hele osa
 export const illustratsioonid = {
   pay: {
     tume: "M27,22v3.5c0,0.276-0.224,0.5-0.5,0.5h-21C5.224,26,5,25.776,5,25.5V22H27z M28,12.5v3 c0,0.276-0.224,0.5-0.5,0.5h-9c-0.276,0-0.5-0.224-0.5-0.5v-3c0-0.276,0.224-0.5,0.5-0.5h9C27.776,12,28,12.224,28,12.5z M21,14 c0-0.552-0.448-1-1-1s-1,0.448-1,1c0,0.552,0.448,1,1,1S21,14.552,21,14z",

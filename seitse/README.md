@@ -1,16 +1,60 @@
-# React + Vite
+# 7 – eelarve- ja säästurakendus
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Front-endi koolituse lõputöö: eelarve palgapäevast palgapäevani, säästueesmärgid (ka ühised) ja Planeerija, mis aitab eelarvet eesmärkide jaoks ümber korraldada.
 
-Currently, two official plugins are available:
+- Front-end: React + Vite (`npm install`, `npm run dev`), veebis https://planeerija.vercel.app
+- Planeerija server: kaust `server/` (Node + Express + Gemini), veebis https://planeerija.onrender.com
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Ikoonid ja litsentsid
 
-## React Compiler
+Ikoonide SVG teed on failis `src/assets/ikoonid.js`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Joonikoonid (menüü, nooled, vaikekategooriad jne)
 
-## Expanding the ESLint configuration
+Pärit projekti disainifailist („7 Disainisüsteem“).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Kategooriate lisaikoonid: Lucide
+
+Kümme kategooriaikooni on [Lucide](https://lucide.dev) ikoonid (mõned vanemast versioonist):
+
+| Äpis | Lucide |
+|---|---|
+| `aed` | sprout |
+| `remont` | hammer |
+| `majapidamine` | washing-machine |
+| `tehnika` | laptop |
+| `moobel` | sofa |
+| `haridus` | graduation-cap |
+| `tervis` | heart-pulse |
+| `lemmikloomad` | paw-print |
+| `sport` | dumbbell |
+| `kingitus` | gift |
+
+```
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+### Illustratsioonid (kahevärvilised ikoonid): SVG Repo
+
+Eesmärkide, kontode ja Täpiringi kahevärvilised ikoonid (nt `fly`, `home`, `buy`, `burn`, `caffeinate`, `chat`):
+
+- Kollektsioon: [Duotone Action Icons](https://www.svgrepo.com/collection/duotone-action-icons/), [SVG Repo](https://www.svgrepo.com)
+- Autor: Carol Liao
+- Litsents: [CC Attribution License](https://www.svgrepo.com/page/licensing/#CC%20Attribution)
+- Muudatused: metaandmed on eemaldatud ja värvid tulevad äpi identiteedivärvidest (tume ja hele osa CSS-muutujatest), kujud on algsed.
+
+Erand: auto ikoon (`car`) pole sellest kollektsioonist, see on joonistatud projekti jaoks samas stiilis.

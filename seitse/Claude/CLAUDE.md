@@ -338,7 +338,7 @@ Allikas: Claude Designi fail "7 Disainisusteem". Musta värvi ei ole.
 | `tyyp="illustratsioon"` | sisu: eesmärgid, kategooriad, kontod | kahevärviline: tume osa `--id-tume`, hele osa `--id-hele` |
 
 - Joonikoonid võetakse disaini ekraanidelt (näiteks tabiriba, päis), 24×24 viewBox.
-- Illustratsioonid on kaustades `disain/ikoonid/` ja `disain/ikoonipakett/` (svgrepo.com, litsents README-sse). Uue ikooni teed võetakse sealt otse `ikoonid.js`-i, SVG-faile `src/` alla ei kopeerita.
+- Illustratsioonid on kaustades `disain/ikoonid/` ja `disain/ikoonipakett/` (SVG Repo „Duotone Action Icons“, autor Carol Liao, CC Attribution; märge README-s). Uue ikooni teed võetakse sealt otse `ikoonid.js`-i, SVG-faile `src/` alla ei kopeerita.
 - Mõlema tüübi SVG teed on failis `assets/ikoonid.js`, ikooni nimi on võti (`"tagasi"`, `"fly"` jne). Joonikoon on objektis `jooned` üks `d`-string (ringid kaartena), illustratsioon on objektis `illustratsioonid` kujul `{ tume, hele }`.
 - Illustratsiooni SVG-failis on `class="duotone_een"` tume osa ja `class="duotone_twee"` hele osa.
 - Kasutamine: `<Ikoon nimi="viga" suurus={16} />`, `<span className="id-roosa"><Ikoon tyyp="illustratsioon" nimi="home" suurus={48} /></span>`.
