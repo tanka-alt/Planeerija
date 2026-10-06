@@ -16,17 +16,17 @@ import Nupp from "../../components/Nupp";
 function Eksport() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
-  const { tana, kasutaja, tehingud, kategooriad, tuluallikad } = useContext(EelarveContext);
+  const { tana, kasutaja, tehingud, kategooriad, arhiiv, tuluallikad } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Periood: "periood" / "3kuud" (disainis vaikimisi) / "koik"
   const [valik, setValik] = useState("3kuud");
   const valitud = ekspordiTehingud(tehingud, ekspordiAlgus(valik, tana, kasutaja.palgapaev), tana);
 
-  // Tehingu kategooria tekstina: kulul kategooria nimi, tulul tuluallika nimi või „Muu tulu“
+  // Tehingu kategooria tekstina: kulul kategooria nimi (ka kustutatud kategooria oma arhiivist), tulul tuluallika nimi või „Muu tulu“
   function kategooria(tehing) {
     if (tehing.tyyp === "kulu") {
-      const leitud = kategooriad.find(k => k.id === tehing.kategooria);
+      const leitud = kategooriad.concat(arhiiv).find(k => k.id === tehing.kategooria);
       return leitud ? kategooriaNimi(leitud, t) : tehing.kategooria;
     }
     const allikas = tuluallikad.find(a => a.id === tehing.tuluallikas);

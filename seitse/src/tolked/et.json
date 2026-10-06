@@ -153,6 +153,12 @@
     "halda_kategooriaid_tekst": "Nimed, ikoonid ja limiidid",
     "tulud_palgapaev": "Tulud ja palgapäev",
     "tulud_palgapaev_tekst": "Tuluallikad ja palgapäev",
+    "kustutatud": "Kustutatud eelarved",
+    "kustutatud_tekst": "Taasta kuni palgapäevani",
+    "kustutatud_selgitus": "Siin on sel perioodil kustutatud eelarved. Nende kulud on selle perioodi kuludes sees. Palgapäeval ({{kuupaev}}) kaovad need siit.",
+    "kustutatud_tyhi": "Sel perioodil pole ühtegi eelarvet kustutatud.",
+    "kustutatud_rida": "Kulutatud {{kulutatud}} · limiit {{limiit}}",
+    "taasta": "Taasta",
     "lisa_tulu": "Lisa tulu"
   },
   "tulud": {
@@ -1073,6 +1079,10 @@
     "lisatud": "Eelarve {{nimi}} lisatud.",
     "salvestatud": "Muudatused salvestatud.",
     "limiit_muudetud": "{{nimi}} limiit on nüüd {{summa}}.",
+    "kustuta": "Kustuta eelarve",
+    "kustutatud": "Eelarve {{nimi}} kustutatud. Taastada saad Eelarve menüüst kuni palgapäevani.",
+    "taastatud": "Eelarve {{nimi}} taastatud.",
+    "kulu_jaoks": "Kulu lisamiseks tee kõigepealt eelarve.",
     "ikoonid": {
       "toit": "Ostukorv",
       "valjas_soomine": "Söögiriistad",

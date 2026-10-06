@@ -1,6 +1,6 @@
 // Ylevaade.jsx – avaleht: tervitus, bänner, kiirtegevused, sel perioodil (vaba raha ja kategooriad), eesmärgid
 import { useContext, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
@@ -43,6 +43,16 @@ function Ylevaade() {
   const [lisaTuluAvatud, setLisaTuluAvatud] = useState(false);
   const [kanneAvatud, setKanneAvatud] = useState(false);
   const [lisaEelarveAvatud, setLisaEelarveAvatud] = useState(false);
+
+  // "Lisa kulu": eelarveteta viib eelarvete lehele (kulu lisamiseks on vaja eelarvet), muidu avab tehingu paneeli
+  const navigate = useNavigate();
+  function lisaKulu() {
+    if (kategooriad.length === 0) {
+      navigate("/kategooriad", { state: { kuluJaoks: true } });
+      return;
+    }
+    setLisaKuluAvatud(true);
+  }
 
   // Kandmise paneelis valitud eesmärgi id; null = paneelis on eesmärkide nimekiri
   const [kanneEesmark, setKanneEesmark] = useState(null);
@@ -99,7 +109,7 @@ function Ylevaade() {
           <Kiirtegevused
             pealkiri={t("ylevaade.kiirtegevused")}
             tegevused={[
-              { silt: t("yldine.lisa_kulu"), ikoon: "miinus", onClick: () => setLisaKuluAvatud(true) },
+              { silt: t("yldine.lisa_kulu"), ikoon: "miinus", onClick: lisaKulu },
               { silt: t("yldine.lisa_tulu"), ikoon: "pluss", onClick: () => setLisaTuluAvatud(true) },
               { silt: t("ylevaade.kanna_eesmarki"), ikoon: "eesmargid", onClick: () => setKanneAvatud(true) },
               { silt: t("menyy.planeeri"), ikoon: "planeeri", to: "/planeeri" }
@@ -113,7 +123,7 @@ function Ylevaade() {
             <FookusAken>
               <h2 className="fookus-pealkiri">{t("ylevaade.alustame")}</h2>
               <p>{t("ylevaade.alusta_kulust")}</p>
-              <Nupp variant="lisa" onClick={() => setLisaKuluAvatud(true)}>{t("yldine.lisa_kulu")}</Nupp>
+              <Nupp variant="lisa" onClick={lisaKulu}>{t("yldine.lisa_kulu")}</Nupp>
             </FookusAken>
           }
 

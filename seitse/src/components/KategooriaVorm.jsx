@@ -1,7 +1,7 @@
 // KategooriaVorm.jsx – kategooria lisamine ja muutmine (disain 3u), pannakse AlumineLehe sisse ainult avatud ajal (väljad algseisus).
 // Valges aknas Nimi, Ikoon (4 nähtaval + "+" näitab kõiki), Limiit perioodis; all eelvaade "Kasutamata raha muutub 165 € → 115 €"
 // ja pehme hoiatus, kui limiidid kokku läheksid üle vaba raha (salvestada saab ikka). ainultLimiit = ainult limiidi väli ("Muuda limiiti").
-// kategooria = muudetav kategooria (puudub = uus); salvesta({ nimi, ikoon, limiit });
+// kategooria = muudetav kategooria (puudub = uus); salvesta({ nimi, ikoon, limiit }); kustuta = valikuline funktsioon ("Kustuta eelarve");
 // eelvaateta = ilma kasutamata raha eelvaate ja hoiatuseta (onboarding: Contexti numbrid pole veel kasutaja omad)
 import { useContext, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -20,7 +20,7 @@ import { kategooriaIkoonid } from "../assets/ikoonid";
 // Kategooriate joonikoonid (assets/ikoonid.js); vormis on näha üks rida, rea lõpus "+" näitab kõiki
 const IKOONID = kategooriaIkoonid;
 
-function KategooriaVorm({ kategooria, ainultLimiit, eelvaateta, salvesta }) {
+function KategooriaVorm({ kategooria, ainultLimiit, eelvaateta, salvesta, kustuta }) {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const { tana, kategooriad, tuluallikad, pysikulud, eesmargid } = useContext(EelarveContext);
@@ -113,6 +113,9 @@ function KategooriaVorm({ kategooria, ainultLimiit, eelvaateta, salvesta }) {
       </Aken>
 
       <Nupp variant="pohi" type="submit">{kategooria ? t("kategooriad_leht.salvesta") : t("kategooriad_leht.lisa")}</Nupp>
+      {kustuta &&
+        <Nupp variant="tekst" onClick={kustuta}><Ikoon nimi="kustuta" suurus={18} />{t("kategooriad_leht.kustuta")}</Nupp>
+      }
     </form>
   )
 }

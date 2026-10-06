@@ -30,6 +30,8 @@ function EelarveContextProvider({ children }) {
   const [kasutaja, setKasutaja] = useState({ banner: naidisandmed.kasutaja.banner, ...(JSON.parse(localStorage.getItem("kasutaja")) || naidisandmed.kasutaja) });
   // Kategooriad: "Muu" alati viimane (ka varem salvestatud andmetes, kus lisatud kategooria võis olla selle järel)
   const [kategooriad, setKategooriad] = useState(muuLopus(JSON.parse(localStorage.getItem("kategooriad")) || naidisandmed.kategooriad));
+  // Kustutatud kategooriad (arhiiv): andmetes jäävad alles (vanade kulude nimi), Eelarve menüüs näidatakse ainult selle perioodi omi
+  const [arhiiv, setArhiiv] = useState(JSON.parse(localStorage.getItem("kustutatudKategooriad")) || []);
   const [pysikulud, setPysikulud] = useState(JSON.parse(localStorage.getItem("pysikulud")) || naidisandmed.pysikulud);
   const [tuluallikad, setTuluallikad] = useState(JSON.parse(localStorage.getItem("tuluallikad")) || naidisandmed.tuluallikad);
   const [kontod, setKontod] = useState(JSON.parse(localStorage.getItem("kontod")) || naidisandmed.kontod);
@@ -423,6 +425,8 @@ function EelarveContextProvider({ children }) {
     };
     setKasutaja(andmed.kasutaja);
     setKategooriad(andmed.kategooriad);
+    setArhiiv([]);
+    localStorage.removeItem("kustutatudKategooriad");
     setPysikulud(andmed.pysikulud);
     setTuluallikad(andmed.tuluallikad);
     setKontod(andmed.kontod);
@@ -588,8 +592,9 @@ function EelarveContextProvider({ children }) {
 
   // Lisab kategooria ja salvestab; id on "oma-1", "oma-2" … (vaikimisi kategooriate id-d on tõlkevõtmed, nt "toit"). Tagastab id
   function lisaKategooria(kategooria) {
+    // Arhiivis olevate id-sid ei kasutata uuesti (nende kulud viitavad neile)
     let n = 1;
-    while (kategooriad.some(k => k.id === "oma-" + n)) {
+    while (kategooriad.concat(arhiiv).some(k => k.id === "oma-" + n)) {
       n++;
     }
     const id = "oma-" + n;
@@ -610,12 +615,50 @@ function EelarveContextProvider({ children }) {
     });
   }
 
-  // Kustutab kategooria ("Võta tagasi" uuele kategooriale)
+  // Kustutab kategooria jäljetult ("Võta tagasi" uuele kategooriale)
   function kustutaKategooria(id) {
     setKategooriad(vanad => {
       const uued = vanad.filter(kategooria => kategooria.id !== id);
       localStorage.setItem("kategooriad", JSON.stringify(uued));
       return uued;
+    });
+  }
+
+  // Kustutab kategooria arhiivi: limiit kaob kohe, kulud jäävad selle kategooria alla (perioodi kulutatud summas sees).
+  // Arhiivis on kustutamise päev ja koht nimekirjas, et taastamine paneks selle samale kohale. Tagastab arhiivi kirje ("Võta tagasi" jaoks)
+  function arhiveeriKategooria(id) {
+    const indeks = kategooriad.findIndex(kategooria => kategooria.id === id);
+    const kirje = { ...kategooriad[indeks], kustutatud: tana, indeks };
+    setKategooriad(vanad => {
+      const uued = vanad.filter(olemasolev => olemasolev.id !== id);
+      localStorage.setItem("kategooriad", JSON.stringify(uued));
+      return uued;
+    });
+    setArhiiv(vanad => {
+      const uued = vanad.filter(olemasolev => olemasolev.id !== id).concat(kirje);
+      localStorage.setItem("kustutatudKategooriad", JSON.stringify(uued));
+      return uued;
+    });
+    return kirje;
+  }
+
+  // Taastab arhiivi kirje samale kohale sama limiidiga (Eelarve menüü "Kustutatud eelarved" ja "Võta tagasi" kustutamisele)
+  function taastaKategooria(kirje) {
+    const kategooria = { ...kirje };
+    const indeks = kategooria.indeks;
+    delete kategooria.kustutatud;
+    delete kategooria.indeks;
+    setArhiiv(vanad => {
+      const uued = vanad.filter(olemasolev => olemasolev.id !== kirje.id);
+      localStorage.setItem("kustutatudKategooriad", JSON.stringify(uued));
+      return uued;
+    });
+    setKategooriad(vanad => {
+      const uued = vanad.filter(olemasolev => olemasolev.id !== kirje.id);
+      uued.splice(indeks, 0, kategooria);
+      const jarjestatud = muuLopus(uued);
+      localStorage.setItem("kategooriad", JSON.stringify(jarjestatud));
+      return jarjestatud;
     });
   }
 
@@ -845,11 +888,12 @@ function EelarveContextProvider({ children }) {
 
   // Kustutab salvestatud andmed ja paneb Kertu kohalikud näidisandmed (keele valik jääb alles); sisselogimisel
   function lahtestaNaidisandmed() {
-    ["kasutaja", "kategooriad", "pysikulud", "tuluallikad", "kontod", "kaardid", "eesmargid", "tehingud"].forEach(voti => {
+    ["kasutaja", "kategooriad", "kustutatudKategooriad", "pysikulud", "tuluallikad", "kontod", "kaardid", "eesmargid", "tehingud"].forEach(voti => {
       localStorage.removeItem(voti);
     });
     setKasutaja(naidisandmed.kasutaja);
     setKategooriad(naidisandmed.kategooriad);
+    setArhiiv([]);
     setPysikulud(naidisandmed.pysikulud);
     setTuluallikad(naidisandmed.tuluallikad);
     setKontod(naidisandmed.kontod);
@@ -904,6 +948,9 @@ function EelarveContextProvider({ children }) {
       lisaKategooria,
       muudaKategooriat,
       kustutaKategooria,
+      arhiiv,
+      arhiveeriKategooria,
+      taastaKategooria,
       lisaPysikulu,
       muudaPysikulu,
       kustutaPysikulu,

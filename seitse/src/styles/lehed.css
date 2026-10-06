@@ -3627,6 +3627,21 @@
   text-wrap: pretty;
 }
 
+/* Eelarvete leht "Lisa kulu" nupust ilma eelarveteta: info ikooniga hall märkus */
+.kategooriad-kulu-jaoks {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 6px;
+  color: var(--tekst-hall);
+  text-wrap: pretty;
+}
+
+.kategooriad-kulu-jaoks svg {
+  flex: none;
+  margin-top: 3px;
+}
+
 @media (min-width: 1024px) {
   .pysikulud,
   .kategooriad-leht {

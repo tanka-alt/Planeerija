@@ -153,6 +153,12 @@
     "halda_kategooriaid_tekst": "Names, icons and limits",
     "tulud_palgapaev": "Income and payday",
     "tulud_palgapaev_tekst": "Income sources and payday",
+    "kustutatud": "Deleted budgets",
+    "kustutatud_tekst": "Restore until payday",
+    "kustutatud_selgitus": "Budgets deleted this period. Their expenses are still counted in this period. On payday ({{kuupaev}}) they disappear from here.",
+    "kustutatud_tyhi": "No budgets deleted this period.",
+    "kustutatud_rida": "Spent {{kulutatud}} · limit {{limiit}}",
+    "taasta": "Restore",
     "lisa_tulu": "Add income"
   },
   "tulud": {
@@ -1062,6 +1068,10 @@
     "lisatud": "Budget {{nimi}} added.",
     "salvestatud": "Changes saved.",
     "limiit_muudetud": "{{nimi}} limit is now {{summa}}.",
+    "kustuta": "Delete budget",
+    "kustutatud": "Budget {{nimi}} deleted. You can restore it from the Budget menu until payday.",
+    "taastatud": "Budget {{nimi}} restored.",
+    "kulu_jaoks": "To add an expense, create a budget first.",
     "ikoonid": {
       "toit": "Basket",
       "valjas_soomine": "Cutlery",

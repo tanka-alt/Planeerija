@@ -387,7 +387,6 @@ function Eesmark() {
           <Aken
             pealkiri={yhine ? t("eesmark.kes_pani") : t("eesmark.kanded")}
             tegevus={(yhine || kutsutud.length > 0) && <Nupp variant="tekst" onClick={() => setKutsuAvatud(true)}><Ikoon nimi="pluss" suurus={16} />{t("eesmark.kutsu")}</Nupp>}
-            sakk={yhine || kutsutud.length > 0}
           >
             {kanded.length === 0 && <p className="vaike">{t("eesmark.kandeid_pole")}</p>}
             {kanded.map(kanne =>

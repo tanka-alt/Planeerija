@@ -249,6 +249,8 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Tehingute lehte (`/tehingud`) disainis pole; tehtud kategooria lehe päevade akende järgi (kasutaja valik). Seal on ainult kulud (nagu „Viimased 7 päeva“), tulud on Tulude vaates.
 - Ikoonivaliku kinnises reas on peidetud read ikkagi Tab-klahviga läbitavad (fookus läheb nähtamatule nupule). Kui vaja, peita need ka klaviatuurilt (näiteks mõõta, mitu mahub ritta).
 - Uued kategooriaikoonid on joonistatud Lucide ikoonide järgi (ISC litsents); litsentsi märge README-sse koos teiste ikoonidega.
+- Perioodi ülejääk ei kandu uude perioodi: iga periood algab sissetulek − püsikulud. Ülejäägi edasikandmine (vaba raha kontole uude kuusse) on eraldi suurem muudatus, mis puudutab vaba raha arvutust kõikjal (kasutaja otsus 06.10: pärast esitlust).
+- Kustutatud eelarved (`kustutatudKategooriad`) jäävad andmetesse alatiseks (vanade kulude nimi kulude lehel ja ekspordis); arhiivi vaates on ainult selle perioodi omad. Planeerija „Võta tagasi“ (`salvestaPlaan()`) paneb vanad limiidid tagasi koos kategooriatega, mis vahepeal kustutati: siis on sama eelarve nimekirjas ja arhiivis korraga.
 
 ## Konto ja tulud (T6)
 

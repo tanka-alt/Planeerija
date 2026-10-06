@@ -3654,9 +3654,10 @@ button.tehingu-rida:focus {
   gap: 10px;
 }
 
-/* Kustutamine (püsikulu, tuluallikas): tekstinupp keskel, hoiatuse toonis */
+/* Kustutamine (püsikulu, tuluallikas, eelarve): tekstinupp keskel, hoiatuse toonis */
 .pysikulu-vorm > .nupp-tekst,
-.tulu-vorm > .nupp-tekst {
+.tulu-vorm > .nupp-tekst,
+.kategooria-vorm > .nupp-tekst {
   align-self: center;
   gap: 6px;
   color: var(--viga);

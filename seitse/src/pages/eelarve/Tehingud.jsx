@@ -17,7 +17,7 @@ const SAMM = 10;
 function Tehingud() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
-  const { tana, tehingud, kategooriad } = useContext(EelarveContext);
+  const { tana, tehingud, kategooriad, arhiiv } = useContext(EelarveContext);
 
   // Mitu tehingut on näha (alguses 10, "Vaata veel" lisab 10)
   const [arv, setArv] = useState(SAMM);
@@ -44,8 +44,9 @@ function Tehingud() {
             <span className="paeva-nimi">{paevaNimi(paev.kuupaev)}</span>
             <span>{vormindaSumma(paev.kokku, keel, true)}</span>
           </div>
+          {/* Kategooria otsitakse ka kustutatute seast (arhiiv), et vanadel kuludel oleks nimi */}
           {paev.tehingud.map(tehing => {
-            const kategooria = kategooriad.find(k => k.id === tehing.kategooria);
+            const kategooria = kategooriad.concat(arhiiv).find(k => k.id === tehing.kategooria);
             const nimi = kategooria ? kategooriaNimi(kategooria, t) : "";
             return (
               <NimekirjaRida

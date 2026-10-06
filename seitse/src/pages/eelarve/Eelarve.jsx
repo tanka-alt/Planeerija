@@ -6,8 +6,8 @@ import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
-import { periood, paeviPalgapaevani, kulutatudPerioodis, allesPerioodis, kulutatudKategoorias, ulePlaani, limiididKokku, kategooriadPiires, viimasedPaevad } from "../../arvutused/eelarve";
-import { protsent, vormindaSumma } from "../../arvutused/yldine";
+import { periood, paeviPalgapaevani, kulutatudPerioodis, allesPerioodis, kulutatudKategoorias, ulePlaani, limiididKokku, kategooriadPiires, viimasedPaevad, jargminePalgapaev } from "../../arvutused/eelarve";
+import { protsent, vormindaSumma, vormindaKuupaev } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Nupp from "../../components/Nupp";
 import Ikoon from "../../components/Ikoon";
@@ -29,7 +29,7 @@ import Tulud from "./Tulud";
 function Eelarve() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
-  const { tana, kasutaja, kategooriad, tehingud, tuluallikad, aktiivsedSoovitused, lisaKategooria, kustutaKategooria, muudaPalgapaeva } = useContext(EelarveContext);
+  const { tana, kasutaja, kategooriad, arhiiv, tehingud, tuluallikad, aktiivsedSoovitused, lisaKategooria, kustutaKategooria, taastaKategooria, muudaPalgapaeva } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Päise menüü ja kategooria lisamise paneel
@@ -37,12 +37,26 @@ function Eelarve() {
   const [lisaAvatud, setLisaAvatud] = useState(false);
   // "Tulud ja palgapäev" aken: null = kinni, "nimekiri", "uus" (uus tuluallikas) või muudetav tuluallikas
   const [tuludVaade, setTuludVaade] = useState(null);
+  // "Kustutatud eelarved" aken
+  const [arhiivAvatud, setArhiivAvatud] = useState(false);
 
   // Uus kategooria: paneel sulgub, Teade + "Võta tagasi"
   function lisa(andmed) {
     const id = lisaKategooria(andmed);
     setLisaAvatud(false);
     naitaTeadet(t("kategooriad_leht.lisatud", { nimi: andmed.nimi }), () => kustutaKategooria(id));
+  }
+
+  // Menüüst "Kustutatud eelarved" aknasse
+  function avaArhiiv() {
+    setMenyyAvatud(false);
+    setArhiivAvatud(true);
+  }
+
+  // Kustutatud eelarve tagasi nimekirja (sama limiit, kulud jälle selle all); Teade
+  function taasta(kirje) {
+    taastaKategooria(kirje);
+    naitaTeadet(t("kategooriad_leht.taastatud", { nimi: kategooriaNimi(kirje, t) }));
   }
 
   // Menüüst "Tulud ja palgapäev" aknasse
@@ -78,6 +92,8 @@ function Eelarve() {
 
   // Periood ja kokkuvõte: kulutatud, alles ja plaanis (plaanis = kategooriate limiidid kokku)
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
+  // Selles perioodis kustutatud eelarved (arhiiv); vanemad jäävad andmetesse ainult kulude nime jaoks
+  const perioodiArhiiv = arhiiv.filter(kirje => kirje.kustutatud >= algus);
   const paevi = paeviPalgapaevani(tana, kasutaja.palgapaev);
   const plaanis = limiididKokku(kategooriad);
   const kulutatud = kulutatudPerioodis(tehingud, algus, lopp);
@@ -223,12 +239,31 @@ function Eelarve() {
         </>
       }
 
-      {/* Päise menüü: kategooriad, tulud ja palgapäev (püsikulud on lehel kategooriate all) */}
+      {/* Päise menüü: kategooriad, tulud ja palgapäev, kustutatud eelarved (püsikulud on lehel kategooriate all) */}
       <AlumineLeht avatud={menyyAvatud} sulge={() => setMenyyAvatud(false)} pealkiri={t("eelarve.pealkiri")}>
         <div className="eesmargi-menyy">
           <NimekirjaRida ikoon="silt" nimi={t("eelarve.halda_kategooriaid")} alltekst={t("eelarve.halda_kategooriaid_tekst")} nool to="/kategooriad" />
           <NimekirjaRida ikoon="raha" nimi={t("eelarve.tulud_palgapaev")} alltekst={t("eelarve.tulud_palgapaev_tekst")} nool onClick={avaTulud} />
+          <NimekirjaRida ikoon="kustuta" nimi={t("eelarve.kustutatud")} alltekst={t("eelarve.kustutatud_tekst")} nool onClick={avaArhiiv} />
         </div>
+      </AlumineLeht>
+
+      {/* Kustutatud eelarved: ainult selle perioodi omad (palgapäeval kaovad siit), kulutatud selles perioodis ja limiit, "Taasta" */}
+      <AlumineLeht avatud={arhiivAvatud} sulge={() => setArhiivAvatud(false)} pealkiri={t("eelarve.kustutatud")}>
+        <Aken>
+          <p className="vaike">{t("eelarve.kustutatud_selgitus", { kuupaev: vormindaKuupaev(jargminePalgapaev(tana, kasutaja.palgapaev), keel) })}</p>
+          {perioodiArhiiv.length === 0 && <p>{t("eelarve.kustutatud_tyhi")}</p>}
+          {perioodiArhiiv.map(kirje =>
+            <NimekirjaRida
+              key={kirje.id}
+              ikoon={kirje.ikoon}
+              nimi={kategooriaNimi(kirje, t)}
+              alltekst={t("eelarve.kustutatud_rida", { kulutatud: vormindaSumma(kulutatudKategoorias(tehingud, kirje.id, algus, lopp), keel), limiit: vormindaSumma(kirje.limiit, keel) })}
+            >
+              <Nupp variant="tekst" onClick={() => taasta(kirje)}>{t("eelarve.taasta")}</Nupp>
+            </NimekirjaRida>
+          )}
+        </Aken>
       </AlumineLeht>
 
       {/* Tulud ja palgapäev: palgapäeva valik, tuluallikad (vajutades muutmine) ja "+ Lisa tulu"; vorm vahetub samas aknas */}
