@@ -278,7 +278,7 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Vestluse eelvaate tabeli päises on alati „Kategooria“, ka R3, R4 ja R7 korral, kus read on eesmärgid (SoovitusKaart on tehtud limiitide jaoks).
 - Vestlus pakub muudatusi ainult reeglikihi tüüpidest (R1, R3, R4, R7 aktiivsete soovituste hulgast ja R8 ost). Kui soovitused on Planeerija seadetes välja lülitatud, ei paku vestlus R1–R7 muudatusi (R8 ost töötab).
 - Vanad R8 kärbetega plaanid („Ost 300 €: limiidid väiksemaks“) näitavad ajaloos kategooriate nimesid, mitte vana → uus summasid; uusi selliseid plaane enam ei teki.
-- Gemini vastuse aeg oli testides 1–19 s (keskmiselt ≈ 8 s), brauseris 300 € küsimus ≈ 17 s; front-endi 20 s piir on lähedal. Kui aegumisi tuleb, tõsta piir (`kysiPlaneerijalt`) või vali kiirem mudel.
+- Gemini vastuse aeg oli testides 1–19 s (keskmiselt ≈ 8 s); 07.10 oli `gemini-3.1-flash-lite` ülekoormatud (503 „high demand“, vastused 26–33 s), seega front-endi piir tõsteti 20 s → 60 s (`kysiPlaneerijalt`). Kui 503 jääb sagedaseks: server võiks 503 korral ise uuesti proovida või vali teine mudel (uuemad mudelid vajavad uuemat Gemini teeki: vana `@google/generative-ai` saadab tööriista vastuse rolliga „function“, mida need ei toeta).
 - Vastus on ainult eesti keeles (ka inglise keele valikuga).
 - `GEMINI_MODEL` on sama mis vinylhub-agentis (`gemini-3.1-flash-lite`); kui Gemini annab „model not found“, vali kehtiv nimi.
 - Planeeri lehel on üks juhuslik soovitus, aga lehe avamine märgib nähtuks kõik aktiivsed soovitused (mulli täpp kaob).

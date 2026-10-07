@@ -53,7 +53,7 @@ export function planeerijaKokkuvote(andmed, nimi, tekst, plaaniTekst) {
 }
 
 // Küsimus serverile: { vastus, kiirvastused, muudatus }. Internetita viga on eraldi (viga.internetita), et leht saaks
-// näidata õiget teadet; kõik muu (server ei vasta, 429, 20 s aegumine, vigane vastus) on üks ja sama viga
+// näidata õiget teadet; kõik muu (server ei vasta, 429, 60 s aegumine, vigane vastus) on üks ja sama viga
 export async function kysiPlaneerijalt(sessionId, sonum, kokkuvote) {
   if (!navigator.onLine) {
     const viga = new Error("Internetti pole");
@@ -61,7 +61,7 @@ export async function kysiPlaneerijalt(sessionId, sonum, kokkuvote) {
     throw viga;
   }
   const katkestaja = new AbortController();
-  const taimer = setTimeout(() => katkestaja.abort(), 20000);
+  const taimer = setTimeout(() => katkestaja.abort(), 60000);
   try {
     const vastus = await fetch(PLANEERIJA_URL + "/planeerija", {
       method: "POST",

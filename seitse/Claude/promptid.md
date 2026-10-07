@@ -124,6 +124,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] „Kustuta eelarve“ eelarve muutmise paneelis → arhiiv (limiit kaob, kulud jäävad perioodi), Eelarve menüüs „Kustutatud eelarved“ (taastamine kuni palgapäevani), eelarveteta „Lisa kulu“ → eelarvete leht märkusega; eesmärgi lehe „Kes kui palju pani“ aknalt sakk ära
 - [x] Küsimustega planeerimise mõtlemise ekraan (2r): linnukesed täituvad ükshaaval iga 0,7 s järel (enne oli disaini pilt: 2 linnukest paigal)
 - [x] Ikoonide päritolu ja litsentsid README-s (Vite malli asemel lühike projekti kirjeldus; Lucide 10 ikooni tabel + ISC litsents; SVG Repo „Duotone Action Icons“, Carol Liao, CC Attribution)
+- [x] Planeerija vastuse ooteaeg 20 s → 60 s (07.10 Gemini `gemini-3.1-flash-lite` ülekoormatud: 503 „high demand“, vastused 26–33 s; kood, Vercel ja Render olid korras)
 
 ---
 
@@ -136,4 +137,8 @@ Iga prompti juurde käib: vaata disainist (ekraanid leiad disain/0 Sisukord.dc.h
 
 ### 07.10 esitlus
 
-- [ ] **1. Esitluskava.** Koostame koos esitluse kava. Esitluse teemad: minu AI töövoog (Claude Code, CLAUDE.md, promptid.md, testimine ja parandused), kalkulatsioonisüsteem (`src/arvutused/`: puhtad funktsioonid, kontrollnäited, `tana` parameetrina ja demorežiimi fikseeritud kuupäev, kaks vaba raha) ja Planeerija (reeglikiht R1–R8, server Node + Express + Gemini, vestlus „arenduses“). Lisaks koolitaja võimalikud küsimused koodi kohta (nt „mida see funktsioon arvutab?“) ja vastused. Backend: Planeerija server (REST, CORS, API-võti keskkonnamuutujas, Render + UptimeRobot), järgmine samm Spring Boot + PostgreSQL (BackendPlaan.md). Enne alustamist vaata üle, kas Vercel (`planeerija.vercel.app`) ja Render töötavad pärast viimast git push'i (TESTIMINE.md osa 9).
+- [x] **1. Esitluskava.** Koostame koos esitluse kava. Esitluse teemad: minu AI töövoog (Claude Code, CLAUDE.md, promptid.md, testimine ja parandused), kalkulatsioonisüsteem (`src/arvutused/`: puhtad funktsioonid, kontrollnäited, `tana` parameetrina ja demorežiimi fikseeritud kuupäev, kaks vaba raha) ja Planeerija (reeglikiht R1–R8, server Node + Express + Gemini, vestlus „arenduses“). Lisaks koolitaja võimalikud küsimused koodi kohta (nt „mida see funktsioon arvutab?“) ja vastused. Backend: Planeerija server (REST, CORS, API-võti keskkonnamuutujas, Render + UptimeRobot), järgmine samm Spring Boot + PostgreSQL (BackendPlaan.md). Enne alustamist vaata üle, kas Vercel (`planeerija.vercel.app`) ja Render töötavad pärast viimast git push'i (TESTIMINE.md osa 9).
+
+________
+
+### 07.10 testi Geminit

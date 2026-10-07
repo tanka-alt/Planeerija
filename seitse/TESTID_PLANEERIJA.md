@@ -46,7 +46,7 @@ Kõigil juhtudel vestluses: „Planeerija ei saanud praegu vastata. Proovi uuest
 |---|---|---|---|
 | T1 | Server ei vasta | server kinni (`Ctrl+C`), küsi midagi | veateade + „Proovi uuesti“; pärast serveri käivitamist „Proovi uuesti“ annab vastuse |
 | T2 | Gemini limiit (429) | vale / ületatud võti või palju küsimusi järjest | veateade + „Proovi uuesti“ (serveri logis 429) |
-| T3 | Aegumine (20 s) | serveri vastus viibib üle 20 s | veateade + „Proovi uuesti“ |
+| T3 | Aegumine (60 s) | serveri vastus viibib üle 60 s | veateade + „Proovi uuesti“ |
 | T4 | Internetita | DevTools → Offline, küsi midagi | „Vabas vormis küsimused vajavad internetti. Soovitused ja planeerija töötavad edasi.“ |
 | T5 | AI väljas | Planeerija seaded → „AI sõnastus ja vestlus“ välja | Planeeri lehel vaba teksti välja pole, `/planeeri/vestlus` suunab Planeeri |
 
@@ -100,4 +100,4 @@ Kõik 15 küsimust: HTTP 200, toorest errorit ei olnud, numbrid tulid tööriist
 | T1 | server kinni / katkine päring / võtmeta → „Planeerija ei saanud praegu vastata.“ ✓ |
 | T4 | internetita teade ✓ |
 
-Märkus: vastuse aeg oli 1–19 s; 20 s piir on lähedal (vt HILJEM.md).
+Märkus: vastuse aeg oli 1–19 s; 07.10 Gemini ülekoormuse ajal 26–33 s, piir tõsteti 20 s → 60 s (vt HILJEM.md).
