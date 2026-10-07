@@ -142,3 +142,13 @@ Iga prompti juurde käib: vaata disainist (ekraanid leiad disain/0 Sisukord.dc.h
 ________
 
 ### 07.10 testi Geminit
+
+________
+
+errori puhul peaks viskama lehel sellesse kohta, kus on error
+päris versioonis ei ole assistendi soovitusi
+Vaba eelarve
+lisa kulu on lisa (ülevaates kiirpaneelil ja üleval maybe too much)
+! - hoverda: kirjeldus ülevaates Eelarvete juures, et kui on liiga vähe kategooriaid, võid siit lisada juurde
+(juhendav tekst, mis mida tähendab)
+Eelarve kuude graafikud
