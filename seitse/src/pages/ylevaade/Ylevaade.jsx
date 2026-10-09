@@ -114,10 +114,10 @@ function Ylevaade() {
           <Kiirtegevused
             pealkiri={t("ylevaade.kiirtegevused")}
             tegevused={[
-              { silt: t("yldine.lisa_kulu"), ikoon: "miinus", onClick: lisaKulu },
-              { silt: t("yldine.lisa_tulu"), ikoon: "pluss", onClick: () => setLisaTuluAvatud(true) },
+              { silt: t("menyy.planeeri"), ikoon: "planeeri", to: "/planeeri" },
               { silt: t("ylevaade.kanna_eesmarki"), ikoon: "eesmargid", onClick: () => setKanneAvatud(true) },
-              { silt: t("menyy.planeeri"), ikoon: "planeeri", to: "/planeeri" }
+              { silt: t("yldine.lisa_kulu"), ikoon: "miinus", onClick: lisaKulu },
+              { silt: t("yldine.lisa_tulu"), ikoon: "pluss", onClick: () => setLisaTuluAvatud(true) }
             ]}
           />
 
