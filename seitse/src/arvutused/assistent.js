@@ -294,22 +294,15 @@ function r5(tehingud, rytm, tana) {
   }];
 }
 
-// Kõik aktiivsed soovitused prioriteedi järjekorras: R1 → R2 → R3 (või selle asemel R7) → R4; R5 ainult siis, kui ükski R1–R4 pole nähtav;
-// R6 (liiga vähe andmeid: perioodis alla 3 kulu või perioodi algusest möödunud alla 3 päeva) → ainult R6 kaart.
+// Kõik aktiivsed soovitused prioriteedi järjekorras: R1 → R2 → R3 (või selle asemel R7) → R4. Kui ükski R1–R4 pole nähtav:
+// R6 (liiga vähe andmeid: perioodis alla 3 kulu või perioodi algusest möödunud alla 3 päeva), muidu R5.
+// R1–R4 on faktid (limiit ületatud, eesmärk maas, tulu suunamata) ja tulevad ka uuel kasutajal; R6 asendab ainult R5 (päevarütm vajab andmeid).
 // peidetud: { soovituse id: kuupäev, milleni see on peidetud } ("Hiljem", "Selge", sulgemine; loetakse localStorage'ist Provideris)
 // Kontroll näidisandmetest (tana 2026-09-23): R1 Väljas söömine (→ Riided), R3 Uus diivan (60 €), R4 Lisatöö (→ Uus diivan) → 3 soovitust
-// Kontroll: uus kasutaja (tehinguid pole) → [R6]
+// Kontroll: uus kasutaja (tehinguid pole) → [R6]; uus kasutaja, 1 kulu 60 € eelarves limiidiga 50 € → [R1] (ilma doonorita fakt)
 export function soovitused(andmed, tana, peidetud = {}) {
   const { kasutaja, kategooriad, tehingud, eesmargid, tuluallikad, pysikulud } = andmed;
   const { algus, lopp } = periood(tana, kasutaja.palgapaev);
-
-  // R6: liiga vähe andmeid
-  const kulusid = tehingud.filter(tehing => tehing.tyyp === "kulu" && tehing.kuupaev >= algus && tehing.kuupaev <= lopp).length;
-  if (kulusid < 3 || paevPerioodis(tana, kasutaja.palgapaev).paev <= 3) {
-    return [{
-      id: "r6", reegel: "R6", vihjed: [], tekst: { voti: "soovitus.vahe_andmeid", muutujad: {} }, pohjendus: null, tegevused: [], muudatused: null
-    }];
-  }
 
   // Ühised numbrid: kategooriate kulutatud, päevi palgapäevani, vaba raha, kasutamata raha ja päevarütm
   const read = kategooriad.map(kategooria => ({ ...kategooria, kulutatud: kulutatudKategoorias(tehingud, kategooria.id, algus, lopp) }));
@@ -325,6 +318,14 @@ export function soovitused(andmed, tana, peidetud = {}) {
     .filter(nahtav);
   if (pohilised.length > 0) {
     return pohilised;
+  }
+
+  // R6: liiga vähe andmeid (R5 asemel)
+  const kulusid = tehingud.filter(tehing => tehing.tyyp === "kulu" && tehing.kuupaev >= algus && tehing.kuupaev <= lopp).length;
+  if (kulusid < 3 || paevPerioodis(tana, kasutaja.palgapaev).paev <= 3) {
+    return [{
+      id: "r6", reegel: "R6", vihjed: [], tekst: { voti: "soovitus.vahe_andmeid", muutujad: {} }, pohjendus: null, tegevused: [], muudatused: null
+    }];
   }
   return r5(tehingud, paevarytm(alles, paevi), tana).filter(nahtav);
 }

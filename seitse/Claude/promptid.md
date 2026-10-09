@@ -129,6 +129,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Esitluse tagasiside (09.10)
 
 - [x] P1 Vea juurde kerimine ja kohustuslikud väljad (`kerVeani()` kõigis vormides ja alustamise / planeerija sammudes: esimese vea juurde, fookus väljale; `VormiViga` „Täida või paranda märgitud väli.“ nupu kohal; tärn kohustuslikel väljadel, „(valikuline)“ märkel ja telefonil; alustamise püsikulu ja eelarve rida punase äärisega)
+- [x] P2 „Planeerijal on ettepanek“ uuel kasutajal (põhjus: R6 „liiga vähe andmeid“ (alla 3 kulu) peitis ka R1–R4, nii et üle plaani eelarvel oli ainult hoiatus; nüüd tuleb R6 ainult siis, kui R1–R4 ei kehti (R5 asemel); doonorita R1 vestluses ainult tekstina, kaardita)
 
 ---
 
@@ -157,7 +158,6 @@ Esitluse käigus leidis koolitaja mõned pisivead, mida võiks paranda ja pakkus
 
 Järjekord on sama, mis koolitaja tagasisidel. Iga prompti järel peatu ja oota „edasi“.
 
-- [ ] **P2. „Planeerijal on ettepanek“ link uuel kasutajal.** Vercelis, demorežiim sees: registreerimisega loodud uutel kasutajatel olid soovituse kastid olemas, aga neis polnud linki „Planeerijal on ettepanek →“, kuigi Planeerija seadetes oli AI sisse lülitatud. Leia põhjus ja paranda. Kontrolli ka Kertu andmetega, et seal midagi ei muutunud.
 - [ ] **P3. Infomullid ja „Eelarve kategooriad“.**
   - Heleroosas mullis hüüumärk nende sektsioonide pealkirja juures, mis vajavad tegemist enne teisi tegevusi: „Eelarve kategooriad“, „Lisa kulu“, „Püsikulud“, „Tuluallikad“, „Soovituslik sissemakse“. Hover ja klikk (ka klaviatuuriga) näitab lühikest kirjeldust, milleks see on (nt „Kulu saab lisada ainult eelarve kategooriasse. Kui sobivat pole, loo uus.“). Uus komponent.
   - Kasutajale „eelarve“ → „eelarve kategooria“ igal pool („Eelarved“ → „Eelarve kategooriad“, „+ Lisa eelarve“ → „+ Lisa eelarve kategooria“, „Kustutatud eelarved“ jne; en „budget category“). Uuenda CLAUDE.md sõnastikku.

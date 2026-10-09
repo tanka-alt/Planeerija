@@ -65,8 +65,9 @@ function Vestlus() {
   }
 
   // Planeerija sõnum soovituse kohta: põhjendus (või soovituse tekst) ja kinnitatava muudatuse korral kaart
+  // (doonorita R1 on ainult fakt: muudatusi pole, seega ainult tekst)
   function soovituseSonum(soovitus) {
-    const muudatusega = MUUDATUSEGA.includes(soovitus.reegel);
+    const muudatusega = MUUDATUSEGA.includes(soovitus.reegel) && soovitus.muudatused !== null;
     return {
       kes: "planeerija",
       tekst: (muudatusega && tekst(soovitus.pohjendus)) || tekst(soovitus.tekst),
@@ -128,7 +129,9 @@ function Vestlus() {
       const plaan = plaanid.find(el => el.id === muudatus.plaanId);
       return plaan ? { id: "tagasi-" + plaan.id, reegel: "tagasi", plaan } : null;
     }
-    return aktiivsedSoovitused.find(soovitus => soovitus.id === muudatus.id) || null;
+    // Muudatuseta soovitus (doonorita R1) kaarti ei saa
+    const soovitus = aktiivsedSoovitused.find(el => el.id === muudatus.id);
+    return soovitus && soovitus.muudatused ? soovitus : null;
   }
 
   // Plaani nimi ja kirjeldus (plaanide ajalugu, koondnumbrid serverile)

@@ -12,11 +12,11 @@ Reeglikihi kood: `src/arvutused/assistent.js` (R1–R7) ja `src/arvutused/planee
 - "Hiljem" peidab soovituse järgmise päevani.
 - Kaitstud kulusid (Toit ja püsikulud) assistent kunagi kärpida ei paku.
 - Toon on soe ja lühike, ilma süüdistuseta. Mitte "Ületasid!", vaid "läks plaanist üle".
-- Kui andmeid on liiga vähe, siis assistent vaikib (R6).
+- Kui andmeid on liiga vähe ja ükski R1–R4 ei kehti, siis assistent vaikib (R6). Faktid (limiit ületatud, eesmärk maas, tulu suunamata) tulevad ka uuel kasutajal.
 
 ## Prioriteet
 
-Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvatakse ainult siis, kui ükski R1–R4 ei kehti (ka siis, kui need on „Hiljem“ abil peidetud). R6 korral näidatakse ainult R6 kaarti. Vihjerida teistel ekraanidel viitab alati sellele ekraanile kuuluvale soovitusele. R7 kaart tuleb R3 kaardi asemel.
+Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. Kui ükski R1–R4 ei kehti (ka siis, kui need on „Hiljem“ abil peidetud), kuvatakse R6 (liiga vähe andmeid) või muidu R5. Vihjerida teistel ekraanidel viitab alati sellele ekraanile kuuluvale soovitusele. R7 kaart tuleb R3 kaardi asemel.
 
 ## Mõisted
 
@@ -92,11 +92,11 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. R5 kuvat
 - **Kontrollnäide:** 263 € / 7 = 37,57, ehk 38 € päevas. Päevarütm 905 / 17 = 53,24, ehk 53 € (perioodi vaba raha koos suunamata Lisatööga 180 €; enne 05.10 oli 725 / 17 ≈ 43). 38 < 53, seega teade kuvatakse.
 
 ### R6 · Liiga vähe andmeid
-- **Kaart:** Planeeri aknas "Planeerija soovitab". Vihjeid teistel ekraanidel pole.
-- **Tingimus:** perioodis on alla 3 kulu või perioodi algusest on möödunud alla 3 päeva (päev perioodis ≤ 3).
+- **Kaart:** Planeeri aknas "Planeerija soovitab", R5 asemel. Vihjeid teistel ekraanidel pole.
+- **Tingimus:** ükski R1–R4 ei kehti ja perioodis on alla 3 kulu või perioodi algusest on möödunud alla 3 päeva (päev perioodis ≤ 3). (Enne 09.10 peitis R6 ka R1–R4: uuel kasutajal oli üle plaani eelarve juures ainult hoiatus ilma ettepanekuta.)
 - **Tekst:** "Paari päeva pärast oskan sulle soovitusi anda. Seni lisa kulusid nagu tavaliselt."
 - **Tegevused:** puuduvad.
-- **Kontrollnäide:** uus kasutaja (tehinguid pole) → ainult R6; 11.09 (perioodi 2. päev) → ainult R6.
+- **Kontrollnäide:** uus kasutaja (tehinguid pole) → ainult R6; 11.09 (perioodi 2. päev, ükski limiit pole ületatud) → ainult R6; uus kasutaja, üks kulu 60 € eelarves limiidiga 50 € → R1 (ilma doonorita fakt), mitte R6.
 
 ### R7 · Eesmärgi ajutine peatamine (prioriteedi nihe)
 - **Kast:** nagu R3 (eesmärkide leht ja eesmärgi detail). **Kaart:** Planeeri, R3 kaardi asemel; vestlus.
