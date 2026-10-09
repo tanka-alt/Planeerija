@@ -11,9 +11,12 @@ import { jargminePalgapaev } from "../arvutused/eelarve";
 import { soovitused } from "../arvutused/assistent";
 import { DEMOREZIIM } from "../seaded";
 
-// Kategooriate järjekord: vaikekategooria "Muu" alati viimane, teised oma järjekorras (uus kategooria läheb "Muu" ette)
+// Kategooriate järjekord: vaikekategooria "Muu" on alati olemas ja viimane, teised oma järjekorras (uus kategooria läheb "Muu" ette).
+// Puuduv "Muu" (uus kasutaja, onboarding) lisatakse limiteerimatana; Eelarves ja Ülevaates on see näha alles siis, kui sinna on kulu lisatud
+const MUU = { id: "muu", nimi: "Muu", ikoon: "muu", limiit: null, kaitstud: false };
 function muuLopus(kategooriad) {
-  return kategooriad.filter(kategooria => kategooria.id !== "muu").concat(kategooriad.filter(kategooria => kategooria.id === "muu"));
+  const muu = kategooriad.find(kategooria => kategooria.id === "muu") || MUU;
+  return kategooriad.filter(kategooria => kategooria.id !== "muu").concat(muu);
 }
 
 function EelarveContextProvider({ children }) {
@@ -424,7 +427,7 @@ function EelarveContextProvider({ children }) {
       tehingud: []
     };
     setKasutaja(andmed.kasutaja);
-    setKategooriad(andmed.kategooriad);
+    setKategooriad(muuLopus(andmed.kategooriad));
     setArhiiv([]);
     localStorage.removeItem("kustutatudKategooriad");
     setPysikulud(andmed.pysikulud);
@@ -877,12 +880,12 @@ function EelarveContextProvider({ children }) {
     setKasutaja(andmed.kasutaja);
     setTuluallikad(andmed.tuluallikad);
     setPysikulud(andmed.pysikulud);
-    setKategooriad(andmed.kategooriad);
+    setKategooriad(muuLopus(andmed.kategooriad));
     setEesmargid(andmed.eesmargid);
     localStorage.setItem("kasutaja", JSON.stringify(andmed.kasutaja));
     localStorage.setItem("tuluallikad", JSON.stringify(andmed.tuluallikad));
     localStorage.setItem("pysikulud", JSON.stringify(andmed.pysikulud));
-    localStorage.setItem("kategooriad", JSON.stringify(andmed.kategooriad));
+    localStorage.setItem("kategooriad", JSON.stringify(muuLopus(andmed.kategooriad)));
     localStorage.setItem("eesmargid", JSON.stringify(andmed.eesmargid));
   }
 

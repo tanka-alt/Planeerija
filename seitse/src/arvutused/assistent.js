@@ -7,7 +7,7 @@
 // Muutujates on summad arvudena (vormindatakse lehel keele järgi), count = päevad või kuud (ainsus/mitmus),
 // protsent on arv, kategooriad kujul { id, nimi } (nimi tõlgitakse lehel), eesmärgi nimi tekstina.
 import { umarda, protsent, lisaKuid } from "./yldine.js";
-import { periood, paeviPalgapaevani, paevPerioodis, jargminePalgapaev, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis,
+import { onLimiit, periood, paeviPalgapaevani, paevPerioodis, jargminePalgapaev, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis,
   allesPerioodis, paevarytm, kulutatudKategoorias, viimasedPaevad, limiididKokku, suunamataTulud, lisatuluVabaRahas } from "./eelarve.js";
 import { kuidTahtajani, vajalikSissemakse, plaanitudKokku, staatus, puudu, onYhine, onPeatatud, ajutineLisa, kuinePlaan } from "./eesmargid.js";
 import { kasutamataRaha } from "./planeerija.js";
@@ -27,18 +27,20 @@ function kat(kategooria) {
 // Doonor = suurima jäägiga (limiit − kulutatud) kategooria, mis pole kaitstud, pole üle limiidi ega sama kategooria.
 // Doonori jääk ≥ ületus → tõstetakse ületuse summa doonorilt ümber (limiidid kokku ei muutu).
 // Doonorit pole, aga kasutamata raha on → limiiti tõstetakse kasutamata rahast (ületus või nii palju, kui kasutamata raha on, täiseurodes allapoole;
-// eesmärke ei puudutata); kasutamata raha alla 1 € → ainult fakt (otsus 1).
+// eesmärke ei puudutata); kasutamata raha alla 1 € → fakt ja pakkumine teha kategooria limiteerimata (limiit: null, kulud jäävad näha).
+// Limiteerimata kategooriad pole kunagi üle limiidi ega doonorid.
 // Kontroll: Väljas söömine 190 / 150 → ületus 40; doonorid Transport 55, Meelelahutus 80, Riided 100, Muu 65 (Toit kaitstud)
 //   → doonor Riided: Riided 100 → 60, Väljas söömine 150 → 190, limiidid kokku 940
-// Kontroll 2: ainus kategooria Toit 60 / 50, kasutamata 1950 → Toit 50 → 60; kasutamata 4,50 → Toit 50 → 54; kasutamata 0 → fakt
+// Kontroll 2: ainus kategooria Toit 60 / 50, kasutamata 1950 → Toit 50 → 60; kasutamata 4,50 → Toit 50 → 54;
+//   kasutamata 0 → fakt, "Tee limiteerimata": Toit 50 → null; limiteerimata Ravi 250 / null → R1 pole
 function r1(read, paevi, tana, kasutamata) {
   return read
-    .filter(rida => rida.kulutatud > rida.limiit)
+    .filter(rida => onLimiit(rida) && rida.kulutatud > rida.limiit)
     .sort((a, b) => (b.kulutatud - b.limiit) - (a.kulutatud - a.limiit))
     .map(rida => {
       const ule = umarda(rida.kulutatud - rida.limiit);
       const doonor = read
-        .filter(d => d.id !== rida.id && !d.kaitstud && d.kulutatud <= d.limiit)
+        .filter(d => d.id !== rida.id && onLimiit(d) && !d.kaitstud && d.kulutatud <= d.limiit)
         .sort((a, b) => (b.limiit - b.kulutatud) - (a.limiit - a.kulutatud))[0];
       const jaak = doonor ? umarda(doonor.limiit - doonor.kulutatud) : 0;
       const yldine = { id: "r1-" + rida.id, reegel: "R1", kategooriaId: rida.id, vihjed: ["eelarve", "kategooria", "ylevaade"] };
@@ -62,17 +64,21 @@ function r1(read, paevi, tana, kasutamata) {
         };
       }
 
-      // Ükski doonor ei kata ületust ja kasutamata raha pole: ainult fakt, "Vaata kategooriat" ja "Hiljem"
+      // Ükski doonor ei kata ületust ja kasutamata raha pole: fakt ja pakkumine teha kategooria limiteerimata, "Hiljem"
       if (!doonor || jaak < ule) {
         return {
           ...yldine,
           tekst: { voti: "soovitus.r1_ilma_doonorita", muutujad: { kategooria: kat(rida), ule } },
           pohjendus: { voti: "soovitus.r1_pohjendus_ilma_doonorita", muutujad: { kategooria: kat(rida), kulutatud: rida.kulutatud, limiit: rida.limiit } },
           tegevused: [
-            { tyyp: "vaata", voti: "soovitus.vaata_kategooriat", aadress: "/eelarve/" + rida.id },
+            { tyyp: "kinnita", voti: "soovitus.tee_limiteerimata" },
             { tyyp: "hiljem", voti: "soovitus.hiljem", peidaKuni: jargminePaev(tana) }
           ],
-          muudatused: null
+          muudatused: {
+            kategooriad: [{ id: rida.id, nimi: rida.nimi, praegu: rida.limiit, uus: null }],
+            limiteerimata: true,
+            limiididKokku: umarda(limiididKokku(read) - rida.limiit)
+          }
         };
       }
 
@@ -103,7 +109,7 @@ function r1(read, paevi, tana, kasutamata) {
 // Kontroll: limiit 100, kulutatud 85 → alles 15, R2; kulutatud 100 → ei ole R2; näidisandmetes R2 pole (Toit 60%, Transport 54%)
 function r2(read, paevi, tana, palgapaev) {
   return read
-    .filter(rida => rida.limiit > 0 && rida.kulutatud >= rida.limiit * .8 && rida.kulutatud < rida.limiit)
+    .filter(rida => onLimiit(rida) && rida.limiit > 0 && rida.kulutatud >= rida.limiit * .8 && rida.kulutatud < rida.limiit)
     .map(rida => ({
       id: "r2-" + rida.id,
       reegel: "R2",

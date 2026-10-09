@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
-import { sissetulek, pysikuludKokku, vabaRaha, jargminePalgapaev } from "../../arvutused/eelarve";
+import { sissetulek, pysikuludKokku, vabaRaha, jargminePalgapaev, onLimiit } from "../../arvutused/eelarve";
 import { vabaVarv } from "../../arvutused/eesmargid";
 import { kasutamataRaha, variandid, soovitatud, parastOstu, saastuKonto, valmisKuu, SAASTUDEST, VAIKEVALIK } from "../../arvutused/planeerija";
 import { loeSumma, vormindaSumma } from "../../arvutused/yldine";
@@ -66,7 +66,7 @@ function PlaneerijaVoog() {
   const saastuk = saastuKonto(kontod);
   const saastudLubatud = saastuk !== null && saastuk.jaak >= SAASTUDEST;
   const saastudSumma = saastud === "jah" && saastudLubatud ? SAASTUDEST : 0;
-  const koikVariandid = variandid(summa, saastudSumma, kasutamata, kategooriad.filter(k => valitud.includes(k.id)), tana);
+  const koikVariandid = variandid(summa, saastudSumma, kasutamata, kategooriad.filter(k => onLimiit(k) && valitud.includes(k.id)), tana);
   const soovitus = soovitatud(koikVariandid, Number(aeg));
   const variant = koikVariandid.find(v => v.nimi === (valitudVariant || soovitus)) || null;
   const parast = parastOstu(vaba, autoKulud, arvestaKulud);
@@ -296,10 +296,10 @@ function PlaneerijaVoog() {
             variant="rida"
             mitu
             valikud={[
-              ...kategooriad.filter(k => !k.kaitstud).map(k => ({
+              ...kategooriad.filter(k => !k.kaitstud && onLimiit(k)).map(k => ({
                 vaartus: k.id, silt: nimiIdJargi(k.id), alltekst: t("yldine.kuus", { summa: vormindaSumma(k.limiit, keel) })
               })),
-              ...kategooriad.filter(k => k.kaitstud).map(k => ({
+              ...kategooriad.filter(k => k.kaitstud && onLimiit(k)).map(k => ({
                 vaartus: k.id, silt: nimiIdJargi(k.id), alltekst: t("yldine.kuus", { summa: vormindaSumma(k.limiit, keel) }), lukus: true
               })),
               { vaartus: "pysikulud", silt: t("valik.pysikulud"), alltekst: t("yldine.kuus", { summa: vormindaSumma(pysikuludKokku(pysikulud), keel) }), lukus: true }

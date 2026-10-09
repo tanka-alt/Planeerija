@@ -11,6 +11,7 @@ import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
 import InfoMull from "../../components/InfoMull";
+import PlaneerijaSoovitusKast from "../../components/PlaneerijaSoovitusKast";
 import Ikoon from "../../components/Ikoon";
 import Banner from "../../components/Banner";
 import FookusAken from "../../components/FookusAken";
@@ -28,7 +29,7 @@ function Ylevaade() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const andmed = useContext(EelarveContext);
-  const { tana, kasutaja, kategooriad, tuluallikad, pysikulud, lisaKategooria, kustutaKategooria } = andmed;
+  const { tana, kasutaja, kategooriad, tuluallikad, pysikulud, lisaKategooria, kustutaKategooria, aktiivsedSoovitused } = andmed;
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Demorežiimis näitab aadress /?olek=tyhi tühja olekut (tehinguid ja eesmärke pole), andmeid ei muudeta.
@@ -38,6 +39,9 @@ function Ylevaade() {
   const tehingud = tyhi ? [] : andmed.tehingud;
   const eesmargid = tyhi ? [] : andmed.eesmargid;
   const pysikuludPole = tyhi || andmed.pysikulud.length === 0;
+
+  // Planeerija kõige tähtsam ettepanek (soovitused on prioriteedi järjekorras R1 → R2 → R3/R7 → R4); R5 ja R6 on ainult Planeeri lehel
+  const soovitus = tyhi ? null : aktiivsedSoovitused.find(el => el.reegel !== "R5" && el.reegel !== "R6") || null;
 
   // Tehingu lisamise (kulu või tulu), kandmise ja eelarve lisamise paneel avatud või kinni
   const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
@@ -116,6 +120,9 @@ function Ylevaade() {
               { silt: t("menyy.planeeri"), ikoon: "planeeri", to: "/planeeri" }
             ]}
           />
+
+          {/* Planeerija ettepanek (soovituse kast: tekst ja "Planeerijal on ettepanek →" vestlusesse) */}
+          {soovitus && <PlaneerijaSoovitusKast soovitus={soovitus} />}
         </div>
 
         <div className="ylevaade-periood">
@@ -166,6 +173,10 @@ function Ylevaade() {
                 {kategooriad.map(kategooria => {
                   const kulutatud = kulutatudKategoorias(tehingud, kategooria.id, algus, lopp);
                   const ule = ulePlaani(kulutatud, kategooria.limiit);
+                  // Limiteerimata "Muu" on näha alles siis, kui sinna on perioodis kulu lisatud
+                  if (kategooria.id === "muu" && typeof kategooria.limiit !== "number" && kulutatud === 0) {
+                    return null;
+                  }
                   return (
                     <KategooriaRuut
                       key={kategooria.id}

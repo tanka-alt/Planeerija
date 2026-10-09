@@ -29,20 +29,21 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. Kui üks
 ## Reeglid
 
 ### R1 · Limiit ületatud
-- **Kast:** Eelarve, kategooria detail (Ülevaates ainult kategooria hoiatus). **Kaart:** Planeeri, vestlus.
+- **Kast:** Eelarve, kategooria detail, Ülevaade (kui see on kõige tähtsam ettepanek). **Kaart:** Planeeri, vestlus.
 - **Tingimus:** kategoorias kulutatud > limiit.
 - **Arvutus:**
   1. ületus = kulutatud − limiit;
   2. doonor = kategooria, millel on suurim jääk (limiit − kulutatud), ei ole kaitstud, ei ole ise üle limiidi ega see sama kategooria;
   3. kui doonori jääk ≥ ületus, siis pakutakse tõsta ületuse summa doonorilt ümber;
   4. kui ükski doonor ei kata ületust, aga kasutamata raha on ≥ 1 €, pakutakse tõsta limiiti kasutamata rahast: tõste = ületus või nii palju, kui kasutamata raha on (täiseurodes allapoole); eesmärkide sissemaksed jäävad samaks. Tekst: „{kategooria} läks plaanist üle {ületus} € võrra. Teistest kategooriatest ei jätku, aga sul jääb kuus {kasutamata} € kasutamata. Tõstame limiiti {tõste} € võrra?“, tegevused Vaatame koos (paneel „Tõstame limiiti“: limiit praegu → uus, „Kasutamata raha kuus … → …“) · Hiljem. Plaan `limiidid` ühe kategooriaga („Kasutamata raha → Toit“).
-  5. kui ka kasutamata raha pole, on kaart ainult faktiga: „{kategooria} läks plaanist üle {ületus} € võrra. Ühestki kategooriast ei jätku, et seda katta.“, tegevused „Vaata kategooriat“ · „Hiljem“.
+  5. kui ka kasutamata raha pole: „{kategooria} läks plaanist üle {ületus} € võrra. Ühestki kategooriast ei jätku, et seda katta, ja kasutamata raha pole. Teeme {kategooria} limiteerimata? Kulud jäävad näha, aga limiiti pole.“, tegevused „Tee limiteerimata“ (kinnitab kohe: `limiit: null`, plaan „{kategooria} limiteerimata“, „Võta tagasi“ taastab limiidi) · „Hiljem“.
+- Limiteerimata kategooria (`limiit: null`) pole kunagi üle limiidi ega doonor (ka R2 ja R8 kärbe ei puuduta seda).
 - Mitu ületatud kategooriat → iga kategooria eraldi kaart, suurem ületus ees.
 - **Tekst:** "{kategooria} läks plaanist üle {ületus} € võrra. {doonor} jäi sel perioodil {doonori jääk} € puutumata. Tõstame {ületus} € ümber?"
 - **Põhjendus (Miks?):** „Kategoorias {kategooria} on kulunud {kulutatud} € {limiit} €-st. Kategoorias {doonor} pole sel perioodil kulusid olnud ja palgapäevani on {päevi} päeva. Limiitide kogusumma ei muutu.“ (kui doonoril on kulusid: „Kategoorias {doonor} on kulunud {x} € {limiit} €-st ja …“)
 - **Tegevused:** Vaatame koos (eelvaade) · Hiljem
 - **Kontrollnäide:** Väljas söömine 190 / 150 → ületus 40. Doonorid: Transport 55, Meelelahutus 80, Riided 100, Muu 65 (Toit on kaitstud). Doonor on Riided (100 ≥ 40). Tulemus: Riided 100 → 60, Väljas söömine 150 → 190. Limiidid kokku jäävad 940.
-- **Kontrollnäide 2 (doonorita):** ainus kategooria Toit 60 / 50, kasutamata 1 950 € → Toit 50 → 60, kasutamata 1 950 → 1 940; kasutamata 4,50 € → Toit 50 → 54; kasutamata 0 → ainult fakt.
+- **Kontrollnäide 2 (doonorita):** ainus kategooria Toit 60 / 50, kasutamata 1 950 € → Toit 50 → 60, kasutamata 1 950 → 1 940; kasutamata 4,50 € → Toit 50 → 54; kasutamata 0 → „Tee limiteerimata“ (Toit 50 → null). Limiteerimata Ravi 250 € → R1 pole.
 
 ### R2 · Limiit läheneb
 - **Kast:** Eelarve, kategooria detail. **Kaart:** Planeeri.

@@ -47,6 +47,8 @@ export const jooned = {
   vota_tagasi: "M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3",
   silt: "M3 12V4h8l10 10-8 8zM6.2 8.5a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0",
   raha: "M5 6h14a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 12h.01M18 12h.01",
+  // Lucide "coins" (ISC, vt README): ring kaartena ja teised jooned absoluutsete koordinaatidega
+  myndid: "M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82",
   kasutajad: "M5.5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2.2.6 3.5 2.4 3.5 5.2",
   silm_kinni: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M4 4l16 16",
   gloobus: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z",
@@ -80,7 +82,7 @@ export const jooned = {
 
 // Kategooriate ja püsikulude joonikoonid valikus (IkooniValik). "muu" (kolm täppi) pole valikus, aga vaikekategooria "Muu" näitab seda edasi
 export const kategooriaIkoonid = ["toit", "valjas_soomine", "transport", "meelelahutus", "riided", "yyr", "aed", "remont", "majapidamine", "tehnika", "moobel",
-  "haridus", "tervis", "lemmikloomad", "sport", "kingitus", "liising", "telefon", "kviitung", "silt", "raha"];
+  "haridus", "tervis", "lemmikloomad", "sport", "kingitus", "liising", "myndid", "kviitung", "silt", "raha"];
 
 // Eesmärgi jaoks valitavad illustratsioonid (eesmärgi vorm ja onboardingu "Lisa"; vestlusmull "chat" ei sobi eesmärgiks)
 export const eesmargiIkoonid = ["fly", "home", "car", "cover", "pay", "buy", "travel", "give", "celebrate", "love", "photograph", "teach",

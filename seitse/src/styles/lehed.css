@@ -374,6 +374,7 @@
 
 /* Mobiilis üksteise all: kiirtegevused, sel perioodil, eesmärgid */
 .ylevaade-ruudustik,
+.ylevaade-kiir,
 .ylevaade-periood {
   display: flex;
   flex-direction: column;

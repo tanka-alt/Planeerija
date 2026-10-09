@@ -10,6 +10,9 @@ export function plaaniNimi(plaan, t, keel, nimiIdJargi) {
   if (plaan.tyyp === "limiidid" && plaan.ost) {
     return t("planeerija.plaan_ost", { summa: vormindaSumma(plaan.ost, keel) });
   }
+  if (plaan.tyyp === "limiidid" && plaan.kategooriad.length === 1 && plaan.kategooriad[0].uus === null) {
+    return t("planeerija.plaan_limiteerimata", { kategooria: nimiIdJargi(plaan.kategooriad[0].id) });
+  }
   if (plaan.tyyp === "limiidid" && plaan.kategooriad.length === 1) {
     return t("soovitus.kasutamata_raha") + " → " + nimiIdJargi(plaan.kategooriad[0].id);
   }
@@ -37,6 +40,9 @@ export function plaaniKirjeldus(plaan, t, keel, nimiIdJargi) {
   }
   if (plaan.tyyp === "limiidid" && plaan.ost) {
     return plaan.kategooriad.map(k => nimiIdJargi(k.id)).join(", ") + " · " + kuupaev;
+  }
+  if (plaan.tyyp === "limiidid" && plaan.kategooriad[plaan.kategooriad.length - 1].uus === null) {
+    return t("planeerija.plaan_limiit_oli", { summa: vormindaSumma(plaan.kategooriad[0].praegu, keel) }) + " · " + kuupaev;
   }
   if (plaan.tyyp === "limiidid") {
     const saaja = plaan.kategooriad[plaan.kategooriad.length - 1];

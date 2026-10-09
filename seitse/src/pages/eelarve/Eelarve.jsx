@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
-import { periood, paeviPalgapaevani, kulutatudPerioodis, allesPerioodis, kulutatudKategoorias, ulePlaani, limiididKokku, kategooriadPiires, viimasedPaevad, jargminePalgapaev } from "../../arvutused/eelarve";
+import { periood, paeviPalgapaevani, kulutatudPerioodis, allesPerioodis, kulutatudKategoorias, ulePlaani, limiididKokku, kategooriadPiires, viimasedPaevad, jargminePalgapaev, onLimiit } from "../../arvutused/eelarve";
 import { protsent, vormindaSumma, vormindaKuupaev } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Nupp from "../../components/Nupp";
@@ -98,15 +98,16 @@ function Eelarve() {
   const paevi = paeviPalgapaevani(tana, kasutaja.palgapaev);
   const plaanis = limiididKokku(kategooriad);
   const kulutatud = kulutatudPerioodis(tehingud, algus, lopp);
-  const alles = allesPerioodis(plaanis, kulutatud);
   const piires = kategooriadPiires(kategooriad, tehingud, algus, lopp);
+  const limiidiga = kategooriad.filter(onLimiit);
   const viimased = viimasedPaevad(tehingud, tana, 7);
 
   // "10. sept – 9. okt"
   const perioodTekst = new Date(algus).toLocaleDateString(keel, { day: "numeric", month: "short" })
     + " – " + new Date(lopp).toLocaleDateString(keel, { day: "numeric", month: "short" });
 
-  // Iga kategooria kulutatud summa ja kui palju üle plaani (hoiatuse jaoks)
+  // Iga kategooria kulutatud summa ja kui palju üle plaani (hoiatuse jaoks).
+  // Limiteerimata "Muu" on nimekirjas alles siis, kui sinna on perioodis kulu lisatud
   const read = kategooriad.map(kategooria => {
     const kategooriasKulutatud = kulutatudKategoorias(tehingud, kategooria.id, algus, lopp);
     return {
@@ -115,8 +116,12 @@ function Eelarve() {
       kulutatud: kategooriasKulutatud,
       ule: ulePlaani(kategooriasKulutatud, kategooria.limiit)
     };
-  });
+  }).filter(rida => !(rida.id === "muu" && !onLimiit(rida) && rida.kulutatud === 0));
   const ulePlaanis = read.filter(rida => rida.ule > 0);
+
+  // "Alles" ja riba ainult limiidiga kategooriatest (limiteerimata kategooria kulud on "Kulutatud" summas, aga limiite ei vähenda)
+  const kulutatudLimiitides = read.filter(onLimiit).reduce((kokku, rida) => kokku + rida.kulutatud, 0);
+  const alles = allesPerioodis(plaanis, kulutatudLimiitides);
 
   return (
     <div className="leht eelarve">
@@ -160,10 +165,10 @@ function Eelarve() {
                     <p className="eelarve-alles-summa">{vormindaSumma(alles, keel)}</p>
                   </div>
                 </div>
-                <Edenemisriba protsent={protsent(kulutatud, plaanis)} variant="valge" />
+                <Edenemisriba protsent={protsent(kulutatudLimiitides, plaanis)} variant="valge" />
                 <p className="fookus-vaike">
                   {t("eelarve.plaanis", { summa: vormindaSumma(plaanis, keel) })}{" "}
-                  {t("eelarve.piires", { count: piires, kokku: kategooriad.length })}
+                  {t("eelarve.piires", { count: piires, kokku: limiidiga.length })}
                 </p>
               </FookusAken>
             </div>
@@ -259,7 +264,7 @@ function Eelarve() {
               key={kirje.id}
               ikoon={kirje.ikoon}
               nimi={kategooriaNimi(kirje, t)}
-              alltekst={t("eelarve.kustutatud_rida", { kulutatud: vormindaSumma(kulutatudKategoorias(tehingud, kirje.id, algus, lopp), keel), limiit: vormindaSumma(kirje.limiit, keel) })}
+              alltekst={t("eelarve.kustutatud_rida", { kulutatud: vormindaSumma(kulutatudKategoorias(tehingud, kirje.id, algus, lopp), keel), limiit: typeof kirje.limiit === "number" ? vormindaSumma(kirje.limiit, keel) : t("kategooriad_leht.limiteerimata").toLowerCase() })}
             >
               <Nupp variant="tekst" onClick={() => taasta(kirje)}>{t("eelarve.taasta")}</Nupp>
             </NimekirjaRida>

@@ -77,13 +77,15 @@ function Kategooria() {
 
   const nimi = kategooriaNimi(kategooria, t);
   const ule = ulePlaani(kulutatud, kategooria.limiit);
+  const limiidita = typeof kategooria.limiit !== "number";
 
   // Uus limiit: paneel sulgub, Teade + "Võta tagasi" (endine limiit)
   function muudaLimiiti(andmed) {
     const vana = kategooria.limiit;
     muudaKategooriat(kategooria.id, { limiit: andmed.limiit });
     setLimiitAvatud(false);
-    naitaTeadet(t("kategooriad_leht.limiit_muudetud", { nimi, summa: vormindaSumma(andmed.limiit, keel) }), () => muudaKategooriat(kategooria.id, { limiit: vana }));
+    const summa = andmed.limiit === null ? t("kategooriad_leht.limiteerimata").toLowerCase() : vormindaSumma(andmed.limiit, keel);
+    naitaTeadet(t("kategooriad_leht.limiit_muudetud", { nimi, summa }), () => muudaKategooriat(kategooria.id, { limiit: vana }));
   }
 
   return (
@@ -100,7 +102,9 @@ function Kategooria() {
           <span className="rida-ikoon"><Ikoon nimi={kategooria.ikoon} suurus={20} /></span>
           <div className="rida-tekst">
             <span className="rida-alltekst">{perioodTekst}</span>
-            <span className="kategooria-limiit">{t("kategooria.limiit", { summa: vormindaSumma(kategooria.limiit, keel) })}</span>
+            <span className="kategooria-limiit">
+              {limiidita ? t("kategooriad_leht.limiteerimata") : t("kategooria.limiit", { summa: vormindaSumma(kategooria.limiit, keel) })}
+            </span>
           </div>
           <Nupp variant="tekst" onClick={() => setLimiitAvatud(true)}><Ikoon nimi="pliiats" suurus={16} />{t("kategooria.muuda_limiiti")}</Nupp>
         </div>
@@ -118,21 +122,32 @@ function Kategooria() {
           }
         </div>
 
+        {/* Limiteerimata: riba alati täis roosa (nagu Eelarve lehel), skaalat pole */}
+        {limiidita &&
+          <div className="kategooria-riba id-roosa">
+            <Edenemisriba protsent={100} />
+          </div>
+        }
+
         {/* Riba: üle plaani korral täis oranž ja tume märk limiidi kohal, all skaala */}
-        <div className="kategooria-riba">
-          <Edenemisriba protsent={protsent(kulutatud, kategooria.limiit)} hoiatus={ule > 0} />
-          {ule > 0 && <span className="kategooria-riba-mark" style={{ left: protsent(kategooria.limiit, kulutatud) + "%" }}></span>}
-        </div>
-        <div className="kategooria-skaala">
-          <span>{vormindaSumma(0, keel)}</span>
-          {ule > 0
-            ? <>
-                <span className="kategooria-skaala-limiit" style={{ left: protsent(kategooria.limiit, kulutatud) + "%" }}>{vormindaSumma(kategooria.limiit, keel)}</span>
-                <span>{vormindaSumma(kulutatud, keel)}</span>
-              </>
-            : <span>{vormindaSumma(kategooria.limiit, keel)}</span>
-          }
-        </div>
+        {!limiidita &&
+          <>
+            <div className="kategooria-riba">
+              <Edenemisriba protsent={protsent(kulutatud, kategooria.limiit)} hoiatus={ule > 0} />
+              {ule > 0 && <span className="kategooria-riba-mark" style={{ left: protsent(kategooria.limiit, kulutatud) + "%" }}></span>}
+            </div>
+            <div className="kategooria-skaala">
+              <span>{vormindaSumma(0, keel)}</span>
+              {ule > 0
+                ? <>
+                    <span className="kategooria-skaala-limiit" style={{ left: protsent(kategooria.limiit, kulutatud) + "%" }}>{vormindaSumma(kategooria.limiit, keel)}</span>
+                    <span>{vormindaSumma(kulutatud, keel)}</span>
+                  </>
+                : <span>{vormindaSumma(kategooria.limiit, keel)}</span>
+              }
+            </div>
+          </>
+        }
       </Aken>
 
       {/* Planeerija soovitus selle kategooria kohta (R1 üle plaani või R2 limiit läheneb); üle plaani ilma soovituseta ainult fakt */}

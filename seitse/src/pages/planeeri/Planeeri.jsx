@@ -134,7 +134,8 @@ function Planeeri() {
     const kategooria = limiidiKategooria;
     muudaKategooriat(kategooria.id, { limiit: andmed.limiit });
     setLimiitId(null);
-    naitaTeadet(t("kategooriad_leht.limiit_muudetud", { nimi: nimiIdJargi(kategooria.id), summa: vormindaSumma(andmed.limiit, keel) }),
+    const summa = andmed.limiit === null ? t("kategooriad_leht.limiteerimata").toLowerCase() : vormindaSumma(andmed.limiit, keel);
+    naitaTeadet(t("kategooriad_leht.limiit_muudetud", { nimi: nimiIdJargi(kategooria.id), summa }),
       () => muudaKategooriat(kategooria.id, { limiit: kategooria.limiit }));
   }
 

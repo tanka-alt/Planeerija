@@ -79,7 +79,7 @@ function Kategooriad() {
         <div className="pysikulud-read">
           {kategooriad.map(kategooria =>
             <NimekirjaRida key={kategooria.id} ikoon={kategooria.ikoon} nimi={kategooriaNimi(kategooria, t)} nool onClick={() => setMuudetavId(kategooria.id)}>
-              <span className="rida-summa">{vormindaSumma(kategooria.limiit, keel)}</span>
+              <span className="rida-summa">{typeof kategooria.limiit === "number" ? vormindaSumma(kategooria.limiit, keel) : t("kategooriad_leht.limiteerimata")}</span>
             </NimekirjaRida>
           )}
         </div>
@@ -97,7 +97,8 @@ function Kategooriad() {
 
       {/* Lisamise ja muutmise paneel (3u); key vahetab vormi, kui avatakse teine kategooria */}
       <AlumineLeht avatud={avatud} sulge={sulge} pealkiri={muudetav ? t("kategooriad_leht.muuda") : t("kategooriad_leht.lisa")}>
-        {avatud && <KategooriaVorm key={muudetavId || "uus"} kategooria={muudetav} salvesta={salvesta} kustuta={muudetav ? kustuta : null} />}
+        {/* "Muu" on alati olemas: seda kustutada ei saa */}
+        {avatud && <KategooriaVorm key={muudetavId || "uus"} kategooria={muudetav} salvesta={salvesta} kustuta={muudetav && muudetav.id !== "muu" ? kustuta : null} />}
       </AlumineLeht>
     </div>
   )

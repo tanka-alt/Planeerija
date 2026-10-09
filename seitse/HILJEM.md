@@ -304,3 +304,10 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Plaani lehe teised variandid arvutab äpp (mitte server), seega Gemini neist ei tea; järgmine küsimus vestluses jätkab serveri viimasest ostust.
 - „Muuda“ arvutab ümber ainult ostu-eesmärgi plaani (R8). Auto ja korrektuuride (R1, R3, R4, R7) puhul pakub Planeerija ainult tagasivõtmist.
 - Plaani muutmise nupud („N kuuga“) on kuu võrra kiiremini või aeglasemalt; muud aega saab kasutaja kirjutada ise.
+
+## Limiteerimata eelarve kategooria ja „Muu“ (P4)
+
+- „Muu“ on nüüd alati olemas, seega `kategooriad.length === 0` ei juhtu enam: eelarveteta „Lisa kulu“ → `/kategooriad` (`kuluJaoks` märkus) on kasutamata kood (Ülevaade, VeebiPais, Kategooriad). Võib hiljem ära võtta.
+- Alustamise 3. sammus vajavad valmis eelarve kategooriad (Toit, Transport, Meelelahutus) sisse lülitatuna limiiti; ise lisatud (`oma-…`) võib jääda limiteerimata. Limiteerimata valikut valmis ridadel pole.
+- „Tee limiteerimata“ pakub Planeerija ainult siis, kui ületust ei kata ükski kategooria ega kasutamata raha; muul ajal saab limiidi eemaldada ise („Muuda limiiti“, väli tühjaks).
+- Eelarve lehe „Alles“ ja riba arvestavad ainult limiidiga kategooriaid; „Kulutatud“ on kõik kulud (ka limiteerimata).

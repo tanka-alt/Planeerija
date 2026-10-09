@@ -1,5 +1,6 @@
 // KategooriaVorm.jsx – kategooria lisamine ja muutmine (disain 3u), pannakse AlumineLehe sisse ainult avatud ajal (väljad algseisus).
-// Valges aknas Nimi, Ikoon (4 nähtaval + "+" näitab kõiki), Limiit perioodis; all eelvaade "Kasutamata raha muutub 165 € → 115 €"
+// Valges aknas Nimi, Ikoon (4 nähtaval + "+" näitab kõiki), Limiit perioodis (valikuline: tühi = limiit null ehk limiteerimata,
+// kategooria on siis ainult kulude jälgimiseks); all eelvaade "Kasutamata raha muutub 165 € → 115 €"
 // ja pehme hoiatus, kui limiidid kokku läheksid üle vaba raha (salvestada saab ikka). ainultLimiit = ainult limiidi väli ("Muuda limiiti").
 // kategooria = muudetav kategooria (puudub = uus); salvesta({ nimi, ikoon, limiit }); kustuta = valikuline funktsioon ("Kustuta eelarve");
 // eelvaateta = ilma kasutamata raha eelvaate ja hoiatuseta (onboarding: Contexti numbrid pole veel kasutaja omad)
@@ -31,14 +32,15 @@ function KategooriaVorm({ kategooria, ainultLimiit, eelvaateta, salvesta, kustut
   const nimiRef = useRef();
   const nimi = kategooria ? kategooriaNimi(kategooria, t) : "";
   const [ikoon, setIkoon] = useState(kategooria ? kategooria.ikoon : IKOONID[0]);
-  const [limiitTekst, setLimiitTekst] = useState(kategooria ? kategooria.limiit.toLocaleString(keel, { useGrouping: false }) : "");
+  const [limiitTekst, setLimiitTekst] = useState(kategooria && typeof kategooria.limiit === "number" ? kategooria.limiit.toLocaleString(keel, { useGrouping: false }) : "");
   const [nimiViga, setNimiViga] = useState("");
   const [limiitViga, setLimiitViga] = useState("");
 
   // Kasutamata raha praegu ja pärast (arvutused: vaba raha − limiidid − enda sissemaksed eesmärkidele)
   const vaba = vabaRaha(sissetulek(tuluallikad), pysikuludKokku(pysikulud));
   const kasutamata = kasutamataRaha(vaba, kategooriad, eesmargid, tana);
-  const limiit = loeSumma(limiitTekst);
+  const limiidita = limiitTekst.trim() === "";
+  const limiit = limiidita ? null : loeSumma(limiitTekst);
   const moju = limiidiMoju(vaba, kategooriad, kasutamata, kategooria ? kategooria.id : null, limiit > 0 ? limiit : 0);
 
   // Ikoonide järjekord: muudetava kategooria algne ikoon esimesena (siis on see kinnises reas näha), siis teised.
@@ -58,11 +60,12 @@ function KategooriaVorm({ kategooria, ainultLimiit, eelvaateta, salvesta, kustut
       setNimiViga(t("vead.nimi_tyhi"));
       return;
     }
-    if (limiit === null) {
-      setLimiitViga(t("vead.summa_puudub"));
+    // Tühi limiit on lubatud (limiteerimata); kirjutatud limiit peab olema arv > 0
+    if (!limiidita && limiit === null) {
+      setLimiitViga(t("vead.summa_arv"));
       return;
     }
-    if (limiit <= 0) {
+    if (!limiidita && limiit <= 0) {
       setLimiitViga(t("vead.summa_positiivne"));
       return;
     }
@@ -88,14 +91,15 @@ function KategooriaVorm({ kategooria, ainultLimiit, eelvaateta, salvesta, kustut
         }
 
         <Sisend
-          silt={ainultLimiit ? t("kategooriad_leht.uus_limiit") : t("kategooriad_leht.limiit")}
+          silt={(ainultLimiit ? t("kategooriad_leht.uus_limiit") : t("kategooriad_leht.limiit")) + " (" + t("vorm.valikuline") + ")"}
           klaviatuur="decimal"
           lopp="€"
           vaartus={limiitTekst}
+          kohatait={t("kategooriad_leht.limiteerimata")}
           muuda={setLimiitTekst}
           viga={limiitViga}
-          kohustuslik
         />
+        <p className="vaike kategooriavorm-markus">{t("kategooriad_leht.limiidita_markus")}</p>
 
         {/* Eelvaade: kasutamata raha enne ja pärast; üle vaba raha pehme hoiatus */}
         {!eelvaateta &&

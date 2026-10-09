@@ -36,6 +36,9 @@ export function kinnituseTeade(soovitus, plaan, t, vormindaSumma, vormindaKuupae
   if (soovitus.reegel === "R7") {
     return t("planeerija.peatamine_teade", { eesmark: plaan.nimi, kuupaev: vormindaKuupaev(plaan.kuni, keel) });
   }
+  if (plaan.kategooriad && plaan.kategooriad.length === 1 && plaan.kategooriad[0].uus === null) {
+    return t("planeerija.limiteerimata_teade");
+  }
   return t("planeerija.limiidid_uuendatud_teade");
 }
 
@@ -47,6 +50,10 @@ export function eelvaateRead(soovitus, nimiIdJargi, eesmargid) {
     const eesmark = eesmargid.find(el => el.id === id);
     return eesmark ? eesmark.nimi : "";
   };
+  // R1 "Tee limiteerimata": uut summat pole, kaart on ilma tabelita (tekst ja Kinnita)
+  if (soovitus.reegel === "R1" && muudatused.limiteerimata) {
+    return [];
+  }
   if (soovitus.reegel === "R1") {
     return muudatused.kategooriad.map(rida => ({ nimi: nimiIdJargi(rida.id), praegu: rida.praegu, uus: rida.uus }));
   }

@@ -15,7 +15,7 @@ Pärit projekti disainifailist („7 Disainisüsteem“).
 
 ### Kategooriate lisaikoonid: Lucide
 
-Kümme kategooriaikooni on [Lucide](https://lucide.dev) ikoonid (mõned vanemast versioonist):
+Üksteist kategooriaikooni on [Lucide](https://lucide.dev) ikoonid (mõned vanemast versioonist):
 
 | Äpis | Lucide |
 |---|---|
@@ -29,6 +29,7 @@ Kümme kategooriaikooni on [Lucide](https://lucide.dev) ikoonid (mõned vanemast
 | `lemmikloomad` | paw-print |
 | `sport` | dumbbell |
 | `kingitus` | gift |
+| `myndid` | coins |
 
 ```
 ISC License

@@ -1170,6 +1170,11 @@ input[inputmode="decimal"]:focus::placeholder {
 }
 
 /* ========== 14. KATEGOORIARUUT ========== */
+/* Limiteerimata kategooria: riba ümbris annab ainult roosa värvi (.id-roosa), paigutust ei muuda */
+.kategooria-limiidita {
+  display: contents;
+}
+
 /* Väike valge aken, kogu ruut on link kategooria detailile */
 /* container-type: ruudu laiust saab küsida @container päringuga (vt hoiatussilt) */
 .kategooria-ruut {
@@ -3771,6 +3776,11 @@ button.tehingu-rida:focus {
   box-shadow: none;
   color: var(--tekst);
   opacity: 1;
+}
+
+/* Limiidi välja all: tühi = limiteerimata */
+.kategooriavorm-markus {
+  color: var(--tekst-hall);
 }
 
 /* Eelvaade: hallil pinnal "Kasutamata raha muutub 165 € → 115 €" */

@@ -1,7 +1,7 @@
 // planeerija.js – planeerija (Auto) arvutused: kasutamata raha, kuine summa, kärbete jaotus, variandid (Reacti koodi pole)
 // Reeglid on kirjas ka failis Claude/ASSISTENT.md ("Planeerija · Auto")
 import { umarda } from "./yldine.js";
-import { limiididKokku, vabaRaha } from "./eelarve.js";
+import { limiididKokku, vabaRaha, onLimiit } from "./eelarve.js";
 import { kuinePlaan } from "./eesmargid.js";
 
 // Variandid: kuud ja nimi (tõlkevõti planeerija.variant_kiire jne)
@@ -43,12 +43,13 @@ export function kuuSumma(summa, kuud) {
 
 // Kärbete jaotus valitud kategooriate vahel: igast sama protsent (kärbe = kärped kokku × limiit / valitud limiidid kokku),
 // täiseurodeks: kõigepealt allapoole, ülejäänud eurod ükshaaval suurima murdosaga kategooriatele (summa klapib täpselt).
-// Lubatud ainult siis, kui iga uus limiit ≥ 40% algsest (MIN_OSA). Toitu ja püsikulusid siin pole (neid ei saa valida).
+// Lubatud ainult siis, kui iga uus limiit ≥ 40% algsest (MIN_OSA). Toitu, püsikulusid ja limiteerimata kategooriaid siin pole (neid ei saa valida).
 // Tagastab { read: [{ id, limiit, uus, vahe }], lubatud }; kärped 0 või vähem → ridu pole, lubatud
 // Kontroll: valitud 150/120/100 (370), kärped 169 → vahe 68/55/46, uued 82/65/54, lubatud
 // Kontroll: valitud 150/120/120/100/100 (590), kärped 335 (56,8%) → vahe 85/68/68/57/57, uued 65/52/52/43/43, lubatud
 // Kontroll: valitud 150/120/100 (370), kärped 335 (90,5%) → keelatud (uus limiit alla 40%)
-export function jaotaKarped(kategooriad, karped) {
+export function jaotaKarped(valitud, karped) {
+  const kategooriad = valitud.filter(onLimiit);
   const kokku = limiididKokku(kategooriad);
   if (!(karped > 0)) {
     return { read: [], lubatud: true };
@@ -157,7 +158,8 @@ export function saastuKonto(kontod) {
 export const VABA_HOIATUS = 0.9;
 
 // Püsiv kasutamata raha kuus (R8): vaba raha ainult püsivast tulust − kategooriad − eesmärkide sissemaksed.
-// Kategooria, mis on juba üle limiidi, läheb arvesse tegeliku kuluga (nii palju kulub päriselt). Ühekordne lisatulu siia ei lähe
+// Kategooria, mis on juba üle limiidi, läheb arvesse tegeliku kuluga (nii palju kulub päriselt); limiteerimata kategooria samuti
+// tegeliku kuluga (raha kulub, kuigi piiri pole). Ühekordne lisatulu siia ei lähe
 // Kontroll (Kertu): 1265 − (940 + 40 Väljas söömise ületus) − (100 + 60 + 0) = 125
 export function pysivKasutamata(vabaRaha, kategooriad, eesmargid, tana) {
   let kategooriadKokku = 0;
@@ -226,13 +228,13 @@ export function eesmarkidestOstuks(eesmargid, tana, vaja, kohe, valista) {
   return read;
 }
 
-// R8 kärbe (kohe vaja, kui muust jääb puudu): selle perioodi puutumata limiidid, mitte kaitstud, suurim puutumata ees.
+// R8 kärbe (kohe vaja, kui muust jääb puudu): selle perioodi puutumata limiidid, mitte kaitstud ega limiteerimata, suurim puutumata ees.
 // Kontroll (Kertu): vaja 150 → Riided 100 → 0, Meelelahutus 120 → 70
 export function ostuKarped(kategooriad, vaja) {
   const read = [];
   let jaanud = vaja;
   kategooriad
-    .filter(kategooria => !kategooria.kaitstud && kategooria.limiit > kategooria.kulutatud)
+    .filter(kategooria => onLimiit(kategooria) && !kategooria.kaitstud && kategooria.limiit > kategooria.kulutatud)
     .sort((a, b) => (b.limiit - b.kulutatud) - (a.limiit - a.kulutatud))
     .forEach(kategooria => {
       const summa = Math.min(umarda(kategooria.limiit - kategooria.kulutatud), jaanud);

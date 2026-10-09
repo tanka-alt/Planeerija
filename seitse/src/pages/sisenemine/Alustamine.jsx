@@ -153,10 +153,13 @@ function Alustamine() {
     setEelarveViga("");
   }
 
-  // 3. Igal sisse lülitatud eelarvel peab olema limiit
+  // 3. Igal sisse lülitatud valmis eelarvel (Toit, Transport, Meelelahutus) peab olema limiit; ise lisatud võib olla limiteerimata
+  function vajabLimiiti(eelarve) {
+    return eelarve.sees && !eelarve.id.startsWith("oma-") && !(eelarve.limiit > 0);
+  }
   function edasiEelarvetest(e) {
     kerVeani(e);
-    if (limiidid.some(eelarve => !(eelarve.limiit > 0))) {
+    if (eelarved.some(vajabLimiiti)) {
       setEelarveViga(t("vead.eelarve_limiit"));
       return;
     }
@@ -402,7 +405,7 @@ function Alustamine() {
                       disabled={!eelarve.sees}
                       defaultValue={eelarve.limiit === null ? "" : eelarve.limiit.toLocaleString(keel, { useGrouping: false })}
                       onChange={e => muudaEelarvet(eelarve.id, { limiit: loeSumma(e.target.value) })}
-                      aria-invalid={eelarveViga && eelarve.sees && !(eelarve.limiit > 0) ? "true" : "false"}
+                      aria-invalid={eelarveViga && vajabLimiiti(eelarve) ? "true" : "false"}
                     />
                     €
                     {eelarve.sees && <Ikoon nimi="pliiats" suurus={14} />}
@@ -522,7 +525,9 @@ function Alustamine() {
                       <span className="rida-ikoon"><Ikoon nimi={kategooria.ikoon} suurus={20} /></span>
                       <span className="rida-tekst">
                         <span className="vaike">{kategooriaNimi(kategooria, t)}</span>
-                        <span className="alustamine-kategooria-summa">{vormindaSumma(kategooria.limiit, keel)}</span>
+                        <span className="alustamine-kategooria-summa">
+                          {typeof kategooria.limiit === "number" ? vormindaSumma(kategooria.limiit, keel) : t("kategooriad_leht.limiteerimata")}
+                        </span>
                       </span>
                     </div>
                   )}

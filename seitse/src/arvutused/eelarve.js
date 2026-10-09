@@ -100,10 +100,19 @@ export function kulutatudKategoorias(tehingud, kategooriaId, perioodiAlgus, peri
   return umarda(kokku);
 }
 
-// Kui palju on kulutatud üle limiidi; 0, kui limiiti pole ületatud
-// Kontroll: ulePlaani(190, 150) → 40, ulePlaani(210, 350) → 0, ulePlaani(0, 100) → 0
+// Kas kategoorial on limiit (limiteerimata kategoorial limiit: null, see on ainult kulude jälgimiseks)
+// Kontroll: { limiit: 150 } → true, { limiit: 0 } → true, { limiit: null } → false
+export function onLimiit(kategooria) {
+  return typeof kategooria.limiit === "number";
+}
+
+// Kui palju on kulutatud üle limiidi; 0, kui limiiti pole ületatud või limiiti pole (null)
+// Kontroll: ulePlaani(190, 150) → 40, ulePlaani(210, 350) → 0, ulePlaani(0, 100) → 0, ulePlaani(250, null) → 0
 export function ulePlaani(kulutatud, limiit) {
-  return umarda(Math.max((kulutatud || 0) - (limiit || 0), 0));
+  if (typeof limiit !== "number") {
+    return 0;
+  }
+  return umarda(Math.max((kulutatud || 0) - limiit, 0));
 }
 
 // Tehingute järjekord (sort): uuem päev ees, sama päeva sees hiljem lisatud (suurem id) ees
@@ -154,8 +163,8 @@ export function kuludPaevaKaupa(tehingud, arv) {
   return { paevad, kokku: kulud.length };
 }
 
-// Kategooriate limiidid kokku ("Plaanis 940 € kuus")
-// Kontroll näidisandmetest: 350 + 150 + 120 + 120 + 100 + 100 → 940
+// Kategooriate limiidid kokku ("Plaanis 940 € kuus"); limiteerimata (null) annab 0
+// Kontroll näidisandmetest: 350 + 150 + 120 + 120 + 100 + 100 → 940; lisaks limiteerimata Ravi → ikka 940
 export function limiididKokku(kategooriad) {
   let kokku = 0;
   (kategooriad || []).forEach(kategooria => {
@@ -164,12 +173,12 @@ export function limiididKokku(kategooriad) {
   return umarda(kokku);
 }
 
-// Mitu kategooriat on perioodis limiidi piires (kulutatud ≤ limiit)
+// Mitu limiidiga kategooriat on perioodis limiidi piires (kulutatud ≤ limiit); limiteerimata ei loeta
 // Kontroll näidisandmetest: 6 kategooriast ainult Väljas söömine (190 / 150) on üle → 5
 export function kategooriadPiires(kategooriad, tehingud, perioodiAlgus, perioodiLopp) {
   let piires = 0;
-  (kategooriad || []).forEach(kategooria => {
-    if (kulutatudKategoorias(tehingud, kategooria.id, perioodiAlgus, perioodiLopp) <= (kategooria.limiit || 0)) {
+  (kategooriad || []).filter(onLimiit).forEach(kategooria => {
+    if (kulutatudKategoorias(tehingud, kategooria.id, perioodiAlgus, perioodiLopp) <= kategooria.limiit) {
       piires = piires + 1;
     }
   });
@@ -203,14 +212,14 @@ export function viimasedPaevad(tehingud, tana, paevi) {
 // Kategooriate limiidid vaba raha järgi: kui vaba raha on väiksem kui limiidid kokku, vähendatakse kõiki limiite
 // samas proportsioonis (limiit × vaba raha / limiidid kokku, allapoole täiseuroni, et kokku ei ületaks vaba raha)
 // Kontroll: vaba 1265, limiidid 940 → muutusi pole (350, 150, 120, 120, 100, 100)
-// Kontroll: vaba 800, limiidid 940 → 297, 127, 102, 102, 85, 85 (kokku 798 ≤ 800); vaba 0 või vähem → kõik 0
+// Kontroll: vaba 800, limiidid 940 → 297, 127, 102, 102, 85, 85 (kokku 798 ≤ 800); vaba 0 või vähem → kõik 0; limiteerimata jääb null
 export function jaotaLimiidid(kategooriad, vabaRaha) {
   const kokku = limiididKokku(kategooriad);
   if (vabaRaha >= kokku) {
     return kategooriad.map(kategooria => ({ ...kategooria }));
   }
   const osa = vabaRaha > 0 ? vabaRaha / kokku : 0;
-  return kategooriad.map(kategooria => ({ ...kategooria, limiit: Math.floor(kategooria.limiit * osa) }));
+  return kategooriad.map(kategooria => onLimiit(kategooria) ? { ...kategooria, limiit: Math.floor(kategooria.limiit * osa) } : { ...kategooria });
 }
 
 // Kui palju jääb vabast rahast pärast kategooriate limiite eesmärkidele (mitte alla 0)
@@ -362,9 +371,10 @@ export function pohituluStabiilne(kuud) {
 // kategooriaId = muudetav kategooria (uuel null, siis endine limiit 0); kasutamata = praegune kasutamata raha (planeerija.js kasutamataRaha)
 // Kontroll (vaba 1265, limiidid 940, kasutamata 165): toit 350 → 400 → { parast: 115, uleVaba: false } (limiidid 990)
 // Kontroll: uus kategooria 400 → { parast: −235, uleVaba: true } (limiidid 1340 > 1265); toit 350 → 300 → { parast: 215, uleVaba: false }
+// Kontroll: uus limiteerimata (null) → { parast: 165, uleVaba: false }; toit 350 → null → { parast: 515, uleVaba: false }
 export function limiidiMoju(vabaRaha, kategooriad, kasutamata, kategooriaId, uusLimiit) {
   const kategooria = kategooriad.find(k => k.id === kategooriaId);
-  const vahe = (uusLimiit || 0) - (kategooria ? kategooria.limiit : 0);
+  const vahe = (uusLimiit || 0) - ((kategooria && kategooria.limiit) || 0);
   return {
     parast: umarda(kasutamata - vahe),
     uleVaba: limiididKokku(kategooriad) + vahe > vabaRaha
