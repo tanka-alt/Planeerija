@@ -103,9 +103,10 @@ function Eelarve() {
   const limiidiga = kategooriad.filter(onLimiit);
   const viimased = viimasedPaevad(tehingud, tana, 7);
 
-  // Graafik: kogu perioodi päevad (x-telg) ja iga päeva kulud tänaseni (joon kasvab iga päevaga)
-  const perioodiPaevad = paevaKulud(tehingud, algus, lopp).map(paev => paev.kuupaev);
-  const paevaSummad = paevaKulud(tehingud, algus, tana < lopp ? tana : lopp).map(paev => paev.summa);
+  // Graafik: ainult perioodi algusest tänaseni (x-telg ei seisa pooleldi tühjana, iga päevaga tuleb üks päev juurde)
+  const tanaseni = paevaKulud(tehingud, algus, tana < lopp ? tana : lopp);
+  const perioodiPaevad = tanaseni.map(paev => paev.kuupaev);
+  const paevaSummad = tanaseni.map(paev => paev.summa);
 
   // "10. sept – 9. okt"
   const perioodTekst = new Date(algus).toLocaleDateString(keel, { day: "numeric", month: "short" })
@@ -244,7 +245,8 @@ function Eelarve() {
               )}
             </div>
             <div className="veerg eelarve-graafik">
-              {/* Kulud päevade kaupa (disain „Graafiku näidis“): mobiilis kategooriate ja soovituste järel, veebis "Viimased 7 päeva" all */}
+              {/* Kulud päevade kaupa (disain „Graafiku näidis“) perioodi algusest tänaseni: mobiilis kategooriate ja soovituste järel,
+                  veebis "Viimased 7 päeva" all */}
               <Aken pealkiri={t("graafik.kulud")} alapealkiri={perioodTekst}>
                 <KuluGraafik kuupaevad={perioodiPaevad} jooned={[{ id: "kulud", nimi: t("graafik.kulud"), vaartused: paevaSummad }]} silt={t("graafik.kulud_silt", { periood: perioodTekst })} />
               </Aken>

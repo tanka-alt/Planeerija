@@ -2,7 +2,7 @@
 // variant "ala" (Eelarve leht): üks joon ja selle all roosa ala, valitud päeval valge marker ja tumeroosa mull summa ja kuupäevaga
 //   (hiir või puudutus graafikul, klaviatuuril nooled; alguses suurim päev).
 // variant "jooned" (Ülevaade): iga kategooria oma joonena roosa eri heledustes, all legend (nimi ja summa); legendi vajutus tõstab joone esile.
-// kuupaevad = kogu perioodi päevad (x-telg), jooned = [{ id, nimi, vaartused }] (väärtused tänaseni, seega võivad olla lühemad)
+// kuupaevad = x-telje päevad (Ülevaade: kogu periood; Eelarve: algusest tänaseni), jooned = [{ id, nimi, vaartused }] (väärtused tänaseni, seega võivad olla lühemad)
 // Joon ja ala on SVG-s (viewBox 0–100, venib kasti järgi), sildid, marker ja mull on HTML-is (tekst ei veni)
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";

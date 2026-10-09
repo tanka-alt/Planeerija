@@ -4418,56 +4418,67 @@ button.tehingu-rida:focus {
 }
 
 /* ========== 45. PAEVATULBAD ========== */
-/* 7 päeva tulbad: summa kohal, nädalapäev all; tänane tumedam */
+/* 7 päeva tulbad: kolm rida (summad, tulbad, nimed), igas reas 7 võrdset veergu, mis joonduvad üksteise all */
 .tulbad {
   display: flex;
+  flex-direction: column;
   gap: 8px;
-  height: 180px;
   margin: 0;
 }
 
-.tulp {
+.tulbad-rida {
+  display: flex;
+  gap: 8px;
+}
+
+.tulbad-rida > span {
   display: flex;
   flex: 1;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  justify-content: center;
   min-width: 0;
 }
 
+/* Tulpade ala: väga helehallid abijooned (iga veerandi järel) ja alusjoon */
+.tulbad-ala {
+  height: 140px;
+  border-bottom: 1px solid var(--katkendjoon);
+  background: linear-gradient(var(--eraldusjoon) 1px, transparent 1px) 0 0 / 100% 25%;
+}
+
+.tulbad-ala > span {
+  align-items: flex-end;
+}
+
+.tulp-taide {
+  width: 100%;
+  max-width: 36px;
+  border-radius: 10px 10px 4px 4px;
+  background: var(--id-hele);
+}
+
+.tulbad-ala > .tana .tulp-taide {
+  background: var(--id-riba);
+}
+
+/* Summa helehallis kastis (ei ripu õhus) */
 .tulp-summa {
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: var(--taust);
   color: var(--tekst-hall);
   font-size: var(--silt);
   line-height: 16px;
   white-space: nowrap;
 }
 
-.tulp-rada {
-  display: flex;
-  flex: 1;
-  align-items: flex-end;
-  width: 100%;
-  max-width: 36px;
-}
-
-.tulp-taide {
-  width: 100%;
-  border-radius: 10px 10px 4px 4px;
-  background: var(--id-hele);
-}
-
-.tulp.tana .tulp-taide {
-  background: var(--id-riba);
-}
-
-.tulp.tana .tulp-summa,
-.tulp.tana .tulp-nimi {
-  color: var(--tekst-tumedaim);
-  font-weight: 600;
-}
-
 .tulp-nimi {
   color: var(--tekst-hall);
   font-size: var(--silt);
   line-height: 16px;
+}
+
+.tana .tulp-summa,
+.tana .tulp-nimi {
+  color: var(--tekst-tumedaim);
+  font-weight: 600;
 }
