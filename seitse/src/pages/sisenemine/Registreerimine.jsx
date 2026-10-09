@@ -8,6 +8,8 @@ import { epostOnOige } from "../../arvutused/yldine";
 import Sisend from "../../components/Sisend";
 import Nupp from "../../components/Nupp";
 import Ikoon from "../../components/Ikoon";
+import VormiViga from "../../components/VormiViga";
+import { kerVeani } from "../../components/kerVeani";
 
 function Registreerimine() {
   const { t } = useTranslation();
@@ -28,6 +30,7 @@ function Registreerimine() {
   // Kontrollib välju järjest; õnnestumisel loob tühja kasutaja ja viib alustamisele
   function loo(e) {
     e.preventDefault();
+    kerVeani(e);
     setNimiViga("");
     setEpostViga("");
     setParoolViga("");
@@ -84,8 +87,8 @@ function Registreerimine() {
         </div>
 
         <div className="registreerimine-vorm">
-          <Sisend ref={nimiRef} silt={t("vorm.nimi")} viga={nimiViga} />
-          <Sisend ref={epostRef} silt={t("sisselogimine.epost")} tyyp="email" viga={epostViga} />
+          <Sisend ref={nimiRef} silt={t("vorm.nimi")} viga={nimiViga} kohustuslik />
+          <Sisend ref={epostRef} silt={t("sisselogimine.epost")} tyyp="email" viga={epostViga} kohustuslik />
 
           {/* Parool silma nupuga ja nõuded */}
           <div className="registreerimine-parool">
@@ -94,6 +97,7 @@ function Registreerimine() {
               silt={t("sisselogimine.parool")}
               tyyp={paroolNaha ? "text" : "password"}
               viga={paroolViga}
+              kohustuslik
               lopp={
                 <button type="button" className="parooli-nupp" aria-label={t("sisselogimine.naita_parooli")} aria-pressed={paroolNaha} onClick={() => setParoolNaha(!paroolNaha)}>
                   <Ikoon nimi="silm" suurus={20} />
@@ -107,16 +111,18 @@ function Registreerimine() {
 
         {/* Nõustumine: peidetud päris linnuke, nähtav ruut */}
         <label className="registreerimine-noustun">
-          <input type="checkbox" className="peidetud" checked={noustun} onChange={() => setNoustun(!noustun)} />
+          <input type="checkbox" className="peidetud" checked={noustun} onChange={() => setNoustun(!noustun)} aria-invalid={noustunViga ? "true" : "false"} aria-required="true" />
           <span className="registreerimine-ruut" aria-hidden="true">{noustun && <Ikoon nimi="linnuke" suurus={14} />}</span>
           <span>
             {t("registreerimine.noustun")} <b>{t("registreerimine.tingimused")}</b> {t("registreerimine.ja")} <b>{t("registreerimine.privaatsus")}</b>
+            <span className="kohustuslik" aria-hidden="true"> *</span>
           </span>
         </label>
         {noustunViga && <p className="sisend-viga" role="alert"><Ikoon nimi="viga" suurus={16} />{noustunViga}</p>}
 
         <div className="alustamine-vahe"></div>
         <div className="alustamine-nupud">
+          <VormiViga viga={nimiViga || epostViga || paroolViga || noustunViga} />
           <Nupp variant="pohi" type="submit">{t("sisselogimine.loo_konto")}</Nupp>
           <Nupp variant="tekst" to="/sisselogimine">{t("registreerimine.on_konto")}</Nupp>
         </div>

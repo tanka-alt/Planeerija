@@ -7,6 +7,8 @@ import { EelarveContext } from "../context/EelarveContext";
 import { TeadeContext } from "../context/TeadeContext";
 import { loeSumma, isoKuupaev } from "../arvutused/yldine";
 import Sisend from "./Sisend";
+import VormiViga from "./VormiViga";
+import { kerVeani } from "./kerVeani";
 import KuupaevaSisend from "./KuupaevaSisend";
 import Lulitus from "./Lulitus";
 import ValikKaart from "./ValikKaart";
@@ -61,6 +63,7 @@ function LisaTuluallikas({ sulge, allikas }) {
   // Kontrollib välju ja salvestab tuluallika
   function salvesta(e) {
     e.preventDefault();
+    kerVeani(e);
     setNimiViga("");
     setSummaViga("");
     setKuupaevViga("");
@@ -131,7 +134,7 @@ function LisaTuluallikas({ sulge, allikas }) {
   return (
     <form className="tulu-vorm" onSubmit={salvesta} noValidate>
       <Aken>
-        <Sisend ref={nimiRef} silt={t("vorm.nimi")} kohatait={t("tulud.nimi_naide")} vaartus={allikas ? allikas.nimi : ""} viga={nimiViga} />
+        <Sisend ref={nimiRef} silt={t("vorm.nimi")} kohatait={t("tulud.nimi_naide")} vaartus={allikas ? allikas.nimi : ""} viga={nimiViga} kohustuslik />
 
         {/* Tüüp: püsiv või ebaregulaarne */}
         <div className="sisend">
@@ -148,7 +151,7 @@ function LisaTuluallikas({ sulge, allikas }) {
         </div>
 
         <div className="sisend">
-          <Sisend ref={summaRef} silt={t("tulud.summa_neto")} klaviatuur="decimal" kohatait="0,00" lopp="€" vaartus={allikas && allikas.summa ? allikas.summa.toLocaleString(i18n.language, { useGrouping: false }) : ""} viga={summaViga} />
+          <Sisend ref={summaRef} silt={t("tulud.summa_neto")} klaviatuur="decimal" kohatait="0,00" lopp="€" vaartus={allikas && allikas.summa ? allikas.summa.toLocaleString(i18n.language, { useGrouping: false }) : ""} viga={summaViga} kohustuslik />
           <p className="vaike">{t("tulud.summa_selgitus")}</p>
         </div>
 
@@ -189,6 +192,7 @@ function LisaTuluallikas({ sulge, allikas }) {
         </div>
       </Aken>
 
+      <VormiViga viga={nimiViga || summaViga || kuupaevViga} />
       <Nupp variant="pohi" type="submit">{t("tulud.salvesta")}</Nupp>
       {allikas &&
         <Nupp variant="tekst" onClick={kustuta}><Ikoon nimi="kustuta" suurus={18} />{t("tulud.kustuta_tuluallikas")}</Nupp>

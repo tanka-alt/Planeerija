@@ -7,6 +7,8 @@ import { EelarveContext } from "../context/EelarveContext";
 import { loeSumma } from "../arvutused/yldine";
 import Aken from "./Aken";
 import Sisend from "./Sisend";
+import VormiViga from "./VormiViga";
+import { kerVeani } from "./kerVeani";
 import Lulitus from "./Lulitus";
 import Ikoon from "./Ikoon";
 import Nupp from "./Nupp";
@@ -24,6 +26,7 @@ function KaardiVorm({ salvesta }) {
   // Kontrollib välju ja annab kaardi lehele
   function lisa(e) {
     e.preventDefault();
+    kerVeani(e);
     const numbrid = numbridRef.current.value.trim();
     const limiit = tyyp === "krediit" ? loeSumma(limiitRef.current.value) : null;
     setVead({});
@@ -48,7 +51,7 @@ function KaardiVorm({ salvesta }) {
               valikud={[{ vaartus: "deebet", silt: t("kontod.deebet") }, { vaartus: "krediit", silt: t("kontod.krediit") }]} />
           </div>
 
-          <Sisend silt={t("kontod.neli_numbrit")} ref={numbridRef} klaviatuur="numeric" kohatait="5521" viga={vead.numbrid} />
+          <Sisend silt={t("kontod.neli_numbrit")} ref={numbridRef} klaviatuur="numeric" kohatait="5521" viga={vead.numbrid} kohustuslik />
 
           {/* Seotud konto: brauseri valik, nool paremal */}
           <label className="sisend">
@@ -62,7 +65,7 @@ function KaardiVorm({ salvesta }) {
           </label>
 
           {tyyp === "krediit" &&
-            <Sisend silt={t("kontod.limiit")} ref={limiitRef} klaviatuur="decimal" kohatait="1 000" lopp="€" viga={vead.limiit} />
+            <Sisend silt={t("kontod.limiit")} ref={limiitRef} klaviatuur="decimal" kohatait="1 000" lopp="€" viga={vead.limiit} kohustuslik />
           }
         </div>
       </Aken>
@@ -72,6 +75,7 @@ function KaardiVorm({ salvesta }) {
         {t("kontod.kaart_info")}
       </p>
 
+      <VormiViga viga={vead.numbrid || vead.limiit} />
       <Nupp variant="pohi" type="submit">{t("kontod.lisa_kaart")}</Nupp>
     </form>
   )

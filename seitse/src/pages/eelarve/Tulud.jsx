@@ -13,6 +13,7 @@ import Nupp from "../../components/Nupp";
 import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import Sisend from "../../components/Sisend";
+import { kerVeani } from "../../components/kerVeani";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import AlumineLeht from "../../components/AlumineLeht";
 import LisaTuluallikas from "../../components/LisaTuluallikas";
@@ -127,6 +128,7 @@ function Tulud() {
   // Oodatud tulu kinnitamine (3c): summa (eeltäidetud, muudetav) peab olema suurem kui 0, siis lisatakse tulu tehing
   function kinnita(e) {
     e.preventDefault();
+    kerVeani(e);
     const summa = loeSumma(kinnitusSummaRef.current.value);
     if (summa === null || summa <= 0) {
       setKinnitusViga(t("vead.summa_positiivne"));
@@ -306,6 +308,7 @@ function Tulud() {
               vaartus={kinnitatavOlek.summa ? kinnitatavOlek.summa.toLocaleString(keel, { useGrouping: false }) : ""}
               lopp={<>€<Ikoon nimi="pliiats" suurus={16} /></>}
               viga={kinnitusViga}
+              kohustuslik
             />
             <Nupp variant="pohi" type="submit">{t("tulud.jah_laekus")}</Nupp>
             <Nupp variant="tekst" onClick={() => kinnitusSummaRef.current.select()}>{t("tulud.summa_oli_teine")}</Nupp>

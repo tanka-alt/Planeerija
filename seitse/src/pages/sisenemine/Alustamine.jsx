@@ -13,6 +13,8 @@ import PalgapaevaValik from "../../components/PalgapaevaValik";
 import Nupp from "../../components/Nupp";
 import Ikoon from "../../components/Ikoon";
 import Sisend from "../../components/Sisend";
+import VormiViga from "../../components/VormiViga";
+import { kerVeani } from "../../components/kerVeani";
 import Luliti from "../../components/Luliti";
 import Sammunaidik from "../../components/Sammunaidik";
 import ValikKaart from "../../components/ValikKaart";
@@ -117,7 +119,8 @@ function Alustamine() {
   }
 
   // 1. Kontrollib sissetulekut (tühi või 0 → viga nagu disainis 2c)
-  function edasiSissetulekust() {
+  function edasiSissetulekust(e) {
+    kerVeani(e);
     const summa = loeSumma(sissetulekRef.current.value);
     if (summa === null || summa <= 0) {
       setSissetulekViga(t("vead.summa_tyhi"));
@@ -135,7 +138,8 @@ function Alustamine() {
   }
 
   // 2. Igal sisse lülitatud püsikulul peab olema summa
-  function edasiPysikuludest() {
+  function edasiPysikuludest(e) {
+    kerVeani(e);
     if (sees.some(pysikulu => !(pysikulu.summa > 0))) {
       setPysikuluViga(t("vead.pysikulu_summa"));
       return;
@@ -150,7 +154,8 @@ function Alustamine() {
   }
 
   // 3. Igal sisse lülitatud eelarvel peab olema limiit
-  function edasiEelarvetest() {
+  function edasiEelarvetest(e) {
+    kerVeani(e);
     if (limiidid.some(eelarve => !(eelarve.limiit > 0))) {
       setEelarveViga(t("vead.eelarve_limiit"));
       return;
@@ -196,7 +201,8 @@ function Alustamine() {
   }
 
   // 4. Kontrollib sihtsummat (Reis, Kodu, Auto; oma eesmärgi väljad kontrollis juba vorm)
-  function edasiEesmargist() {
+  function edasiEesmargist(e) {
+    kerVeani(e);
     if (eesmarkValik !== "" && eesmarkValik !== "oma") {
       const summa = loeSumma(sihtsummaRef.current.value);
       if (summa === null || summa <= 0) {
@@ -289,6 +295,7 @@ function Alustamine() {
                   kohatait="0"
                   lopp="€"
                   viga={sissetulekViga}
+                  kohustuslik
                 />
               </div>
             </Aken>
@@ -316,6 +323,7 @@ function Alustamine() {
             </Aken>
 
             <div className="alustamine-vahe"></div>
+            <VormiViga viga={sissetulekViga} />
             <Nupp variant="pohi" onClick={edasiSissetulekust}>{t("alustamine.edasi")}</Nupp>
           </>
         }
@@ -341,6 +349,7 @@ function Alustamine() {
                       disabled={!pysikulu.sees}
                       defaultValue={pysikulu.summa === null ? "" : pysikulu.summa.toLocaleString(keel, { useGrouping: false })}
                       onChange={e => muudaPysikulu(pysikulu.id, { summa: loeSumma(e.target.value) })}
+                      aria-invalid={pysikuluViga && pysikulu.sees && !(pysikulu.summa > 0) ? "true" : "false"}
                     />
                     €
                     {pysikulu.sees && <Ikoon nimi="pliiats" suurus={14} />}
@@ -361,6 +370,7 @@ function Alustamine() {
                 <span>{t("alustamine.pysikulud_kokku")}</span>
                 <span className="alustamine-kokku-summa">{vormindaSumma(pysikuludKokku(sees), keel)}</span>
               </div>
+              <VormiViga viga={pysikuluViga} />
               <Nupp variant="pohi" onClick={edasiPysikuludest}>{t("alustamine.edasi")}</Nupp>
             </Aken>
 
@@ -392,6 +402,7 @@ function Alustamine() {
                       disabled={!eelarve.sees}
                       defaultValue={eelarve.limiit === null ? "" : eelarve.limiit.toLocaleString(keel, { useGrouping: false })}
                       onChange={e => muudaEelarvet(eelarve.id, { limiit: loeSumma(e.target.value) })}
+                      aria-invalid={eelarveViga && eelarve.sees && !(eelarve.limiit > 0) ? "true" : "false"}
                     />
                     €
                     {eelarve.sees && <Ikoon nimi="pliiats" suurus={14} />}
@@ -417,6 +428,7 @@ function Alustamine() {
                   ? t("alustamine.eelarved_ule", { vaba: vormindaSumma(vaba, keel) })
                   : t("alustamine.eelarved_jaab", { vaba: vormindaSumma(vaba, keel), summa: vormindaSumma(jaabEesmarkidele(vaba, limiidid), keel) })}
               </p>
+              <VormiViga viga={eelarveViga} />
               <Nupp variant="pohi" onClick={edasiEelarvetest}>{t("alustamine.edasi")}</Nupp>
             </Aken>
 
@@ -459,12 +471,14 @@ function Alustamine() {
                   vaartus={sihtsumma.toLocaleString(keel, { useGrouping: false })}
                   lopp="€"
                   viga={sihtsummaViga}
+                  kohustuslik
                 />
               </Aken>
             }
 
             <div className="alustamine-vahe"></div>
             <div className="alustamine-nupud">
+              <VormiViga viga={sihtsummaViga} />
               <Nupp variant="pohi" onClick={edasiEesmargist}>{t("alustamine.edasi")}</Nupp>
               <Nupp variant="tekst" onClick={jataVahele}>{t("alustamine.jatan_vahele")}</Nupp>
             </div>

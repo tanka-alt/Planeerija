@@ -9,6 +9,7 @@ import { epostOnOige } from "../../arvutused/yldine";
 import { DEMOREZIIM } from "../../seaded";
 import Sisend from "../../components/Sisend";
 import Nupp from "../../components/Nupp";
+import { kerVeani } from "../../components/kerVeani";
 import Ikoon from "../../components/Ikoon";
 import Taepiring from "../../components/Taepiring";
 
@@ -25,6 +26,7 @@ function Parool() {
   // Kontrollib e-posti ja „saadab“ lingi
   function saada(e) {
     e.preventDefault();
+    kerVeani(e);
     const epost = epostRef.current.value.trim();
     if (epost === "") {
       setViga(t("vead.epost_tyhi"));
@@ -54,7 +56,7 @@ function Parool() {
                 <p>{t("parool.tekst")}</p>
               </div>
               <div className="registreerimine-vorm">
-                <Sisend ref={epostRef} silt={t("sisselogimine.epost")} tyyp="email" vaartus={kasutaja.epost} viga={viga} />
+                <Sisend ref={epostRef} silt={t("sisselogimine.epost")} tyyp="email" vaartus={kasutaja.epost} viga={viga} kohustuslik />
               </div>
               <Nupp variant="pohi" type="submit">{t("parool.saada")}</Nupp>
               <Nupp variant="tekst" to="/sisselogimine">{t("parool.tagasi")}</Nupp>

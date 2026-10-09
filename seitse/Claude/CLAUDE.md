@@ -101,6 +101,7 @@ if (summaRef.current.value === "") {
   return;
 }
 ```
+- Kontrolli alguses `kerVeani(e)` (`components/kerVeani.js`): kui pärast kontrolli on vormis (või paneelis) mõni viga (`aria-invalid="true"` või `.sisend-viga`), kerib esimese juurde ja paneb fookuse väljale; vigu pole → ei tee midagi. Nupu kohal `<VormiViga viga={nimiViga || summaViga} />` („Täida või paranda märgitud väli.“; ühe välja vormis, kus viga on kohe nupu kohal, pole vaja). Kohustuslikul väljal tärn: `<Sisend kohustuslik />`, muul väljal `<span className="kohustuslik" aria-hidden="true"> *</span>` + `aria-required="true"`; valikulisel väljal sildis „(valikuline)“, kui see pole muidu selge.
 
 **Andmed:**
 - `fetch().then().then()` stiil. `async/await` ainult siis, kui on mitu üksteisest sõltuvat sammu (näiteks serveris).
@@ -353,7 +354,8 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 | `Aken` | valge sisuplokk: pealkiri (valikuline `alapealkiri`), parem tegevus, valikuline kaarjas sakk | kõikjal | 1 |
 | `FookusAken` | esiletõstetud hall aken bänneri gradiendiga (max 1 ekraanil), valikuline silt, taustal RingiMuster (variant "fookus", disaini 1d järgi). **Eraldi komponent, Bannerit ei sisalda.** Summa rida disaini 1d järgi: `.fookus-rida` (`.fookus-silt` + `.summa-l`, paremal `.fookus-protsent` või `.fookus-parem`), `<Edenemisriba variant="valge" vahepunktid />`, all `.fookus-vaike` vahepunkti tekstiga (`vahepunkt()` failist `arvutused/eesmargid.js`) | onboardingu kokkuvõte, planeerija tulemus | 1 |
 | `Nupp` | variandid: põhi, teisene, tekst, ikoon, lisa (+); `keelatud` → `disabled`, hall tekst ja ikoon. Tulekul-olek: tekst + `<span className="silt-tulekul">` (10px pill, disain 3a) | kõikjal | 1 |
-| `Sisend` | väli koos label'i, € lõpuga ja veateatega; valikuline `ikoon` välja ees (nt `ymbrik`) | vormid, paneelid | 1 |
+| `Sisend` | väli koos label'i, € lõpuga ja veateatega; valikuline `ikoon` välja ees (nt `ymbrik`); `kohustuslik` = tärn sildi järel ja `aria-required` | vormid, paneelid | 1 |
+| `VormiViga` | lühike veateade nupu kohal (punane, keskel, viga-ikoon): „Täida või paranda märgitud väli.“, kui prop `viga` (mõne välja veateade) pole tühi. Koos `kerVeani(e)`-ga (`components/kerVeani.js`: `requestAnimationFrame` järel esimene viga vormist / paneelist / lehelt, `scrollIntoView` keskele, vähendatud liikumisega ilma sujuvuseta, fookus väljale või veateate kohal oleva ploki esimesele valikule) | kõik vormid | 3 |
 | `Lulitus` | segmenteeritud valik (Kulud/Tulud, Kõik/Minu/Ühised, Isiklik/Ühine) | eelarve, eesmärgid, paneelid | 1 |
 | `Pais` | tagasi, pealkiri, parem ikoonnupp | alamlehed | 1 |
 | `TabRiba` | mobiili alumine menüü | kõik sisselogitud lehed | 1 |

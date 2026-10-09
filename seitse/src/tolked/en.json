@@ -26,7 +26,8 @@
   "vorm": {
     "nimi": "Name",
     "summa": "Amount",
-    "kuupaev": "Date"
+    "kuupaev": "Date",
+    "marge_valikuline": "Note (optional)"
   },
   "vead": {
     "summa_tyhi": "Enter an amount so we can put your budget together.",
@@ -53,7 +54,8 @@
     "neli_numbrit": "Enter exactly 4 digits.",
     "summa_arv": "Enter the amount as a number, for example 250.",
     "paroolid_erinevad": "The passwords don’t match.",
-    "eelarve_limiit": "Enter a limit for every budget that is on."
+    "eelarve_limiit": "Enter a limit for every budget that is on.",
+    "vormis": "Fill in or fix the highlighted field."
   },
   "sisselogimine": {
     "pealkiri": "Welcome back",
@@ -247,7 +249,7 @@
     "banner": "Overview banner",
     "banner_tekst": "Image at the top of the Overview. Without an image, a pattern is shown.",
     "salvestatud": "Profile saved.",
-    "telefon": "Phone",
+    "telefon": "Phone (optional)",
     "pilt_pealkiri": "Profile picture",
     "varv": "Colour",
     "varv_tekst": "Instead of a picture, the first letter of your name in this colour.",

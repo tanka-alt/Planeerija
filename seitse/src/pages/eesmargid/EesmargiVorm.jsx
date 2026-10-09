@@ -16,6 +16,8 @@ import Aken from "../../components/Aken";
 import FookusAken from "../../components/FookusAken";
 import Sisend from "../../components/Sisend";
 import Nupp from "../../components/Nupp";
+import VormiViga from "../../components/VormiViga";
+import { kerVeani } from "../../components/kerVeani";
 import Ikoon from "../../components/Ikoon";
 import Silt from "../../components/Silt";
 import Banner from "../../components/Banner";
@@ -153,6 +155,7 @@ function EesmargiVorm({ valmis }) {
   // Kontrollib välju ja salvestab: uus eesmärk või muudatused (Teade, muutmisel "Võta tagasi")
   function salvesta(e) {
     e.preventDefault();
+    kerVeani(e);
     setNimiViga("");
     setSummaViga("");
     setTahtaegViga("");
@@ -204,7 +207,7 @@ function EesmargiVorm({ valmis }) {
         {!valmis && <Pais pealkiri={vana ? t("eesmargivorm.muuda_pealkiri") : t("eesmargivorm.uus_pealkiri")} />}
 
         <Aken>
-          <Sisend ref={nimiRef} silt={t("vorm.nimi")} vaartus={vana ? vana.nimi : otsing.get("nimi") || ""} kohatait={t("eesmargivorm.nimi_naide")} viga={nimiViga} />
+          <Sisend ref={nimiRef} silt={t("vorm.nimi")} vaartus={vana ? vana.nimi : otsing.get("nimi") || ""} kohatait={t("eesmargivorm.nimi_naide")} viga={nimiViga} kohustuslik />
 
           {/* Ikoon: ruudud eesmärgi värvis, valitul tume rõngas ja linnuke; "+" avab kõik ikoonid */}
           <div className="sisend">
@@ -263,7 +266,7 @@ function EesmargiVorm({ valmis }) {
           </div>
 
           <div className="vorm-read">
-            <Sisend silt={t("eesmargivorm.sihtsumma")} klaviatuur="decimal" lopp="€" vaartus={sihtsumma} muuda={setSihtsumma} viga={summaViga} />
+            <Sisend silt={t("eesmargivorm.sihtsumma")} klaviatuur="decimal" lopp="€" vaartus={sihtsumma} muuda={setSihtsumma} viga={summaViga} kohustuslik />
             <KuupaevaSisend silt={t("eesmargivorm.tahtaeg")} vaartus={kehtivTahtaeg} muuda={muudaTahtaega} viga={tahtaegViga} />
           </div>
         </Aken>
@@ -342,6 +345,7 @@ function EesmargiVorm({ valmis }) {
           </div>
         </Aken>
 
+        <VormiViga viga={nimiViga || summaViga || tahtaegViga} />
         <Nupp variant="pohi" type="submit">{vana ? t("eesmargivorm.salvesta") : t("eesmargivorm.loo")}</Nupp>
       </form>
 

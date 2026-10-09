@@ -18,6 +18,8 @@ import PildiNupp from "../../components/PildiNupp";
 import AlumineLeht from "../../components/AlumineLeht";
 import Ikoon from "../../components/Ikoon";
 import Nupp from "../../components/Nupp";
+import VormiViga from "../../components/VormiViga";
+import { kerVeani } from "../../components/kerVeani";
 
 // Identiteedivärvid (sama järjekord nagu eesmärgi vormis)
 const VARVID = ["eukalypt", "roosa", "mauve", "sinine", "lilla", "roheline", "kollane"];
@@ -71,6 +73,7 @@ function Profiil() {
   // Kontrollib välju ja salvestab; Teade „Võta tagasi“ taastab endised väärtused
   function salvesta(e) {
     e.preventDefault();
+    kerVeani(e);
     const nimi = nimiRef.current.value.trim();
     const epost = epostRef.current.value.trim();
     const kood = koodRef.current.value.trim();
@@ -118,8 +121,8 @@ function Profiil() {
       {/* Nimi, e-post ja telefon (valikuline, SMS-kutsete jaoks) */}
       <Aken>
         <div className="profiil-valjad">
-          <Sisend silt={t("vorm.nimi")} ref={nimiRef} vaartus={kasutaja.nimi} viga={vead.nimi} />
-          <Sisend silt={t("sisselogimine.epost")} ref={epostRef} tyyp="email" vaartus={kasutaja.epost} viga={vead.epost} />
+          <Sisend silt={t("vorm.nimi")} ref={nimiRef} vaartus={kasutaja.nimi} viga={vead.nimi} kohustuslik />
+          <Sisend silt={t("sisselogimine.epost")} ref={epostRef} tyyp="email" vaartus={kasutaja.epost} viga={vead.epost} kohustuslik />
           {/* Telefon: suunakood (vaikimisi +372, muudetav) ja number kõrvuti */}
           <div className="profiil-telefon">
             <Sisend silt={t("profiil.suunakood")} ref={koodRef} tyyp="tel" klaviatuur="tel" vaartus={algKood} viga={vead.kood} />
@@ -148,6 +151,7 @@ function Profiil() {
         </div>
       </Aken>
 
+      <VormiViga viga={vead.nimi || vead.epost || vead.kood || vead.telefon} />
       <Nupp variant="pohi" type="submit">{t("yldine.salvesta")}</Nupp>
 
       {/* Pildi aken: värv (esitäht) või pildi üleslaadimine; veebis saab pildi ka alale lohistada */}

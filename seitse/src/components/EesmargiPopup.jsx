@@ -10,6 +10,8 @@ import { TeadeContext } from "../context/TeadeContext";
 import { soovitatudKanne, parastKannet, maxValjakanne, vajabNousolekut, parastValjakannet, onYhine, puudu } from "../arvutused/eesmargid";
 import { loeSumma, protsent, vormindaSumma } from "../arvutused/yldine";
 import Nupp from "./Nupp";
+import VormiViga from "./VormiViga";
+import { kerVeani } from "./kerVeani";
 import Ikoon from "./Ikoon";
 import Edenemisriba from "./Edenemisriba";
 
@@ -82,6 +84,7 @@ function EesmargiPopup({ eesmarkId, sulge, valja, algSumma }) {
   // Kontrollib summat ja teeb kande
   function kinnita(e) {
     e.preventDefault();
+    kerVeani(e);
     setViga("");
 
     const loetud = loeSumma(summaRef.current.value);
@@ -143,7 +146,7 @@ function EesmargiPopup({ eesmarkId, sulge, valja, algSumma }) {
       {/* Summa, kiirvalikud ja konto ühes aknas */}
       <div className="kanne-aken">
         <label className="kanne-plokk">
-          <span className="kanne-silt">{t("vorm.summa")}</span>
+          <span className="kanne-silt">{t("vorm.summa")}<span className="kohustuslik" aria-hidden="true"> *</span></span>
           <span className="kanne-summa">
             <input
               ref={summaRef}
@@ -152,6 +155,7 @@ function EesmargiPopup({ eesmarkId, sulge, valja, algSumma }) {
               defaultValue={summa === null ? "" : summa.toLocaleString(keel, { useGrouping: false })}
               onChange={() => valiSumma(loeSumma(summaRef.current.value), true)}
               aria-invalid={viga ? "true" : "false"}
+              aria-required="true"
             />
             <span className="kanne-euro">€</span>
           </span>
@@ -213,6 +217,7 @@ function EesmargiPopup({ eesmarkId, sulge, valja, algSumma }) {
         <Edenemisriba protsent={protsent(parast.kogutud, eesmark.sihtsumma)} variant="tume" />
       </div>
 
+      <VormiViga viga={viga} />
       <Nupp variant="pohi" type="submit">{nupuTekst}</Nupp>
     </form>
   )

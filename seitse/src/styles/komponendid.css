@@ -313,7 +313,8 @@ input[inputmode="decimal"]:focus::placeholder {
   outline-color: var(--viga);
 }
 
-.sisend-viga {
+.sisend-viga,
+.vormi-viga {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -321,6 +322,17 @@ input[inputmode="decimal"]:focus::placeholder {
   font-size: var(--vaike);
   line-height: var(--vaike-rida);
   font-weight: 500;
+}
+
+/* Vormi veateade nupu juures (VormiViga): keskel */
+.vormi-viga {
+  justify-content: center;
+  text-align: center;
+}
+
+/* Kohustusliku välja tärn sildi järel */
+.kohustuslik {
+  color: var(--tekst-hall);
 }
 
 /* ========== 4. PAIS ========== */

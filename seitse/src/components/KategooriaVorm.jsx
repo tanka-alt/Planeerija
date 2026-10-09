@@ -15,6 +15,8 @@ import Sisend from "./Sisend";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 import IkooniValik from "./IkooniValik";
+import VormiViga from "./VormiViga";
+import { kerVeani } from "./kerVeani";
 import { kategooriaIkoonid } from "../assets/ikoonid";
 
 // Kategooriate joonikoonid (assets/ikoonid.js); vormis on näha üks rida, rea lõpus "+" näitab kõiki
@@ -47,6 +49,7 @@ function KategooriaVorm({ kategooria, ainultLimiit, eelvaateta, salvesta, kustut
   // Kontrollib välju ja annab andmed lehele
   function kinnita(e) {
     e.preventDefault();
+    kerVeani(e);
     setNimiViga("");
     setLimiitViga("");
 
@@ -77,7 +80,7 @@ function KategooriaVorm({ kategooria, ainultLimiit, eelvaateta, salvesta, kustut
       <Aken>
         {!ainultLimiit &&
           <>
-            <Sisend ref={nimiRef} silt={t("vorm.nimi")} vaartus={nimi} kohatait={t("kategooriad_leht.nimi_naide")} viga={nimiViga} />
+            <Sisend ref={nimiRef} silt={t("vorm.nimi")} vaartus={nimi} kohatait={t("kategooriad_leht.nimi_naide")} viga={nimiViga} kohustuslik />
 
             {/* Ikoon: üks rida, lõpus "+" näitab kõiki */}
             <IkooniValik ikoonid={valikud} valitud={ikoon} muuda={setIkoon} silt={t("kategooriad_leht.ikoon")} />
@@ -91,6 +94,7 @@ function KategooriaVorm({ kategooria, ainultLimiit, eelvaateta, salvesta, kustut
           vaartus={limiitTekst}
           muuda={setLimiitTekst}
           viga={limiitViga}
+          kohustuslik
         />
 
         {/* Eelvaade: kasutamata raha enne ja pärast; üle vaba raha pehme hoiatus */}
@@ -112,6 +116,7 @@ function KategooriaVorm({ kategooria, ainultLimiit, eelvaateta, salvesta, kustut
         }
       </Aken>
 
+      <VormiViga viga={nimiViga || limiitViga} />
       <Nupp variant="pohi" type="submit">{kategooria ? t("kategooriad_leht.salvesta") : t("kategooriad_leht.lisa")}</Nupp>
       {kustuta &&
         <Nupp variant="tekst" onClick={kustuta}><Ikoon nimi="kustuta" suurus={18} />{t("kategooriad_leht.kustuta")}</Nupp>

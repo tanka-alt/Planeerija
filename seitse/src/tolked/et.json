@@ -26,7 +26,8 @@
   "vorm": {
     "nimi": "Nimi",
     "summa": "Summa",
-    "kuupaev": "Kuupäev"
+    "kuupaev": "Kuupäev",
+    "marge_valikuline": "Märge (valikuline)"
   },
   "vead": {
     "summa_tyhi": "Sisesta summa, siis saame eelarve kokku panna.",
@@ -53,7 +54,8 @@
     "neli_numbrit": "Sisesta täpselt 4 numbrit.",
     "summa_arv": "Sisesta summa numbrina, näiteks 250.",
     "paroolid_erinevad": "Paroolid ei ole samad.",
-    "eelarve_limiit": "Sisesta limiit igale sisse lülitatud eelarvele."
+    "eelarve_limiit": "Sisesta limiit igale sisse lülitatud eelarvele.",
+    "vormis": "Täida või paranda märgitud väli."
   },
   "sisselogimine": {
     "pealkiri": "Tere tulemast tagasi",
@@ -247,7 +249,7 @@
     "banner": "Ülevaate bänner",
     "banner_tekst": "Pilt Ülevaate ülaosas. Ilma pildita on seal muster.",
     "salvestatud": "Profiil salvestatud.",
-    "telefon": "Telefon",
+    "telefon": "Telefon (valikuline)",
     "pilt_pealkiri": "Profiilipilt",
     "varv": "Värv",
     "varv_tekst": "Pildi asemel on sinu nime esitäht selles värvis.",

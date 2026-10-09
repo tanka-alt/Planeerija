@@ -6,6 +6,8 @@ import { EelarveContext } from "../../context/EelarveContext";
 import { epostOnOige } from "../../arvutused/yldine";
 import Sisend from "../../components/Sisend";
 import Nupp from "../../components/Nupp";
+import VormiViga from "../../components/VormiViga";
+import { kerVeani } from "../../components/kerVeani";
 import Ikoon from "../../components/Ikoon";
 
 function Sisselogimine() {
@@ -23,6 +25,7 @@ function Sisselogimine() {
   // Kontrollib välju; õnnestumisel logib sisse (Kertu andmed) ja suunab Ülevaatele
   function logi(e) {
     e.preventDefault();
+    kerVeani(e);
     setEpostViga("");
     setParoolViga("");
 
@@ -56,7 +59,7 @@ function Sisselogimine() {
             <p className="sisselogimine-tekst">{t("sisselogimine.tekst")}</p>
           </div>
 
-          <Sisend ref={epostRef} silt={t("sisselogimine.epost")} tyyp="email" vaartus={kasutaja.epost} viga={epostViga} />
+          <Sisend ref={epostRef} silt={t("sisselogimine.epost")} tyyp="email" vaartus={kasutaja.epost} viga={epostViga} kohustuslik />
 
           {/* Parool: silma nupp näitab või peidab parooli */}
           <Sisend
@@ -64,6 +67,7 @@ function Sisselogimine() {
             silt={t("sisselogimine.parool")}
             tyyp={paroolNaha ? "text" : "password"}
             viga={paroolViga}
+            kohustuslik
             lopp={
               <button type="button" className="parooli-nupp" aria-label={t("sisselogimine.naita_parooli")} aria-pressed={paroolNaha} onClick={() => setParoolNaha(!paroolNaha)}>
                 <Ikoon nimi="silm" suurus={20} />
@@ -76,6 +80,7 @@ function Sisselogimine() {
             <Nupp variant="tekst" to="/parool">{t("sisselogimine.unustasid")}</Nupp>
           </div>
 
+          <VormiViga viga={epostViga || paroolViga} />
           <Nupp variant="pohi" type="submit">{t("sisselogimine.logi_sisse")}</Nupp>
         </form>
 

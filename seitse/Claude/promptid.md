@@ -126,6 +126,10 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Ikoonide päritolu ja litsentsid README-s (Vite malli asemel lühike projekti kirjeldus; Lucide 10 ikooni tabel + ISC litsents; SVG Repo „Duotone Action Icons“, Carol Liao, CC Attribution)
 - [x] Planeerija vastuse ooteaeg 20 s → 60 s (07.10 Gemini `gemini-3.1-flash-lite` ülekoormatud: 503 „high demand“, vastused 26–33 s; kood, Vercel ja Render olid korras)
 
+### Esitluse tagasiside (09.10)
+
+- [x] P1 Vea juurde kerimine ja kohustuslikud väljad (`kerVeani()` kõigis vormides ja alustamise / planeerija sammudes: esimese vea juurde, fookus väljale; `VormiViga` „Täida või paranda märgitud väli.“ nupu kohal; tärn kohustuslikel väljadel, „(valikuline)“ märkel ja telefonil; alustamise püsikulu ja eelarve rida punase äärisega)
+
 ---
 
 ## Tegemata
@@ -145,10 +149,28 @@ ________
 
 ________
 
-errori puhul peaks viskama lehel sellesse kohta, kus on error
-päris versioonis ei ole assistendi soovitusi
-Vaba eelarve
-lisa kulu on lisa (ülevaates kiirpaneelil ja üleval maybe too much)
-! - hoverda: kirjeldus ülevaates Eelarvete juures, et kui on liiga vähe kategooriaid, võid siit lisada juurde
-(juhendav tekst, mis mida tähendab)
-Eelarve kuude graafikud
+Töö sai esitatud ja kursus lõpetatatud! Aitäh sulle ja su tegijatele. We did it!
+
+Esitluse käigus leidis koolitaja mõned pisivead, mida võiks paranda ja pakkus mõned lahendused, mis teeks süsteemi mugavamaks. See on oluline kasutaja tagasiside, mida tahaksin rakendada, et mugavdada see õpi kontseptsioon erikasutajatele.
+
+### Esitluse tagasiside (09.10)
+
+Järjekord on sama, mis koolitaja tagasisidel. Iga prompti järel peatu ja oota „edasi“.
+
+- [ ] **P2. „Planeerijal on ettepanek“ link uuel kasutajal.** Vercelis, demorežiim sees: registreerimisega loodud uutel kasutajatel olid soovituse kastid olemas, aga neis polnud linki „Planeerijal on ettepanek →“, kuigi Planeerija seadetes oli AI sisse lülitatud. Leia põhjus ja paranda. Kontrolli ka Kertu andmetega, et seal midagi ei muutunud.
+- [ ] **P3. Infomullid ja „Eelarve kategooriad“.**
+  - Heleroosas mullis hüüumärk nende sektsioonide pealkirja juures, mis vajavad tegemist enne teisi tegevusi: „Eelarve kategooriad“, „Lisa kulu“, „Püsikulud“, „Tuluallikad“, „Soovituslik sissemakse“. Hover ja klikk (ka klaviatuuriga) näitab lühikest kirjeldust, milleks see on (nt „Kulu saab lisada ainult eelarve kategooriasse. Kui sobivat pole, loo uus.“). Uus komponent.
+  - Kasutajale „eelarve“ → „eelarve kategooria“ igal pool („Eelarved“ → „Eelarve kategooriad“, „+ Lisa eelarve“ → „+ Lisa eelarve kategooria“, „Kustutatud eelarved“ jne; en „budget category“). Uuenda CLAUDE.md sõnastikku.
+  - „Lisa kulu“ paneelis kategooriate all eraldi valikuline kast: „Ei leia sobivat kategooriat? Loo endale uus.“ + nupp „+ Lisa eelarve kategooria“, mis viib olemasolevale eelarve kategooriate lehele (`/kategooriad`).
+- [ ] **P4. „Muu“, ikoonid ja limiidita eelarve kategooria.**
+  - „Muu“ on alati olemas (ka uuel kasutajal): „Lisa kulu“ paneelis on see kategooriate seas alati viimane, aga eelarve kategooriate nimekirjas (Ülevaade, Eelarve) on nähtav alles siis, kui sinna on perioodis kulu lisatud.
+  - Ikoonid: `kategooriaIkoonid` 18. ikoon `telefon` → mündid (uus joonikoon, päritolu README-sse; püsikulude valikus jääb telefon alles). Avatud ikoonivalikus on kolm rida.
+  - Limiit on valikuline (`KategooriaVorm`): tühi limiit = `limiit: null` ehk limiteerimata. Kategooria ruudul ja real on riba alati täis, roosa nagu graafikus (`.id-roosa` riba), protsenti ega „üle plaani“ pole, summa juures „120 € · Limiteerimata“. Limiteerimata kategooriaid ei arvestata limiitide summas, kasutamata rahas ega Planeerija pakkumistes (R1, R8 kärbe, küsimustega planeerimine). Kõik `arvutused/` funktsioonid saavad `null`-iga hakkama (ei NaN-i), kontrollnäited juurde.
+- [ ] **P5. Kiirtegevuste järjekord.** Ülevaate kiirtegevused: Planeeri, Kanna eesmärki, Lisa kulu, Lisa tulu (enamik kasutab hiljem pangalinki, käsitsi kulude lisamine on väiksema hulga vajadus).
+- [ ] **P6. Eelarve kategooria Planeerija vestlusest.** Kasutaja kirjutab nt „tee eelarve ravile, 200 € kuus“ → Planeerija näitab eelarve kategooria näidist kaardina nagu ostu plaanil (nimi, ikoon, limiit või limiteerimata; mõju kasutamata rahale, hoiatus, kui limiidid läheksid üle vaba raha). „Muuda“ avab eeltäidetud `KategooriaVorm`-i, „Kinnita“ loob kategooria, siis nupp „Vaata eelarvet“ → `/eelarve/:kategooria`. Serveris uus tööriist (arvutus `arvutused/` kaudu), PlaneerijaReeglid.md uus reegel, plaanide ajalukku uus tüüp („Võta tagasi“ kustutab kategooria), TESTID_PLANEERIJA.md uued testid. Renderisse deploy teeb kasutaja.
+- [ ] **P7. Kulude graafikud.** Disain `disain/Graafiku naidis.html` (pakitud fail; aken „Kulud“ + kuu, SVG alagraafik: sujuv joon roosa gradiendiga `#85535C → #C18F97`, ala roosa gradiendiga, horisontaalsed abijooned, y-teljel €, x-teljel päevad, valged markerid tumeroosa äärega, tumeroosa mull summa ja kuupäevaga). Oma SVG komponent (uut teeki ei lisata), arvutused `arvutused/eelarve.js` koos kontrollnäidetega. Kõik graafikud ei tohi olla ühesugused.
+  - Ülevaade, „Eelarve kategooriad“ all: jooksev periood palgapäevast palgapäevani (x-teljel kogu periood, joon kuni tänaseni, iga päevaga tuleb üks päev juurde), iga eelarve kategooria oma joonena. Katsetada roosa tooni eri heledusi või pastelle ja kategooria nime joone juures (legend).
+  - Eelarve leht (Kulud): perioodi päevade kulud kokku nagu disainis; veebis „Viimased 7 päeva“ paneeli all, mobiilis pärast eelarve kategooriaid ja Planeerija soovituse akent.
+  - „Viimased 7 päeva“ → `/tehingud` (Kulud): alati viimase 7 päeva kulude graafik, teistsuguse lahendusega.
+  - Aasta vaade (lüliti graafiku kõrval: vaikimisi jooksev periood, ümber aasta vaatesse, kuni 12 kuud kasutusaja järgi) → HILJEM.md. Lüliti tehakse kohe, aasta valik „Tulekul“ sildiga.
+

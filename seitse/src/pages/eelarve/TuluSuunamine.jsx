@@ -14,6 +14,7 @@ import Aken from "../../components/Aken";
 import Sisend from "../../components/Sisend";
 import Ikoon from "../../components/Ikoon";
 import Nupp from "../../components/Nupp";
+import { kerVeani } from "../../components/kerVeani";
 
 function TuluSuunamine({ tehing }) {
   const { t, i18n } = useTranslation();
@@ -46,7 +47,8 @@ function TuluSuunamine({ tehing }) {
   }
 
   // Suunamine eesmärgile → kinnituse leht (3d)
-  function suuna(eesmark) {
+  function suuna(eesmark, e) {
+    kerVeani(e);
     setViga("");
     const osa = suunatavSumma();
     if (osa === null) {
@@ -85,7 +87,7 @@ function TuluSuunamine({ tehing }) {
               <span className="kanne-kiirvalik-silt">{t("tulud.sisesta_ise")}</span>
             </button>
           </div>
-          {valik === "muu" && <Sisend ref={muuRef} silt={t("vorm.summa")} klaviatuur="decimal" kohatait="0,00" lopp="€" viga={viga} />}
+          {valik === "muu" && <Sisend ref={muuRef} silt={t("vorm.summa")} klaviatuur="decimal" kohatait="0,00" lopp="€" viga={viga} kohustuslik />}
           <p className="vaike">
             {valik === "soovitus"
               ? t("tulud.ylejaanu_summa", { summa: vormindaSumma(umarda(tehing.summa - soovitus), keel) })
@@ -98,7 +100,7 @@ function TuluSuunamine({ tehing }) {
       {valikud.length > 0 &&
         <div className="tulud-suuna-valikud">
           {valikud.map(eesmark =>
-            <button key={eesmark.id} type="button" className="tulud-suuna-valik" onClick={() => suuna(eesmark)}>
+            <button key={eesmark.id} type="button" className="tulud-suuna-valik" onClick={e => suuna(eesmark, e)}>
               <span className={"tulud-suuna-ikoon id-" + eesmark.varv}><Ikoon tyyp="illustratsioon" nimi={eesmark.ikoon} suurus={16} /></span>
               <span className="tulud-suuna-nimi">{eesmark.nimi}</span>
             </button>

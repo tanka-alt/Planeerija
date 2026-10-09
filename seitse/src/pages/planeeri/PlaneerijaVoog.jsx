@@ -15,6 +15,8 @@ import Nupp from "../../components/Nupp";
 import Silt from "../../components/Silt";
 import Ikoon from "../../components/Ikoon";
 import Sisend from "../../components/Sisend";
+import VormiViga from "../../components/VormiViga";
+import { kerVeani } from "../../components/kerVeani";
 import Sammunaidik from "../../components/Sammunaidik";
 import ValikKaart from "../../components/ValikKaart";
 import FookusAken from "../../components/FookusAken";
@@ -113,7 +115,8 @@ function PlaneerijaVoog() {
   }
 
   // 1. Summa peab olema suurem kui 0
-  function edasiSummast() {
+  function edasiSummast(e) {
+    kerVeani(e);
     const loetud = loeSumma(summaRef.current.value);
     if (loetud === null || loetud <= 0) {
       setSummaViga(t("vead.summa_positiivne"));
@@ -125,7 +128,8 @@ function PlaneerijaVoog() {
   }
 
   // 3. Vähemalt üks kategooria peab olema valitud
-  function edasiKategooriatest() {
+  function edasiKategooriatest(e) {
+    kerVeani(e);
     if (valitud.length === 0) {
       setValitudViga(t("vead.kategooria_vali"));
       return;
@@ -240,10 +244,12 @@ function PlaneerijaVoog() {
                 vaartus={summa.toLocaleString(keel, { useGrouping: false })}
                 lopp="€"
                 viga={summaViga}
+                kohustuslik
               />
             </div>
           </Aken>
           <div className="planeerija-vahe"></div>
+          <VormiViga viga={summaViga} />
           <Nupp variant="pohi" onClick={edasiSummast}>{t("alustamine.edasi")}</Nupp>
         </>
       }
@@ -303,6 +309,7 @@ function PlaneerijaVoog() {
           />
           {valitudViga && <p className="sisend-viga" role="alert"><Ikoon nimi="viga" suurus={16} />{valitudViga}</p>}
           <div className="planeerija-vahe"></div>
+          <VormiViga viga={valitudViga} />
           <Nupp variant="pohi" onClick={edasiKategooriatest}>{t("planeerija.edasi_valitud", { count: valitud.length })}</Nupp>
         </>
       }

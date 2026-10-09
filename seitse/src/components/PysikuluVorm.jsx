@@ -8,6 +8,8 @@ import { loeSumma } from "../arvutused/yldine";
 import { pysikuluNimi } from "./pysikuluNimi";
 import Aken from "./Aken";
 import Sisend from "./Sisend";
+import VormiViga from "./VormiViga";
+import { kerVeani } from "./kerVeani";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 import IkooniValik from "./IkooniValik";
@@ -53,6 +55,7 @@ function PysikuluVorm({ pysikulu, salvesta, kustuta }) {
   // Kontrollib välju ja annab andmed lehele
   function kinnita(e) {
     e.preventDefault();
+    kerVeani(e);
     setNimiViga("");
     setSummaViga("");
     setPaevViga("");
@@ -88,18 +91,18 @@ function PysikuluVorm({ pysikulu, salvesta, kustuta }) {
   return (
     <form className="pysikulu-vorm" onSubmit={kinnita} noValidate>
       <Aken>
-        <Sisend ref={nimiRef} silt={t("vorm.nimi")} vaartus={nimi} kohatait={t("pysikulud.nimi_naide")} viga={nimiViga} />
+        <Sisend ref={nimiRef} silt={t("vorm.nimi")} vaartus={nimi} kohatait={t("pysikulud.nimi_naide")} viga={nimiViga} kohustuslik />
 
         {/* Ikoon: üks rida (püsikulu algne ikoon esimesena), lõpus "+" näitab kõiki nagu kategooria vormis */}
         <IkooniValik ikoonid={valikud} valitud={ikoon} muuda={setIkoon} silt={t("pysikulud.ikoon")} nimed="pysikulud.ikoonid." />
         <div className="pysikulu-vorm-read">
-          <Sisend ref={summaRef} silt={t("vorm.summa")} klaviatuur="decimal" lopp="€" vaartus={summa} viga={summaViga} />
+          <Sisend ref={summaRef} silt={t("vorm.summa")} klaviatuur="decimal" lopp="€" vaartus={summa} viga={summaViga} kohustuslik />
 
           {/* Maksepäev: brauseri valik, nool paremal */}
           <label className="sisend">
-            <span className="sisend-silt">{t("pysikulud.maksepaev")}</span>
+            <span className="sisend-silt">{t("pysikulud.maksepaev")}<span className="kohustuslik" aria-hidden="true"> *</span></span>
             <span className={paevViga ? "sisend-vali sisend-vali-viga" : "sisend-vali"}>
-              <select ref={paevRef} defaultValue={algusPaev} aria-invalid={paevViga ? "true" : "false"}>
+              <select ref={paevRef} defaultValue={algusPaev} aria-invalid={paevViga ? "true" : "false"} aria-required="true">
                 {paevPuudub && <option value="" disabled>{t("pysikulud.vali_paev")}</option>}
                 {paevad.map(paev => <option key={paev} value={paev}>{t("pysikulud.maksepaev_valik", { paev })}</option>)}
               </select>
@@ -115,6 +118,7 @@ function PysikuluVorm({ pysikulu, salvesta, kustuta }) {
         </div>
       </Aken>
 
+      <VormiViga viga={nimiViga || summaViga || paevViga} />
       <Nupp variant="pohi" type="submit">{pysikulu ? t("pysikulud.salvesta") : t("pysikulud.lisa")}</Nupp>
       {kustuta &&
         <Nupp variant="tekst" onClick={kustuta}><Ikoon nimi="kustuta" suurus={18} />{t("pysikulud.kustuta")}</Nupp>

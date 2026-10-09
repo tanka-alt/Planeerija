@@ -13,7 +13,9 @@ import ValikKaart from "./ValikKaart";
 import Lulitus from "./Lulitus";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
+import VormiViga from "./VormiViga";
 import { kategooriaNimi } from "./kategooriaNimi";
+import { kerVeani } from "./kerVeani";
 
 function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
   const { t, i18n } = useTranslation();
@@ -49,6 +51,7 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
   // Kontrollib välju ja salvestab tehingu
   function lisa(e) {
     e.preventDefault();
+    kerVeani(e);
     setSummaViga("");
     setKategooriaViga("");
 
@@ -97,9 +100,9 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
       <form className="tehingu-vorm" onSubmit={lisa} noValidate>
         {/* Summa: suur väli keskel */}
         <label className="summa-kaart">
-          <span className="summa-kaart-silt">{t("vorm.summa")}</span>
+          <span className="summa-kaart-silt">{t("vorm.summa")}<span className="kohustuslik" aria-hidden="true"> *</span></span>
           <span className="summa-kaart-vali">
-            <input ref={summaRef} inputMode="decimal" placeholder="0,00" aria-invalid={summaViga ? "true" : "false"} />
+            <input ref={summaRef} inputMode="decimal" placeholder="0,00" aria-invalid={summaViga ? "true" : "false"} aria-required="true" />
             <span className="summa-kaart-euro">€</span>
           </span>
         </label>
@@ -120,7 +123,7 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
         {tyyp === "kulu"
           ? <div className="tehingu-kategooriad">
               <div className="tehingu-kategooriad-pais">
-                <span>{t("tehing.kategooria")}</span>
+                <span>{t("tehing.kategooria")}<span className="kohustuslik" aria-hidden="true"> *</span></span>
                 <span className="vaike">{t("tehing.kategooriaid", { count: kategooriad.length })}</span>
               </div>
               <ValikKaart
@@ -169,10 +172,11 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
           <label className="tehingu-rida">
             <Ikoon nimi="pliiats" suurus={20} />
             <span className="peidetud">{t("tehing.marge")}</span>
-            <input ref={margeRef} className="tehingu-marge" placeholder={t("tehing.marge")} />
+            <input ref={margeRef} className="tehingu-marge" placeholder={t("vorm.marge_valikuline")} />
           </label>
         </div>
 
+        <VormiViga viga={summaViga || kategooriaViga} />
         <Nupp variant="pohi" type="submit">{t("tehing.kinnita")}</Nupp>
       </form>
 

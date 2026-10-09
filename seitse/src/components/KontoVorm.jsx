@@ -8,6 +8,8 @@ import { loeSumma } from "../arvutused/yldine";
 import { vabaVarv } from "../arvutused/eesmargid";
 import Aken from "./Aken";
 import Sisend from "./Sisend";
+import VormiViga from "./VormiViga";
+import { kerVeani } from "./kerVeani";
 import Lulitus from "./Lulitus";
 import Luliti from "./Luliti";
 import Ikoon from "./Ikoon";
@@ -35,6 +37,7 @@ function KontoVorm({ salvesta }) {
   // Kontrollib välju ja annab konto lehele
   function lisa(e) {
     e.preventDefault();
+    kerVeani(e);
     const nimi = nimiRef.current.value.trim();
     const jaakTekst = jaakRef.current.value.trim();
     const jaak = jaakTekst === "" ? 0 : loeSumma(jaakTekst);
@@ -65,7 +68,7 @@ function KontoVorm({ salvesta }) {
     <form className="konto-vorm" onSubmit={lisa} noValidate>
       <Aken>
         <div className="profiil-valjad">
-          <Sisend silt={t("vorm.nimi")} ref={nimiRef} kohatait={t("kontod.nimi_naide")} viga={vead.nimi} />
+          <Sisend silt={t("vorm.nimi")} ref={nimiRef} kohatait={t("kontod.nimi_naide")} viga={vead.nimi} kohustuslik />
 
           {/* Tüüp: pangakonto (pank ja numbrid) või käsitsi (näiteks sularaha) */}
           <div className="sisend">
@@ -85,7 +88,7 @@ function KontoVorm({ salvesta }) {
                   <span className="sisend-lopp"><Ikoon nimi="alla" suurus={18} /></span>
                 </span>
               </label>
-              <Sisend silt={t("kontod.numbrid")} ref={numbridRef} klaviatuur="numeric" kohatait="2210" viga={vead.numbrid} />
+              <Sisend silt={t("kontod.numbrid")} ref={numbridRef} klaviatuur="numeric" kohatait="2210" viga={vead.numbrid} kohustuslik />
             </div>
           }
 
@@ -114,6 +117,7 @@ function KontoVorm({ salvesta }) {
         </div>
       </Aken>
 
+      <VormiViga viga={vead.nimi || vead.numbrid || vead.jaak} />
       <Nupp variant="pohi" type="submit">{t("kontod.lisa_konto")}</Nupp>
     </form>
   )

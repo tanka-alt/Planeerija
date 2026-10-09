@@ -10,6 +10,7 @@ import { vormindaSumma, loeSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import Sisend from "../../components/Sisend";
 import Nupp from "../../components/Nupp";
+import { kerVeani } from "../../components/kerVeani";
 import Taepiring from "../../components/Taepiring";
 
 function Kuumakse({ eesmark, kanna, soovitusegaLehel, children }) {
@@ -44,7 +45,8 @@ function Kuumakse({ eesmark, kanna, soovitusegaLehel, children }) {
   }
 
   // Nupust: soovitus või kirjutatud summa (> 0) kandmise paneeli
-  function kannaValitud() {
+  function kannaValitud(e) {
+    kerVeani(e);
     setViga("");
     if (valik === "soovitus") {
       kanna(soovitus);
@@ -74,7 +76,7 @@ function Kuumakse({ eesmark, kanna, soovitusegaLehel, children }) {
             </button>
           </div>
         }
-        {valik === "muu" && <Sisend ref={muuRef} silt={t("vorm.summa")} klaviatuur="decimal" kohatait="0,00" lopp="€" viga={viga} />}
+        {valik === "muu" && <Sisend ref={muuRef} silt={t("vorm.summa")} klaviatuur="decimal" kohatait="0,00" lopp="€" viga={viga} kohustuslik />}
       </div>
 
       {/* Planeerija kommentaar väikese logoga */}

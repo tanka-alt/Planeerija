@@ -13,6 +13,8 @@ import NimekirjaRida from "../../components/NimekirjaRida";
 import Luliti from "../../components/Luliti";
 import Silt from "../../components/Silt";
 import Nupp from "../../components/Nupp";
+import VormiViga from "../../components/VormiViga";
+import { kerVeani } from "../../components/kerVeani";
 import AlumineLeht from "../../components/AlumineLeht";
 import KinnitusDialoog from "../../components/KinnitusDialoog";
 
@@ -41,6 +43,7 @@ function Turvalisus() {
   // Parooli muutmine: vana pole tühi, uus vähemalt 8 märki ja number (nagu registreerimisel), kordus sama
   function muudaParooli(e) {
     e.preventDefault();
+    kerVeani(e);
     const uus = uusRef.current.value;
     setVead({});
     if (vanaRef.current.value === "") {
@@ -99,12 +102,13 @@ function Turvalisus() {
           <form className="konto-vorm" onSubmit={muudaParooli} noValidate>
             <Aken>
               <div className="profiil-valjad">
-                <Sisend ref={vanaRef} silt={t("turvalisus.vana")} tyyp="password" viga={vead.vana} />
-                <Sisend ref={uusRef} silt={t("turvalisus.uus")} tyyp="password" viga={vead.uus} />
-                <Sisend ref={kordusRef} silt={t("turvalisus.kordus")} tyyp="password" viga={vead.kordus} />
+                <Sisend ref={vanaRef} silt={t("turvalisus.vana")} tyyp="password" viga={vead.vana} kohustuslik />
+                <Sisend ref={uusRef} silt={t("turvalisus.uus")} tyyp="password" viga={vead.uus} kohustuslik />
+                <Sisend ref={kordusRef} silt={t("turvalisus.kordus")} tyyp="password" viga={vead.kordus} kohustuslik />
               </div>
             </Aken>
             <p className="vaike demo-markus">{t("registreerimine.noue_pikkus") + " · " + t("registreerimine.noue_number")}</p>
+            <VormiViga viga={vead.vana || vead.uus || vead.kordus} />
             <Nupp variant="pohi" type="submit">{t("yldine.salvesta")}</Nupp>
           </form>
         }

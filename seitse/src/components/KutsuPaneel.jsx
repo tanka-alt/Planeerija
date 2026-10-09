@@ -11,6 +11,8 @@ import AlumineLeht from "./AlumineLeht";
 import KontaktiValik from "./KontaktiValik";
 import Aken from "./Aken";
 import Sisend from "./Sisend";
+import VormiViga from "./VormiViga";
+import { kerVeani } from "./kerVeani";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
 
@@ -56,6 +58,7 @@ function KutsuPaneel({ avatud, sulge, eesmark }) {
   // E-posti kutse: kontroll, siis kutsutute hulka (mull järgmises vabas värvis)
   function saadaEpost(e) {
     e.preventDefault();
+    kerVeani(e);
     setEpostViga("");
 
     const epost = epostRef.current.value.trim();
@@ -115,7 +118,7 @@ function KutsuPaneel({ avatud, sulge, eesmark }) {
           </Aken>
 
           <Aken>
-            <Sisend ref={epostRef} silt={t("kutse.epostiga")} tyyp="email" klaviatuur="email" kohatait={t("kutse.epost_naide")} ikoon="ymbrik" viga={epostViga} />
+            <Sisend ref={epostRef} silt={t("kutse.epostiga")} tyyp="email" klaviatuur="email" kohatait={t("kutse.epost_naide")} ikoon="ymbrik" viga={epostViga} kohustuslik />
           </Aken>
 
           <p className="kutsu-info">
@@ -123,6 +126,7 @@ function KutsuPaneel({ avatud, sulge, eesmark }) {
             {t("kutse.info")}
           </p>
 
+          <VormiViga viga={epostViga} />
           <Nupp variant="pohi" type="submit">{t("kutse.saada")}</Nupp>
         </form>
       }
