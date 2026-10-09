@@ -10,6 +10,7 @@ import { eesmargiStaatus, onPeatatud } from "../../arvutused/eesmargid";
 import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
+import InfoMull from "../../components/InfoMull";
 import Ikoon from "../../components/Ikoon";
 import Banner from "../../components/Banner";
 import FookusAken from "../../components/FookusAken";
@@ -158,7 +159,7 @@ function Ylevaade() {
 
               {/* Eelarved (kategooriad) ridadena (veebis kahes veerus); päises "+ Lisa eelarve" nagu Eelarve lehel */}
               <div className="ylevaade-eelarved-pais">
-                <p className="ylevaade-alapealkiri">{t("ylevaade.kategooriad")}</p>
+                <p className="ylevaade-alapealkiri pealkiri-infoga">{t("ylevaade.kategooriad")}<InfoMull tekst={t("info.kategooriad")} /></p>
                 <Nupp variant="lisa" onClick={() => setLisaEelarveAvatud(true)}>{t("kategooriad_leht.lisa")}</Nupp>
               </div>
               <div className="ylevaade-kategooriad">

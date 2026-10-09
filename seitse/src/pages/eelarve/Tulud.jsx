@@ -183,6 +183,7 @@ function Tulud() {
           {/* Tuluallikad: päises "+ Lisa tuluallikas"; oodatud rida avab kinnituse akna, teised muutmise (ja kustutamise) paneeli */}
           <Aken
             pealkiri={t("tulud.tuluallikad")}
+            info={t("info.tuluallikad")}
             tegevus={<Nupp variant="lisa" onClick={() => setLisaAvatud(true)}>{t("tulud.lisa_tuluallikas")}</Nupp>}
           >
             <div className="tuluallikad">

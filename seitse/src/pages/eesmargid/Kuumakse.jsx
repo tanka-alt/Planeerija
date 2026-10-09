@@ -61,7 +61,7 @@ function Kuumakse({ eesmark, kanna, soovitusegaLehel, children }) {
   }
 
   return (
-    <Aken pealkiri={t("kuumakse.pealkiri")}>
+    <Aken pealkiri={t("kuumakse.pealkiri")} info={t("info.sissemakse")}>
       {/* Kui palju kanda: soovituslik kuumakse või "Muu" (summa käsitsi). Soovituseta (tähtajata eesmärk) valikut pole, ainult summa väli */}
       <div className="kuumakse-osa">
         {soovitus > 0 &&

@@ -3,6 +3,7 @@
 // algKategooria: kategooria, mis on paneeli avamisel juba valitud (näiteks kategooria detaili lehelt)
 // algTyyp: "kulu" (vaikimisi) või "tulu" (Ülevaate kiirtegevus "Lisa tulu")
 import { useContext, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
 import { TeadeContext } from "../context/TeadeContext";
@@ -13,6 +14,7 @@ import ValikKaart from "./ValikKaart";
 import Lulitus from "./Lulitus";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
+import InfoMull from "./InfoMull";
 import VormiViga from "./VormiViga";
 import { kategooriaNimi } from "./kategooriaNimi";
 import { kerVeani } from "./kerVeani";
@@ -21,6 +23,7 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
   const { t, i18n } = useTranslation();
   const { tana, kategooriad, tuluallikad, kontod, lisaTehing, kustutaTehing } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
+  const navigate = useNavigate();
 
   // Väljad loetakse useRef abil; kulu/tulu, kategooria ja tuluallikas on valikud (olek). "muu" = muu tulu ilma tuluallikata
   const summaRef = useRef();
@@ -123,7 +126,10 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
         {tyyp === "kulu"
           ? <div className="tehingu-kategooriad">
               <div className="tehingu-kategooriad-pais">
-                <span>{t("tehing.kategooria")}<span className="kohustuslik" aria-hidden="true"> *</span></span>
+                <span className="pealkiri-infoga">
+                  <span>{t("tehing.kategooria")}<span className="kohustuslik" aria-hidden="true"> *</span></span>
+                  <InfoMull tekst={t("info.lisa_kulu")} />
+                </span>
                 <span className="vaike">{t("tehing.kategooriaid", { count: kategooriad.length })}</span>
               </div>
               <ValikKaart
@@ -135,6 +141,12 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
                 muuda={setKategooria}
               />
               {kategooriaViga && <p className="sisend-viga" role="alert"><Ikoon nimi="viga" suurus={16} />{kategooriaViga}</p>}
+
+              {/* Sobivat kategooriat pole: uus eelarve kategooria eelarve kategooriate lehel (paneel sulgub) */}
+              <div className="tehingu-uus-kategooria">
+                <p className="vaike">{t("tehing.uus_kategooria_tekst")}</p>
+                <Nupp variant="lisa" onClick={() => { sulgeJaTaasta(); navigate("/kategooriad"); }}>{t("kategooriad_leht.lisa")}</Nupp>
+              </div>
             </div>
           : <div className="tehingu-kategooriad">
               <div className="tehingu-kategooriad-pais">

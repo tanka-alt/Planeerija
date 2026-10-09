@@ -10,6 +10,7 @@ import { periood, paeviPalgapaevani, kulutatudPerioodis, allesPerioodis, kulutat
 import { protsent, vormindaSumma, vormindaKuupaev } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Nupp from "../../components/Nupp";
+import InfoMull from "../../components/InfoMull";
 import Ikoon from "../../components/Ikoon";
 import Lulitus from "../../components/Lulitus";
 import Aken from "../../components/Aken";
@@ -198,7 +199,7 @@ function Eelarve() {
             <div className="veerg eelarve-muu">
               {/* Kategooriad kahes veerus; päises "+ Lisa eelarve" (disain 1c) */}
               <div className="eelarve-kategooriad-pais">
-                <h3>{t("eelarve.kategooriad")}</h3>
+                <h3 className="pealkiri-infoga">{t("eelarve.kategooriad")}<InfoMull tekst={t("info.kategooriad")} /></h3>
                 <Nupp variant="lisa" onClick={() => setLisaAvatud(true)}>{t("kategooriad_leht.lisa")}</Nupp>
               </div>
               <div className="kategooriad-ruudustik">

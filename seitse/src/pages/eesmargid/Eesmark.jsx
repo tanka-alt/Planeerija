@@ -365,7 +365,7 @@ function Eesmark() {
               (soovitus või muu summa, Planeerija kommentaar). Mõlemas R7 info, peatus, assistendi vihje ja kandmise nupp */}
           {eesmark.kogutud > 0
             ? <Kuumakse eesmark={eesmark} kanna={kannaSumma} soovitusegaLehel={Boolean(vihje)}>{lisad}</Kuumakse>
-            : <Aken pealkiri={t("eesmark.soovituslik")}>
+            : <Aken pealkiri={t("eesmark.soovituslik")} info={t("info.sissemakse")}>
                 <div className="eesmark-ruudud">
                   {ruudud.map(ruut =>
                     <div key={ruut.silt} className="eesmark-ruut">

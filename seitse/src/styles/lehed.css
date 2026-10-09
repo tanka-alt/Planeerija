@@ -183,10 +183,13 @@
 }
 
 /* "Kategooriad" pealkiri akende vahel, paremal pliiats */
+/* Kitsal ekraanil läheb pill pealkirja alla (pealkiri ja "!" + "+ Lisa eelarve kategooria" ei mahu kõrvuti) */
 .eelarve-kategooriad-pais {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 12px;
   min-height: 44px;
   padding: 6px 4px 0;
 }
@@ -391,9 +394,10 @@
 /* Eelarved: pealkiri vasakul, väike katkendjoonega "+ Lisa eelarve" pill paremal (nagu Eelarve lehel) */
 .ylevaade-eelarved-pais {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
 }
 
 .ylevaade-eelarved-pais .ylevaade-alapealkiri {

@@ -42,7 +42,8 @@
    39. Kalender
    40. PalgapaevaValik
    41. Laadija (API)
-   42. KontoPakk */
+   42. KontoPakk
+   43. InfoMull */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -2561,6 +2562,29 @@ input[inputmode="decimal"]:focus::placeholder {
   font-weight: 400;
 }
 
+/* Valikuline kast kategooriate all: sobivat pole → "+ Lisa eelarve kategooria" (hall plokk, tekst ja pill) */
+.tehingu-uus-kategooria {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--kiirtegevus);
+}
+
+.tehingu-uus-kategooria .vaike {
+  flex: 1 1 160px;
+  color: var(--tekst);
+}
+
+.tehingu-uus-kategooria .nupp-lisa {
+  height: 40px;
+  padding: 0 16px;
+}
+
 /* Konto, kuupäev, märge: valge aken, read 56px, vahel eraldusjoon */
 .tehingu-read {
   display: flex;
@@ -4098,4 +4122,75 @@ button.tehingu-rida:focus {
   .konto-kaart {
     transition: none;
   }
+}
+
+/* ========== 43. INFOMULL ========== */
+/* Heleroosa ring hüüumärgiga pealkirja järel (värvid .id-roosa muutujatest); puuteala 44px ::after abil */
+.info-mull {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+}
+
+.info-mull-nupp {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--id-pind);
+  color: var(--id-tume);
+  font-family: var(--font-pealkiri);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.info-mull-nupp::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+}
+
+.info-mull-nupp:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+/* Selgitus mulli all valges kastis; vasak serv (left) arvutatakse nii, et kast mahub ekraanile */
+.info-mull-tekst {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  z-index: 20;
+  width: min(280px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--aken);
+  box-shadow: var(--vari-aken), 0 0 0 1px var(--eraldusjoon);
+  color: var(--tekst);
+  font-family: var(--font-tekst);
+  font-size: var(--vaike);
+  font-weight: 400;
+  line-height: var(--vaike-rida);
+  text-align: left;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.info-mull-tekst.avatud {
+  display: block;
+}
+
+/* Pealkiri ja mull ühel real */
+.pealkiri-infoga {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }

@@ -12,6 +12,7 @@ import NimekirjaRida from "./NimekirjaRida";
 import AlumineLeht from "./AlumineLeht";
 import PysikuluVorm from "./PysikuluVorm";
 import Nupp from "./Nupp";
+import InfoMull from "./InfoMull";
 
 function PysikuludNimekiri({ pealkiri }) {
   const { t, i18n } = useTranslation();
@@ -56,7 +57,7 @@ function PysikuludNimekiri({ pealkiri }) {
       {/* Eelarve lehel: päis pealkirja ja katkendjoonega "+ Lisa püsikulu" pilliga */}
       {pealkiri &&
         <div className="eelarve-kategooriad-pais">
-          <h3>{pealkiri}</h3>
+          <h3 className="pealkiri-infoga">{pealkiri}<InfoMull tekst={t("info.pysikulud")} /></h3>
           <Nupp variant="lisa" onClick={() => setLisaAvatud(true)}>{t("pysikulud.lisa")}</Nupp>
         </div>
       }
