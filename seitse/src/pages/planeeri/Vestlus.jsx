@@ -65,15 +65,16 @@ function Vestlus() {
     return soovituseTekst(osa, t, vormindaSumma, keel, nimiIdJargi);
   }
 
-  // Planeerija sõnum soovituse kohta (lingist "Planeerijal on ettepanek"): põhjendus ja selle all alati soovituse kaart
-  // (kinnitatav muudatus: read ja Kinnita; muidu soovituse enda nupud, nt R2 "Selge" / "Vaata kategooriat")
+  // Planeerija sõnum soovituse kohta (lingist "Planeerijal on ettepanek" või halli kasti "Vaatame koos"): ainult soovituse kaart,
+  // põhjendus on kaardi "Miks?" all kohe lahti (lahtiMiks). Kinnitatav muudatus: read ja Kinnita; muidu soovituse enda nupud
   function soovituseSonum(soovitus) {
     return {
       kes: "planeerija",
-      tekst: tekst(soovitus.pohjendus) || tekst(soovitus.tekst),
+      tekst: "",
       kiirvastused: [],
       muudatus: { tyyp: "soovitus", id: soovitus.id },
-      muudatuseOlek: "eelvaade"
+      muudatuseOlek: "eelvaade",
+      lahtiMiks: true
     };
   }
 
@@ -166,8 +167,8 @@ function Vestlus() {
     return kusimus;
   }
 
-  // Halli kasti nupp: eelvaade (R1, R7) → soovitus vestlusesse kaardina (read, Kinnita) ja kast kaob; kinnita (R3, R4, "Tee limiteerimata")
-  // → kohe, Teade + "Võta tagasi"; peitmine ("Hiljem", "Selge") või teisele lehele ("Vaata kategooriat")
+  // Halli kasti nupp (soovituse esimene tegevus, mis pole peitmine): eelvaade (R1, R7) → soovitus vestlusesse kaardina (read, Kinnita)
+  // ja kast kaob; kinnita (R3, R4, "Tee limiteerimata") → kohe, Teade + "Võta tagasi"; teisele lehele ("Vaata kategooriat")
   function kastiTegevus(soovitus, valik) {
     if (valik.tyyp === "eelvaade") {
       lisaSonum(soovituseSonum(soovitus));
@@ -181,9 +182,7 @@ function Vestlus() {
       navigate(valik.aadress);
     }
   }
-  function kastiNupp(valik) {
-    return valik ? { silt: tekst({ voti: valik.voti, muutujad: valik.muutujad || {} }), onClick: () => kastiTegevus(kastiSoovitus, valik) } : null;
-  }
+  const kastiValik = kastiSoovitus ? kastiSoovitus.tegevused.find(valik => !valik.peidaKuni) : null;
 
   // Soovituse enda nupp (muudatuseta soovitus): peitmine ("Selge", "Hiljem") või teisele lehele ("Vaata kategooriat")
   function tegevus(sonum, soovitus, valik) {
@@ -340,13 +339,18 @@ function Vestlus() {
     // Muudatuseta soovitus (R2): soovituse enda nupud (Planeeri lehe kaardiga sama)
     if (!soovitus.muudatused) {
       const nupp = valik => valik ? { silt: tekst({ voti: valik.voti, muutujad: valik.muutujad || {} }), onClick: () => tegevus(sonum, soovitus, valik) } : null;
-      return <SoovitusKaart tekst={tekst(soovitus.tekst)} pohi={nupp(soovitus.tegevused[0])} teine={nupp(soovitus.tegevused[1])} />
+      return (
+        <SoovitusKaart tekst={tekst(soovitus.tekst)} miks={tekst(soovitus.pohjendus)} algMiksAvatud={Boolean(sonum.lahtiMiks)}
+          pohi={nupp(soovitus.tegevused[0])} teine={nupp(soovitus.tegevused[1])} />
+      )
     }
     const kaart = { tekst: tekst(soovitus.tekst), read: eelvaateRead(soovitus, nimiIdJargi, eesmargid), kokkuvote: null };
     return (
       <SoovitusKaart
         olek={kaart.read.length > 0 ? "eelvaade" : "soovitus"}
         tekst={kaart.tekst}
+        miks={tekst(soovitus.pohjendus)}
+        algMiksAvatud={Boolean(sonum.lahtiMiks)}
         read={kaart.read}
         kokkuvote={kaart.kokkuvote}
         pohi={{ silt: t("soovitus.kinnita"), onClick: () => kinnita(sonum, soovitus) }}
@@ -417,17 +421,19 @@ function Vestlus() {
 
       <div className="vestlus-sonumid" aria-live="polite">
         {/* Tervitus ja nupud, siis sõnumid; muudatuse ettepanek (reeglikihi soovitus või R8) kaardina sõnumi all */}
-        {/* Planeeri tabist: kompaktne hall kast "Planeerija soovitab" (valge kaart: tekst, Miks?, nupud), selle all algab vestlus */}
+        {/* Planeeri tabist: kompaktne hall kast "Planeerija soovitab": valges kaardis tekst ja paremal üks hall nupp (peitmise nuppe
+            ega "Miks?" pole, need on lingi vaates), selle all algab vestlus */}
         {kastiSoovitus &&
           <section className="vestlus-soovitus" aria-label={t("soovitus.assistent_soovitab")}>
             <p className="vestlus-soovitus-pais"><Taepiring suurus={20} />{t("soovitus.assistent_soovitab")}</p>
-            <SoovitusKaart
-              paiseta
-              tekst={tekst(kastiSoovitus.tekst)}
-              miks={tekst(kastiSoovitus.pohjendus)}
-              pohi={kastiNupp(kastiSoovitus.tegevused[0])}
-              teine={kastiNupp(kastiSoovitus.tegevused[1])}
-            />
+            <div className="vestlus-soovitus-kaart">
+              <p>{tekst(kastiSoovitus.tekst)}</p>
+              {kastiValik &&
+                <Nupp variant="teisene" onClick={() => kastiTegevus(kastiSoovitus, kastiValik)}>
+                  {tekst({ voti: kastiValik.voti, muutujad: kastiValik.muutujad || {} })}
+                </Nupp>
+              }
+            </div>
           </section>
         }
         {!tervituseta && <VestluseSonum sonum={tervitus} vali={saada} />}

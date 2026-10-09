@@ -541,15 +541,49 @@
   font-weight: 600;
 }
 
-.vestlus-soovitus .soovitus-kaart {
-  gap: 8px;
+/* Valge kaart: tekst ja üks hall nupp; mobiilis nupp teksti all paremal, veebis samal real paremal (tekst murdub oma veerus) */
+.vestlus-soovitus-kaart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   padding: 14px 16px;
-  box-shadow: none;
+  border-radius: 16px;
+  background: var(--aken);
 }
 
-.vestlus-soovitus .soovitus-tekst {
+.vestlus-soovitus-kaart p {
+  color: var(--tekst-tumedaim);
   font-size: 14px;
   line-height: 20px;
+  text-wrap: pretty;
+}
+
+.vestlus-soovitus-kaart .nupp-teisene {
+  flex: none;
+  align-self: flex-end;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: var(--kiirtegevus);
+  box-shadow: none;
+  font-size: 14px;
+}
+
+@media (min-width: 1024px) {
+  .vestlus-soovitus-kaart {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .vestlus-soovitus-kaart p {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .vestlus-soovitus-kaart .nupp-teisene {
+    align-self: center;
+  }
 }
 
 .vestlus-kasutaja {

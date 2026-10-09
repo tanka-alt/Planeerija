@@ -28,7 +28,7 @@ function VestluseSonum({ sonum, vali, proovi, children }) {
       <Taepiring suurus={28} />
       <div className="vestlus-planeerija-sisu">
         {/* Vastus (või tervitus), viga koos "Proovi uuesti" või internetita */}
-        {!sonum.olek && <p className="vestlus-mull">{sonum.tekst}</p>}
+        {!sonum.olek && sonum.tekst && <p className="vestlus-mull">{sonum.tekst}</p>}
         {sonum.olek === "viga" &&
           <>
             <p className="vestlus-mull">{t("vestlus.viga")}</p>

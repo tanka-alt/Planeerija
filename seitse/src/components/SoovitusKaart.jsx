@@ -69,7 +69,7 @@ function SoovitusKaart({ id, olek = "soovitus", pealkiri, tekst, miks, algMiksAv
       {summad && kokkuvote && <p className="soovitus-kokkuvote">{kokkuvote}</p>}
 
       {/* "Miks?": põhjendus avaneb ja sulgub (aria-expanded ütleb ekraanilugejale, kas on lahti) */}
-      {olek === "soovitus" && miks &&
+      {(olek === "soovitus" || olek === "eelvaade") && miks &&
         <>
           <button type="button" className="soovitus-miks" aria-expanded={miksAvatud} onClick={() => setMiksAvatud(!miksAvatud)}>
             {t("soovitus.miks")}
