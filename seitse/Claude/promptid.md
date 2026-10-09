@@ -135,6 +135,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] R1 tõste katab ka palgapäevani jäänud päevad (vaja = ületus + päevakulu × jäänud päevad; doonor annab ainult seda, mida ise palgapäevani ei vaja; kasutamata rahast mitte üle kasutamata raha; tekst „… et jätkuks ka palgapäevani?“, põhjenduses arvutus; Kertu demo nüüd Riided 100 → 0, Väljas söömine 150 → 250)
 - [x] P5 Kiirtegevuste järjekord (Ülevaade: Planeeri, Kanna eesmärki, Lisa kulu, Lisa tulu)
 - [x] Planeerija kaks vaadet (kasutaja leitud segadus 09.10): Planeeri tab (AI sees) avab vestluse tervituse ja valmisküsimustega (`/planeeri` → `/planeeri/vestlus`); link „Planeerijal on ettepanek“ avab vestluse ainult selle soovituse kaardiga (põhjendus, nupud, ka R2 „Selge“ / „Vaata kategooriat“), lisaküsimusega läheb serverisse kaasa, millise ettepaneku kohta küsitakse; seaded vestluse „…“ menüüs; vana Planeeri leht AI väljas ja demo olekutes. Planeeri tabis lisaks üleval kompaktne hall kast „Planeerija soovitab“ (üks juhuslik ettepanek valges kaardis, selle all tervitus)
+- [x] P7 Kulude graafikud (oma SVG, uut teeki pole; `paevaKulud()`, `kogunev()`, `graafikuSkaala()`): Eelarve „Kulud päevade kaupa“ alagraafik nagu disainis (mull ja marker, mobiilis kategooriate järel, veebis 7 päeva all), Ülevaade „Kulud kategooriate kaupa“ kogunevad jooned roosa heledustes legendiga, `/tehingud` 7 päeva tulbad; lüliti „Jooksev periood“ / „Aasta“ Tulekul (HILJEM.md)
 - [x] P6 Eelarve kategooria Planeerija vestlusest (R9: serveris `loo_eelarve`, arvutus `uueKategooriaMoju()`; kaart limiidi, kasutamata raha ja hoiatusega, „Kinnita“ / „Muuda“ (eeltäidetud vorm), „Vaata eelarvet“; limiidi küsimine ja nime mälu; plaan „Uus eelarve kategooria“, „Võta tagasi“; TESTID_PLANEERIJA.md 28–32 ✓; Renderisse deploy teeb kasutaja)
 
 ---
@@ -164,9 +165,4 @@ Esitluse käigus leidis koolitaja mõned pisivead, mida võiks paranda ja pakkus
 
 Järjekord on sama, mis koolitaja tagasisidel. Iga prompti järel peatu ja oota „edasi“.
 
-- [ ] **P7. Kulude graafikud.** Disain `disain/Graafiku naidis.html` (pakitud fail; aken „Kulud“ + kuu, SVG alagraafik: sujuv joon roosa gradiendiga `#85535C → #C18F97`, ala roosa gradiendiga, horisontaalsed abijooned, y-teljel €, x-teljel päevad, valged markerid tumeroosa äärega, tumeroosa mull summa ja kuupäevaga). Oma SVG komponent (uut teeki ei lisata), arvutused `arvutused/eelarve.js` koos kontrollnäidetega. Kõik graafikud ei tohi olla ühesugused.
-  - Ülevaade, „Eelarve kategooriad“ all: jooksev periood palgapäevast palgapäevani (x-teljel kogu periood, joon kuni tänaseni, iga päevaga tuleb üks päev juurde), iga eelarve kategooria oma joonena. Katsetada roosa tooni eri heledusi või pastelle ja kategooria nime joone juures (legend).
-  - Eelarve leht (Kulud): perioodi päevade kulud kokku nagu disainis; veebis „Viimased 7 päeva“ paneeli all, mobiilis pärast eelarve kategooriaid ja Planeerija soovituse akent.
-  - „Viimased 7 päeva“ → `/tehingud` (Kulud): alati viimase 7 päeva kulude graafik, teistsuguse lahendusega.
-  - Aasta vaade (lüliti graafiku kõrval: vaikimisi jooksev periood, ümber aasta vaatesse, kuni 12 kuud kasutusaja järgi) → HILJEM.md. Lüliti tehakse kohe, aasta valik „Tulekul“ sildiga.
 

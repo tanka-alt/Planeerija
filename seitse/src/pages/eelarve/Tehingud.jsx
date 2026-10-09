@@ -1,14 +1,16 @@
 // Tehingud.jsx – kõik kulud päevade kaupa (Eelarve "Viimased 7 päeva" lingist, aadress /tehingud): iga päev oma aknas,
-// päeva summa ja tehingud (kategooria ikoon, märge, kategooria, summa), uuemad ees. "Vaata veel" näitab järgmised 10 tehingut
+// päeva summa ja tehingud (kategooria ikoon, märge, kategooria, summa), uuemad ees. "Vaata veel" näitab järgmised 10 tehingut.
+// Üleval viimase 7 päeva kulud tulpadena (PaevaTulbad)
 import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
-import { kuludPaevaKaupa } from "../../arvutused/eelarve";
+import { kuludPaevaKaupa, viimasedPaevad } from "../../arvutused/eelarve";
 import { vormindaSumma } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
 import NimekirjaRida from "../../components/NimekirjaRida";
+import PaevaTulbad from "../../components/PaevaTulbad";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
 
 // Mitu tehingut korraga juurde tuleb
@@ -23,6 +25,9 @@ function Tehingud() {
   const [arv, setArv] = useState(SAMM);
   const { paevad, kokku } = kuludPaevaKaupa(tehingud, arv);
 
+  // Viimased 7 päeva tulpadeks: vanem ees (viimasedPaevad annab täna ees)
+  const nadal = viimasedPaevad(tehingud, tana, 7);
+
   // Päeva pealkiri: "Täna, 23. september" või "teisipäev, 22. september"
   function paevaNimi(kuupaev) {
     if (kuupaev === tana) {
@@ -34,6 +39,11 @@ function Tehingud() {
   return (
     <div className="leht">
       <Pais pealkiri={t("tehingud.pealkiri")} />
+
+      {/* Viimase 7 päeva kulud tulpadena (alati 7 päeva tänaseni) */}
+      <Aken pealkiri={t("eelarve.viimased_paevad", { count: 7 })} alapealkiri={t("eelarve.kokku", { summa: vormindaSumma(Math.round(nadal.kokku), keel) })}>
+        <PaevaTulbad paevad={nadal.paevad.slice().reverse()} tana={tana} silt={t("graafik.nadal_silt")} />
+      </Aken>
 
       {paevad.length === 0 && <p className="vaike">{t("tehingud.tyhi")}</p>}
 

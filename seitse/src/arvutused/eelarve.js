@@ -380,3 +380,47 @@ export function limiidiMoju(vabaRaha, kategooriad, kasutamata, kategooriaId, uus
     uleVaba: limiididKokku(kategooriad) + vahe > vabaRaha
   };
 }
+
+// Graafik: kulud iga päeva kohta perioodi algusest kuni "kuni" päevani (k.a), ka kuludeta päevad (0); kategooriaId puudub = kõik kulud.
+// Uuem lõpus (vasakult paremale). Kontroll näidisandmetest (algus 2026-09-10, kuni 2026-09-23): 14 päeva, kokku 540;
+//   viimased 7 (17.–23.09): 34, 55, 67, 17, 41, 22, 27 (nagu viimasedPaevad, aga vastupidi)
+export function paevaKulud(tehingud, algus, kuni, kategooriaId) {
+  const paevMs = 24 * 60 * 60 * 1000;
+  const algusMs = Date.parse(algus + "T00:00:00Z");
+  const paevi = Math.round((Date.parse(kuni + "T00:00:00Z") - algusMs) / paevMs) + 1;
+  const paevad = [];
+  for (let i = 0; i < paevi; i++) {
+    const kuupaev = new Date(algusMs + i * paevMs).toISOString().slice(0, 10);
+    let summa = 0;
+    (tehingud || []).forEach(tehing => {
+      if (tehing.tyyp === "kulu" && tehing.kuupaev === kuupaev && (!kategooriaId || tehing.kategooria === kategooriaId)) {
+        summa = summa + (tehing.summa || 0);
+      }
+    });
+    paevad.push({ kuupaev, summa: umarda(summa) });
+  }
+  return paevad;
+}
+
+// Kogunev summa päevade kaupa (iga päev = see päev + kõik eelmised): kategooria joon Ülevaate graafikul
+// Kontroll: [10, 0, 25, 5] → [10, 10, 35, 40]; [] → []
+export function kogunev(summad) {
+  let kokku = 0;
+  return summad.map(summa => {
+    kokku = umarda(kokku + summa);
+    return kokku;
+  });
+}
+
+// Graafiku y-telg: 3 võrdset sammu, samm on "ilus" täisarv (1, 2, 5 × 10ⁿ, alates kümnetest ka 2,5 × 10ⁿ, nt 25, 250), et kõrgeim punkt
+// mahuks (max = samm × 3). Kontroll: 67 → { samm: 25, max: 75 }; 2350 → { samm: 1000, max: 3000 }; 190 → { samm: 100, max: 300 };
+//   7 → { samm: 5, max: 15 }; 0 → { samm: 10, max: 30 }
+export function graafikuSkaala(suurim) {
+  if (!(suurim > 0)) {
+    return { samm: 10, max: 30 };
+  }
+  const tase = Math.max(Math.pow(10, Math.floor(Math.log10(suurim / 3))), 1);
+  const kordajad = tase >= 10 ? [1, 2, 2.5, 5, 10] : [1, 2, 5, 10];
+  const samm = kordajad.map(kordaja => kordaja * tase).find(voimalik => voimalik * 3 >= suurim);
+  return { samm, max: samm * 3 };
+}

@@ -43,7 +43,9 @@
    40. PalgapaevaValik
    41. Laadija (API)
    42. KontoPakk
-   43. InfoMull */
+   43. InfoMull
+   44. KuluGraafik
+   45. PaevaTulbad */
 
 /* ========== 1. AKEN ========== */
 .aken {
@@ -733,6 +735,12 @@ input[inputmode="decimal"]:focus::placeholder {
   background: var(--valitud-segment);
   box-shadow: var(--vari-segment);
   color: var(--tekst-tumedaim);
+}
+
+/* Keelatud valik (nt aasta vaade „Tulekul“): hall tekst, ei saa vajutada */
+.lulitus-valik:disabled {
+  color: var(--tekst-hall);
+  cursor: default;
 }
 
 /* Fookus segmendi sees: segmendid on kõrvuti, väljapoole jääv rõngas läheks naabri peale */
@@ -4211,4 +4219,255 @@ button.tehingu-rida:focus {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+/* ========== 44. KULUGRAAFIK ========== */
+/* Joongraafik (disain „Graafiku näidis“): vasakul y-telje summad, paremal joonis; värvid .id-roosa muutujatest */
+.graafik {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+/* Vaate lüliti (jooksev periood / aasta): väike, vasakul, hallil rööpal (graafik on valges aknas) */
+.graafik .lulitus {
+  align-self: flex-start;
+  height: 40px;
+  background: var(--taust);
+}
+
+.graafik .lulitus-valik {
+  padding: 0 14px;
+  font-size: var(--vaike);
+}
+
+.graafik-sisu {
+  display: flex;
+  gap: 8px;
+  height: 180px;
+  padding: 8px 0;
+}
+
+/* y-telje sildid: paremale joondatud, iga silt oma abijoone kõrgusel */
+.graafik-y {
+  position: relative;
+  flex: none;
+  width: 52px;
+}
+
+.graafik-y span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  color: var(--tekst-hall);
+  font-size: var(--silt);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Joonis: SVG venib kogu kasti peale, jooned jäävad sama paksuks (vector-effect) */
+.graafik-joonis {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  touch-action: pan-y;
+}
+
+.graafik-joonis:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.graafik-joonis svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.graafik-abijoon,
+.graafik-alus {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.graafik-abijoon {
+  stroke: var(--eraldusjoon);
+}
+
+.graafik-alus {
+  stroke: var(--katkendjoon);
+}
+
+.graafik-joon {
+  fill: none;
+  stroke: var(--id-joon);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.graafik-joon.esile {
+  stroke: var(--id-tume);
+  stroke-width: 3;
+}
+
+/* Valitud päev: valge marker tumeroosa äärega ja heleda halooga */
+.graafik-marker {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid var(--id-tume);
+  border-radius: 50%;
+  background: var(--aken);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--aken) 60%, transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Mull summa ja kuupäevaga markeri kohal (ülal olles all) */
+.graafik-mull {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--id-tume);
+  color: var(--aken);
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 14px));
+  pointer-events: none;
+}
+
+.graafik-mull.all {
+  transform: translate(-50%, 14px);
+}
+
+.graafik-mull strong {
+  font-family: var(--font-pealkiri);
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* x-telje sildid päevade all (vasakul y-telje laiune vahe) */
+.graafik-x {
+  position: relative;
+  height: 16px;
+  margin-left: 60px;
+}
+
+.graafik-x span {
+  position: absolute;
+  transform: translateX(-50%);
+  color: var(--tekst-hall);
+  font-size: var(--silt);
+  line-height: 16px;
+}
+
+/* Legend (kategooriate jooned): nupud, toon, nimi ja summa; vajutus tõstab joone esile */
+.graafik-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.graafik-legend button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 18px;
+  background: var(--taust);
+  color: var(--tekst);
+  font: inherit;
+  font-size: var(--vaike);
+  cursor: pointer;
+}
+
+.graafik-legend button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--ikoon);
+}
+
+.graafik-legend button:focus-visible {
+  outline: 2px solid var(--ikoon);
+  outline-offset: 2px;
+}
+
+.graafik-legend-toon {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--id-joon);
+}
+
+@media (min-width: 1024px) {
+  .graafik-sisu {
+    height: 220px;
+  }
+}
+
+/* ========== 45. PAEVATULBAD ========== */
+/* 7 päeva tulbad: summa kohal, nädalapäev all; tänane tumedam */
+.tulbad {
+  display: flex;
+  gap: 8px;
+  height: 180px;
+  margin: 0;
+}
+
+.tulp {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tulp-summa {
+  color: var(--tekst-hall);
+  font-size: var(--silt);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.tulp-rada {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 36px;
+}
+
+.tulp-taide {
+  width: 100%;
+  border-radius: 10px 10px 4px 4px;
+  background: var(--id-hele);
+}
+
+.tulp.tana .tulp-taide {
+  background: var(--id-riba);
+}
+
+.tulp.tana .tulp-summa,
+.tulp.tana .tulp-nimi {
+  color: var(--tekst-tumedaim);
+  font-weight: 600;
+}
+
+.tulp-nimi {
+  color: var(--tekst-hall);
+  font-size: var(--silt);
+  line-height: 16px;
 }

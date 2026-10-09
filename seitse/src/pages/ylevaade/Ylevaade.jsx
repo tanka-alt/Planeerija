@@ -5,13 +5,14 @@ import { useTranslation } from "react-i18next";
 import { DEMOREZIIM } from "../../seaded";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
-import { periood, paeviPalgapaevani, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis, allesPerioodis, paevarytm, kulutatudKategoorias, ulePlaani, lisatuluVabaRahas } from "../../arvutused/eelarve";
+import { periood, paeviPalgapaevani, sissetulek, pysikuludKokku, vabaRaha, kulutatudPerioodis, allesPerioodis, paevarytm, kulutatudKategoorias, ulePlaani, lisatuluVabaRahas, paevaKulud, kogunev } from "../../arvutused/eelarve";
 import { eesmargiStaatus, onPeatatud } from "../../arvutused/eesmargid";
 import { protsent, vormindaSumma } from "../../arvutused/yldine";
 import Aken from "../../components/Aken";
 import Nupp from "../../components/Nupp";
 import InfoMull from "../../components/InfoMull";
 import PlaneerijaSoovitusKast from "../../components/PlaneerijaSoovitusKast";
+import KuluGraafik from "../../components/KuluGraafik";
 import Ikoon from "../../components/Ikoon";
 import Banner from "../../components/Banner";
 import FookusAken from "../../components/FookusAken";
@@ -83,6 +84,17 @@ function Ylevaade() {
   const vaba = vabaRaha(sissetulek(tuluallikad) + lisatuluVabaRahas(tehingud, algus, lopp), pysikuludKokku(pysikulud));
   const alles = allesPerioodis(vaba, kulutatudPerioodis(tehingud, algus, lopp));
   const paevi = paeviPalgapaevani(tana, kasutaja.palgapaev);
+
+  // Graafik: kogu perioodi päevad (x-telg) ja iga kategooria kogunevad kulud tänaseni; ainult kuludega kategooriad, suurem ees (tumedam joon)
+  const perioodiPaevad = paevaKulud(tehingud, algus, lopp).map(paev => paev.kuupaev);
+  const kategooriaJooned = kategooriad
+    .map(kategooria => ({
+      id: kategooria.id,
+      nimi: kategooriaNimi(kategooria, t),
+      vaartused: kogunev(paevaKulud(tehingud, algus, tana < lopp ? tana : lopp, kategooria.id).map(paev => paev.summa))
+    }))
+    .filter(joon => joon.vaartused[joon.vaartused.length - 1] > 0)
+    .sort((a, b) => b.vaartused[b.vaartused.length - 1] - a.vaartused[a.vaartused.length - 1]);
 
   // Tühi olek: perioodis pole veel ühtegi kulu
   const kuludPole = !tehingud.some(tehing => tehing.tyyp === "kulu" && tehing.kuupaev >= algus && tehing.kuupaev <= lopp);
@@ -193,6 +205,14 @@ function Ylevaade() {
                   )
                 })}
               </div>
+
+              {/* Kategooriate kulud perioodis: iga kategooria oma joonena (kogunev), legendiga */}
+              {kategooriaJooned.length > 0 &&
+                <>
+                  <p className="ylevaade-alapealkiri">{t("graafik.kategooriad")}</p>
+                  <KuluGraafik variant="jooned" kuupaevad={perioodiPaevad} jooned={kategooriaJooned} silt={t("graafik.kategooriad_silt", { periood: perioodTekst })} />
+                </>
+              }
             </Aken>
           }
 

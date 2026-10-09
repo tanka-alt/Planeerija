@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
-import { periood, paeviPalgapaevani, kulutatudPerioodis, allesPerioodis, kulutatudKategoorias, ulePlaani, limiididKokku, kategooriadPiires, viimasedPaevad, jargminePalgapaev, onLimiit } from "../../arvutused/eelarve";
+import { periood, paeviPalgapaevani, kulutatudPerioodis, allesPerioodis, kulutatudKategoorias, ulePlaani, limiididKokku, kategooriadPiires, viimasedPaevad, jargminePalgapaev, onLimiit, paevaKulud } from "../../arvutused/eelarve";
 import { protsent, vormindaSumma, vormindaKuupaev } from "../../arvutused/yldine";
 import Pais from "../../components/Pais";
 import Nupp from "../../components/Nupp";
@@ -19,6 +19,7 @@ import Edenemisriba from "../../components/Edenemisriba";
 import KategooriaRuut from "../../components/KategooriaRuut";
 import HoiatusTeade from "../../components/HoiatusTeade";
 import PlaneerijaSoovitusKast from "../../components/PlaneerijaSoovitusKast";
+import KuluGraafik from "../../components/KuluGraafik";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import AlumineLeht from "../../components/AlumineLeht";
 import KategooriaVorm from "../../components/KategooriaVorm";
@@ -101,6 +102,10 @@ function Eelarve() {
   const piires = kategooriadPiires(kategooriad, tehingud, algus, lopp);
   const limiidiga = kategooriad.filter(onLimiit);
   const viimased = viimasedPaevad(tehingud, tana, 7);
+
+  // Graafik: kogu perioodi päevad (x-telg) ja iga päeva kulud tänaseni (joon kasvab iga päevaga)
+  const perioodiPaevad = paevaKulud(tehingud, algus, lopp).map(paev => paev.kuupaev);
+  const paevaSummad = paevaKulud(tehingud, algus, tana < lopp ? tana : lopp).map(paev => paev.summa);
 
   // "10. sept – 9. okt"
   const perioodTekst = new Date(algus).toLocaleDateString(keel, { day: "numeric", month: "short" })
@@ -237,7 +242,14 @@ function Eelarve() {
               {aktiivsedSoovitused.filter(soovitus => soovitus.reegel === "R2").map(soovitus =>
                 <PlaneerijaSoovitusKast key={soovitus.id} soovitus={soovitus} />
               )}
-
+            </div>
+            <div className="veerg eelarve-graafik">
+              {/* Kulud päevade kaupa (disain „Graafiku näidis“): mobiilis kategooriate ja soovituste järel, veebis "Viimased 7 päeva" all */}
+              <Aken pealkiri={t("graafik.kulud")} alapealkiri={perioodTekst}>
+                <KuluGraafik kuupaevad={perioodiPaevad} jooned={[{ id: "kulud", nimi: t("graafik.kulud"), vaartused: paevaSummad }]} silt={t("graafik.kulud_silt", { periood: perioodTekst })} />
+              </Aken>
+            </div>
+            <div className="veerg eelarve-pysikulud">
               {/* Püsikulud kategooriate all: päises "+ Lisa püsikulu", rida avab muutmise */}
               <PysikuludNimekiri pealkiri={t("pysikulud.pealkiri")} />
             </div>

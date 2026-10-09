@@ -1230,5 +1230,16 @@
     "pysikulud": "Kindlad maksed iga kuu (üür, kommunaalid, telefon). Need arvatakse sissetulekust maha ja ülejäänu on sinu vaba raha.",
     "tuluallikad": "Kust sinu raha tuleb (palk, lisatöö). Ette arvestatud tulust arvutame vaba raha; oodatud tulu kinnita, kui see on kontole jõudnud.",
     "sissemakse": "Nii palju tasub igal palgapäeval eesmärgile kanda, et tähtajaks jõuda. Raha liigub alles siis, kui vajutad „Kanna“."
+  },
+  "graafik": {
+    "vaade": "Graafiku vaade",
+    "periood": "Jooksev periood",
+    "aasta": "Aasta",
+    "vali_paev": "Vali päev (nooltega)",
+    "kulud": "Kulud päevade kaupa",
+    "kulud_silt": "Kulud päevade kaupa, periood {{periood}}",
+    "kategooriad": "Kulud kategooriate kaupa",
+    "kategooriad_silt": "Eelarve kategooriate kogunevad kulud, periood {{periood}}",
+    "nadal_silt": "Viimase 7 päeva kulud tulpadena"
   }
 }

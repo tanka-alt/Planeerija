@@ -322,3 +322,9 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 
 - Planeeri tabi hallis kastis on korraga üks ettepanek (juhuslik); teised on tabide kastides ja Ülevaates. Planeeri tabi avamine märgib kõik nähtuks (mulli täpp kaob), kuigi kastis on neist üks.
 - Vestlus on TabRiba peidus (sisestusväli all); Planeeri tabist tulles saab tagasi Paisi noolega.
+
+## Kulude graafikud (P7)
+
+- Aasta vaade: graafiku lüliti „Aasta“ on „Tulekul“ (keelatud). Hiljem: kuude kaupa kulud kuni 12 kuud tagasi (või kasutusaja algusest), sama `KuluGraafik` x-teljel kuud.
+- Päevakulude joon (Eelarve) on andmete järgi sakiline (kuludeta päev = 0). Disaini näidises on sujuvam laine; vajadusel 3 päeva libisev keskmine või ainult kuludega päevad.
+- Kategooriate jooned (Ülevaade) on roosa eri heledustes; üle 6 kategooria korral on heledamad raskesti eristatavad → legendist esiletõstmine aitab.

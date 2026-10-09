@@ -47,13 +47,25 @@
 }
 
 @media (min-width: 1024px) {
-  /* Eelarve veebis: vasakul kokkuvõte ja selle all ülejäänu, paremal viimased 7 päeva üle mõlema rea. Esimene rida ainult
-     kokkuvõtte kõrgune, nii et ülejäänu on kohe selle all (koodis ja Tab-klahviga järjekord: kokkuvõte, viimased 7 päeva, ülejäänu) */
+  /* Eelarve veebis: vasakul kokkuvõte, kategooriad (ja soovitused) ning püsikulud; paremal viimased 7 päeva ja selle all graafik.
+     Alad ulatuvad üle mitme rea; 3. rida (1fr) võtab kategooriate lisakõrguse, nii et graafik algab kohe 7 päeva all ja püsikulud
+     kohe kategooriate all. Koodis ja Tab-klahviga järjekord: kokkuvõte, viimased
+     7 päeva, kategooriad, graafik, püsikulud (mobiilis ka ekraanil nii: graafik kategooriate ja soovituste järel) */
   .eelarve-veerud {
     grid-template-areas:
       "kokkuvote paevad"
-      "muu paevad";
-    grid-template-rows: auto 1fr;
+      "muu paevad"
+      "muu graafik"
+      "pysikulud graafik";
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  .eelarve-graafik {
+    grid-area: graafik;
+  }
+
+  .eelarve-pysikulud {
+    grid-area: pysikulud;
   }
 
   .eelarve-kokkuvote {

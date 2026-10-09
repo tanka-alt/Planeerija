@@ -1219,5 +1219,16 @@
     "pysikulud": "Fixed payments every month (rent, utilities, phone). They are subtracted from your income, and what's left is your available funds.",
     "tuluallikad": "Where your money comes from (salary, side jobs). Income counted in advance is used for your available funds; confirm expected income once it reaches your account.",
     "sissemakse": "This is how much to put toward the goal each payday to reach it by the deadline. Money only moves when you press “Add”."
+  },
+  "graafik": {
+    "vaade": "Chart view",
+    "periood": "Current period",
+    "aasta": "Year",
+    "vali_paev": "Choose a day (arrow keys)",
+    "kulud": "Spending by day",
+    "kulud_silt": "Spending by day, period {{periood}}",
+    "kategooriad": "Spending by category",
+    "kategooriad_silt": "Running spending per budget category, period {{periood}}",
+    "nadal_silt": "Spending in the last 7 days as bars"
   }
 }
