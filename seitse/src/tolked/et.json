@@ -1211,7 +1211,7 @@
   },
   "info": {
     "silt": "Mis see on?",
-    "kategooriad": "Eelarve kategooria on kulude liik (nt Toit). Kulu saab lisada ainult kategooriasse ja igal kategoorial on perioodi limiit. Kui sobivat pole, tee uus nupust „+ Lisa eelarve kategooria“.",
+    "kategooriad": "Eelarve kategooria on kulude liik (nt Toit). Kulu saab lisada ainult kategooriasse. Kategooriale saad panna perioodi limiidi, aga see pole kohustuslik. Kui sobivat pole, tee uus nupust „+ Lisa eelarve kategooria“.",
     "lisa_kulu": "Vali, millisesse eelarve kategooriasse kulu läheb. Kui sobivat pole, saad allpool uue luua.",
     "pysikulud": "Kindlad maksed iga kuu (üür, kommunaalid, telefon). Need arvatakse sissetulekust maha ja ülejäänu on sinu vaba raha.",
     "tuluallikad": "Kust sinu raha tuleb (palk, lisatöö). Ette arvestatud tulust arvutame vaba raha; oodatud tulu kinnita, kui see on kontole jõudnud.",
