@@ -1,7 +1,7 @@
 // planeerija.js – planeerija (Auto) arvutused: kasutamata raha, kuine summa, kärbete jaotus, variandid (Reacti koodi pole)
 // Reeglid on kirjas ka failis Claude/ASSISTENT.md ("Planeerija · Auto")
 import { umarda } from "./yldine.js";
-import { limiididKokku, vabaRaha, onLimiit } from "./eelarve.js";
+import { limiididKokku, vabaRaha, onLimiit, kulutatudKategoorias } from "./eelarve.js";
 import { kuinePlaan } from "./eesmargid.js";
 
 // Variandid: kuud ja nimi (tõlkevõti planeerija.variant_kiire jne)
@@ -30,6 +30,19 @@ export function kasutamataRaha(vabaRaha, kategooriad, eesmargid, tana) {
     plaanitud = plaanitud + kuinePlaan(eesmark, tana);
   });
   return umarda((vabaRaha || 0) - limiididKokku(kategooriad) - plaanitud);
+}
+
+// Limiteerimata kategooriate varjatud piir (kasutaja seda ei näe, Planeerija arvestab): kasutamata raha (perioodi vaba raha −
+// limiidid − eesmärkide sissemaksed) − selle perioodi kulud kõigis limiteerimata kategooriates, mitte alla 0. Suurem kulu limiteerimata
+// kategooriasse on keelatud (see võtaks raha teiste kategooriate limiitidest või eesmärkidest).
+// Kontroll (Kertu, perioodi vaba raha 1445 koos Lisatööga): 1445 − 940 − 160 = 345, limiteerimata kulusid pole → 345;
+//   Ravi (limiteerimata) 120 € kulutatud → 225; vaba raha 0 → 0
+export function vabaLimiteerimatale(vabaRaha, kategooriad, eesmargid, tehingud, algus, lopp, tana) {
+  let kulutatud = 0;
+  kategooriad.filter(kategooria => !onLimiit(kategooria)).forEach(kategooria => {
+    kulutatud = kulutatud + kulutatudKategoorias(tehingud, kategooria.id, algus, lopp);
+  });
+  return umarda(Math.max(kasutamataRaha(vabaRaha, kategooriad, eesmargid, tana) - kulutatud, 0));
 }
 
 // Kuine summa = vajalik summa / kuud, ümardatud ÜLES täiseuroni, et eesmärk kindlasti täituks

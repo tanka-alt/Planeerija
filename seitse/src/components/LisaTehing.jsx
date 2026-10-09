@@ -7,13 +7,16 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
 import { TeadeContext } from "../context/TeadeContext";
-import { loeSumma, vormindaKuupaev } from "../arvutused/yldine";
+import { loeSumma, vormindaKuupaev, vormindaSumma } from "../arvutused/yldine";
+import { periood, sissetulek, pysikuludKokku, vabaRaha, lisatuluVabaRahas, onLimiit } from "../arvutused/eelarve";
+import { vabaLimiteerimatale } from "../arvutused/planeerija";
 import AlumineLeht from "./AlumineLeht";
 import Kalender from "./Kalender";
 import ValikKaart from "./ValikKaart";
 import Lulitus from "./Lulitus";
 import Nupp from "./Nupp";
 import Ikoon from "./Ikoon";
+import HoiatusTeade from "./HoiatusTeade";
 import InfoMull from "./InfoMull";
 import VormiViga from "./VormiViga";
 import { kategooriaNimi } from "./kategooriaNimi";
@@ -21,7 +24,7 @@ import { kerVeani } from "./kerVeani";
 
 function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
   const { t, i18n } = useTranslation();
-  const { tana, kategooriad, tuluallikad, kontod, lisaTehing, kustutaTehing } = useContext(EelarveContext);
+  const { tana, kasutaja, kategooriad, tuluallikad, pysikulud, eesmargid, tehingud, kontod, lisaTehing, kustutaTehing } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
   const navigate = useNavigate();
 
@@ -36,6 +39,8 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
   const [kalenderAvatud, setKalenderAvatud] = useState(false);
   const [summaViga, setSummaViga] = useState("");
   const [kategooriaViga, setKategooriaViga] = useState("");
+  // Limiteerimata kategooria varjatud piir ületatud: { kategooria, summa } hoiatuse jaoks (null = korras)
+  const [piir, setPiir] = useState(null);
 
   // Vaikimisi konto on põhikonto
   const pohikonto = kontod.find(konto => konto.pohikonto);
@@ -48,6 +53,7 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
     setKuupaev(tana);
     setSummaViga("");
     setKategooriaViga("");
+    setPiir(null);
     sulge();
   }
 
@@ -57,6 +63,7 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
     kerVeani(e);
     setSummaViga("");
     setKategooriaViga("");
+    setPiir(null);
 
     const summa = loeSumma(summaRef.current.value);
     if (summa === null) {
@@ -70,6 +77,19 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
     if (tyyp === "kulu" && kategooria === "") {
       setKategooriaViga(t("vead.kategooria_puudub"));
       return;
+    }
+
+    // Limiteerimata kategooria: kulu ei tohi võtta raha teiste kategooriate limiitidest ega eesmärkidest (varjatud piir, arvutused/planeerija.js)
+    const valitud = kategooriad.find(k => k.id === kategooria);
+    if (tyyp === "kulu" && valitud && !onLimiit(valitud)) {
+      const { algus, lopp } = periood(tana, kasutaja.palgapaev);
+      const vaba = vabaRaha(sissetulek(tuluallikad) + lisatuluVabaRahas(tehingud, algus, lopp), pysikuludKokku(pysikulud));
+      const lubatud = vabaLimiteerimatale(vaba, kategooriad, eesmargid, tehingud, algus, lopp, tana);
+      if (summa > lubatud) {
+        setSummaViga(t("vead.limiteerimata_ule", { summa: vormindaSumma(lubatud, i18n.language) }));
+        setPiir({ kategooria: kategooriaNimi(valitud, t), summa: vormindaSumma(lubatud, i18n.language) });
+        return;
+      }
     }
 
     const tehing = {
@@ -110,6 +130,11 @@ function LisaTehing({ avatud, sulge, algKategooria = "", algTyyp = "kulu" }) {
           </span>
         </label>
         {summaViga && <p className="sisend-viga" role="alert"><Ikoon nimi="viga" suurus={16} />{summaViga}</p>}
+        {piir &&
+          <div className="tehingu-hoiatus">
+            <HoiatusTeade>{t("tehing.piir_tekst", piir)}</HoiatusTeade>
+          </div>
+        }
 
         {/* Kulu või tulu */}
         <Lulitus

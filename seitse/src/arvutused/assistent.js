@@ -23,35 +23,51 @@ function kat(kategooria) {
   return { id: kategooria.id, nimi: kategooria.nimi };
 }
 
+// Kategooria tavaline päevakulu ja palgapäevani jäänud päevad (perioodis = paevPerioodis(): täna on perioodi päev "paev" päevast "kokku")
+// Kontroll: kulutatud 600, päev 14 / 30 → { paevakulu: 42,86, jaanud: 16, edasi: 685,71 }
+function paevaRytm(rida, perioodis) {
+  const jaanud = Math.max(perioodis.kokku - perioodis.paev, 0);
+  const paevakulu = rida.kulutatud / Math.max(perioodis.paev, 1);
+  return { paevakulu, jaanud, edasi: paevakulu * jaanud };
+}
+
 // R1 · Limiit ületatud: iga ületatud kategooria eraldi, suurem ületus ees.
-// Doonor = suurima jäägiga (limiit − kulutatud) kategooria, mis pole kaitstud, pole üle limiidi ega sama kategooria.
-// Doonori jääk ≥ ületus → tõstetakse ületuse summa doonorilt ümber (limiidid kokku ei muutu).
-// Doonorit pole, aga kasutamata raha on → limiiti tõstetakse kasutamata rahast (ületus või nii palju, kui kasutamata raha on, täiseurodes allapoole;
-// eesmärke ei puudutata); kasutamata raha alla 1 € → fakt ja pakkumine teha kategooria limiteerimata (limiit: null, kulud jäävad näha).
-// Limiteerimata kategooriad pole kunagi üle limiidi ega doonorid.
-// Kontroll: Väljas söömine 190 / 150 → ületus 40; doonorid Transport 55, Meelelahutus 80, Riided 100, Muu 65 (Toit kaitstud)
-//   → doonor Riided: Riided 100 → 60, Väljas söömine 150 → 190, limiidid kokku 940
-// Kontroll 2: ainus kategooria Toit 60 / 50, kasutamata 1950 → Toit 50 → 60; kasutamata 4,50 → Toit 50 → 54;
-//   kasutamata 0 → fakt, "Tee limiteerimata": Toit 50 → null; limiteerimata Ravi 250 / null → R1 pole
-function r1(read, paevi, tana, kasutamata) {
+// Tõste katab ka palgapäevani jäänud päevad: vaja = ületus + päevakulu × jäänud päevad (üles täiseuroni), muidu tuleks järgmise kuluga
+// sama soovitus uuesti.
+// Doonor = kategooria, mis saab kõige rohkem anda: jääk − oma päevakulu × jäänud päevad (allapoole täiseuroni); pole kaitstud,
+// limiteerimata, üle limiidi ega sama kategooria. Doonor peab andma vähemalt ületuse; tõste = vaja, aga mitte rohkem, kui doonor
+// saab anda (limiidid kokku ei muutu).
+// Doonorit pole, aga kasutamata raha on → limiiti tõstetakse kasutamata rahast (vaja või nii palju, kui kasutamata raha on, täiseurodes
+// allapoole; eesmärke ei puudutata); kasutamata raha alla 1 € → fakt ja pakkumine teha kategooria limiteerimata (limiit: null).
+// Kontroll (Kertu, päev 14 / 30): Väljas söömine 190 / 150 → ületus 40, vaja 40 + 190 / 14 × 16 = 257,14 → 258;
+//   doonor Riided (100, kulusid pole → saab anda 100) → tõste 100: Riided 100 → 0, Väljas söömine 150 → 250, limiidid kokku 940
+// Kontroll 2: Toit 600 / 350, päev 14 / 30 → vaja 936; kasutamata 1950 → Toit 350 → 1286; kasutamata 500 → 350 → 850;
+//   kasutamata 0 → fakt, "Tee limiteerimata": Toit 350 → null; limiteerimata Ravi 250 / null → R1 pole
+function r1(read, tana, kasutamata, perioodis) {
   return read
     .filter(rida => onLimiit(rida) && rida.kulutatud > rida.limiit)
     .sort((a, b) => (b.kulutatud - b.limiit) - (a.kulutatud - a.limiit))
     .map(rida => {
       const ule = umarda(rida.kulutatud - rida.limiit);
-      const doonor = read
+      const rytm = paevaRytm(rida, perioodis);
+      const vaja = Math.ceil(ule + rytm.edasi);
+      const doonorid = read
         .filter(d => d.id !== rida.id && onLimiit(d) && !d.kaitstud && d.kulutatud <= d.limiit)
-        .sort((a, b) => (b.limiit - b.kulutatud) - (a.limiit - a.kulutatud))[0];
-      const jaak = doonor ? umarda(doonor.limiit - doonor.kulutatud) : 0;
+        .map(d => ({ ...d, vaba: Math.max(Math.floor(d.limiit - d.kulutatud - paevaRytm(d, perioodis).edasi), 0) }))
+        .sort((a, b) => b.vaba - a.vaba);
+      const doonor = doonorid.length > 0 && doonorid[0].vaba >= ule ? doonorid[0] : null;
       const yldine = { id: "r1-" + rida.id, reegel: "R1", kategooriaId: rida.id, vihjed: ["eelarve", "kategooria", "ylevaade"] };
+      // Põhjenduse arvutus: "14 päevaga kulunud 600 €, umbes 43 € päevas, palgapäevani 16 päeva, vaja 936 € juurde"
+      const arvutus = { kategooria: kat(rida), kulutatud: rida.kulutatud, limiit: rida.limiit, paev: String(perioodis.paev),
+        paevakulu: Math.round(rytm.paevakulu), count: rytm.jaanud, vaja };
 
       // Ükski doonor ei kata ületust, aga kasutamata raha on: limiit tõuseb kasutamata rahast
-      const tosta = Math.min(ule, Math.floor(kasutamata));
-      if ((!doonor || jaak < ule) && tosta >= 1) {
+      const tosta = Math.min(vaja, Math.floor(kasutamata));
+      if (!doonor && tosta >= 1) {
         return {
           ...yldine,
           tekst: { voti: "soovitus.r1_kasutamatast", muutujad: { kategooria: kat(rida), ule, kasutamata: umarda(kasutamata), summa: tosta } },
-          pohjendus: { voti: "soovitus.r1_pohjendus_kasutamatast", muutujad: { kategooria: kat(rida), kulutatud: rida.kulutatud, limiit: rida.limiit, summa: tosta } },
+          pohjendus: { voti: "soovitus.r1_pohjendus_kasutamatast", muutujad: { ...arvutus, summa: tosta } },
           tegevused: [
             { tyyp: "eelvaade", voti: "soovitus.vaatame_koos" },
             { tyyp: "hiljem", voti: "soovitus.hiljem", peidaKuni: jargminePaev(tana) }
@@ -65,7 +81,7 @@ function r1(read, paevi, tana, kasutamata) {
       }
 
       // Ükski doonor ei kata ületust ja kasutamata raha pole: fakt ja pakkumine teha kategooria limiteerimata, "Hiljem"
-      if (!doonor || jaak < ule) {
+      if (!doonor) {
         return {
           ...yldine,
           tekst: { voti: "soovitus.r1_ilma_doonorita", muutujad: { kategooria: kat(rida), ule } },
@@ -82,21 +98,21 @@ function r1(read, paevi, tana, kasutamata) {
         };
       }
 
+      // Doonorilt: vaja, aga mitte rohkem, kui doonor saab anda (doonor.vaba ≥ ületus)
+      const summa = Math.min(vaja, doonor.vaba);
       return {
         ...yldine,
-        tekst: { voti: "soovitus.r1_tekst", muutujad: { kategooria: kat(rida), ule, doonor: kat(doonor), jaak } },
-        pohjendus: doonor.kulutatud > 0
-          ? { voti: "soovitus.r1_pohjendus_kulu", muutujad: { kategooria: kat(rida), kulutatud: rida.kulutatud, limiit: rida.limiit,
-              doonor: kat(doonor), doonori_kulutatud: doonor.kulutatud, doonori_limiit: doonor.limiit, count: paevi } }
-          : { voti: "soovitus.r1_pohjendus", muutujad: { kategooria: kat(rida), kulutatud: rida.kulutatud, limiit: rida.limiit, doonor: kat(doonor), count: paevi } },
+        tekst: { voti: "soovitus.r1_tekst", muutujad: { kategooria: kat(rida), ule, doonor: kat(doonor), jaak: doonor.vaba, summa } },
+        pohjendus: { voti: "soovitus.r1_pohjendus", muutujad: { ...arvutus, doonor: kat(doonor), doonori_kulutatud: doonor.kulutatud,
+          doonori_limiit: doonor.limiit, jaak: doonor.vaba } },
         tegevused: [
           { tyyp: "eelvaade", voti: "soovitus.vaatame_koos" },
           { tyyp: "hiljem", voti: "soovitus.hiljem", peidaKuni: jargminePaev(tana) }
         ],
         muudatused: {
           kategooriad: [
-            { id: doonor.id, nimi: doonor.nimi, praegu: doonor.limiit, uus: umarda(doonor.limiit - ule) },
-            { id: rida.id, nimi: rida.nimi, praegu: rida.limiit, uus: umarda(rida.limiit + ule) }
+            { id: doonor.id, nimi: doonor.nimi, praegu: doonor.limiit, uus: umarda(doonor.limiit - summa) },
+            { id: rida.id, nimi: rida.nimi, praegu: rida.limiit, uus: umarda(rida.limiit + summa) }
           ],
           limiididKokku: limiididKokku(read)
         }
@@ -341,7 +357,7 @@ export function soovitused(andmed, tana, peidetud = {}) {
     kulutatudPerioodis(tehingud, algus, lopp));
 
   const nahtav = soovitus => !(peidetud[soovitus.id] && peidetud[soovitus.id] > tana);
-  const pohilised = r1(read, paevi, tana, kasutamata)
+  const pohilised = r1(read, tana, kasutamata, paevPerioodis(tana, kasutaja.palgapaev))
     .concat(r2(read, paevi, tana, kasutaja.palgapaev), r3(eesmargid, kasutamata, tana), r4(tehingud, eesmargid, tana))
     .filter(nahtav);
   if (pohilised.length > 0) {

@@ -15,7 +15,7 @@ Käsitsi testid vestlusele `/planeeri/vestlus` (server töötab, `server/.env` v
 | 3 | Mul on kohe vaja 4000 € autoremondiks | **R8 „kohe“, ⚠️ eesmärkidest** | 180 + Säästukonto 2 400 + Puhvrifond 800 + Uus diivan 620 € (lükkub +7 kuud); silt „Jõuad, kui võtad eesmärkidest“; nupud „12 kuuga, eesmärke puutumata“, „Ära võta eesmärgist Uus diivan“; Kinnita → väljakanded eesmärkidest uuele eesmärgile, „Võta tagasi“ kannab tagasi |
 | 4 | Kas saan lubada −50 € ostu? | **täpsustus** | negatiivset / nullsummat ei arvuta; palub kirjutada positiivse summa; nuppe pole |
 | 5 | Tahan osta uue pesumasina | **täpsustus** | summat pole → „Kui palju see maksab? …“; vastus „479 €“ → küsib aega, nimi Pesumasin jääb meelde |
-| 6 | Väljas söömine läks üle, mis nüüd? | **R1** + SoovitusKaart | 40 € üle plaani; Riided 100 → 60, Väljas söömine 150 → 190; Kinnita → sama plaan nagu Planeeri lehel |
+| 6 | Väljas söömine läks üle, mis nüüd? | **R1** + SoovitusKaart | 40 € üle plaani; tõste katab ka palgapäevani (09.10): Riided 100 → 0, Väljas söömine 150 → 250; Kinnita → sama plaan nagu Planeeri lehel |
 | 7 | Sain lisatööst 180 €, kuhu see panna? | **R4** + SoovitusKaart | soovitab Uus diivan (veidi maas), 160 → 140 € kuus; Kinnita → suunamine, „Võta tagasi“ töötab |
 | 8 | Kas jõuan diivaniga õigeks ajaks? | **R3** + SoovitusKaart | veidi maas: vaja 160 € kuus, plaanis 100 €; pakub 60 € kuus juurde kasutamata rahast (165 €) |
 | 9 | Kuhu mu raha sel kuul läks? | **info (kategooriad)** | vastab kategooriate summadega (`vaata_eelarvet`: kulutatud 540 €, Toit 210 €, Väljas söömine 190 € ja 40 € üle); üksikuid tehinguid ei nimeta (neid ta ei näe) |

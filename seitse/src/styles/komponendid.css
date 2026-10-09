@@ -2567,6 +2567,14 @@ input[inputmode="decimal"]:focus::placeholder {
   font-weight: 400;
 }
 
+/* Limiteerimata kategooria varjatud piir ületatud: hoiatus valges kastis summa all */
+.tehingu-hoiatus {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--aken);
+  box-shadow: var(--vari-aken);
+}
+
 /* Valikuline kast kategooriate all: sobivat pole → "+ Lisa eelarve kategooria" (hall plokk, tekst ja pill) */
 .tehingu-uus-kategooria {
   display: flex;

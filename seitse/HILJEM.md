@@ -311,3 +311,4 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - Alustamise 3. sammus vajavad valmis eelarve kategooriad (Toit, Transport, Meelelahutus) sisse lülitatuna limiiti; ise lisatud (`oma-…`) võib jääda limiteerimata. Limiteerimata valikut valmis ridadel pole.
 - „Tee limiteerimata“ pakub Planeerija ainult siis, kui ületust ei kata ükski kategooria ega kasutamata raha; muul ajal saab limiidi eemaldada ise („Muuda limiiti“, väli tühjaks).
 - Eelarve lehe „Alles“ ja riba arvestavad ainult limiidiga kategooriaid; „Kulutatud“ on kõik kulud (ka limiteerimata).
+- Limiteerimata kategooria varjatud piiri kontrollitakse ainult käsitsi kulu lisamisel (`LisaTehing`). API-st või pangalingist tulevad kulud on päriselt juba tehtud ja neid ei keelata; siis peaks Planeerija hiljem pakkuma lahendust (nt limiidi kärbe mujalt).
