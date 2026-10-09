@@ -129,7 +129,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 ### Esitluse tagasiside (09.10)
 
 - [x] P1 Vea juurde kerimine ja kohustuslikud väljad (`kerVeani()` kõigis vormides ja alustamise / planeerija sammudes: esimese vea juurde, fookus väljale; `VormiViga` „Täida või paranda märgitud väli.“ nupu kohal; tärn kohustuslikel väljadel, „(valikuline)“ märkel ja telefonil; alustamise püsikulu ja eelarve rida punase äärisega)
-- [x] P2 „Planeerijal on ettepanek“ uuel kasutajal (põhjus: R6 „liiga vähe andmeid“ (alla 3 kulu) peitis ka R1–R4, nii et üle plaani eelarvel oli ainult hoiatus; nüüd tuleb R6 ainult siis, kui R1–R4 ei kehti (R5 asemel); doonorita R1 vestluses ainult tekstina, kaardita)
+- [x] P2 „Planeerijal on ettepanek“ uuel kasutajal (põhjus: R6 „liiga vähe andmeid“ (alla 3 kulu) peitis ka R1–R4, nii et üle plaani eelarvel oli ainult hoiatus; nüüd tuleb R6 ainult siis, kui R1–R4 ei kehti (R5 asemel); doonorita R1 vestluses ainult tekstina, kaardita). Lisaks: soovituse kastist avatud vestluses tervitust ja üldisi nuppe pole (esimene sõnum on soovitus); doonorita R1 pakub limiiti tõsta kasutamata rahast (paneel „Tõstame limiiti“, plaan „Kasutamata raha → Toit“)
 
 ---
 
@@ -165,6 +165,7 @@ Järjekord on sama, mis koolitaja tagasisidel. Iga prompti järel peatu ja oota 
 - [ ] **P4. „Muu“, ikoonid ja limiidita eelarve kategooria.**
   - „Muu“ on alati olemas (ka uuel kasutajal): „Lisa kulu“ paneelis on see kategooriate seas alati viimane, aga eelarve kategooriate nimekirjas (Ülevaade, Eelarve) on nähtav alles siis, kui sinna on perioodis kulu lisatud.
   - Ikoonid: `kategooriaIkoonid` 18. ikoon `telefon` → mündid (uus joonikoon, päritolu README-sse; püsikulude valikus jääb telefon alles). Avatud ikoonivalikus on kolm rida.
+  - Planeerija R1: kui ületust ei kata ükski kategooria ega kasutamata raha (või kasutaja soovib), pakub soovitus ka „Tee limiteerimata“ (kategooria jääb kulude jälgimiseks, limiiti pole).
   - Limiit on valikuline (`KategooriaVorm`): tühi limiit = `limiit: null` ehk limiteerimata. Kategooria ruudul ja real on riba alati täis, roosa nagu graafikus (`.id-roosa` riba), protsenti ega „üle plaani“ pole, summa juures „120 € · Limiteerimata“. Limiteerimata kategooriaid ei arvestata limiitide summas, kasutamata rahas ega Planeerija pakkumistes (R1, R8 kärbe, küsimustega planeerimine). Kõik `arvutused/` funktsioonid saavad `null`-iga hakkama (ei NaN-i), kontrollnäited juurde.
 - [ ] **P5. Kiirtegevuste järjekord.** Ülevaate kiirtegevused: Planeeri, Kanna eesmärki, Lisa kulu, Lisa tulu (enamik kasutab hiljem pangalinki, käsitsi kulude lisamine on väiksema hulga vajadus).
 - [ ] **P6. Eelarve kategooria Planeerija vestlusest.** Kasutaja kirjutab nt „tee eelarve ravile, 200 € kuus“ → Planeerija näitab eelarve kategooria näidist kaardina nagu ostu plaanil (nimi, ikoon, limiit või limiteerimata; mõju kasutamata rahale, hoiatus, kui limiidid läheksid üle vaba raha). „Muuda“ avab eeltäidetud `KategooriaVorm`-i, „Kinnita“ loob kategooria, siis nupp „Vaata eelarvet“ → `/eelarve/:kategooria`. Serveris uus tööriist (arvutus `arvutused/` kaudu), PlaneerijaReeglid.md uus reegel, plaanide ajalukku uus tüüp („Võta tagasi“ kustutab kategooria), TESTID_PLANEERIJA.md uued testid. Renderisse deploy teeb kasutaja.

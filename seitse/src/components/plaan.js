@@ -1,13 +1,17 @@
 // plaan.js – plaani nimi ja kirjeldus ühes kohas (plaanide ajalugu ja vestluse koondnumbrid serverile)
 import { vormindaSumma, vormindaKuupaev } from "../arvutused/yldine";
 
-// Plaani nimi: "Riided → Väljas söömine", "Uus eesmärk: Telefon", "Auto sissemakse" …; nimiIdJargi(id) = kategooria nimi ekraanil
+// Plaani nimi: "Riided → Väljas söömine", "Kasutamata raha → Toit" (R1 ilma doonorita), "Uus eesmärk: Telefon", "Auto sissemakse" …;
+// nimiIdJargi(id) = kategooria nimi ekraanil
 export function plaaniNimi(plaan, t, keel, nimiIdJargi) {
   if (plaan.tyyp === "ost") {
     return t("planeerija.plaan_ostueesmark", { eesmark: plaan.nimi });
   }
   if (plaan.tyyp === "limiidid" && plaan.ost) {
     return t("planeerija.plaan_ost", { summa: vormindaSumma(plaan.ost, keel) });
+  }
+  if (plaan.tyyp === "limiidid" && plaan.kategooriad.length === 1) {
+    return t("soovitus.kasutamata_raha") + " → " + nimiIdJargi(plaan.kategooriad[0].id);
   }
   if (plaan.tyyp === "limiidid") {
     return nimiIdJargi(plaan.kategooriad[0].id) + " → " + nimiIdJargi(plaan.kategooriad[1].id);
@@ -35,7 +39,8 @@ export function plaaniKirjeldus(plaan, t, keel, nimiIdJargi) {
     return plaan.kategooriad.map(k => nimiIdJargi(k.id)).join(", ") + " · " + kuupaev;
   }
   if (plaan.tyyp === "limiidid") {
-    return vormindaSumma(plaan.kategooriad[1].uus - plaan.kategooriad[1].praegu, keel) + " · " + kuupaev;
+    const saaja = plaan.kategooriad[plaan.kategooriad.length - 1];
+    return vormindaSumma(saaja.uus - saaja.praegu, keel) + " · " + kuupaev;
   }
   if (plaan.tyyp === "sissemakse") {
     return t("planeerija.plaan_kuus", { vana: vormindaSumma(plaan.praegu, keel), uus: vormindaSumma(plaan.uus, keel) }) + " · " + kuupaev;

@@ -2,7 +2,7 @@
 // logoga vasakul, kiirvastuse nupud, muudatuse ettepanek SoovitusKaardina (eelvaade → Kinnita), all sisestusväli.
 // Muudatused on ainult reeglikihi tüübid: reeglikihi soovitus (R1, R3, R4, R7) id järgi, R8 ost (uus või muudetud eesmärk)
 // või plaani tagasivõtmine; kinnitamine käib sama rakendaSoovitus() kaudu nagu Planeeri lehel (plaanide ajalugu, "Võta tagasi").
-// Algus: Planeerija tervitus ja kiirvastuse nupud (ei lähe serverisse ega ajalukku). Olekud: mõtleb (hall Taepiring, tumedad täpid ringiratast), viga
+// Algus: Planeerija tervitus ja kiirvastuse nupud (ei lähe serverisse ega ajalukku; soovituse kastist tulles tervitust pole). Olekud: mõtleb (hall Taepiring, tumedad täpid ringiratast), viga
 // ("Proovi uuesti"), internetita – ainult siis, kui need päriselt juhtuvad. Küsimus ja koondnumbrid lähevad serverisse (api/planeerija.js).
 // sessionStorage'is on ainult vestluse id (võti "planeerijaVestlus"): iga avamine algab puhtalt, aga server mäletab sama id järgi
 // varasemat vestlust; brauseri sulgemisel algab uus vestlus. Sõnum ise on VestluseSonum.jsx
@@ -93,6 +93,9 @@ function Vestlus() {
     return { ...vana, sonumid };
   });
   const [motleb, setMotleb] = useState(Boolean(ootel));
+  // Soovituse kastist tulles tervitust ja üldisi nuppe pole: esimene sõnum on kohe see soovitus
+  // (olekus, sest aadressi state tühjendatakse pärast esimest korda)
+  const [tervituseta] = useState(Boolean(ootelSoovitus));
   const [menyyAvatud, setMenyyAvatud] = useState(false);
   const sisendRef = useRef();
   const lopuRef = useRef();
@@ -313,7 +316,7 @@ function Vestlus() {
 
       <div className="vestlus-sonumid" aria-live="polite">
         {/* Tervitus ja nupud, siis sõnumid; muudatuse ettepanek (reeglikihi soovitus või R8) kaardina sõnumi all */}
-        <VestluseSonum sonum={tervitus} vali={saada} />
+        {!tervituseta && <VestluseSonum sonum={tervitus} vali={saada} />}
         {vestlus.sonumid.map(sonum =>
           <VestluseSonum key={sonum.id} sonum={sonum} vali={valik => valiNupp(sonum, valik)} proovi={() => proovi(sonum)}>
             {sonum.muudatus && muudatuseKaart(sonum)}

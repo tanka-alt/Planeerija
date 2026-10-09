@@ -1,6 +1,6 @@
 // Planeeri.jsx – Planeeri algusvaade (2n): Planeerija soovitus ja "Küsi Planeerijalt" (siin plaane koostatakse;
 // kinnitatud plaanid on Ülevaate lõpus "Minu plaanid" all).
-// R1 "Vaatame koos" avab paneeli "Tõstame raha ümber" (3l), R7 "Peata 3 kuuks" sama kujuga paneeli "Peatame ajutiselt";
+// R1 "Vaatame koos" avab paneeli "Tõstame raha ümber" (3l; kasutamata rahast "Tõstame limiiti"), R7 "Peata 3 kuuks" sama kujuga paneeli "Peatame ajutiselt";
 // kinnitamisel Teade + "Võta tagasi" (3m).
 // Demorežiimis ?olek=korras (R5, disain 4f) ja ?olek=uus (R6, disain 4g) – andmeid ei muudeta
 import { useContext, useEffect, useRef, useState } from "react";
@@ -276,7 +276,8 @@ function Planeeri() {
       </AlumineLeht>
 
       {/* R1 eelvaade (3l): mis muutub, kinnita või muuda ise (kategooria leht) */}
-      <AlumineLeht avatud={eelvaade !== null} sulge={() => setEelvaade(null)} pealkiri={t("soovitus.tostame")}>
+      <AlumineLeht avatud={eelvaade !== null} sulge={() => setEelvaade(null)}
+        pealkiri={eelvaade && eelvaade.muudatused.kasutamata ? t("soovitus.tostame_limiiti") : t("soovitus.tostame")}>
         {eelvaade &&
           <>
             <div className="planeeri-tostame">
@@ -292,7 +293,12 @@ function Planeeri() {
             </div>
             <p className="planeeri-tostame-info">
               <Ikoon nimi="info" suurus={18} />
-              {tekst({ voti: "soovitus.tostame_info", muutujad: { doonor: eelvaade.tekst.muutujad.doonor, jaak: eelvaade.tekst.muutujad.jaak } })}
+              {eelvaade.muudatused.kasutamata
+                ? t("soovitus.tostame_kasutamata_info", {
+                    praegu: vormindaSumma(eelvaade.muudatused.kasutamata.praegu, keel),
+                    uus: vormindaSumma(eelvaade.muudatused.kasutamata.uus, keel)
+                  })
+                : tekst({ voti: "soovitus.tostame_info", muutujad: { doonor: eelvaade.tekst.muutujad.doonor, jaak: eelvaade.tekst.muutujad.jaak } })}
             </p>
             <div className="planeeri-tostame-nupud">
               <Nupp variant="pohi" onClick={() => kinnita(eelvaade)}>{t("soovitus.kinnita")}</Nupp>
