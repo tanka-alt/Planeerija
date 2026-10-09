@@ -9,6 +9,7 @@ Reeglikihi kood: `src/arvutused/assistent.js` (R1–R7) ja `src/arvutused/planee
 - Assistent ei muuda midagi ilma kasutaja kinnituseta. Iga muudatus on tagasivõetav.
 - Iga soovituse juures on põhjendus ("Miks?").
 - Soovituskaart (Kinnita) on Planeeri lehel ja vestluses; teistes tabides on soovitus kastina (silt „Soovitus“, tekst ja vihjerida vestlusesse), tuludes vihjereana.
+- Soovituse kast on igal lehel kohe selle osa all, millega soovitus seostub (09.10): limiidid (R1, R2) eelarve kategooriate all (Eelarve, Ülevaade) või kategooria kokkuvõtte all, eesmärk (R3, R7) eesmärgi kaardi all (Eesmärgid) või soovitusliku sissemakse / kuumakse akna all (eesmärgi leht) ja eesmärkide all (Ülevaade), lisatulu (R4) suunamata lisatulu akna all (Tulud) või eelarve kategooriate all (Ülevaade).
 - "Hiljem" peidab soovituse järgmise päevani.
 - Kaitstud kulusid (Toit ja püsikulud) assistent kunagi kärpida ei paku.
 - Toon on soe ja lühike, ilma süüdistuseta. Mitte "Ületasid!", vaid "läks plaanist üle".

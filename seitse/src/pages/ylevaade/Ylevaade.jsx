@@ -40,8 +40,10 @@ function Ylevaade() {
   const eesmargid = tyhi ? [] : andmed.eesmargid;
   const pysikuludPole = tyhi || andmed.pysikulud.length === 0;
 
-  // Planeerija kõige tähtsam ettepanek (soovitused on prioriteedi järjekorras R1 → R2 → R3/R7 → R4); R5 ja R6 on ainult Planeeri lehel
+  // Planeerija kõige tähtsam ettepanek (soovitused on prioriteedi järjekorras R1 → R2 → R3/R7 → R4); R5 ja R6 on ainult Planeeri lehel.
+  // Kast on selle osa all, millega soovitus seostub: eesmärgid (R3, R7) eesmärkide all, muu (R1, R2 limiidid, R4 lisatulu) "Sel perioodil" all
   const soovitus = tyhi ? null : aktiivsedSoovitused.find(el => el.reegel !== "R5" && el.reegel !== "R6") || null;
+  const eesmargiSoovitus = soovitus && (soovitus.reegel === "R3" || soovitus.reegel === "R7");
 
   // Tehingu lisamise (kulu või tulu), kandmise ja eelarve lisamise paneel avatud või kinni
   const [lisaKuluAvatud, setLisaKuluAvatud] = useState(false);
@@ -121,8 +123,7 @@ function Ylevaade() {
             ]}
           />
 
-          {/* Planeerija ettepanek (soovituse kast: tekst ja "Planeerijal on ettepanek →" vestlusesse) */}
-          {soovitus && <PlaneerijaSoovitusKast soovitus={soovitus} />}
+
         </div>
 
         <div className="ylevaade-periood">
@@ -194,6 +195,9 @@ function Ylevaade() {
               </div>
             </Aken>
           }
+
+          {/* Planeerija ettepanek limiitide või lisatulu kohta: kohe eelarve kategooriate all */}
+          {soovitus && !eesmargiSoovitus && <PlaneerijaSoovitusKast soovitus={soovitus} />}
         </div>
 
         <div className="ylevaade-eesmargid">
@@ -222,6 +226,9 @@ function Ylevaade() {
               />
             )}
           </Aken>
+
+          {/* Planeerija ettepanek eesmärgi kohta: eesmärkide all */}
+          {eesmargiSoovitus && <PlaneerijaSoovitusKast soovitus={soovitus} />}
         </div>
       </div>
 

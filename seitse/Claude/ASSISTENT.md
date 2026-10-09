@@ -41,7 +41,7 @@ Iga soovitus on selle tabi juures, mida see puudutab: kast (`PlaneerijaSoovitusK
 - R1 (üle limiidi) ja R2 (limiit läheneb): Eelarve lehel kategooriate all (R1 asendab üle plaani fakti kasti) ja kategooria lehel.
 - R3 ja R7: eesmärkide lehel selle eesmärgi kaardi all ja eesmärgi lehel.
 - R4 (tulu): jääb Tuludesse nagu enne: suunamise aken ja vihjerida „Planeerijal on ettepanek →“ (Planeeri lehele selle kaardi juurde).
-- Ülevaates on kiirtegevuste all üks soovituse kast: kõige tähtsam aktiivne ettepanek (R1 → R2 → R3/R7 → R4, mitte R5/R6), sama `PlaneerijaSoovitusKast` mis teistes tabides (09.10 kasutaja soov; E9b-s olid Ülevaatest vihjed ära võetud). Lisaks annab ettepanekust teada Planeeri mulli täpp.
+- Ülevaates on üks soovituse kast selle osa all, millega see seostub (limiidid ja lisatulu: eelarve kategooriate all; eesmärgid: eesmärkide all): kõige tähtsam aktiivne ettepanek (R1 → R2 → R3/R7 → R4, mitte R5/R6), sama `PlaneerijaSoovitusKast` mis teistes tabides (09.10 kasutaja soov; E9b-s olid Ülevaatest vihjed ära võetud). Lisaks annab ettepanekust teada Planeeri mulli täpp.
 
 ### Vestlus (AI kiht)
 - Kasutaja küsib vabas vormis, näiteks "Kas saan endale lubada 300 € telefoni?".

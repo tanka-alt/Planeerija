@@ -358,8 +358,7 @@ function Eesmark() {
             <p className="fookus-vaike">{fookusTekst}</p>
           </FookusAken>
 
-          {/* Planeerija soovitus selle eesmärgi kohta (R3 või R7): silt, kollane hüüumärk, soovitus, vihjerida → vestlus */}
-          {vihje && <PlaneerijaSoovitusKast soovitus={vihje} />}
+
 
           {/* Enne esimest kannet (kogutud 0): soovituslik sissemakse (kaks ruutu, selgitus); pärast seda Kuumakse
               (soovitus või muu summa, Planeerija kommentaar). Mõlemas R7 info, peatus, assistendi vihje ja kandmise nupp */}
@@ -379,6 +378,10 @@ function Eesmark() {
                 <Nupp variant="pohi" onClick={() => kannaSumma(null)}>{t("eesmark.kanna")}</Nupp>
               </Aken>
           }
+
+          {/* Planeerija soovitus selle eesmärgi kuise sissemakse kohta (R3 või R7) kohe sissemakse akna all: silt, kollane hüüumärk,
+              soovitus, vihjerida → vestlus */}
+          {vihje && <PlaneerijaSoovitusKast soovitus={vihje} />}
         </div>
         <div className="veerg">
           {/* Kanded kohe "Kanna eesmärki" all: ühisel pealkiri "Kes kui palju pani" ja päises "+ Kutsu" (ka isiklikul, kui on kutsutuid).

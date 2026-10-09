@@ -374,8 +374,8 @@
 
 /* Mobiilis üksteise all: kiirtegevused, sel perioodil, eesmärgid */
 .ylevaade-ruudustik,
-.ylevaade-kiir,
-.ylevaade-periood {
+.ylevaade-periood,
+.ylevaade-eesmargid {
   display: flex;
   flex-direction: column;
   gap: var(--akende-vahe);
