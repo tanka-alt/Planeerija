@@ -312,3 +312,13 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 - „Tee limiteerimata“ pakub Planeerija ainult siis, kui ületust ei kata ükski kategooria ega kasutamata raha; muul ajal saab limiidi eemaldada ise („Muuda limiiti“, väli tühjaks).
 - Eelarve lehe „Alles“ ja riba arvestavad ainult limiidiga kategooriaid; „Kulutatud“ on kõik kulud (ka limiteerimata).
 - Limiteerimata kategooria varjatud piiri kontrollitakse ainult käsitsi kulu lisamisel (`LisaTehing`). API-st või pangalingist tulevad kulud on päriselt juba tehtud ja neid ei keelata; siis peaks Planeerija hiljem pakkuma lahendust (nt limiidi kärbe mujalt).
+
+## Eelarve kategooria vestlusest (P6, R9)
+
+- Planeerija oskab ainult uut eelarve kategooriat teha. Olemasoleva kategooria limiidi muutmist või kustutamist vestlusest pole: tööriist ütleb, et limiiti saab muuta kategooria lehel → hiljem tööriist `muuda_eelarvet`.
+- Kategooria nime meelespidamine (limiidi küsimise järel) on serveri mälus sessiooni kaupa; serveri taaskäivitusel (Render magab) läheb see kaduma ja Planeerija küsib nime uuesti.
+
+## Planeerija kaks vaadet (09.10)
+
+- Planeeri tabi hallis kastis on korraga üks ettepanek (juhuslik); teised on tabide kastides ja Ülevaates. Planeeri tabi avamine märgib kõik nähtuks (mulli täpp kaob), kuigi kastis on neist üks.
+- Vestlus on TabRiba peidus (sisestusväli all); Planeeri tabist tulles saab tagasi Paisi noolega.

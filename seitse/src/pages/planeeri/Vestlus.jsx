@@ -16,6 +16,8 @@ import { EelarveContext } from "../../context/EelarveContext";
 import { TeadeContext } from "../../context/TeadeContext";
 import { planeerijaKokkuvote, kysiPlaneerijalt } from "../../api/planeerija";
 import { vormindaSumma, vormindaKuupaev } from "../../arvutused/yldine";
+import { vabaRaha, sissetulek, pysikuludKokku } from "../../arvutused/eelarve";
+import { uueKategooriaMoju } from "../../arvutused/planeerija";
 import { soovituseTekst, kinnituseTeade, eelvaateRead } from "../../components/soovitus";
 import { plaaniNimi, plaaniKirjeldus } from "../../components/plaan";
 import { ostuKaart } from "../../components/ostuPlaan";
@@ -26,11 +28,10 @@ import SoovitusKaart from "../../components/SoovitusKaart";
 import Ikoon from "../../components/Ikoon";
 import Nupp from "../../components/Nupp";
 import AlumineLeht from "../../components/AlumineLeht";
+import KategooriaVorm from "../../components/KategooriaVorm";
 import NimekirjaRida from "../../components/NimekirjaRida";
 import Silt from "../../components/Silt";
-
-// Reeglid, millel on kinnitatav muudatus (R2 on ainult info)
-const MUUDATUSEGA = ["R1", "R3", "R4", "R7"];
+import Taepiring from "../../components/Taepiring";
 
 // Uue sõnumi id: suurim olemasolev + 1 (salvestamata veateated võivad järjekorda vahele jätta)
 function uusId(sonumid) {
@@ -48,7 +49,7 @@ function Vestlus() {
   const navigate = useNavigate();
   const { state } = useLocation();
   const andmed = useContext(EelarveContext);
-  const { kasutaja, kategooriad, eesmargid, plaanid, aktiivsedSoovitused, rakendaSoovitus, votaPlaanTagasi, planeerijaSeaded } = andmed;
+  const { tana, kasutaja, kategooriad, eesmargid, tuluallikad, pysikulud, plaanid, aktiivsedSoovitused, peidaSoovitus, rakendaSoovitus, votaPlaanTagasi, planeerijaSeaded } = andmed;
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Planeeri lehelt kaasa toodud küsimus (saadetakse kohe) või soovitus soovituse kastist
@@ -64,15 +65,14 @@ function Vestlus() {
     return soovituseTekst(osa, t, vormindaSumma, keel, nimiIdJargi);
   }
 
-  // Planeerija sõnum soovituse kohta: põhjendus (või soovituse tekst) ja kinnitatava muudatuse korral kaart
-  // (doonorita R1 on ainult fakt: muudatusi pole, seega ainult tekst)
+  // Planeerija sõnum soovituse kohta (lingist "Planeerijal on ettepanek"): põhjendus ja selle all alati soovituse kaart
+  // (kinnitatav muudatus: read ja Kinnita; muidu soovituse enda nupud, nt R2 "Selge" / "Vaata kategooriat")
   function soovituseSonum(soovitus) {
-    const muudatusega = MUUDATUSEGA.includes(soovitus.reegel) && soovitus.muudatused !== null;
     return {
       kes: "planeerija",
-      tekst: (muudatusega && tekst(soovitus.pohjendus)) || tekst(soovitus.tekst),
+      tekst: tekst(soovitus.pohjendus) || tekst(soovitus.tekst),
       kiirvastused: [],
-      muudatus: muudatusega ? { tyyp: "soovitus", id: soovitus.id } : null,
+      muudatus: { tyyp: "soovitus", id: soovitus.id },
       muudatuseOlek: "eelvaade"
     };
   }
@@ -96,7 +96,19 @@ function Vestlus() {
   // Soovituse kastist tulles tervitust ja üldisi nuppe pole: esimene sõnum on kohe see soovitus
   // (olekus, sest aadressi state tühjendatakse pärast esimest korda)
   const [tervituseta] = useState(Boolean(ootelSoovitus));
+
+  // Planeeri tabist (tervitusega) avades: üleval hall kast "Planeerija soovitab" ühe ettepanekuga (R1–R4, R7; R5 ja R6 mitte),
+  // valitakse avamisel juhuslikult (iga avamine võib näidata teist). Kinnitatud või peidetud soovitus kaob kastist ise;
+  // "Vaatame koos" viib soovituse vestlusesse kaardina ja kast kaob (kastPeidus)
+  const [kastiId] = useState(() => {
+    const ettepanekud = ootelSoovitus ? [] : aktiivsedSoovitused.filter(soovitus => soovitus.reegel !== "R5" && soovitus.reegel !== "R6");
+    return ettepanekud.length > 0 ? ettepanekud[Math.floor(Math.random() * ettepanekud.length)].id : null;
+  });
+  const [kastPeidus, setKastPeidus] = useState(false);
+  const kastiSoovitus = kastPeidus ? null : aktiivsedSoovitused.find(soovitus => soovitus.id === kastiId) || null;
   const [menyyAvatud, setMenyyAvatud] = useState(false);
+  // Uue eelarve kategooria kaardi "Muuda": sõnum, mille kategooriat muudetakse (null = paneel kinni)
+  const [muudetav, setMuudetav] = useState(null);
   const sisendRef = useRef();
   const lopuRef = useRef();
   const alustatud = useRef(false);
@@ -128,13 +140,59 @@ function Vestlus() {
     if (muudatus.tyyp === "ost") {
       return muudatus.allikad === undefined ? null : { id: "r8-" + muudatus.summa, reegel: "R8", muudatused: muudatus };
     }
+    if (muudatus.tyyp === "eelarve") {
+      return { id: "eelarve-" + muudatus.nimi, reegel: "eelarve", muudatused: muudatus };
+    }
     if (muudatus.tyyp === "tagasi") {
       const plaan = plaanid.find(el => el.id === muudatus.plaanId);
       return plaan ? { id: "tagasi-" + plaan.id, reegel: "tagasi", plaan } : null;
     }
-    // Muudatuseta soovitus (doonorita R1) kaarti ei saa
-    const soovitus = aktiivsedSoovitused.find(el => el.id === muudatus.id);
-    return soovitus && soovitus.muudatused ? soovitus : null;
+    // Reeglikihi aktiivne soovitus (null, kui see on vahepeal kinnitatud, peidetud või kadunud)
+    return aktiivsedSoovitused.find(el => el.id === muudatus.id) || null;
+  }
+
+  // Küsimus serverile: kui vestluses on soovituse kaart (lingist), saab Planeerija teada, millise ettepaneku kohta küsitakse
+  // (ainult serverile, ekraanil on kasutaja enda tekst)
+  function kontekstiga(kusimus) {
+    const kaardiga = vestlus.sonumid.filter(sonum => sonum.muudatus && sonum.muudatus.tyyp === "soovitus").pop();
+    const soovitus = kaardiga ? aktiivsedSoovitused.find(el => el.id === kaardiga.muudatus.id) : null;
+    if (soovitus) {
+      return "(Kasutaja küsib selle Planeerija ettepaneku kohta: „" + tekst(soovitus.tekst) + "“, soovitus " + soovitus.id + ".)\n" + kusimus;
+    }
+    // Planeeri tabis on üleval hall kast: küsimus võib käia selle kohta, aga ei pruugi
+    if (kastiSoovitus) {
+      return "(Ekraani ülaosas on Planeerija ettepanek: „" + tekst(kastiSoovitus.tekst) + "“, soovitus " + kastiSoovitus.id + ".)\n" + kusimus;
+    }
+    return kusimus;
+  }
+
+  // Halli kasti nupp: eelvaade (R1, R7) → soovitus vestlusesse kaardina (read, Kinnita) ja kast kaob; kinnita (R3, R4, "Tee limiteerimata")
+  // → kohe, Teade + "Võta tagasi"; peitmine ("Hiljem", "Selge") või teisele lehele ("Vaata kategooriat")
+  function kastiTegevus(soovitus, valik) {
+    if (valik.tyyp === "eelvaade") {
+      lisaSonum(soovituseSonum(soovitus));
+      setKastPeidus(true);
+    } else if (valik.tyyp === "kinnita") {
+      const plaan = rakendaSoovitus(soovitus);
+      naitaTeadet(kinnituseTeade(soovitus, plaan, t, vormindaSumma, vormindaKuupaev, keel), () => votaPlaanTagasi(plaan));
+    } else if (valik.peidaKuni) {
+      peidaSoovitus(soovitus.id, valik.peidaKuni);
+    } else if (valik.aadress) {
+      navigate(valik.aadress);
+    }
+  }
+  function kastiNupp(valik) {
+    return valik ? { silt: tekst({ voti: valik.voti, muutujad: valik.muutujad || {} }), onClick: () => kastiTegevus(kastiSoovitus, valik) } : null;
+  }
+
+  // Soovituse enda nupp (muudatuseta soovitus): peitmine ("Selge", "Hiljem") või teisele lehele ("Vaata kategooriat")
+  function tegevus(sonum, soovitus, valik) {
+    if (valik.peidaKuni) {
+      peidaSoovitus(soovitus.id, valik.peidaKuni);
+      muudaSonumit(sonum.id, { muudatuseOlek: "peidetud" });
+    } else if (valik.aadress) {
+      navigate(valik.aadress);
+    }
   }
 
   // Plaani nimi ja kirjeldus (plaanide ajalugu, koondnumbrid serverile)
@@ -145,7 +203,7 @@ function Vestlus() {
   // Küsib serverilt; vastus, viga või internetita olek tuleb Planeerija sõnumina
   function kysi(kusimus) {
     const kokkuvote = planeerijaKokkuvote(andmed, kategooria => kategooriaNimi(kategooria, t), soovitus => tekst(soovitus.tekst), plaaniTekst);
-    kysiPlaneerijalt(vestlus.sessionId, kusimus, kokkuvote)
+    kysiPlaneerijalt(vestlus.sessionId, kontekstiga(kusimus), kokkuvote)
       .then(vastus => {
         lisaSonum({ kes: "planeerija", tekst: vastus.vastus, kiirvastused: vastus.kiirvastused || [], muudatus: vastus.muudatus || null, muudatuseOlek: "eelvaade" });
         // Uus ost on arvutatud (Planeerijal on piisavalt infot): vestlus vahetub plaani aknaks (2r → plaan → kinnitus)
@@ -195,14 +253,24 @@ function Vestlus() {
   }
 
   // Kinnitamine: sama rakendaSoovitus() nagu Planeeri lehel; Teade + "Võta tagasi" (votaPlaanTagasi, kaart tagasi eelvaateks)
-  // R8 loodud eesmärgi aadress jääb sõnumile (kinnitatud kaardil nupp „Ava eesmärk“)
+  // Loodud eesmärgi (R8) või eelarve kategooria (R9) aadress jääb sõnumile (kinnitatud kaardil „Ava eesmärk“ / „Vaata eelarvet“)
   function kinnita(sonum, soovitus) {
     const plaan = rakendaSoovitus(soovitus);
-    muudaSonumit(sonum.id, { muudatuseOlek: "kinnitatud", eesmargiAadress: soovitus.reegel === "R8" ? plaan.aadress : null });
+    const link = soovitus.reegel === "R8" ? { aadress: plaan.aadress, silt: "vestlus.ava_eesmark" }
+      : soovitus.reegel === "eelarve" ? { aadress: plaan.aadress, silt: "vestlus.vaata_eelarvet" } : null;
+    muudaSonumit(sonum.id, { muudatuseOlek: "kinnitatud", link });
     naitaTeadet(kinnituseTeade(soovitus, plaan, t, vormindaSumma, vormindaKuupaev, keel), () => {
       votaPlaanTagasi(plaan);
       muudaSonumit(sonum.id, { muudatuseOlek: "eelvaade" });
     });
+  }
+
+  // Uue eelarve kategooria "Muuda" salvestatud: kaardil uus nimi, ikoon ja limiit, mõju arvutatakse uuesti (sama arvutus mis serveris)
+  function salvestaMuudetud(uus) {
+    const vaba = vabaRaha(sissetulek(tuluallikad), pysikuludKokku(pysikulud));
+    const moju = uueKategooriaMoju(vaba, kategooriad, eesmargid, tana, uus.limiit);
+    muudaSonumit(muudetav.id, { muudatus: { ...muudetav.muudatus, nimi: uus.nimi, ikoon: uus.ikoon, limiit: uus.limiit, ...moju } });
+    setMuudetav(null);
   }
 
   // Plaani tagasivõtmine vestlusest ("Muuda" → Planeerija pakub tagasivõtmist): Teade, kaart kinnitatuks
@@ -219,7 +287,7 @@ function Vestlus() {
         <SoovitusKaart
           olek="kinnitatud"
           tekst={t("vestlus.kinnitatud")}
-          pohi={sonum.eesmargiAadress ? { silt: t("vestlus.ava_eesmark"), onClick: () => navigate(sonum.eesmargiAadress) } : null}
+          pohi={sonum.link ? { silt: t(sonum.link.silt), onClick: () => navigate(sonum.link.aadress) } : null}
         />
       )
     }
@@ -237,6 +305,23 @@ function Vestlus() {
         />
       )
     }
+    // R9: uus eelarve kategooria (nimi, limiit või limiteerimata, kasutamata raha enne → pärast, hoiatus); Kinnita või Muuda (eeltäidetud vorm)
+    if (soovitus.reegel === "eelarve") {
+      const m = soovitus.muudatused;
+      const hoiatus = m.uleVaba ? "vestlus.eelarve_ule_vaba" : m.eesmarkidest ? "vestlus.eelarve_eesmargid" : null;
+      return (
+        <SoovitusKaart
+          seis={hoiatus ? { variant: "hoiatus", ikoon: "hyyumark", tekst: t(hoiatus) } : null}
+          tekst={t("vestlus.eelarve_kaart", { nimi: m.nimi })}
+          summad={[
+            { silt: t("kategooriad_leht.limiit"), summa: m.limiit === null ? t("kategooriad_leht.limiteerimata") : t("yldine.kuus", { summa: vormindaSumma(m.limiit, keel) }) },
+            { silt: t("soovitus.kasutamata_raha"), summa: vormindaSumma(m.kasutamata.praegu, keel) + " → " + vormindaSumma(m.kasutamata.uus, keel), paks: true }
+          ]}
+          pohi={{ silt: t("soovitus.kinnita"), onClick: () => kinnita(sonum, soovitus) }}
+          teine={{ silt: t("planeerija.muuda"), onClick: () => setMuudetav(sonum) }}
+        />
+      )
+    }
     // R8: kaart on vaade; Kinnita (kärbete korral „Kärbi“) teeb kõik muudatused, „ei jõua“ kaarti kinnitada ei saa
     if (soovitus.reegel === "R8") {
       const m = soovitus.muudatused;
@@ -251,6 +336,11 @@ function Vestlus() {
           teine={hiljem}
         />
       )
+    }
+    // Muudatuseta soovitus (R2): soovituse enda nupud (Planeeri lehe kaardiga sama)
+    if (!soovitus.muudatused) {
+      const nupp = valik => valik ? { silt: tekst({ voti: valik.voti, muutujad: valik.muutujad || {} }), onClick: () => tegevus(sonum, soovitus, valik) } : null;
+      return <SoovitusKaart tekst={tekst(soovitus.tekst)} pohi={nupp(soovitus.tegevused[0])} teine={nupp(soovitus.tegevused[1])} />
     }
     const kaart = { tekst: tekst(soovitus.tekst), read: eelvaateRead(soovitus, nimiIdJargi, eesmargid), kokkuvote: null };
     return (
@@ -305,9 +395,20 @@ function Vestlus() {
         parem={<Nupp variant="ikoon" silt={t("yldine.menyy")} onClick={() => setMenyyAvatud(true)}><Ikoon nimi="menyy" suurus={20} /></Nupp>}
       />
 
+      {/* Uue eelarve kategooria muutmine (R9 kaardi "Muuda"): sama vorm mis Eelarve lehel, eeltäidetud kaardi andmetega */}
+      <AlumineLeht avatud={muudetav !== null} sulge={() => setMuudetav(null)} pealkiri={t("kategooriad_leht.lisa")}>
+        {muudetav &&
+          <KategooriaVorm
+            kategooria={{ nimi: muudetav.muudatus.nimi, ikoon: muudetav.muudatus.ikoon, limiit: muudetav.muudatus.limiit }}
+            salvesta={salvestaMuudetud}
+          />
+        }
+      </AlumineLeht>
+
       {/* Päise menüü: vestluste ajalugu (tulekul) */}
       <AlumineLeht avatud={menyyAvatud} sulge={() => setMenyyAvatud(false)} pealkiri={t("vestlus.pealkiri")}>
         <div className="eesmargi-menyy">
+          <NimekirjaRida ikoon="mutrivoti" nimi={t("planeerija.seaded")} to="/planeeri/seaded" nool />
           <NimekirjaRida ikoon="aeg" nimi={t("vestlus.ajalugu")} alltekst={t("vestlus.ajalugu_tekst")}>
             <Silt variant="tulekul">{t("yldine.tulekul")}</Silt>
           </NimekirjaRida>
@@ -316,6 +417,19 @@ function Vestlus() {
 
       <div className="vestlus-sonumid" aria-live="polite">
         {/* Tervitus ja nupud, siis sõnumid; muudatuse ettepanek (reeglikihi soovitus või R8) kaardina sõnumi all */}
+        {/* Planeeri tabist: kompaktne hall kast "Planeerija soovitab" (valge kaart: tekst, Miks?, nupud), selle all algab vestlus */}
+        {kastiSoovitus &&
+          <section className="vestlus-soovitus" aria-label={t("soovitus.assistent_soovitab")}>
+            <p className="vestlus-soovitus-pais"><Taepiring suurus={20} />{t("soovitus.assistent_soovitab")}</p>
+            <SoovitusKaart
+              paiseta
+              tekst={tekst(kastiSoovitus.tekst)}
+              miks={tekst(kastiSoovitus.pohjendus)}
+              pohi={kastiNupp(kastiSoovitus.tegevused[0])}
+              teine={kastiNupp(kastiSoovitus.tegevused[1])}
+            />
+          </section>
+        }
         {!tervituseta && <VestluseSonum sonum={tervitus} vali={saada} />}
         {vestlus.sonumid.map(sonum =>
           <VestluseSonum key={sonum.id} sonum={sonum} vali={valik => valiNupp(sonum, valik)} proovi={() => proovi(sonum)}>

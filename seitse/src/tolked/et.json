@@ -708,7 +708,8 @@
     "ost_teade": "Eesmärk {{eesmark}} loodud.",
     "ost_muudetud_teade": "Plaan {{eesmark}} muudetud.",
     "kulud_selgitus": "Need kulud algavad alles pärast ostu ja kogumise summat ei muuda. Tulemuse lehel näed, kui palju jääb sul pärast ostu igas kuus üle, ehk kas jõuad autot ka pidada. Liisingu kohale pane summa, mida arvad maksma hakkavat (sularahaga ostes 0 €).",
-    "muuda_vastuseid": "Muuda vastuseid"
+    "muuda_vastuseid": "Muuda vastuseid",
+    "plaan_eelarve": "Uus eelarve kategooria: {{nimi}}"
   },
   "plaan": {
     "kontroll_1": "Vaatan vaba säästu ja lisatulu",
@@ -1216,7 +1217,11 @@
     "r8_kui_kauem": "Jõuad, kui kogud kauem",
     "r8_alustame": "Alustame",
     "r8_kaart_lisatuluga": "Uus eesmärk {{nimi}}: {{summa}}, täitub lisatuluga.",
-    "r8_lisatuluga": "Täitub lisatuluga"
+    "r8_lisatuluga": "Täitub lisatuluga",
+    "vaata_eelarvet": "Vaata eelarvet",
+    "eelarve_kaart": "Uus eelarve kategooria {{nimi}}",
+    "eelarve_ule_vaba": "Limiidid üle vaba raha",
+    "eelarve_eesmargid": "Eesmärkidele jääb vähem"
   },
   "info": {
     "silt": "Mis see on?",

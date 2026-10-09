@@ -697,7 +697,8 @@
     "ost_teade": "Goal {{eesmark}} created.",
     "ost_muudetud_teade": "Plan {{eesmark}} changed.",
     "kulud_selgitus": "These costs only start after you buy and don't change the amount you save. On the result page you'll see how much is left each month after buying, so you know whether you can afford to keep the car. For the lease, enter what you expect to pay (€0 if you buy with cash).",
-    "muuda_vastuseid": "Change answers"
+    "muuda_vastuseid": "Change answers",
+    "plaan_eelarve": "New budget category: {{nimi}}"
   },
   "plaan": {
     "kontroll_1": "Checking your free savings and extra income",
@@ -1205,7 +1206,11 @@
     "r8_kui_kauem": "You can, if you save longer",
     "r8_alustame": "Let’s start",
     "r8_kaart_lisatuluga": "New goal {{nimi}}: {{summa}}, filled with extra income.",
-    "r8_lisatuluga": "Filled with extra income"
+    "r8_lisatuluga": "Filled with extra income",
+    "vaata_eelarvet": "View budget",
+    "eelarve_kaart": "New budget category {{nimi}}",
+    "eelarve_ule_vaba": "Limits over available funds",
+    "eelarve_eesmargid": "Less left for goals"
   },
   "info": {
     "silt": "What is this?",

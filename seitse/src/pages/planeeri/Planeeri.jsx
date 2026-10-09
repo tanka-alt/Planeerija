@@ -1,10 +1,11 @@
 // Planeeri.jsx – Planeeri algusvaade (2n): Planeerija soovitus ja "Küsi Planeerijalt" (siin plaane koostatakse;
-// kinnitatud plaanid on Ülevaate lõpus "Minu plaanid" all).
+// kinnitatud plaanid on plaanide ajaloos). AI sees (09.10): Planeeri tab on vestlus (tervitus ja valmisküsimused), see leht ainult
+// AI väljas ja demo olekutes; vihjereast (#soovitus-id) vestlus selle soovituse kaardiga.
 // R1 "Vaatame koos" avab paneeli "Tõstame raha ümber" (3l; kasutamata rahast "Tõstame limiiti"), R7 "Peata 3 kuuks" sama kujuga paneeli "Peatame ajutiselt";
 // kinnitamisel Teade + "Võta tagasi" (3m).
 // Demorežiimis ?olek=korras (R5, disain 4f) ja ?olek=uus (R6, disain 4g) – andmeid ei muudeta
 import { useContext, useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
 import { soovituseTekst, kinnituseTeade } from "../../components/soovitus";
@@ -157,6 +158,13 @@ function Planeeri() {
         alltekst: t("soovitus.kuni", { kuupaev: kuniTekst }) + " · " + t("eesmark.staatus_" + saaja.staatus.uus) },
       { id: peata.eesmarkId, ikoon: "paus", nimi: peata.nimi, kuus: peata.kuus, alltekst: t("eesmark.peatatud_kuni", { kuupaev: kuniTekst }) }
     ];
+  }
+
+  // AI sees: Planeeri tab on vestlus (tervitus ja valmisküsimused); vihjereast (#soovitus-id) avaneb vestlus selle soovituse kaardiga.
+  // AI väljas ja demo olekud (?olek=korras / uus): see leht
+  if (planeerijaSeaded.ai !== false && !olek) {
+    const soovitusId = hash.startsWith("#soovitus-") ? hash.slice("#soovitus-".length) : null;
+    return <Navigate to="/planeeri/vestlus" replace state={soovitusId ? { soovitus: soovitusId } : null} />
   }
 
   return (

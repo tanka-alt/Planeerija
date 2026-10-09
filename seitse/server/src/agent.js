@@ -17,6 +17,9 @@ const vestlused = new Map();
 // saab summa ja nime siit (kas_saan_osta, tools.js)
 const ostud = new Map();
 
+// sessionId → kategooria nimi, mille limiiti loo_eelarve küsis (R9): järgmine vastus ("200 €", "Ilma limiidita") saab nime siit
+const eelarved = new Map();
+
 function ajalugu(sessionId) {
   return vestlused.get(sessionId) ?? [];
 }
@@ -60,7 +63,7 @@ export async function kaivitaAgent(sessionId, sonum, kokkuvote) {
   const vestlus = mudel.startChat({ history: [...ajalugu(sessionId)] });
 
   // Tööriistad kirjutavad siia muudatuse ettepaneku (kui mudel seda pakub)
-  const lisad = { muudatus: null, viimaneOst: ostud.get(sessionId) || null, ost: null };
+  const lisad = { muudatus: null, viimaneOst: ostud.get(sessionId) || null, ost: null, viimaneEelarve: eelarved.get(sessionId) || null, eelarve: null };
 
   let tulemus = await vestlus.sendMessage(sonum);
   let vastus = tulemus.response;
@@ -105,10 +108,17 @@ export async function kaivitaAgent(sessionId, sonum, kokkuvote) {
   if (lisad.ost) {
     ostud.set(sessionId, lisad.ost);
   }
+  // loo_eelarve: nimi meelde (küsis limiiti) või "" = kaart tehtud, unusta
+  if (lisad.eelarve) {
+    eelarved.set(sessionId, lisad.eelarve);
+  } else if (lisad.eelarve === "") {
+    eelarved.delete(sessionId);
+  }
   return { vastus: tekst, kiirvastused: nupud, muudatus: lisad.muudatus };
 }
 
 export function unustaVestlus(sessionId) {
   vestlused.delete(sessionId);
   ostud.delete(sessionId);
+  eelarved.delete(sessionId);
 }

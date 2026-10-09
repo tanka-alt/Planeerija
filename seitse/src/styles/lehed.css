@@ -520,6 +520,38 @@
   padding-top: 8px;
 }
 
+/* Planeeri tabist: kompaktne hall kast "Planeerija soovitab" vestluse kohal, sees valge soovituse kaart (väiksem tekst ja vahed) */
+.vestlus-soovitus {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--akna-raadius);
+  background: var(--kiirtegevus);
+}
+
+.vestlus-soovitus-pais {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  color: var(--tekst-hall);
+  font-size: var(--vaike);
+  line-height: var(--vaike-rida);
+  font-weight: 600;
+}
+
+.vestlus-soovitus .soovitus-kaart {
+  gap: 8px;
+  padding: 14px 16px;
+  box-shadow: none;
+}
+
+.vestlus-soovitus .soovitus-tekst {
+  font-size: 14px;
+  line-height: 20px;
+}
+
 .vestlus-kasutaja {
   align-self: flex-end;
   max-width: 78%;

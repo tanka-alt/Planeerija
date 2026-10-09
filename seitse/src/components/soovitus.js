@@ -20,8 +20,12 @@ export function soovituseTekst(osa, t, vormindaSumma, keel, nimiIdJargi) {
   return t(osa.voti, muutujad);
 }
 
-// Teade pärast kinnitamist (rakendaSoovitus tagastab plaani): R1 limiidid, R3 sissemakse, R4 suunamine, R7 peatamine, R8 uus või muudetud eesmärk
+// Teade pärast kinnitamist (rakendaSoovitus tagastab plaani): R1 limiidid, R3 sissemakse, R4 suunamine, R7 peatamine, R8 uus või muudetud eesmärk,
+// R9 uus eelarve kategooria
 export function kinnituseTeade(soovitus, plaan, t, vormindaSumma, vormindaKuupaev, keel) {
+  if (soovitus.reegel === "eelarve") {
+    return t("kategooriad_leht.lisatud", { nimi: plaan.nimi });
+  }
   if (soovitus.reegel === "R8") {
     return t(plaan.eelmine ? "planeerija.ost_muudetud_teade" : "planeerija.ost_teade", { eesmark: plaan.nimi });
   }

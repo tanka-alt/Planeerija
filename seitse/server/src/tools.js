@@ -6,11 +6,12 @@
 //   saastud: { kontoId, nimi, jaak } (säästukonto, R8 vaba sääst; võib puududa),
 //   soovitused: [{ id, reegel, tekst }] (reeglikihi aktiivsed soovitused R1–R7, front-endis arvutatud),
 //   plaanid: [{ id, tyyp, nimi, kirjeldus, (ost: eesmarkId, eesmark, kuud, kuus, ootele) }] (plaanide ajalugu) }
-// Muudatusi pakub vestlus ainult reeglikihi tüüpidena: paku_soovitust (R1, R3, R4, R7), kas_saan_osta ja muuda_ostu_plaani (R8)
-// ning paku_tagasivotmist (plaan tagasi)
+// Muudatusi pakub vestlus ainult reeglikihi tüüpidena: paku_soovitust (R1, R3, R4, R7), kas_saan_osta ja muuda_ostu_plaani (R8),
+// loo_eelarve (R9, uus eelarve kategooria) ning paku_tagasivotmist (plaan tagasi)
 import { vabaRaha, allesPerioodis, paevarytm, ulePlaani } from "../../src/arvutused/eelarve.js";
 import { eesmargiStaatus, kuidTahtajani, vajalikSissemakse, puudu, plaanitudKokku } from "../../src/arvutused/eesmargid.js";
-import { ost, ostuSeis } from "../../src/arvutused/planeerija.js";
+import { ost, ostuSeis, uueKategooriaMoju } from "../../src/arvutused/planeerija.js";
+import { kategooriaIkoonid } from "../../src/assets/ikoonid.js";
 import { umarda, protsent, vormindaSumma } from "../../src/arvutused/yldine.js";
 
 // Reeglid, millel on muudatus (Kinnita): ülejäänud (R2, R5, R6) on ainult info
@@ -56,6 +57,20 @@ export const tooriistad = [
         valista: { type: "array", items: { type: "string" }, description: "Eesmärkide nimed, millest kasutaja ei taha raha võtta (\"ära puutu Puhvrifondi\")" },
         eesmarkideta: { type: "boolean", description: "true, kui kasutaja ei taha ühestki eesmärgist raha võtta" },
       },
+    },
+  },
+  {
+    name: "loo_eelarve",
+    description: "Reegel R9: uus eelarve kategooria (kulude liik, nt Ravi, Trenn) kasutaja soovil („tee eelarve ravile, 200 € kuus“, „lisa kategooria trenn“). Kasutaja näeb kaarti: nimi, limiit või limiteerimata, kasutamata raha enne ja pärast, hoiatus, kui limiidid läheksid üle vaba raha; ta kinnitab või muudab kaardil. Tulemus annab valmis lause ja nupud. Kui limiiti pole öeldud, küsib tööriist seda ise.",
+    parameters: {
+      type: "object",
+      properties: {
+        nimi: { type: "string", description: "Kategooria nimi kasutaja sõnadest, üks-kaks sõna suure algustähega nimetavas käändes. Jäta tühjaks, kui kasutaja vastab ainult limiidiga (tööriist mäletab nime) või nime pole öeldud. Ära mõtle nime välja." },
+        limiit: { type: "number", description: "Limiit eurodes kuus (perioodis), kui kasutaja selle ütles" },
+        limiteerimata: { type: "boolean", description: "true, kui kasutaja ei taha limiiti („ilma limiidita“, „lihtsalt jälgimiseks“)" },
+        ikoon: { type: "string", description: "Sobivaim ikoon nimekirjast: " + kategooriaIkoonid.join(", ") + ". Nt ravi, apteek → tervis; trenn, jõusaal → sport; koer, kass, lemmikloom → lemmikloomad; kool, kursus → haridus; kingid → kingitus. Kui ükski ei sobi: kviitung." },
+      },
+      required: ["ikoon"],
     },
   },
   {
@@ -105,9 +120,9 @@ function vaata_eelarvet(_args, kokkuvote) {
     euroPaevas: Math.round(paevarytm(alles, paevi)),
     kategooriad: kokkuvote.kategooriad.map(kategooria => ({
       nimi: kategooria.nimi,
-      limiit: kategooria.limiit,
+      limiit: typeof kategooria.limiit === "number" ? kategooria.limiit : "limiteerimata",
       kulutatud: kategooria.kulutatud,
-      puutumata: Math.max(umarda(kategooria.limiit - kategooria.kulutatud), 0),
+      puutumata: typeof kategooria.limiit === "number" ? Math.max(umarda(kategooria.limiit - kategooria.kulutatud), 0) : null,
       ulePlaani: ulePlaani(kategooria.kulutatud, kategooria.limiit),
       kaitstud: kategooria.kaitstud,
     })),
@@ -356,7 +371,43 @@ function paku_tagasivotmist(args, kokkuvote, lisad) {
   return { ok: true, markus: "Kasutaja näeb kaarti „Võta tagasi“. Kirjuta üks lühike lause." };
 }
 
-const tooriistadeFunktsioonid = { vaata_eelarvet, vaata_eesmarke, vaata_soovitusi, paku_soovitust, kas_saan_osta, vaata_plaane, muuda_ostu_plaani, paku_tagasivotmist };
+// R9 uus eelarve kategooria vestlusest: mõju kasutamata rahale püsivast tulust (uueKategooriaMoju, sama arvutus vestluse "Muuda" järel).
+// Sama nimega kategooria on juba olemas → ainult lause; limiit puudub → küsib limiiti (või limiteerimata) ja jätab nime meelde
+// (lisad.eelarve, agent.js), järgmine vastus saab nime sealt. Nimi puudub ka mälus → küsib nime (mudel ei mõtle seda välja). Muidu kaart
+// Kontroll (Kertu): Ravi 200 € → kasutamata 165 → −35, hoiatus eesmärkide kohta; Ravi 400 € → −235, üle vaba raha;
+//   Ravi 100 € → 65, hoiatust pole; limiteerimata → kasutamata jääb 165
+function loo_eelarve(args, kokkuvote, lisad) {
+  const nimi = String(args.nimi || lisad.viimaneEelarve || "").trim();
+  if (nimi === "") {
+    return { lause: "Mis nimega eelarve kategooria teen?", nupud: [] };
+  }
+  const olemas = kokkuvote.kategooriad.find(kategooria => kategooria.nimi.toLowerCase() === nimi.toLowerCase());
+  if (olemas) {
+    const limiidiTekst = typeof olemas.limiit === "number" ? " (limiit " + euro(olemas.limiit) + ")" : " (limiteerimata)";
+    return { lause: "Eelarve kategooria " + olemas.nimi + " on juba olemas" + limiidiTekst + ". Selle limiiti saad muuta kategooria lehel.", nupud: [] };
+  }
+  const limiit = args.limiteerimata ? null : Number(args.limiit) > 0 ? umarda(Number(args.limiit)) : undefined;
+  if (limiit === undefined) {
+    lisad.eelarve = nimi;
+    return { lause: "Kui suur limiit kuus tuleb kategooriale " + nimi + "? Võid jätta ka limiteerimata, siis jälgid ainult kulusid.", nupud: ["Ilma limiidita"] };
+  }
+
+  const vaba = vabaRaha(kokkuvote.pysivSissetulek, kokkuvote.pysikulud);
+  const moju = uueKategooriaMoju(vaba, kokkuvote.kategooriad, kokkuvote.eesmargid, kokkuvote.tana, limiit);
+  const ikoon = kategooriaIkoonid.includes(args.ikoon) ? args.ikoon : "kviitung";
+  lisad.eelarve = "";
+  lisad.muudatus = { tyyp: "eelarve", nimi, ikoon, limiit, ...moju };
+
+  const lause = limiit === null
+    ? "Teen eelarve kategooria " + nimi + " ilma limiidita: kulud on näha, aga limiiti pole. Kasutamata raha jääb " + euro(moju.kasutamata.praegu) + "."
+    : "Teen eelarve kategooria " + nimi + " limiidiga " + euro(limiit) + " kuus. Kasutamata raha muutub " + euro(moju.kasutamata.praegu) + " → "
+      + euro(moju.kasutamata.uus) + "."
+      + (moju.uleVaba ? " Limiidid kokku läheksid üle vaba raha, seega tuleks hiljem mõnest kategooriast kärpida." : "")
+      + (moju.eesmarkidest ? " Siis ei jätku kogu raha eesmärkide kuisteks sissemakseteks." : "");
+  return { lause, nupud: [], markus: "Kasutaja näeb kaarti (Kinnita / Muuda). Vastus on täpselt see lause." };
+}
+
+const tooriistadeFunktsioonid = { vaata_eelarvet, vaata_eesmarke, vaata_soovitusi, paku_soovitust, kas_saan_osta, loo_eelarve, vaata_plaane, muuda_ostu_plaani, paku_tagasivotmist };
 
 // Käivitab tööriista nime järgi; lisad = { muudatus } vastusega front-endi
 export function kaivitaTooriist(nimi, args, kokkuvote, lisad) {

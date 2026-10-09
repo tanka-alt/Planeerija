@@ -1,6 +1,6 @@
-# Planeerija reeglid (R1–R8)
+# Planeerija reeglid (R1–R9)
 
-Siin on kõik Planeerija reeglid: mida Planeerija alati järgib, soovituste järjekord, mõisted, reeglid R1–R8, plaanid ja soovituse olekud.
+Siin on kõik Planeerija reeglid: mida Planeerija alati järgib, soovituste järjekord, mõisted, reeglid R1–R9, plaanid ja soovituse olekud.
 Üldine kirjeldus (kus Planeerija elab, vestlus, kood, Auto voog) on failis `ASSISTENT.md`.
 Reeglikihi kood: `src/arvutused/assistent.js` (R1–R7) ja `src/arvutused/planeerija.js` (`ost()`, R8).
 
@@ -158,10 +158,25 @@ Planeeri vaates on soovitused järjekorras **R1 → R2 → R3 → R4**. Kui üks
   - **479 € ilma ajata** → „kusi_aega“; **0 €** → „vale_summa“.
 - Vanad R8 plaanid (kärbitud limiidid, „Ost 300 €: limiidid väiksemaks“; ootele ostud ilma allikateta) jäävad ajalukku ja nende „Võta tagasi“ töötab edasi.
 
+### R9 · Uus eelarve kategooria (vestluses)
+- **Kaart:** vestlus. Kasutaja kirjutab nt „Tee eelarve ravile, 200 € kuus“, „Lisa kategooria trenn, ilma limiidita“, „Tahan teha eelarve lemmikloomale“.
+- **Tööriist:** `loo_eelarve(nimi, limiit, limiteerimata, ikoon)` (server/src/tools.js). Arvutus `uueKategooriaMoju()` (`arvutused/planeerija.js`), sama mis vestluse „Muuda“ järel ja eelarve kategooria vormi eelvaates.
+- **Arvutus:**
+  1. vaba raha = püsiv sissetulek − püsikulud; kasutamata raha praegu = vaba raha − limiidid − eesmärkide sissemaksed;
+  2. kasutamata raha pärast = praegu − uus limiit (limiteerimata: muutust pole);
+  3. hoiatus „Limiidid üle vaba raha“, kui limiidid kokku läheksid üle vaba raha; muidu hoiatus „Eesmärkidele jääb vähem“, kui kasutamata raha läheks alla 0.
+- **Küsimused:** nimi puudub → „Mis nimega eelarve kategooria teen?“; limiit puudub → „Kui suur limiit kuus tuleb kategooriale {nimi}? Võid jätta ka limiteerimata, siis jälgid ainult kulusid.“, nupp „Ilma limiidita“. Server jätab nime meelde (sessiooni kaupa), järgmine vastus („150 €“, „Ilma limiidita“) saab nime sealt; mudel nime välja ei mõtle.
+- **Sama nimega kategooria on olemas:** „Eelarve kategooria {nimi} on juba olemas (limiit …). Selle limiiti saad muuta kategooria lehel.“ (kaarti pole; olemasolevat Planeerija ei muuda).
+- **Tekst (sõna-sõnalt tööriistast):** „Teen eelarve kategooria {nimi} limiidiga {limiit} € kuus. Kasutamata raha muutub {praegu} € → {pärast} €.“ (+ hoiatuse lause) või „Teen eelarve kategooria {nimi} ilma limiidita: kulud on näha, aga limiiti pole. Kasutamata raha jääb {praegu} €.“
+- **Kaart:** „Uus eelarve kategooria {nimi}“, read Limiit („200 € kuus“ / „Limiteerimata“) ja Kasutamata raha („165 € → −35 €“), hoiatuse silt. Nupud **Kinnita** (kategooria luuakse, ikoon mudeli valitud, sobimatul `kviitung`) ja **Muuda** (eeltäidetud eelarve kategooria vorm; salvestamisel kaart uute andmetega, mõju arvutatakse uuesti). Pärast kinnitamist kaardil **Vaata eelarvet** → `/eelarve/:kategooria`; Teade „Eelarve kategooria {nimi} lisatud.“ + „Võta tagasi“.
+- **Plaan:** `tyyp: "eelarve"` (`kategooriaId`, `nimi`, `limiit`, `aadress`), nimi „Uus eelarve kategooria: {nimi}“. „Võta tagasi“: kuludeta kategooria kustutatakse, kuludega läheb arhiivi (kulud jäävad selle nime alla).
+- **Kontrollnäide (Kertu, vaba 1 265, kasutamata 165):** Ravi 200 € → 165 → −35, hoiatus „Eesmärkidele jääb vähem“; Ravi 100 € → 65, hoiatuseta; Ravi 400 € → −235, „Limiidid üle vaba raha“ (1 340 > 1 265); Trenn limiteerimata → 165, ikoon sport; „Toit 100 €“ → juba olemas.
+
 ### Plaanid (plaanide ajalugu)
 - Plaane on kahte tüüpi:
   1. **Korrektuur:** muudab olemasolevaid summasid (R1 limiidid, R3 sissemakse, R4 lisatulu suunamine, R7 peatus). Rakendub kinnitamisel, Planeerija teeb muudatused äpis ise.
   2. **Uus eesmärk:** kui kasutaja tahab midagi osta, loob Planeerija selle järgi eesmärgi (R8; Auto voog).
+  3. **Uus eelarve kategooria:** kasutaja soovil vestlusest (R9).
 - Kõik kinnitatud plaanid on **plaanide ajaloos** (Planeeri → mutrivõti → „Plaanide ajalugu“, `/planeeri/plaanid`), mitte Ülevaates. Igal plaanil: **Vaata** (plaani leht), **Muuda** (vestlus; AI väljas nuppu pole) ja **Võta tagasi**.
 - **Muuda:** vestlus algab küsimusega „Tahan muuta plaani „{nimi}“.“ Ostu-eesmärgi plaani saab muuta (aeg ja ootele); teisi plaane Planeerija ümber ei arvuta, vaid pakub kaarti „Võta tagasi“ ja ütleb, et uue soovituse leiab Planeeri lehelt.
 

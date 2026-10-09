@@ -1,7 +1,7 @@
 // planeerija.js – planeerija (Auto) arvutused: kasutamata raha, kuine summa, kärbete jaotus, variandid (Reacti koodi pole)
 // Reeglid on kirjas ka failis Claude/ASSISTENT.md ("Planeerija · Auto")
 import { umarda } from "./yldine.js";
-import { limiididKokku, vabaRaha, onLimiit, kulutatudKategoorias } from "./eelarve.js";
+import { limiididKokku, vabaRaha, onLimiit, kulutatudKategoorias, limiidiMoju } from "./eelarve.js";
 import { kuinePlaan } from "./eesmargid.js";
 
 // Variandid: kuud ja nimi (tõlkevõti planeerija.variant_kiire jne)
@@ -30,6 +30,16 @@ export function kasutamataRaha(vabaRaha, kategooriad, eesmargid, tana) {
     plaanitud = plaanitud + kuinePlaan(eesmark, tana);
   });
   return umarda((vabaRaha || 0) - limiididKokku(kategooriad) - plaanitud);
+}
+
+// Uue eelarve kategooria mõju (R9: vestluse kaart ja selle "Muuda"): kasutamata raha enne ja pärast; hoiatus, kui limiidid kokku
+// läheksid üle vaba raha (uleVaba) või kasutamata raha läheks alla 0 (eesmarkidest: eesmärkide sissemakseteks ei jätku kogu raha)
+// Kontroll (Kertu, vaba 1265): 200 → { kasutamata: { praegu: 165, uus: −35 }, uleVaba: false, eesmarkidest: true }; 100 → 65, hoiatuseta;
+//   400 → −235, uleVaba: true; null (limiteerimata) → 165 → 165, hoiatuseta
+export function uueKategooriaMoju(vabaRaha, kategooriad, eesmargid, tana, limiit) {
+  const praegu = kasutamataRaha(vabaRaha, kategooriad, eesmargid, tana);
+  const moju = limiidiMoju(vabaRaha, kategooriad, praegu, null, limiit);
+  return { kasutamata: { praegu, uus: moju.parast }, uleVaba: moju.uleVaba, eesmarkidest: !moju.uleVaba && moju.parast < 0 };
 }
 
 // Limiteerimata kategooriate varjatud piir (kasutaja seda ei näe, Planeerija arvestab): kasutamata raha (perioodi vaba raha −

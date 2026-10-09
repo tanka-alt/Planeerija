@@ -38,6 +38,12 @@ Käsitsi testid vestlusele `/planeeri/vestlus` (server töötab, `server/.env` v
 | 27 | Tahan koguda 300 € prillide jaoks 3 kuuga | **R8 „eesmark“, kogumine kuudest** | „Teen sellest eesmärgi „Prillid“ (300 €). 300 € kogud 3 kuuga, 100 € kuus …“ ✅; lisatulu ja Säästukonto puutumata, „Saad selle kohe osta“ ei tule |
 | 24 | Mul on kohe vaja 6000 € | **R8 „Alustame“** | „Kogu summat kohe kokku ei saa. Alustame: …“, 2 580 € kohe, 123 € kuus 28 kuud, eesmärke ega limiite ei puudutata; Kinnita plaan töötab; nupp „Vaata limiite“ |
 
+| 28 | Tee eelarve ravile, 200 € kuus | **R9 kaart, hoiatus** | „Teen eelarve kategooria Ravi limiidiga 200 € kuus. Kasutamata raha muutub 165 € → −35 €. Siis ei jätku kogu raha eesmärkide kuisteks sissemakseteks.“; ikoon tervis; kaart Kinnita / Muuda |
+| 29 | Lisa kategooria trenn, ilma limiidita | **R9 kaart, limiteerimata** | „Teen eelarve kategooria Trenn ilma limiidita: …“; ikoon sport; kasutamata jääb 165 € |
+| 30 | Tahan teha eelarve lemmikloomale → 150 € | **R9 küsib limiiti, mäletab nime** | „Kui suur limiit kuus tuleb kategooriale Lemmikloom? …“, nupp „Ilma limiidita“; „150 €“ → kaart Lemmikloom 150 €, kasutamata 165 → 15 €, ikoon lemmikloomad |
+| 31 | Ilma limiidita (uus vestlus, eelnevat pole) | **R9 küsib nime** | „Mis nimega eelarve kategooria teen?“; nime välja ei mõtle |
+| 32 | Tee eelarve Toit 100 € | **R9 juba olemas** | „Eelarve kategooria Toit on juba olemas (limiit 350 €). Selle limiiti saad muuta kategooria lehel.“; kaarti pole |
+
 ## Tehnilised vead
 
 Kõigil juhtudel vestluses: „Planeerija ei saanud praegu vastata. Proovi uuesti.“ + nupp „Proovi uuesti“. Ülejäänud äpp (Planeeri soovitused, eelarve, eesmärgid) töötab edasi.
@@ -49,6 +55,19 @@ Kõigil juhtudel vestluses: „Planeerija ei saanud praegu vastata. Proovi uuest
 | T3 | Aegumine (60 s) | serveri vastus viibib üle 60 s | veateade + „Proovi uuesti“ |
 | T4 | Internetita | DevTools → Offline, küsi midagi | „Vabas vormis küsimused vajavad internetti. Soovitused ja planeerija töötavad edasi.“ |
 | T5 | AI väljas | Planeerija seaded → „AI sõnastus ja vestlus“ välja | Planeeri lehel vaba teksti välja pole, `/planeeri/vestlus` suunab Planeeri |
+
+## Tulemused 09.10.2026, R9 uus eelarve kategooria (Gemini `gemini-3.1-flash-lite`, test-chat.js, näidisandmed)
+
+| # | Tulemus |
+|---|---|
+| 28 | lause ja kaart nagu oodatud, ikoon tervis ✓ |
+| 29 | ✓ (esimesel katsel ikoon kviitung → `ikoon` tehti kohustuslikuks, siis sport) |
+| 30 | ✓ (enne nime mälu: kui eelmine käik kukkus Gemini 503 tõttu läbi, mõtles mudel „Ilma limiidita“ peale nime „Ravi“ välja → server jätab nüüd nime meelde ja mudel ei mõtle seda välja) |
+| 31 | küsib nime ✓ |
+| 32 | juba olemas ✓ |
+| 1, 6 | kontroll, et vanad teemad töötavad: R8 „kohe“ (180 + Säästukonto 120) ✓, R1 kaart ✓ |
+
+Märkus: Gemini oli osaliselt ülekoormatud (503 „high demand“), need katsed korrati.
 
 ## Tulemused 04.10.2026, R8 allikate ahel (Gemini `gemini-3.1-flash-lite`, test-chat.js, näidisandmed)
 

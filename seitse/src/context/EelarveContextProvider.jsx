@@ -313,9 +313,14 @@ function EelarveContextProvider({ children }) {
   }
 
   // Kinnitab soovituse ja lisab selle plaanide ajalukku: R1 uued limiidid, R3 suurem sissemakse, R4 lisatulu suunamine,
-  // R7 eesmärgi peatamine koos ajutise lisaga teisele eesmärgile, R8 (vestluse ost) uus eesmärk. Tagastab plaani ("Võta tagasi" jaoks)
+  // R7 eesmärgi peatamine koos ajutise lisaga teisele eesmärgile, R8 (vestluse ost) uus eesmärk, R9 uus eelarve kategooria. Tagastab plaani ("Võta tagasi" jaoks)
   function rakendaSoovitus(soovitus) {
     const muudatused = soovitus.muudatused;
+    // R9 (vestlus): uus eelarve kategooria; plaanis kategooria id ("Võta tagasi" eemaldab selle)
+    if (soovitus.reegel === "eelarve") {
+      const id = lisaKategooria({ nimi: muudatused.nimi, ikoon: muudatused.ikoon, limiit: muudatused.limiit });
+      return lisaPlaan({ tyyp: "eelarve", kategooriaId: id, nimi: muudatused.nimi, limiit: muudatused.limiit, aadress: "/eelarve/" + id });
+    }
     if (soovitus.reegel === "R7") {
       const { peata, saaja, kuni } = muudatused;
       peataEesmark(peata.eesmarkId, kuni, { eesmarkId: saaja.eesmarkId, summa: saaja.lisa.summa });
@@ -347,6 +352,14 @@ function EelarveContextProvider({ children }) {
   // Võtab plaani tagasi (endised summad) ja eemaldab selle plaanide ajaloost.
   // Muudetud R8 plaan (eelmine olemas) läheb tagasi eelmisele kujule; muidu R8: lisatulu tagasi suunamata, ootel eesmärgid tagasi, eesmärk ära
   function votaPlaanTagasi(plaan) {
+    // Uus eelarve kategooria tagasi: kuludeta kustutatakse jäljetult, kuludega läheb arhiivi (kulud jäävad selle nime alla)
+    if (plaan.tyyp === "eelarve") {
+      if (tehingud.some(tehing => tehing.kategooria === plaan.kategooriaId)) {
+        arhiveeriKategooria(plaan.kategooriaId);
+      } else {
+        kustutaKategooria(plaan.kategooriaId);
+      }
+    }
     if (plaan.tyyp === "ost" && plaan.eelmine) {
       panOotele(plaan.ootele, true);
       muudaEesmarki(plaan.eesmarkId, { plaanitudKuus: plaan.eelmine.kuus, tahtaeg: plaan.eelmine.tahtaeg });

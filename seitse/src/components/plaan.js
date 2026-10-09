@@ -7,6 +7,9 @@ export function plaaniNimi(plaan, t, keel, nimiIdJargi) {
   if (plaan.tyyp === "ost") {
     return t("planeerija.plaan_ostueesmark", { eesmark: plaan.nimi });
   }
+  if (plaan.tyyp === "eelarve") {
+    return t("planeerija.plaan_eelarve", { nimi: plaan.nimi });
+  }
   if (plaan.tyyp === "limiidid" && plaan.ost) {
     return t("planeerija.plaan_ost", { summa: vormindaSumma(plaan.ost, keel) });
   }
@@ -40,6 +43,9 @@ export function plaaniKirjeldus(plaan, t, keel, nimiIdJargi) {
   }
   if (plaan.tyyp === "limiidid" && plaan.ost) {
     return plaan.kategooriad.map(k => nimiIdJargi(k.id)).join(", ") + " · " + kuupaev;
+  }
+  if (plaan.tyyp === "eelarve") {
+    return (typeof plaan.limiit === "number" ? t("yldine.kuus", { summa: vormindaSumma(plaan.limiit, keel) }) : t("kategooriad_leht.limiteerimata")) + " · " + kuupaev;
   }
   if (plaan.tyyp === "limiidid" && plaan.kategooriad[plaan.kategooriad.length - 1].uus === null) {
     return t("planeerija.plaan_limiit_oli", { summa: vormindaSumma(plaan.kategooriad[0].praegu, keel) }) + " · " + kuupaev;

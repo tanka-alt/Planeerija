@@ -15,7 +15,13 @@ Assistent ehitatakse kahes kihis:
 
 **Kogu AI süsteem elab Planeeri all:** mobiilis tabiriba keskmine mull, veebis ülemise menüü keskmine punkt. Mujal äpis AI funktsioone ei ole, ainult vihjed, mis viivad Planeeri.
 
-### Planeeri ülesehitus (ülalt alla)
+### Kaks vaadet (09.10, AI sees)
+- **Planeeri tab** (mobiilis keskmine mull, veebis menüü, Ülevaate kiirtegevus „Planeeri“) avab vestluse: üleval kompaktne hall kast „Planeerija soovitab“ ühe ettepanekuga (R1–R4, R7; juhuslik, vahetub iga avamisega; valge kaart: tekst, „Miks?“, soovituse nupud), selle all „Tere, {nimi}! Olen Planeerija. …“ ja valmisküsimused (Kas saan lubada 300 € ostu?, Kuidas mu eesmärgid graafikus on?, Kuhu suunata lisatulu?). Kasti „Vaatame koos“ (R1, R7) toob soovituse vestlusesse kaardina (read, Kinnita) ja kast kaob; „Suuna …“ / „Tee limiteerimata“ kinnitab kohe; „Hiljem“ / „Selge“ peidab. Küsimusega läheb serverisse taustainfona kaasa, mis ettepanek kastis on. `/planeeri` suunab `/planeeri/vestlus`.
+- **Link „Planeerijal on ettepanek →“** (soovituse kast Eelarves, Eesmärkides, Ülevaates; Tuludes vihjerida) avab vestluse ainult selle soovituse kaardiga, tervitust pole: Planeerija sõnum põhjendusega ja selle all kaart (kinnitatav: read ja „Kinnita“ / „Hiljem“; muu, nt R2: soovituse enda nupud „Selge“ / „Vaata kategooriat“). Sealt saab edasi küsida: küsimusega läheb serverisse kaasa, millise ettepaneku kohta küsitakse (ekraanil kasutaja enda tekst).
+- Planeerija seaded ja plaanide ajalugu: vestluse päise „…“ → „Planeerija seaded“. Planeeri tabi avamine märgib soovitused nähtuks (mulli täpp kaob).
+- **AI väljas** ja demo olekud (`/planeeri?olek=korras`, `?olek=uus`): allpool kirjeldatud Planeeri leht.
+
+### Planeeri ülesehitus (ülalt alla; AI väljas ja demo olekud)
 1. **Päis:** pealkiri "Planeeri", paremal Planeerija seadete ikoon (mutrivõti; praegu keelatud, seaded tulevad K1-ga).
 2. **Planeerija soovitab:** üks soovitus korraga: lehe avamisel juhuslik valik aktiivsete R1–R4 / R7 seast (iga avamine võib näidata teist), vihjereast tulles (`#soovitus-…`) just see. R5 ja R6 nagu enne. Teised soovitused on oma tabides (vt allpool).
 3. **Küsi Planeerijalt:** AI sees: ainult sisestusväli (teemasid selle all pole); AI väljas: tekst ja teemad. Disainis üks sisestusväli ("Küsi või kirjuta, mida soovid saavutada…") ja selle all kiirvalikud Auto, Reis, Kodu, Muu. Praegu on vaba teksti asemel tekst „Mida soovid saavutada?“ ja teemad (Auto töötab, Reis/Kodu/Muu „Tulekul“); vaba tekst tuleb vestlusega (K6).
