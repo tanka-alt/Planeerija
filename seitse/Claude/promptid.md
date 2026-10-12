@@ -146,6 +146,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] 4) „+ Lisa kategooria“ (en „Add category“) kõikjal (nupud ja paneeli pealkiri, info tekst); päise pillid kompaktsemad (13px, ikoon 16px, külgvahe 12px, pealkirjaga vahe 8px): 390px ekraanil Ülevaates ja Eelarves pealkirjaga samal real (mõõdetud et/en), kitsamal murdub alla
 - [x] 5) Graafiku lüliti „Jooksev periood“: hall segment visuaalselt rööpa keskel (oli geomeetriliselt keskel, aga vari täitis alumise vahe; `.graafik .lulitus` padding 3px 4px 5px)
 - [x] 6) Eesmärgi lehe silt „Ühine eesmärk · 3 liiget“ ilma tühja ruumita all (sildirida venitas sildi liikmete mullide 32px kõrguseks; `.eesmark-sildid` `align-items: center`, silt 26px)
+- [x] Case study disaini prompt Claude Designile (`Claude/case-study/DisainiPrompt.md`, osad 0–7 failide kaupa; 99 äpi ekraanipilti 390px kaustas `Claude/case-study/pildid/`, 71 disainiekraani võrreldud äpiga; ainult mobiil, ekraanid üle kirjutada, äpi uued ekraanid 5a–6b)
 
 ---
 
@@ -182,6 +183,3 @@ Siin on juhusliku testimise teel saadud paranduste nimekiri. Küsi kui midagi se
 
 __________
 
-Prompti loomine Claude Disainile.
-
-Ma tahan teha Case Study selle projekti kohta. Koodides sai disainis tehtud nii mõnigi mu
