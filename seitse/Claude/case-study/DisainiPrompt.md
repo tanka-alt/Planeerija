@@ -76,13 +76,13 @@ Kinnita, et said aru, siis saadan osad ükshaaval.
 
 **1a Ülevaade**
 - Päisest ⋮ ära (jääb ainult kuupäev).
-- Kiirtegevuste järjekord: **Planeeri, Kanna eesmärki, Lisa kulu, Lisa tulu.**
+- Kiirtegevuste järjekord: **Lisa kulu, Lisa tulu, Kanna eesmärki, Planeeri.**
 - Vaba raha: „905 €“, paremal „alles 1 445 €-st“ ja „~53 € päevas“ (perioodi vaba raha sisaldab nüüd ka lisatulu 180 €). Riba ilma ▼ märgi ja kuupäevadeta.
 - „Kategooriad“ → **„Eelarve kategooriad“ + „?“ + pill „+ Lisa kategooria“** samal real.
 - Väljas söömise rea alt vihjerida ära. Kategooriate akna järel **uus soovituse aken** (Osa 0 p 11) tekstiga: „Väljas söömine läks plaanist üle 40 € võrra. Kategoorias Riided jääb palgapäevani üle 100 €. Tõstame 100 € ümber, et jätkuks ka palgapäevani?“
 - Eesmärgid: „Vaata kõiki“ ilma allajoonimiseta, ridadel ▼ märki pole, Puhvrifond mauve.
 
-**1b Ülevaade · tühi olek:** päisest ⋮ ära, kiirtegevuste uus järjekord; fookusakna pealkiri **„Lisa oma esimene kulu“** ja nupp „+ Lisa kulu“; „Lisa püsikulud“ ilma allajoonimiseta; eesmärkide aknas „Mille jaoks tahaksid koguda?“ ja valge katkendjoonega „+ Lisa eesmärk“ (mitte hall põhinupp).
+**1b Ülevaade · tühi olek:** päisest ⋮ ära, kiirtegevuste uus järjekord (Lisa kulu, Lisa tulu, Kanna eesmärki, Planeeri); fookusakna pealkiri **„Lisa oma esimene kulu“** ja nupp „+ Lisa kulu“; „Lisa püsikulud“ ilma allajoonimiseta; eesmärkide aknas „Mille jaoks tahaksid koguda?“ ja valge katkendjoonega „+ Lisa eesmärk“ (mitte hall põhinupp).
 
 **4e Privaatsusrežiim:** äpis veel pole (tulekul). Jäta nagu on.
 
