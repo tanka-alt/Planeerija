@@ -135,10 +135,13 @@ function KuluGraafik({ kuupaevad, jooned, variant = "ala", silt }) {
             )}
           </svg>
 
-          {/* Valitud päev: valge marker ja tumeroosa mull (ülal olles mull markeri all) */}
+          {/* Valitud päev: püstjoon alla, valge marker ja tumeroosa mull noolega (ülal olles mull markeri all).
+              Nool on markeri kohal eraldi, sest mull nihkub servas sissepoole */}
           {valitudPaev &&
             <>
+              <span className="graafik-viide" style={{ left: valitudPaev.x + "%", top: valitudPaev.y + "%" }}></span>
               <span className="graafik-marker" style={{ left: valitudPaev.x + "%", top: valitudPaev.y + "%" }}></span>
+              <span className={valitudPaev.y < 35 ? "graafik-nool all" : "graafik-nool"} style={{ left: valitudPaev.x + "%", top: valitudPaev.y + "%" }}></span>
               <span
                 className={valitudPaev.y < 35 ? "graafik-mull all" : "graafik-mull"}
                 style={{ left: Math.min(Math.max(valitudPaev.x, 12), 88) + "%", top: valitudPaev.y + "%" }}

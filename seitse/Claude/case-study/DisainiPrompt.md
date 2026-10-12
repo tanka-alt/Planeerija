@@ -106,7 +106,7 @@ Kinnita, et said aru, siis saadan osad ükshaaval.
 - „Kategooriad“ + pliiats → **„Eelarve kategooriad“ + „?“ + pill „+ Lisa kategooria“**.
 - Väljas söömise ruudus summa all lisaks oranž silt „! 40 € üle plaani“.
 - Soovituse aken nagu 1a.
-- **Uus aken „Kulud päevade kaupa“** (kategooriate ja soovituse järel): alapealkiri „10. sept – 9. okt“, üleval väike lüliti hallil rööpal „Jooksev periood“ (valitud) / „Aasta“ halli sildiga „Tulekul“ (keelatud). Graafik: vasakul y-telg 0 €, 25 €, 50 €, 75 €, helehallid abijooned; x-teljel 10, 15, 20, 23 (ainult perioodi algusest tänaseni). Pehme roosa joon (#AE7881) ja heleroosa ala selle all. Valitud päeval valge ringiga marker ja tumeroosa mull „67 € / 19. september“.
+- **Uus aken „Kulud päevade kaupa“** (kategooriate ja soovituse järel): alapealkiri „10. sept – 9. okt“, üleval väike lüliti hallil rööpal „Jooksev periood“ (valitud) / „Aasta“ halli sildiga „Tulekul“ (keelatud). Graafik: vasakul y-telg 0 €, 25 €, 50 €, 75 €, helehallid abijooned; x-teljel 10, 15, 20, 23 (ainult perioodi algusest tänaseni). Pehme roosa joon (#AE7881) ja heleroosa ala selle all. Valitud päeval mull ja marker nagu failis „Graafiku näidis“: läikiv valge marker tumeroosa äärise, varju ja heleda halooga, markerist alla hajuv peen roosa püstjoon, kohal tumeroosa gradiendiga mull (raadius 14px, sees õhuke läige, sügav vari) „67 € / 19. september“ ja väike nool markeri poole.
 - **Uus „Püsikulud“ + „?“ + pill „+ Lisa püsikulu“**, valges aknas 4 rida (ikoon, nimi, „1. kuupäeval“, summa, nool).
 
 **3a Eelarve · Tulud**

@@ -22,9 +22,14 @@ function InfoMull({ tekst }) {
     setAvatud(true);
   }
 
-  // Klõps (ka puudutus) ainult avab, sulgeb fookuse kadumine, Escape või hiire lahkumine
+  // Klõps (ka puudutus) avab ja teine klõps sulgeb; hiir peale ja klaviatuuri fookus avavad (puudutus mitte, muidu sulgeks klõps kohe);
+  // sulgeb ka fookuse kadumine (vajutus mujale), Escape või hiire lahkumine
   return (
-    <span className="info-mull"onMouseEnter={ava} onMouseLeave={() => setAvatud(false)}>
+    <span
+      className="info-mull"
+      onPointerEnter={e => e.pointerType === "mouse" && ava()}
+      onPointerLeave={e => e.pointerType === "mouse" && setAvatud(false)}
+    >
       <button
         ref={nuppRef}
         type="button"
@@ -32,8 +37,8 @@ function InfoMull({ tekst }) {
         aria-label={t("info.silt")}
         aria-describedby={id}
         aria-expanded={avatud}
-        onClick={ava}
-        onFocus={ava}
+        onClick={() => avatud ? setAvatud(false) : ava()}
+        onFocus={e => e.target.matches(":focus-visible") && ava()}
         onBlur={() => setAvatud(false)}
         onKeyDown={e => e.key === "Escape" && setAvatud(false)}
       >
