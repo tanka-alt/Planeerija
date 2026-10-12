@@ -195,22 +195,32 @@
 }
 
 /* "Kategooriad" pealkiri akende vahel, paremal pliiats */
-/* Kitsal ekraanil läheb pill pealkirja alla (pealkiri ja "!" + "+ Lisa eelarve kategooria" ei mahu kõrvuti) */
+/* Pealkiri, "?" ja "+ Lisa kategooria" mahuvad 390px ekraanil ühele reale; veel kitsamal läheb pill pealkirja alla */
 .eelarve-kategooriad-pais {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
+  gap: 8px;
   min-height: 44px;
   padding: 6px 4px 0;
 }
 
-/* "+ Lisa kategooria" ja akna päises "+ Lisa tuluallikas": väike katkendjoonega pill (disain 1c) */
+/* "+ Lisa kategooria" ja akna päises "+ Lisa tuluallikas": väike katkendjoonega pill (disain 1c), kompaktne tekst ja ikoon */
 .eelarve-kategooriad-pais .nupp-lisa,
+.ylevaade-eelarved-pais .nupp-lisa,
 .aken-pais .nupp-lisa {
+  gap: 6px;
   height: 40px;
-  padding: 0 16px;
+  padding: 0 12px;
+  font-size: var(--vaike);
+}
+
+.eelarve-kategooriad-pais .nupp-lisa svg,
+.ylevaade-eelarved-pais .nupp-lisa svg,
+.aken-pais .nupp-lisa svg {
+  width: 16px;
+  height: 16px;
 }
 
 /* Kategooriate ruudustik: kaks veergu */
@@ -404,22 +414,17 @@
   font-weight: 600;
 }
 
-/* Eelarved: pealkiri vasakul, väike katkendjoonega "+ Lisa eelarve" pill paremal (nagu Eelarve lehel) */
+/* Eelarve kategooriad: pealkiri vasakul, väike katkendjoonega "+ Lisa kategooria" pill paremal (pill nagu Eelarve lehel) */
 .ylevaade-eelarved-pais {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
+  gap: 8px;
 }
 
 .ylevaade-eelarved-pais .ylevaade-alapealkiri {
   padding-top: 0;
-}
-
-.ylevaade-eelarved-pais .nupp-lisa {
-  height: 40px;
-  padding: 0 16px;
 }
 
 .ylevaade-kategooriad {
@@ -512,9 +517,11 @@
   line-height: 33px;
 }
 
+/* Sildid keskele (ei veni liikmete mullide 32px kõrguseks, muidu jääks sildi teksti alla tühi ruum) */
 .eesmark-sildid {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 

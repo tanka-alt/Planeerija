@@ -1,5 +1,5 @@
 // Aken.jsx – valge sisuplokk: pealkiri (ja valikuline alapealkiri), parem tegevus ja valikuline kaarjas sakk
-// info = valikuline selgitus, siis on pealkirja järel InfoMull (heleroosa "!")
+// info = valikuline selgitus, siis on pealkirja järel InfoMull (helehall "?")
 import InfoMull from "./InfoMull";
 
 function Aken({ pealkiri, alapealkiri, tegevus, sakk, fookus, info, children }) {

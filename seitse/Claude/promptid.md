@@ -138,6 +138,15 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] P7 Kulude graafikud (oma SVG, uut teeki pole; `paevaKulud()`, `kogunev()`, `graafikuSkaala()`): Eelarve „Kulud päevade kaupa“ alagraafik nagu disainis (mull ja marker, mobiilis kategooriate järel, veebis 7 päeva all), Ülevaate „Kulud kategooriate kaupa“ (kogunevad jooned legendiga) võeti kasutaja soovil ära → HILJEM.md, `/tehingud` 7 päeva tulbad; lüliti „Jooksev periood“ / „Aasta“ Tulekul (HILJEM.md). Parandus: Eelarve graafiku x-telg ainult perioodi algusest tänaseni; 7 päeva tulpade taga helehallid abijooned, summad helehallides kastides
 - [x] P6 Eelarve kategooria Planeerija vestlusest (R9: serveris `loo_eelarve`, arvutus `uueKategooriaMoju()`; kaart limiidi, kasutamata raha ja hoiatusega, „Kinnita“ / „Muuda“ (eeltäidetud vorm), „Vaata eelarvet“; limiidi küsimine ja nime mälu; plaan „Uus eelarve kategooria“, „Võta tagasi“; TESTID_PLANEERIJA.md 28–32 ✓; Renderisse deploy teeb kasutaja)
 
+### Juhusliku testimise parandused (12.10)
+
+- [x] 1) InfoMulli selgitus jääb paneeli sisse (veebis „Lisa kulu“ dialoog 560px: kast paigutati ekraani järgi ja ulatus üle paneeli serva; nüüd `closest("dialog")` piirid, laius samast arvutusest)
+- [x] 2) Mobiilis puudutatud nupul sinist kasti pole (`body` `-webkit-tap-highlight-color: transparent`; klaviatuuri fookusrõngas jääb)
+- [x] 3) InfoMull helehall „?“ (taust `--riba-rada`, märk `--ikoon`, kontrast AA; enne heleroosa „!“; CLAUDE.md uuendatud)
+- [x] 4) „+ Lisa kategooria“ (en „Add category“) kõikjal (nupud ja paneeli pealkiri, info tekst); päise pillid kompaktsemad (13px, ikoon 16px, külgvahe 12px, pealkirjaga vahe 8px): 390px ekraanil Ülevaates ja Eelarves pealkirjaga samal real (mõõdetud et/en), kitsamal murdub alla
+- [x] 5) Graafiku lüliti „Jooksev periood“: hall segment visuaalselt rööpa keskel (oli geomeetriliselt keskel, aga vari täitis alumise vahe; `.graafik .lulitus` padding 3px 4px 5px)
+- [x] 6) Eesmärgi lehe silt „Ühine eesmärk · 3 liiget“ ilma tühja ruumita all (sildirida venitas sildi liikmete mullide 32px kõrguseks; `.eesmark-sildid` `align-items: center`, silt 26px)
+
 ---
 
 ## Tegemata
@@ -166,3 +175,13 @@ Esitluse käigus leidis koolitaja mõned pisivead, mida võiks paranda ja pakkus
 Järjekord on sama, mis koolitaja tagasisidel. Iga prompti järel peatu ja oota „edasi“.
 
 
+__________
+
+Siin on juhusliku testimise teel saadud paranduste nimekiri. Küsi kui midagi segaseks jääb. Tee ette [] nimekirjale ja hakka ükshaaval parandama. 
+
+
+__________
+
+Prompti loomine Claude Disainile.
+
+Ma tahan teha Case Study selle projekti kohta. Koodides sai disainis tehtud nii mõnigi mu

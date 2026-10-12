@@ -4151,7 +4151,7 @@ button.tehingu-rida:focus {
 }
 
 /* ========== 43. INFOMULL ========== */
-/* Heleroosa ring hüüumärgiga pealkirja järel (värvid .id-roosa muutujatest); puuteala 44px ::after abil */
+/* Helehall ring küsimärgiga pealkirja järel (äpi enda element, seega hall); puuteala 44px ::after abil */
 .info-mull {
   position: relative;
   display: inline-flex;
@@ -4169,8 +4169,8 @@ button.tehingu-rida:focus {
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--id-pind);
-  color: var(--id-tume);
+  background: var(--riba-rada);
+  color: var(--ikoon);
   font-family: var(--font-pealkiri);
   font-size: 13px;
   font-weight: 800;
@@ -4189,7 +4189,7 @@ button.tehingu-rida:focus {
   outline-offset: 2px;
 }
 
-/* Selgitus mulli all valges kastis; vasak serv (left) arvutatakse nii, et kast mahub ekraanile */
+/* Selgitus mulli all valges kastis; vasak serv (left) ja laius arvutatakse nii, et kast mahub ekraanile või paneeli sisse */
 .info-mull-tekst {
   display: none;
   position: absolute;
@@ -4230,10 +4230,12 @@ button.tehingu-rida:focus {
   margin: 0;
 }
 
-/* Vaate lüliti (jooksev periood / aasta): väike, vasakul, hallil rööpal (graafik on valges aknas) */
+/* Vaate lüliti (jooksev periood / aasta): väike, vasakul, hallil rööpal (graafik on valges aknas).
+   Segment 1px kõrgemal (all 5px): selle vari täidab alumise vahe, nii paistab segment keskel */
 .graafik .lulitus {
   align-self: flex-start;
   height: 40px;
+  padding: 3px 4px 5px;
   background: var(--taust);
 }
 

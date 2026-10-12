@@ -20,6 +20,8 @@ body {
   font-size: var(--pohitekst);
   line-height: var(--pohitekst-rida);
   -webkit-font-smoothing: antialiased;
+  /* Mobiilibrauseri sinine kast puudutatud nupul ära (klaviatuuri fookusrõngas jääb) */
+  -webkit-tap-highlight-color: transparent;
 }
 
 button,

@@ -1070,7 +1070,7 @@
     "arv_one": "{{count}} budget category",
     "arv_other": "{{count}} budget categories",
     "perioodis": "this period",
-    "lisa": "Add budget category",
+    "lisa": "Add category",
     "muuda": "Edit budget category",
     "salvesta": "Save",
     "nimi_naide": "e.g. Home and garden",
@@ -1214,7 +1214,7 @@
   },
   "info": {
     "silt": "What is this?",
-    "kategooriad": "A budget category is a type of spending (e.g. Groceries). Expenses can only be added to a category. You can give a category a limit for the period, but you don't have to. If none fits, create one with “+ Add budget category”.",
+    "kategooriad": "A budget category is a type of spending (e.g. Groceries). Expenses can only be added to a category. You can give a category a limit for the period, but you don't have to. If none fits, create one with “+ Add category”.",
     "lisa_kulu": "Choose which budget category the expense goes to. If none fits, you can create a new one below.",
     "pysikulud": "Fixed payments every month (rent, utilities, phone). They are subtracted from your income, and what's left is your available funds.",
     "tuluallikad": "Where your money comes from (salary, side jobs). Income counted in advance is used for your available funds; confirm expected income once it reaches your account.",
