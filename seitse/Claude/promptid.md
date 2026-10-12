@@ -149,6 +149,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Case study disaini prompt Claude Designile (`Claude/case-study/DisainiPrompt.md`, osad 0–7 failide kaupa; 99 äpi ekraanipilti 390px kaustas `Claude/case-study/pildid/`, 71 disainiekraani võrreldud äpiga; ainult mobiil, ekraanid üle kirjutada, äpi uued ekraanid 5a–6b)
 - [x] 7) „?“ selgitus sulgub teise vajutusega (klõps vahetab olekut; puudutus ei ava enam hiire- ja fookussündmusega topelt: `pointerType === "mouse"`, fookus avab ainult klaviatuuriga `:focus-visible`); testitud puute, hiire, Tab ja Escape'iga
 - [x] 8) Graafiku mull disaini „Graafiku näidis“ järgi: gradient (`--id-tume` 12% heledam → 10% tumedam), sisemine läige ja sügav vari, nool markeri poole, alla hajuv püstjoon, läikiv marker varjuga, päeva vahetades sujuv liikumine (vähendatud liikumisega ilma)
+- [x] Parooli taastamine (/parool, 3g ja 3h): mobiilis nupud ekraani allservas nagu disainis, registreerimisel ja onboardingus (`.alustamine-vahe`, vorm ja saadetud olek `flex: 1`); veebis endiselt sisu all
 
 ---
 

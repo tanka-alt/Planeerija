@@ -13,7 +13,7 @@ Tere! Teeme „7“ (eelarve- ja säästuäpp) mobiiliekraanid valmis äpiga vas
 - **Uued ekraanid** (äpis on, disainis pole) lisa samasse faili teemaga sobivasse kohta koodiga, mis on osas kirjas (5a, 5b …), ja lisa need ka faili „0 Sisukord“.
 - **Ainult mobiil.** Faile „8 Veeb …“, variantide ja katsete faile („… variandid“, „Toonikatse“, „Ulevaade Fraunces“, „EDIT“) ära puutu.
 - Kasuta ainult olemasolevat disainisüsteemi (fail „7 Disainisusteem“: värvid, fondid Manrope/Figtree, aknad 22px raadiusega, täpiring, identiteedivärvid). Uusi värve ega fonte ei lisa.
-- Kui pilt ja tekst lähevad lahku, on õige **tekst** (pildil võib olla demoandmete kõrvalekalle); kui tekstis midagi pole öeldud, tee nii nagu pildil.
+- **Pilt on päris äpp.** Kui pilt ja tekst lähevad lahku (eriti paigutus: kus nupp on, mis on mille all), on õige **pilt**. Tekst ütleb, mis muutus, pilt näitab, kuidas see välja näeb.
 - Ekraanipiltidel on äpi demoandmed, mis on samad mis disainis: Kertu Tammepuu, periood 10. sept – 9. okt, täna kolmapäev 23. september, palgapäevani 17 päeva.
 
 **Läbivad muudatused (kehtivad kõikjal)**
@@ -23,7 +23,10 @@ Tere! Teeme „7“ (eelarve- ja säästuäpp) mobiiliekraanid valmis äpiga vas
 4. **Väike lisamise pill pealkirja kõrval:** valge, katkendjoonega (#D4DBDC), 40px kõrge, „+“ ikoon 16px, tekst 13px poolpaks, külgvahe 12px; pealkiri, „?“ ja pill mahuvad 390px ekraanil ühele reale. Kasutusel: „+ Lisa kategooria“, „+ Lisa püsikulu“, „+ Lisa tuluallikas“, „+ Lisa tulu“.
 5. **Kohustuslikud väljad:** sildi järel tärn „Nimi *“, valikulisel väljal sildis „(valikuline)“ („Tähtaeg (valikuline)“, „Limiit perioodis (valikuline)“, „Märge (valikuline)“, „Telefon (valikuline)“).
 6. **Vormi viga:** vigase välja ümber punane ääris (#A63A3A) ja välja all punane rida viga-ikooniga („Sisesta nimi.“); põhinupu kohal keskel punane rida „ⓘ Täida või paranda märgitud väli.“.
-7. **Nupud kohe sisu all,** mitte ekraani põhjas (vahe viimase aknaga 24px). Kehtib sisselogimisel, registreerimisel, parooli taastamisel, planeerija küsimustel, kinnitusekraanidel ja vormidel.
+7. **Põhinupu koht** (ära muuda ühtegi teist ekraani selle punkti järgi):
+   - **Ekraani allservas** (nagu disainis praegu): onboardingu kõik 5 sammu (2b, 2c, 2d, 5a, 2e, 2f), registreerimine (3f), parooli taastamine (3g, 3h), kutse vastuvõtmine (2m) ja liitumise kinnitus (4c).
+   - **Kohe viimase akna all** (vahe 24px, all jääb tühi taust): sisselogimine (2a, „Pole veel kontot?“ on kohe akna all), planeerija küsimused (2o, 2p, 2q, 5n, 5o), raha liikumise kinnitused (3d, 5v), „Plaan on paigas“ (2t), „Eesmärk on paigas“ (5w), ostu plaan (1e), ekspordi leht (3x), profiili muutmine (3n).
+   - Kõik teised ekraanid: nupp jääb sinna, kus see disainis praegu on (alumistes paneelides on see niikuinii sisu all).
 8. **Tekstinupud ilma allajoonimiseta** („Vaata kõiki“, „+ Kutsu“, „Muuda limiiti“, „Lisa püsikulud“).
 9. **Päise kolm punkti (⋮) ainult seal, kus menüü on:** Eelarve, eesmärgi leht, Planeerija vestlus. Ülevaate, Eesmärkide, Konto, Kontode, uue/muudetava eesmärgi päisest ⋮ ära. Eesmärkide päises ja kategooria detailis on selle asemel „+“.
 10. **Graafiku ▼ märk ribal ja kuupäevade rida riba all ära** (Ülevaate vaba raha, Eelarve, eesmärgikaardid).
@@ -43,11 +46,11 @@ Kinnita, et said aru, siis saadan osad ükshaaval.
 
 **2a Sisselogimine:** „E-post *“, „Parool *“; valge aken lõpeb nupu „Logi sisse“ järel ja „Pole veel kontot? Loo konto“ on kohe akna all (mitte ekraani põhjas).
 
-**3f Registreerimine:** tärnid (Nimi *, E-post *, Parool *, nõustumise rea lõpus *); „Loo konto“ ja „Mul on juba konto“ kohe nõustumise rea all.
+**3f Registreerimine:** tärnid (Nimi *, E-post *, Parool *, nõustumise rea lõpus *). „Loo konto“ ja „Mul on juba konto“ jäävad ekraani allserva nagu praegu.
 
-**3g Parooli taastamine:** „E-post *“; nupud kohe akna all.
+**3g Parooli taastamine:** „E-post *“. „Saada link“ ja „Tagasi sisselogimisse“ jäävad ekraani allserva nagu praegu.
 
-**3h Link saadetud:** üleval vasakul tagasi-nool (X asemel); „Saatsime lingi aadressile kertutammepuu@naide.ee“; nupud kohe teksti all.
+**3h Link saadetud:** üleval vasakul tagasi-nool (X asemel); „Saatsime lingi aadressile kertutammepuu@naide.ee“ ühel real. „Tagasi sisselogimisse“ ja „Saada uuesti“ jäävad ekraani allserva nagu praegu.
 
 **Onboarding on nüüd 5 sammu (oli 4).** Kõigil sammudel 5 lõiguga näidik ja „1/5“ … „5/5“. Sammud: 1 sissetulek, 2 püsikulud, **3 eelarve kategooriad (uus)**, 4 esimene eesmärk (oli 3), 5 kokkuvõte (oli 4).
 

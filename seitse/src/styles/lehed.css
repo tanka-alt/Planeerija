@@ -1548,9 +1548,11 @@
   gap: 8px;
 }
 
-/* Parooli taastamine (/parool, K5): vorm nagu registreerimisel; saadetud olek keskel (ümbrikuga Taepiring, tekst, nupud) */
+/* Parooli taastamine (/parool, K5): vorm nagu registreerimisel; saadetud olek keskel (ümbrikuga Taepiring, tekst).
+   Mõlemas olekus täidab sisu lehe kõrguse ja .alustamine-vahe lükkab nupud alla (nagu registreerimisel ja disainis 3g, 3h) */
 .parool-vorm {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--akende-vahe);
 }
@@ -1561,6 +1563,7 @@
 
 .parool-saadetud {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   gap: 12px;

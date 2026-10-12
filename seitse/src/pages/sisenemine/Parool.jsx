@@ -58,6 +58,7 @@ function Parool() {
               <div className="registreerimine-vorm">
                 <Sisend ref={epostRef} silt={t("sisselogimine.epost")} tyyp="email" vaartus={kasutaja.epost} viga={viga} kohustuslik />
               </div>
+              <div className="alustamine-vahe"></div>
               <Nupp variant="pohi" type="submit">{t("parool.saada")}</Nupp>
               <Nupp variant="tekst" to="/sisselogimine">{t("parool.tagasi")}</Nupp>
             </form>
@@ -65,6 +66,7 @@ function Parool() {
               <Taepiring suurus={128} ikoon="ymbrik" ring="puudub" />
               <h1>{t("parool.postkast")}</h1>
               <p>{t("parool.saatsime")} <strong>{saadetud}</strong></p>
+              <div className="alustamine-vahe"></div>
               <Nupp variant="pohi" to="/sisselogimine">{t("parool.tagasi")}</Nupp>
               <Nupp variant="tekst" onClick={() => naitaTeadet(t("parool.uuesti_saadetud"))}>{t("parool.uuesti")}</Nupp>
             </div>
