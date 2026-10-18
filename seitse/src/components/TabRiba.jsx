@@ -19,26 +19,31 @@ function TabRiba() {
   }
 
   return (
-    <nav className="tab-riba">
-      {menyypunktid.map(punkt =>
-        <NavLink
-          key={punkt.aadress}
-          to={punkt.aadress}
-          end={punkt.aadress === "/"}
-          className={({ isActive }) => "tab-punkt" + (onAktiivne(punkt, isActive, pathname) ? " aktiivne" : "") + (punkt.mull ? " tab-punkt-planeeri" : "")}
-        >
-          {/* Planeeri on mull koos lugemata soovituste täpiga, teised tavaline ikoon */}
-          {punkt.mull
-            ? <span className="tab-mull">
-                <Ikoon nimi={punkt.ikoon} suurus={26} />
-                {lugemata && <span className="tab-tapp"></span>}
-              </span>
-            : <Ikoon nimi={punkt.ikoon} />
-          }
-          {t(punkt.nimi)}
-        </NavLink>
-      )}
-    </nav>
+    <>
+      {/* Valge hajumine riba taga: sama tingimus mis ribal, ilma ribata ka hajumist pole */}
+      <div className="tab-riba-hajumine" aria-hidden="true"></div>
+
+      <nav className="tab-riba">
+        {menyypunktid.map(punkt =>
+          <NavLink
+            key={punkt.aadress}
+            to={punkt.aadress}
+            end={punkt.aadress === "/"}
+            className={({ isActive }) => "tab-punkt" + (onAktiivne(punkt, isActive, pathname) ? " aktiivne" : "") + (punkt.mull ? " tab-punkt-planeeri" : "")}
+          >
+            {/* Planeeri on mull koos lugemata soovituste täpiga, teised tavaline ikoon */}
+            {punkt.mull
+              ? <span className="tab-mull">
+                  <Ikoon nimi={punkt.ikoon} suurus={26} />
+                  {lugemata && <span className="tab-tapp"></span>}
+                </span>
+              : <Ikoon nimi={punkt.ikoon} />
+            }
+            {t(punkt.nimi)}
+          </NavLink>
+        )}
+      </nav>
+    </>
   )
 }
 

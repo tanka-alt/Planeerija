@@ -152,6 +152,10 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Parooli taastamine (/parool, 3g ja 3h): mobiilis nupud ekraani allservas nagu disainis, registreerimisel ja onboardingus (`.alustamine-vahe`, vorm ja saadetud olek `flex: 1`); veebis endiselt sisu all
 - [x] Ülevaate kiirtegevuste järjekord: Lisa kulu, Lisa tulu, Kanna eesmärki, Planeeri (P5 järjekord muudetud; CLAUDE.md, case study prompt ja pildid 1a, 1b uuendatud)
 
+### Uued muudatused (18.10)
+
+- [x] Mobiilis TabRiba taga valge hajumine (`.tab-riba-hajumine`: täislaiuses ekraani all, 18px + riba + 40px = 136px, läbipaistev → valge 30% kõrgusel, riba all ja sisu peal, `pointer-events: none`; samas komponendis ja sama tingimusega mis riba, veebis peidus)
+
 ---
 
 ## Tegemata
@@ -187,4 +191,35 @@ Siin on juhusliku testimise teel saadud paranduste nimekiri. Küsi kui midagi se
 
 __________
 
+Mõned uued muudatused:
 
+[] ÜLESANNE: vähenda nuppude ja lüliti (switch) varje, et need ei näeks välja hõljuvad, aga ära kaota neid täielikult. Ära lisa äärist (stroke'i). Ära muuda midagi muud.
+
+KONTEKST: prototüübi eksportides on nuppudel praegu need väärtused. Kui koodis on teised, otsi tegelikud määratlused ja vähenda neid samas suhtes (väike vari umbes 20–30% nõrgemaks, suur pehme vari umbes 40–50% lühemaks ja nõrgemaks).
+
+1. HALL PÕHINUPP (52 px kõrge, tekst "Vali see plaan", "Edasi", "Kinnita", "Salvesta", "Loo eesmärk", "Alustame" jne):
+praegu: box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 2px rgba(28,47,51,.09), 0 5px 12px -6px rgba(28,47,51,.16)
+uus: box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 2px rgba(28,47,51,.08), 0 2px 5px -3px rgba(28,47,51,.10)
+
+2. LÜLITI (switch "Kulud / Tulud") AKTIIVNE SEGMENT:
+praegu: box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(28,47,51,.12), 0 4px 10px -4px rgba(28,47,51,.18)
+uus: box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(28,47,51,.10), 0 2px 6px -3px rgba(28,47,51,.12)
+Kui lüliti välimine valge rada kasutab varju, vähenda ka seda samas suhtes.
+
+3. ÜMARAD IKOONNUPUD (44 px, nt tagasi-, menüü-, nool- ja lisa-nupud):
+praegu: box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(28,47,51,.06), 0 1px 2px rgba(28,47,51,.10), 0 4px 8px -5px rgba(28,47,51,.14)
+uus: box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(28,47,51,.06), 0 1px 2px rgba(28,47,51,.08), 0 2px 5px -3px rgba(28,47,51,.10)
+
+4. KÕIK MUUD NUPUD: teisene nupp (roosa "Vaatame koos"), valge teisene nupp ("Võta tagasi"), väikesed nupud kaartide sees ("Kinnita", "Hiljem", "Suuna 60 € kuus") ja tume ümar "+" nupp: kasuta sama vähendatud varju nagu hallil põhinupul (punkt 1), säilitades nende enda taustavärvi.
+
+KORRALDUS: koonda need varjud ühele kohale CSS-muutujatena (nt --shadow-button, --shadow-segment, --shadow-icon-button) ja asenda iga nupu kasutus nende muutujatega, et varjud oleksid kõigil nuppudel ühtlased ja neid saaks hiljem ühest kohast muuta.
+
+ÄRA MUUDA: kaartide, akende, tab-riba, alumiste lehtede, väljade ega muude komponentide varje, nuppude värve, gradiente, suurusi, ümardust, fonte ega paigutust. Ära lisa ääri ega stroke'i.
+
+KONTROLL:
+1. võta enne ja pärast ekraanipildid (390 × 844) ekraanidest, kus on hall põhinupp, lüliti ja ümarad ikoonnupud, ja veendu, et vari on märgatavalt õrnem, aga siiski nähtav
+2. kontrolli, kas hall põhinupp eristub heleda halli ekraanitausta (#F7F7F7) peal ja valge kaardi peal. Kui nupu serv tundub liiga nõrk, ÄRA lisa ise ääri ega midagi muud, vaid kirjuta mulle, et nupu serv on nõrk
+3. käivita olemasolev build ja lint ning veendu, et vigu ei ole
+4. näita mulle muudatuste kokkuvõtet (mis failid ja mida muutsid) enne kui teed git commit'i
+
+Ära tuleta väärtusi ise. Kasuta täpselt neid.

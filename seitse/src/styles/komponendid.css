@@ -382,6 +382,18 @@ input[inputmode="decimal"]:focus::placeholder {
   box-shadow: var(--vari-tabiriba);
 }
 
+/* Riba taga ekraani all valge hajumine (18px vahe + riba + 40px): sisu hajub riba kohal valgeks, klikid lähevad läbi */
+.tab-riba-hajumine {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9;
+  height: calc(18px + var(--tabiriba) + 40px);
+  background: var(--tabiriba-hajumine);
+  pointer-events: none;
+}
+
 /* Passiivne punkt */
 .tab-punkt {
   display: flex;
@@ -455,7 +467,8 @@ input[inputmode="decimal"]:focus::placeholder {
 
 /* Veebis on tabiriba asemel ülemine päis */
 @media (min-width: 1024px) {
-  .tab-riba {
+  .tab-riba,
+  .tab-riba-hajumine {
     display: none;
   }
 }

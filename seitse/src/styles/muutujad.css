@@ -60,6 +60,7 @@
   --valge-riba: linear-gradient(180deg, rgba(255, 255, 255, .55) 0, rgba(255, 255, 255, .55) 1px, rgba(255, 255, 255, 0) 3px), linear-gradient(180deg, #FBFCFC, #E4E9EA);
   --valge-riba-rada: rgba(28, 47, 51, .12);
   --ikoonnupu-laige:linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 65%);
+  --tabiriba-hajumine: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #FFFFFF 30%, #FFFFFF 100%);
 
   /* ========== 4. RAJAD JA JOONED ========== */
   --katkendjoon: #D4DBDC;
