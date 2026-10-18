@@ -1163,6 +1163,7 @@
     "viga": "The Planner couldn't answer right now. Please try again.",
     "proovi": "Try again",
     "internetita": "Free-form questions need the internet. Suggestions and the planner keep working.",
+    "ai_paus": "Planeerija is taking a short AI break. Rules-based planning still works.",
     "kirjuta": "Write a message…",
     "saada": "Send",
     "kinnitatud": "Change made.",

@@ -2,8 +2,9 @@
 // logoga vasakul, kiirvastuse nupud, muudatuse ettepanek SoovitusKaardina (eelvaade → Kinnita), all sisestusväli.
 // Muudatused on ainult reeglikihi tüübid: reeglikihi soovitus (R1, R3, R4, R7) id järgi, R8 ost (uus või muudetud eesmärk)
 // või plaani tagasivõtmine; kinnitamine käib sama rakendaSoovitus() kaudu nagu Planeeri lehel (plaanide ajalugu, "Võta tagasi").
-// Algus: Planeerija tervitus ja kiirvastuse nupud (ei lähe serverisse ega ajalukku; soovituse kastist tulles tervitust pole). Olekud: mõtleb (hall Taepiring, tumedad täpid ringiratast), viga
-// ("Proovi uuesti"), internetita – ainult siis, kui need päriselt juhtuvad. Küsimus ja koondnumbrid lähevad serverisse (api/planeerija.js).
+// Algus: Planeerija tervitus ja kiirvastuse nupud (ei lähe serverisse ega ajalukku; soovituse kastist tulles tervitust pole). Olekud: mõtleb (hall Taepiring, tumedad täpid ringiratast),
+// AI-paus (server ei vastanud: pehme teade, äpp töötab nagu AI väljas, järgmine küsimus proovib uuesti), internetita – ainult siis, kui need päriselt juhtuvad.
+// Küsimus ja koondnumbrid lähevad serverisse (api/planeerija.js).
 // sessionStorage'is on ainult vestluse id (võti "planeerijaVestlus"): iga avamine algab puhtalt, aga server mäletab sama id järgi
 // varasemat vestlust; brauseri sulgemisel algab uus vestlus. Sõnum ise on VestluseSonum.jsx
 // Planeeri "Küsi Planeerijalt" väljalt ja plaanide ajaloo "Muuda" nupust tullakse küsimusega (location.state.kusimus), see saadetakse kohe.
@@ -49,7 +50,7 @@ function Vestlus() {
   const navigate = useNavigate();
   const { state } = useLocation();
   const andmed = useContext(EelarveContext);
-  const { tana, kasutaja, kategooriad, eesmargid, tuluallikad, pysikulud, plaanid, aktiivsedSoovitused, peidaSoovitus, rakendaSoovitus, votaPlaanTagasi, planeerijaSeaded } = andmed;
+  const { tana, kasutaja, kategooriad, eesmargid, tuluallikad, pysikulud, plaanid, aktiivsedSoovitused, peidaSoovitus, rakendaSoovitus, votaPlaanTagasi, planeerijaSeaded, setAiPuhkab } = andmed;
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Planeeri lehelt kaasa toodud küsimus (saadetakse kohe) või soovitus soovituse kastist
@@ -78,7 +79,7 @@ function Vestlus() {
     };
   }
 
-  // Vestlus: { sessionId, sonumid: [{ id, kes: "kasutaja" | "planeerija", tekst, kiirvastused, muudatus, muudatuseOlek, olek, kusimus }] }.
+  // Vestlus: { sessionId, sonumid: [{ id, kes: "kasutaja" | "planeerija", tekst, kiirvastused, muudatus, muudatuseOlek, olek }] }.
   // Iga avamine algab puhtalt (vanu sõnumeid ei näidata), sessionId jääb samaks: server mäletab varasemat vestlust ja ostu.
   // Vana võti "vestlus" kustutatakse
   const [vestlus, setVestlus] = useState(() => {
@@ -123,12 +124,10 @@ function Vestlus() {
     });
   }
 
-  // Sõnumi muutmine (muudatuse olek) või kustutamine (muutused = null, nt vea sõnum enne uut katset)
+  // Sõnumi muutmine (muudatuse olek)
   function muudaSonumit(id, muutused) {
     setVestlus(vana => {
-      const sonumid = muutused === null
-        ? vana.sonumid.filter(sonum => sonum.id !== id)
-        : vana.sonumid.map(sonum => sonum.id === id ? { ...sonum, ...muutused } : sonum);
+      const sonumid = vana.sonumid.map(sonum => sonum.id === id ? { ...sonum, ...muutused } : sonum);
       const uus = { ...vana, sonumid };
       salvesta(uus);
       return uus;
@@ -199,11 +198,20 @@ function Vestlus() {
     return { nimi: plaaniNimi(plaan, t, keel, nimiIdJargi), kirjeldus: plaaniKirjeldus(plaan, t, keel, nimiIdJargi) };
   }
 
-  // Küsib serverilt; vastus, viga või internetita olek tuleb Planeerija sõnumina
+  // AI-paus (server ei vastanud): äpp läheb AI väljas olekusse ja vestlusesse tuleb üks pehme teade (vana pausi teade
+  // kustutatakse, et neid poleks mitu järjest)
+  function aiPaus() {
+    setAiPuhkab(true);
+    setVestlus(vana => ({ ...vana, sonumid: vana.sonumid.filter(sonum => sonum.olek !== "paus") }));
+    lisaSonum({ kes: "planeerija", olek: "paus" });
+  }
+
+  // Küsib serverilt; vastus, AI-paus või internetita olek tuleb Planeerija sõnumina. Vastus tuli → AI on jälle sees
   function kysi(kusimus) {
     const kokkuvote = planeerijaKokkuvote(andmed, kategooria => kategooriaNimi(kategooria, t), soovitus => tekst(soovitus.tekst), plaaniTekst);
     kysiPlaneerijalt(vestlus.sessionId, kontekstiga(kusimus), kokkuvote)
       .then(vastus => {
+        setAiPuhkab(false);
         lisaSonum({ kes: "planeerija", tekst: vastus.vastus, kiirvastused: vastus.kiirvastused || [], muudatus: vastus.muudatus || null, muudatuseOlek: "eelvaade" });
         // Uus ost on arvutatud (Planeerijal on piisavalt infot): vestlus vahetub plaani aknaks (2r → plaan → kinnitus)
         const m = vastus.muudatus;
@@ -211,7 +219,7 @@ function Vestlus() {
           navigate("/planeeri/plaan", { state: { muudatus: m } });
         }
       })
-      .catch(viga => lisaSonum({ kes: "planeerija", olek: viga.internetita ? "internetita" : "viga", kusimus }))
+      .catch(viga => viga.internetita ? lisaSonum({ kes: "planeerija", olek: "internetita" }) : aiPaus())
       .finally(() => setMotleb(false));
   }
 
@@ -242,13 +250,6 @@ function Vestlus() {
     e.preventDefault();
     saada(sisendRef.current.value);
     sisendRef.current.value = "";
-  }
-
-  // "Proovi uuesti": vea sõnum ära ja sama küsimus uuesti
-  function proovi(sonum) {
-    muudaSonumit(sonum.id, null);
-    setMotleb(true);
-    kysi(sonum.kusimus);
   }
 
   // Kinnitamine: sama rakendaSoovitus() nagu Planeeri lehel; Teade + "Võta tagasi" (votaPlaanTagasi, kaart tagasi eelvaateks)
@@ -438,7 +439,7 @@ function Vestlus() {
         }
         {!tervituseta && <VestluseSonum sonum={tervitus} vali={saada} />}
         {vestlus.sonumid.map(sonum =>
-          <VestluseSonum key={sonum.id} sonum={sonum} vali={valik => valiNupp(sonum, valik)} proovi={() => proovi(sonum)}>
+          <VestluseSonum key={sonum.id} sonum={sonum} vali={valik => valiNupp(sonum, valik)}>
             {sonum.muudatus && muudatuseKaart(sonum)}
           </VestluseSonum>
         )}

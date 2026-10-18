@@ -16,7 +16,7 @@ function Plaanid() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const navigate = useNavigate();
-  const { kategooriad, plaanid, votaPlaanTagasi, planeerijaSeaded } = useContext(EelarveContext);
+  const { kategooriad, plaanid, votaPlaanTagasi, aiSees } = useContext(EelarveContext);
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Kategooria tõlgitud nimi id järgi (plaani nimes)
@@ -51,7 +51,7 @@ function Plaanid() {
                   <p className="vaike">{plaaniKirjeldus(plaan, t, keel, nimiIdJargi)}</p>
                   <div className="planeeri-plaan-nupud">
                     <Nupp variant="teisene" to={plaan.aadress}>{t("planeerija.vaata")}</Nupp>
-                    {planeerijaSeaded.ai && <Nupp variant="teisene" onClick={() => muuda(plaan)}>{t("planeerija.muuda")}</Nupp>}
+                    {aiSees && <Nupp variant="teisene" onClick={() => muuda(plaan)}>{t("planeerija.muuda")}</Nupp>}
                     <Nupp variant="teisene" onClick={() => votaTagasi(plaan)}>{t("teade.vota_tagasi")}</Nupp>
                   </div>
                 </li>

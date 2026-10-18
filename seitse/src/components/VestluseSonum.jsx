@@ -1,7 +1,7 @@
 // VestluseSonum.jsx – üks vestluse sõnum (disain 4i–4l): kasutaja küsimus paremal või Planeerija sõnum vasakul logoga
-// (vastus, tervitus, "Mõtlen…", viga koos "Proovi uuesti" või internetita), all kiirvastuse nupud ja valikuline kaart.
+// (vastus, tervitus, "Mõtlen…", viga koos "Proovi uuesti", internetita või AI-paus), all kiirvastuse nupud ja valikuline kaart.
 // Kasutavad vestluse leht ja /naidised (näidisvestlus ilma serverita).
-// sonum = { kes: "kasutaja" | "planeerija", tekst, olek: "motleb" | "viga" | "internetita", kiirvastused };
+// sonum = { kes: "kasutaja" | "planeerija", tekst, olek: "motleb" | "viga" | "internetita" | "paus", kiirvastused };
 // vali(valik) = kiirvastuse nupp, proovi() = "Proovi uuesti", children = kaart (nt SoovitusKaart)
 import { useTranslation } from "react-i18next";
 import Taepiring from "./Taepiring";
@@ -38,6 +38,7 @@ function VestluseSonum({ sonum, vali, proovi, children }) {
           </>
         }
         {sonum.olek === "internetita" && <p className="vestlus-mull">{t("vestlus.internetita")}</p>}
+        {sonum.olek === "paus" && <p className="vestlus-mull">{t("vestlus.ai_paus")}</p>}
 
         {/* Kiirvastused (Planeerija pakutud järgmised sammud) */}
         {sonum.kiirvastused && sonum.kiirvastused.length > 0 &&

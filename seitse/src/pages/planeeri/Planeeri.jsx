@@ -29,7 +29,7 @@ function Planeeri() {
   const keel = i18n.language;
   const navigate = useNavigate();
   const andmed = useContext(EelarveContext);
-  const { tana, kategooriad, aktiivsedSoovitused, peidaSoovitus, margiSoovitusedNahtuks, rakendaSoovitus, votaPlaanTagasi, muudaKategooriat, planeerijaSeaded } = andmed;
+  const { tana, kategooriad, aktiivsedSoovitused, peidaSoovitus, margiSoovitusedNahtuks, rakendaSoovitus, votaPlaanTagasi, muudaKategooriat, planeerijaSeaded, aiSees } = andmed;
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Demorežiimi olekud: "korras" = R1–R4 peidetud (näha R5), "uus" = tehinguid pole (R6)
@@ -77,6 +77,10 @@ function Planeeri() {
   // "Muudan ise": limiidi paneel selle kategooria jaoks (id või null = kinni)
   const [limiitId, setLimiitId] = useState(null);
   const limiidiKategooria = kategooriad.find(k => k.id === limiitId);
+
+  // Kas leht suunab vestlusesse: otsustatakse avamisel (AI-pausi lõpp ei vii kasutajat poolelioleva tegevuse pealt ära,
+  // "Küsi Planeerijalt" väli tuleb tagasi kohe)
+  const [vestlusesse] = useState(aiSees);
 
   // Vihjereast tulles (/planeeri#soovitus-r1-valjas_soomine) keritakse õige kaart ekraani keskele
   useEffect(() => {
@@ -161,8 +165,8 @@ function Planeeri() {
   }
 
   // AI sees: Planeeri tab on vestlus (tervitus ja valmisküsimused); vihjereast (#soovitus-id) avaneb vestlus selle soovituse kaardiga.
-  // AI väljas ja demo olekud (?olek=korras / uus): see leht
-  if (planeerijaSeaded.ai !== false && !olek) {
+  // AI väljas või AI-paus ja demo olekud (?olek=korras / uus): see leht
+  if (vestlusesse && !olek) {
     const soovitusId = hash.startsWith("#soovitus-") ? hash.slice("#soovitus-".length) : null;
     return <Navigate to="/planeeri/vestlus" replace state={soovitusId ? { soovitus: soovitusId } : null} />
   }
@@ -227,7 +231,7 @@ function Planeeri() {
       <div className="planeeri-all">
         {/* Küsi Planeerijalt: vaba tekst avab vestluse (kui AI on seadetes sees); AI väljas: tekst ja teemad (Auto käivitab planeerija voo) */}
         <Aken pealkiri={t("planeerija.kysi")}>
-          {planeerijaSeaded.ai
+          {aiSees
             ? <form className="vestlus-sisend planeeri-kysi" onSubmit={kysiPlaneerijalt}>
                 <label className="peidetud" htmlFor="planeeri-kysi">{t("planeerija.kysi_valja")}</label>
                 <input id="planeeri-kysi" ref={kysimusRef} type="text" autoComplete="off" placeholder={t("planeerija.kysi_valja")} />

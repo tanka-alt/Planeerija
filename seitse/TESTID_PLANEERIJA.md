@@ -46,13 +46,13 @@ Käsitsi testid vestlusele `/planeeri/vestlus` (server töötab, `server/.env` v
 
 ## Tehnilised vead
 
-Kõigil juhtudel vestluses: „Planeerija ei saanud praegu vastata. Proovi uuesti.“ + nupp „Proovi uuesti“. Ülejäänud äpp (Planeeri soovitused, eelarve, eesmärgid) töötab edasi.
+Kõigil juhtudel (19.10 AI-paus) vestluses üks pehme sõnum „Planeerija teeb väikese AI-pausi. Reeglitepõhine planeerimine töötab edasi.“ (nuppu pole, järgmine küsimus proovib uuesti). Äpp töötab nagu AI väljas (Planeeri leht teemadega, eelarve, eesmärgid); kui server jälle vastab (taustakontroll iga 30 s), tuleb AI tagasi ilma lehte laadimata.
 
 | # | Olukord | Kuidas proovida | Oodatav |
 |---|---|---|---|
-| T1 | Server ei vasta | server kinni (`Ctrl+C`), küsi midagi | veateade + „Proovi uuesti“; pärast serveri käivitamist „Proovi uuesti“ annab vastuse |
-| T2 | Gemini limiit (429) | vale / ületatud võti või palju küsimusi järjest | veateade + „Proovi uuesti“ (serveri logis 429) |
-| T3 | Aegumine (60 s) | serveri vastus viibib üle 60 s | veateade + „Proovi uuesti“ |
+| T1 | Server ei vasta | server kinni (`Ctrl+C`), küsi midagi | AI-pausi sõnum; Planeeri leht ilma vaba teksti väljata; pärast serveri käivitamist ≤ 30 s tuleb Planeeri „Küsi Planeerijalt“ väli tagasi ja küsimus annab vastuse |
+| T2 | Gemini limiit (429) | vale / ületatud võti või palju küsimusi järjest | AI-pausi sõnum (serveri logis 429) |
+| T3 | Aegumine (10 s / 60 s) | `/health` ei vasta 10 s jooksul või vastus viibib üle 60 s | AI-pausi sõnum |
 | T4 | Internetita | DevTools → Offline, küsi midagi | „Vabas vormis küsimused vajavad internetti. Soovitused ja planeerija töötavad edasi.“ |
 | T5 | AI väljas | Planeerija seaded → „AI sõnastus ja vestlus“ välja | Planeeri lehel vaba teksti välja pole, `/planeeri/vestlus` suunab Planeeri |
 

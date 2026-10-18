@@ -158,6 +158,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Nuppude varjud õrnemaks (muutujad `--vari-nupp` põhinupp ja kõik muud nupud (endine `--vari-pohinupp` + `--vari-teisene-nupp`), `--vari-segment` Lulitus ja sageduse kiibid, `--vari-ikoonnupp` ümarad ikoonnupud (ka profiilipildi ja kutse − / + nupp); mitte-nuppudel vana vari: `--vari-mull` (tabiriba Planeeri mull, vestluse mull), `--vari-ikoon-ring` (ikoonirõngad ridades, teadetes, hoiatustes); äärist ei lisatud)
 - [x] Eesmärkide ribad ühtseks Ülevaate tumeda variandiga (`variant="tume"`: eesmärkide kaardid, eesmärgi lehe FookusAken vahepunktidega eesmärgi värvis, liikme aken, /naidised FookusAkna näide); eelarve ribasid ei muudetud
 - [x] Lulituse segmendi vari ilma pehme alumise varjuta (`--vari-segment` = `inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(28,47,51,.10)`; raja 4px polsterdusse ei teki enam halli riba; kontrollitud ekraanipildiga 390 × 844 Eelarves)
+- [x] AI-paus: server ei vasta (`/health` 10 s, vastus 60 s) või annab vea → vestluses üks pehme sõnum „Planeerija teeb väikese AI-pausi. Reeglitepõhine planeerimine töötab edasi.“ (endise „Proovi uuesti“ vea asemel), äpp nagu AI väljas (`aiSees`: Planeeri, vihjerida, plaanide „Muuda“), taustakontroll iga 30 s toob AI tagasi ilma lehte laadimata; testitud Chrome'iga (server maas, ripub, tagasi, aeglane vastus)
 
 ---
 

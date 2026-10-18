@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { EelarveContext } from "./EelarveContext";
 import { TeadeContext } from "./TeadeContext";
 import { laeKulud, laeTulud, teisendaTehingud } from "../api/andmed";
+import { planeerijaVastab } from "../api/planeerija";
 import naidisandmed from "../andmed/naidisandmed";
 import { parastKannet, parastValjakannet, onYhine, uuedKanded, jaotaKanneteks, vabaVarv } from "../arvutused/eesmargid";
 import { umarda, isoKuupaev } from "../arvutused/yldine";
@@ -110,6 +111,26 @@ function EelarveContextProvider({ children }) {
       return uued;
     });
   }
+
+  // AI-paus: server ei vastanud (vestlus paneb aiPuhkab = true). Ei salvestata: seadete lüliti jääb samaks, aga senikaua
+  // töötab äpp nagu AI väljas (aiSees = false). Pausi ajal kontrollitakse iga 30 s, kas server vastab; vastab → AI tagasi
+  const [aiPuhkab, setAiPuhkab] = useState(false);
+  const aiSees = planeerijaSeaded.ai !== false && !aiPuhkab;
+  useEffect(() => {
+    if (!aiPuhkab) {
+      return;
+    }
+    const taimer = setInterval(() => {
+      planeerijaVastab().then(vastab => {
+        if (vastab) {
+          setAiPuhkab(false);
+        }
+      });
+    }, 30000);
+    return () => {
+      clearInterval(taimer);
+    };
+  }, [aiPuhkab]);
 
   // Teavituste seaded (K4, ainult seadistus, päris teavitusi ei saadeta): localStorage võti "teavitused"; puuduv väli = disaini algolek
   const [teavitused, setTeavitused] = useState({ limiit: true, palgapaev: true, edusammud: true, yhised: true, vaikneAeg: false,
@@ -995,6 +1016,9 @@ function EelarveContextProvider({ children }) {
       lahtestaPeidetud,
       planeerijaSeaded,
       muudaPlaneerijaSeadeid,
+      aiPuhkab,
+      setAiPuhkab,
+      aiSees,
       teavitused,
       muudaTeavitusi,
       pinKood,

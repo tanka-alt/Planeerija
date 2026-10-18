@@ -52,32 +52,53 @@ export function planeerijaKokkuvote(andmed, nimi, tekst, plaaniTekst) {
   };
 }
 
+// Ühine päring Planeerija serverile: aegumine (aeg ms, AbortController), vastus peab olema ok ja JSON.
+// Kõik vead (server ei vasta, 429/503, aegumine, aadress puudub) lähevad catch'i ja vestlus läheb AI-pausile
+function planeerijaParing(tee, valikud, aeg) {
+  const katkestaja = new AbortController();
+  const taimer = setTimeout(() => katkestaja.abort(), aeg);
+  return fetch(PLANEERIJA_URL + tee, { ...valikud, signal: katkestaja.signal })
+    .then(vastus => {
+      if (!vastus.ok) {
+        throw new Error("Planeerija viga " + vastus.status);
+      }
+      return vastus.json();
+    })
+    .finally(() => clearTimeout(taimer));
+}
+
+// Kas server vastab (GET /health → { ok: true }, 10 s piir): true / false, viga ei visata.
+// Enne igat küsimust ja AI-pausi ajal taustal
+export function planeerijaVastab() {
+  return planeerijaParing("/health", {}, 10000)
+    .then(andmed => Boolean(andmed && andmed.ok))
+    .catch(() => false);
+}
+
 // Küsimus serverile: { vastus, kiirvastused, muudatus }. Internetita viga on eraldi (viga.internetita), et leht saaks
-// näidata õiget teadet; kõik muu (server ei vasta, 429, 60 s aegumine, vigane vastus) on üks ja sama viga
-export async function kysiPlaneerijalt(sessionId, sonum, kokkuvote) {
+// näidata õiget teadet. Kõigepealt kiire kontroll (server ei vasta 10 s jooksul → kohe viga); siis Gemini vastus 60 s piiriga
+// (vastus võtab tavaliselt 1–19 s). Kõik vead (server ei vasta, 429, aegumine, vigane vastus) on üks ja sama viga (AI-paus)
+export function kysiPlaneerijalt(sessionId, sonum, kokkuvote) {
   if (!navigator.onLine) {
     const viga = new Error("Internetti pole");
     viga.internetita = true;
-    throw viga;
+    return Promise.reject(viga);
   }
-  const katkestaja = new AbortController();
-  const taimer = setTimeout(() => katkestaja.abort(), 60000);
-  try {
-    const vastus = await fetch(PLANEERIJA_URL + "/planeerija", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sessionId, sonum, kokkuvote }),
-      signal: katkestaja.signal
+  return planeerijaVastab()
+    .then(vastab => {
+      if (!vastab) {
+        throw new Error("Planeerija server ei vasta");
+      }
+      return planeerijaParing("/planeerija", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, sonum, kokkuvote })
+      }, 60000);
+    })
+    .then(andmed => {
+      if (!andmed || typeof andmed.vastus !== "string") {
+        throw new Error("Planeerija vastus oli vigane");
+      }
+      return andmed;
     });
-    if (!vastus.ok) {
-      throw new Error("Planeerija viga " + vastus.status);
-    }
-    const andmed = await vastus.json();
-    if (!andmed || typeof andmed.vastus !== "string") {
-      throw new Error("Planeerija vastus oli vigane");
-    }
-    return andmed;
-  } finally {
-    clearTimeout(taimer);
-  }
 }
