@@ -354,7 +354,9 @@ function Eesmark() {
               </div>
               <p className="fookus-protsent">{Math.round(protsent(eesmark.kogutud, eesmark.sihtsumma))}%</p>
             </div>
-            <Edenemisriba protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)} variant="valge" vahepunktid />
+            <div className={"id-" + eesmark.varv}>
+              <Edenemisriba protsent={protsent(eesmark.kogutud, eesmark.sihtsumma)} variant="tume" vahepunktid />
+            </div>
             <p className="fookus-vaike">{fookusTekst}</p>
           </FookusAken>
 
@@ -431,7 +433,7 @@ function Eesmark() {
                   <p className="vaike">{t("eesmark.liige_osa", { protsent: Math.round(osa) })}</p>
                 </div>
               </div>
-              <div className={"id-" + liigeAvatud.varv}><Edenemisriba protsent={osa} /></div>
+              <div className={"id-" + liigeAvatud.varv}><Edenemisriba protsent={osa} variant="tume" /></div>
               <div className="eesmark-ruudud">
                 <div className="eesmark-ruut">
                   <span className="vaike">{t("eesmark.liige_panus")}</span>

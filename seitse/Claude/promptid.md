@@ -156,6 +156,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 
 - [x] Mobiilis TabRiba taga valge hajumine (`.tab-riba-hajumine`: täislaiuses ekraani all, 18px + riba + 40px = 136px, läbipaistev → valge 30% kõrgusel, riba all ja sisu peal, `pointer-events: none`; samas komponendis ja sama tingimusega mis riba, veebis peidus)
 - [x] Nuppude varjud õrnemaks (muutujad `--vari-nupp` põhinupp ja kõik muud nupud (endine `--vari-pohinupp` + `--vari-teisene-nupp`), `--vari-segment` Lulitus ja sageduse kiibid, `--vari-ikoonnupp` ümarad ikoonnupud (ka profiilipildi ja kutse − / + nupp); mitte-nuppudel vana vari: `--vari-mull` (tabiriba Planeeri mull, vestluse mull), `--vari-ikoon-ring` (ikoonirõngad ridades, teadetes, hoiatustes); äärist ei lisatud)
+- [x] Eesmärkide ribad ühtseks Ülevaate tumeda variandiga (`variant="tume"`: eesmärkide kaardid, eesmärgi lehe FookusAken vahepunktidega eesmärgi värvis, liikme aken, /naidised FookusAkna näide); eelarve ribasid ei muudetud
 
 ---
 

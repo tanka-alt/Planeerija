@@ -115,7 +115,7 @@ function EesmargiKaart({ id, nimi, ikoon, varv, pilt, asetus, kogutud, sihtsumma
           <span className="eesmargi-protsent">{Math.round(protsent)}%</span>
         </span>
 
-        <Edenemisriba protsent={protsent} hele />
+        <Edenemisriba protsent={protsent} variant="tume" />
 
         {kokkuvote}
       </span>

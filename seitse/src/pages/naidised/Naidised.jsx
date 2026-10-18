@@ -172,7 +172,9 @@ function Naidised() {
           </div>
           <p className="fookus-protsent">40%</p>
         </div>
-        <Edenemisriba protsent={40} variant="valge" vahepunktid />
+        <div className="id-eukalypt">
+          <Edenemisriba protsent={40} variant="tume" vahepunktid />
+        </div>
         <p className="fookus-vaike">
           {t("eesmark.vahepunkt_" + lissabon.veerandeid, { summa: vormindaSumma(lissabon.jargmine, i18n.language) })}
         </p>
