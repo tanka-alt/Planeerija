@@ -129,7 +129,7 @@
   padding: 0 24px;
   border-radius: calc(var(--pohinupp) / 2);
   background: var(--hall-nupp);
-  box-shadow: var(--vari-pohinupp);
+  box-shadow: var(--vari-nupp);
   font-size: 16px;
 }
 
@@ -139,7 +139,7 @@
   padding: 0 24px;
   border-radius: calc(var(--pohinupp) / 2);
   background: var(--teisene-nupp);
-  box-shadow: var(--vari-teisene-nupp);
+  box-shadow: var(--vari-nupp);
   color: var(--tekst);
   font-size: 16px;
 }
@@ -201,7 +201,7 @@
   padding: 0 14px;
   border-radius: 18px;
   background: var(--aken);
-  box-shadow: var(--vari-teisene-nupp);
+  box-shadow: var(--vari-nupp);
   font-size: 14px;
 }
 
@@ -445,7 +445,7 @@ input[inputmode="decimal"]:focus::placeholder {
   height: var(--planeeri-mull);
   border-radius: 50%;
   background: var(--hall-nupp);
-  box-shadow: var(--vari-pohinupp);
+  box-shadow: var(--vari-mull);
 }
 
 .tab-punkt .tab-mull svg {
@@ -793,7 +793,7 @@ input[inputmode="decimal"]:focus::placeholder {
 /* Fookusaknas on lisa-nupp valge ilma katkendjooneta */
 .aken-fookus .nupp-lisa {
   border-color: transparent;
-  box-shadow: var(--vari-teisene-nupp);
+  box-shadow: var(--vari-nupp);
 }
 
 /* Aknas sees olev fookusaken ulatub akna servadele lähemale */
@@ -1236,7 +1236,7 @@ input[inputmode="decimal"]:focus::placeholder {
   height: 40px;
   border-radius: 50%;
   background: var(--ikoonnupu-laige), var(--taust);
-  box-shadow: var(--vari-ikoonnupp);
+  box-shadow: var(--vari-ikoon-ring);
   color: var(--ikoon-kategooria);
 }
 
@@ -1431,7 +1431,7 @@ input[inputmode="decimal"]:focus::placeholder {
   height: 44px;
   border-radius: 50%;
   background: var(--ikoonnupu-laige), var(--taust);
-  box-shadow: var(--vari-ikoonnupp);
+  box-shadow: var(--vari-ikoon-ring);
   color: var(--ikoon-kategooria);
 }
 
@@ -1725,7 +1725,7 @@ input[inputmode="decimal"]:focus::placeholder {
   height: 44px;
   border-radius: 13px;
   background: var(--ikoonnupu-laige), var(--id-pind);
-  box-shadow: var(--vari-ikoonnupp);
+  box-shadow: var(--vari-ikoon-ring);
 }
 
 .eesmargi-rida-sisu {
@@ -2367,7 +2367,7 @@ input[inputmode="decimal"]:focus::placeholder {
   height: 40px;
   border-radius: 50%;
   background: var(--ikoonnupu-laige), var(--edu);
-  box-shadow: var(--vari-ikoonnupp);
+  box-shadow: var(--vari-ikoon-ring);
   color: var(--aken);
 }
 
@@ -2759,7 +2759,7 @@ button.tehingu-rida:focus {
   height: 40px;
   border-radius: 50%;
   background: var(--ikoonnupu-laige), var(--hoiatus);
-  box-shadow: var(--vari-ikoonnupp);
+  box-shadow: var(--vari-ikoon-ring);
   color: var(--ikoon);
 }
 
@@ -3674,14 +3674,14 @@ button.tehingu-rida:focus {
   border: none;
   border-radius: 50%;
   background: var(--hall-nupp);
-  box-shadow: var(--vari-pohinupp);
+  box-shadow: var(--vari-nupp);
   color: var(--tekst-tumedaim);
   cursor: pointer;
 }
 
 .kutsu-nupp.kopeeri {
   background: var(--teisene-nupp);
-  box-shadow: var(--vari-teisene-nupp);
+  box-shadow: var(--vari-nupp);
 }
 
 .kutsu-info {
@@ -3703,7 +3703,7 @@ button.tehingu-rida:focus {
   height: 36px;
   border-radius: 50%;
   background: var(--ikoonnupu-laige), var(--id-pind);
-  box-shadow: var(--vari-ikoonnupp);
+  box-shadow: var(--vari-ikoon-ring);
 }
 
 /* ========== 35. PYSIKULUVORM ========== */
@@ -4050,7 +4050,7 @@ button.tehingu-rida:focus {
 
 .palgapaev.valitud {
   background: var(--soovitame);
-  box-shadow: var(--vari-teisene-nupp);
+  box-shadow: var(--vari-nupp);
   color: var(--tekst-tumedaim);
   font-weight: 700;
 }
