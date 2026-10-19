@@ -51,6 +51,12 @@ function Taepiring({ suurus = 36, ikoon, ikoonid, varv = "hall", ring = "protsen
   const ymber = 2 * Math.PI * raadius;
   const maskId = "taepiring-mask-" + varv + "-" + Math.round(osa * 100);
 
+  // Logo (väike ring, mõtlemata): kõik täpid ühes diagonaalses gradiendis, ülal paremal hele → all vasakul tume.
+  // Gradient on ringi koordinaatides (userSpaceOnUse), nii et iga täpp saab oma kohale vastava tooni; sama värviga logod jagavad id-d
+  const gradient = vaike && ring !== "motleb";
+  const gradientId = "taepiring-gradient-" + varv;
+  const nurgas = raadius * Math.SQRT1_2;
+
   // Klassid: identiteedivärv, väike ring, ilma ringita, mõtleb, täitub, ilmub, linnuke
   const klass = "taepiring id-" + varv
     + (vaike ? " taepiring-vaike" : "")
@@ -67,10 +73,19 @@ function Taepiring({ suurus = 36, ikoon, ikoonid, varv = "hall", ring = "protsen
       {/* Täpiring: heledad (ja tumedad) täpid; ilmumisel iga täpp veidi hiljem. Mõtlemisel tume kiht heledate peal */}
       {ring !== "puudub" &&
         <svg width={suurus} height={suurus} viewBox={"0 0 " + vaade + " " + vaade}>
+          {gradient &&
+            <defs>
+              <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1={k + nurgas} y1={k - nurgas} x2={k - nurgas} y2={k + nurgas}>
+                <stop offset="0" className="taepiring-gradient-hele" />
+                <stop offset="1" className="taepiring-gradient-tume" />
+              </linearGradient>
+            </defs>
+          }
           {punktid.map((tapp, i) =>
             <circle
               key={i}
-              className={!taitub && ring !== "motleb" && i < tumedaid ? "taepiring-tume" : "taepiring-hele"}
+              className={gradient ? undefined : !taitub && ring !== "motleb" && i < tumedaid ? "taepiring-tume" : "taepiring-hele"}
+              fill={gradient ? "url(#" + gradientId + ")" : undefined}
               cx={tapp.x}
               cy={tapp.y}
               r={vaike ? 1.6 : 3}

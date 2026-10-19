@@ -947,6 +947,15 @@ input[inputmode="decimal"]:focus::placeholder {
   fill: var(--katkendjoon);
 }
 
+/* Logo täppide gradient (Taepiring.jsx): ülal paremal hele, all vasakul identiteedivärvi tume */
+.taepiring-gradient-hele {
+  stop-color: var(--katkendjoon);
+}
+
+.taepiring-gradient-tume {
+  stop-color: var(--id-tume);
+}
+
 /* Kera: valgest identiteedivärvi pinnani ja heledani, läige ja vari */
 .taepiring-kera {
   position: relative;

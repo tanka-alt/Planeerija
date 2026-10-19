@@ -160,6 +160,8 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Lulituse segmendi vari ilma pehme alumise varjuta (`--vari-segment` = `inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(28,47,51,.10)`; raja 4px polsterdusse ei teki enam halli riba; kontrollitud ekraanipildiga 390 × 844 Eelarves)
 - [x] AI-paus: server ei vasta (`/health` 10 s, vastus 60 s) või annab vea → vestluses üks pehme sõnum „Planeerija teeb väikese AI-pausi. Reeglitepõhine planeerimine töötab edasi.“ (endise „Proovi uuesti“ vea asemel), äpp nagu AI väljas (`aiSees`: Planeeri, vihjerida, plaanide „Muuda“), taustakontroll iga 30 s toob AI tagasi ilma lehte laadimata; testitud Chrome'iga (server maas, ripub, tagasi, aeglane vastus)
 - [x] Planeerija Renderist Vercel'i funktsioonideks (haru `vercel-ai`): agent stateless (mälu brauseri sessionStorage'is: viimased 10 sõnumit, viimane ost, ootel eelarve kategooria, kuni vahelehe sulgemiseni), `api/health.js` ja `api/planeerija.js`, Express jääb lokaalseks (sama `vastaParingule()`), `vercel.json` ilma `/api/` ümbersuunamiseta + `maxDuration: 60`, `@google/generative-ai` front-endi paketiks; lokaalsed testid 1, 2, 16–18, 21, 30, 31 ✓; deploy ja Verceli seaded teeb kasutaja
+- [x] AI „läks kohe offline“ (19.10): põhiaadressil oli `VITE_PLANEERIJA_URL=/api`, aga `master`'is polnud `api/` kausta (`/api/health` andis äpi HTML-i) ja Render oli peatatud („Service Suspended“); `vercel-ai` → `master` (fast-forward, push), Vercelis kontrollitud `/api/health` ja ostu jätk „Kohe“ mäluga ✓
+- [x] Logo täpid gradiendis (kasutaja pildi järgi): väikesel Taepiringil kõik 16 täppi diagonaalses gradiendis, ülal paremal `--katkendjoon` → all vasakul `--id-tume`; mõtlemise animatsioon ja suured ringid muutmata
 
 ---
 
