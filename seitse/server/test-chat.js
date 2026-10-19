@@ -1,6 +1,12 @@
 // test-chat.js – lihtne test: saadab serverile küsimuse koos näidisandmete koondnumbritega (Kertu, 23.09.2026).
 // Kasutus (teises terminalis, kui server töötab): node test-chat.js "Kas saan endale lubada 300 € telefoni?"
-// Sama vestluse jätkamiseks: SESSIOON=nimi; säästukonto jääk: SAASTUD=0 (vaikimisi 2400); plaanide ajalugu: PLAANID='[{ "id": 1, "tyyp": "ost", … }]'
+// Server ei mäleta midagi: vestluse mälu (ajalugu, ost, eelarve) hoiab see skript nagu brauser, failis arvuti ajutises kaustas.
+// Sama vestluse jätkamiseks: SESSIOON=nimi (vaikimisi test1); uus vestlus: UUS=1; säästukonto jääk: SAASTUD=0 (vaikimisi 2400);
+// plaanide ajalugu: PLAANID='[{ "id": 1, "tyyp": "ost", … }]'
+import { readFileSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
 const sonum = process.argv.slice(2).join(" ") || "Kas saan endale lubada 300 € telefoni?";
 
 const kokkuvote = {
@@ -24,15 +30,39 @@ const kokkuvote = {
   plaanid: JSON.parse(process.env.PLAANID || "[]")
 };
 
-console.log("Saadan: \"" + sonum + "\"\n");
+// Vestluse mälu (nagu sessionStorage brauseris): MEMORY_WINDOW viimast sõnumit, viimane ost, ootel eelarve kategooria
+const sessioon = process.env.SESSIOON || "test1";
+const maluFail = join(tmpdir(), "planeerija-test-" + sessioon + ".json");
+const aken = Number(process.env.MEMORY_WINDOW || 10);
+if (process.env.UUS) {
+  rmSync(maluFail, { force: true });
+}
+let malu = { ajalugu: [], ost: null, eelarve: null };
+try {
+  malu = JSON.parse(readFileSync(maluFail, "utf8"));
+} catch {
+  // faili pole: uus vestlus
+}
+
+console.log("Saadan: \"" + sonum + "\" (mälus " + malu.ajalugu.length + " sõnumit)\n");
 try {
   const vastus = await fetch("http://localhost:" + (process.env.PORT || 3000) + "/planeerija", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ sessionId: process.env.SESSIOON || "test1", sonum, kokkuvote })
+    body: JSON.stringify({ sonum, kokkuvote, ...malu })
   });
+  const andmed = await vastus.json();
   console.log("HTTP " + vastus.status);
-  console.log(JSON.stringify(await vastus.json(), null, 2));
+  console.log(JSON.stringify(andmed, null, 2));
+  // Vastus tuli: küsimus ja vastus ajalukku, uus ost ja eelarve meelde (nagu Vestlus.jsx)
+  if (vastus.ok) {
+    malu = {
+      ajalugu: malu.ajalugu.concat({ kes: "kasutaja", tekst: sonum }, { kes: "planeerija", tekst: andmed.vastus }).slice(-aken),
+      ost: andmed.ost || null,
+      eelarve: andmed.eelarve || null
+    };
+    writeFileSync(maluFail, JSON.stringify(malu));
+  }
 } catch (viga) {
   console.error("Päring ebaõnnestus. Kas server töötab (cd server, npm run dev)?");
   console.error(viga);

@@ -5,8 +5,9 @@
 // Algus: Planeerija tervitus ja kiirvastuse nupud (ei lähe serverisse ega ajalukku; soovituse kastist tulles tervitust pole). Olekud: mõtleb (hall Taepiring, tumedad täpid ringiratast),
 // AI-paus (server ei vastanud: pehme teade, äpp töötab nagu AI väljas, järgmine küsimus proovib uuesti), internetita – ainult siis, kui need päriselt juhtuvad.
 // Küsimus ja koondnumbrid lähevad serverisse (api/planeerija.js).
-// sessionStorage'is on ainult vestluse id (võti "planeerijaVestlus"): iga avamine algab puhtalt, aga server mäletab sama id järgi
-// varasemat vestlust; brauseri sulgemisel algab uus vestlus. Sõnum ise on VestluseSonum.jsx
+// sessionStorage'is on vestluse mälu (võti "planeerijaVestlus"): id, viimased sõnumid serverile, viimane ost ja ootel eelarve kategooria.
+// Iga avamine algab ekraanil puhtalt, aga mälu läheb iga küsimusega serverisse (server ise ei mäleta); brauseri sulgemisel algab uus vestlus.
+// Sõnum ise on VestluseSonum.jsx
 // Planeeri "Küsi Planeerijalt" väljalt ja plaanide ajaloo "Muuda" nupust tullakse küsimusega (location.state.kusimus), see saadetakse kohe.
 // Soovituse kasti (PlaneerijaSoovitusKast) vihjereast tullakse soovitusega (location.state.soovitus = id): Planeerija jätkab
 // selle teemaga (sõnum põhjendusega ja kaart Kinnita / Hiljem), serverit selleks vaja pole
@@ -23,6 +24,7 @@ import { soovituseTekst, kinnituseTeade, eelvaateRead } from "../../components/s
 import { plaaniNimi, plaaniKirjeldus } from "../../components/plaan";
 import { ostuKaart } from "../../components/ostuPlaan";
 import { kategooriaNimi } from "../../components/kategooriaNimi";
+import { PLANEERIJA_MALU } from "../../seaded";
 import Pais from "../../components/Pais";
 import VestluseSonum from "../../components/VestluseSonum";
 import SoovitusKaart from "../../components/SoovitusKaart";
@@ -39,9 +41,10 @@ function uusId(sonumid) {
   return Math.max(0, ...sonumid.map(sonum => sonum.id)) + 1;
 }
 
-// Salvestab ainult vestluse id (sõnumeid ei salvestata: järgmine avamine algab puhtalt, mälu on serveris)
+// Salvestab vestluse mälu (ekraani sõnumeid ei salvestata: järgmine avamine algab puhtalt)
 function salvesta(vestlus) {
-  sessionStorage.setItem("planeerijaVestlus", JSON.stringify({ sessionId: vestlus.sessionId }));
+  const { sessionId, ajalugu, ost, eelarve } = vestlus;
+  sessionStorage.setItem("planeerijaVestlus", JSON.stringify({ sessionId, ajalugu, ost, eelarve }));
 }
 
 function Vestlus() {
@@ -79,12 +82,13 @@ function Vestlus() {
     };
   }
 
-  // Vestlus: { sessionId, sonumid: [{ id, kes: "kasutaja" | "planeerija", tekst, kiirvastused, muudatus, muudatuseOlek, olek }] }.
-  // Iga avamine algab puhtalt (vanu sõnumeid ei näidata), sessionId jääb samaks: server mäletab varasemat vestlust ja ostu.
-  // Vana võti "vestlus" kustutatakse
+  // Vestlus: { sessionId, ajalugu: [{ kes, tekst }], ost, eelarve, sonumid: [{ id, kes: "kasutaja" | "planeerija", tekst, kiirvastused, muudatus, muudatuseOlek, olek }] }.
+  // Iga avamine algab puhtalt (vanu sõnumeid ei näidata), mälu (ajalugu, ost, eelarve) jääb sessionStorage'isse ja läheb serverile kaasa.
+  // Vana võti "vestlus" kustutatakse; varem salvestatud mälu ilma uute väljadeta saab tühjad väärtused
   const [vestlus, setVestlus] = useState(() => {
     sessionStorage.removeItem("vestlus");
-    const vana = JSON.parse(sessionStorage.getItem("planeerijaVestlus")) || { sessionId: crypto.randomUUID() };
+    const salvestatud = JSON.parse(sessionStorage.getItem("planeerijaVestlus")) || {};
+    const vana = { sessionId: salvestatud.sessionId || crypto.randomUUID(), ajalugu: salvestatud.ajalugu || [], ost: salvestatud.ost || null, eelarve: salvestatud.eelarve || null };
     let sonumid = [];
     if (ootel) {
       sonumid = sonumid.concat({ id: uusId(sonumid), kes: "kasutaja", tekst: ootel });
@@ -206,12 +210,26 @@ function Vestlus() {
     lisaSonum({ kes: "planeerija", olek: "paus" });
   }
 
-  // Küsib serverilt; vastus, AI-paus või internetita olek tuleb Planeerija sõnumina. Vastus tuli → AI on jälle sees
+  // Mälu pärast vastust: saadetud küsimus ja vastus ajalukku (viimased PLANEERIJA_MALU sõnumit), serveri uuendatud ost ja eelarve.
+  // Salvestatakse kohe, mitte setVestlus sees: uue ostu korral vahetub leht plaani aknaks enne järgmist renderit
+  function jataMeelde(saadetud, vastus) {
+    const malu = {
+      ajalugu: vestlus.ajalugu.concat({ kes: "kasutaja", tekst: saadetud }, { kes: "planeerija", tekst: vastus.vastus }).slice(-PLANEERIJA_MALU),
+      ost: vastus.ost || null,
+      eelarve: vastus.eelarve || null
+    };
+    salvesta({ ...vestlus, ...malu });
+    setVestlus(vana => ({ ...vana, ...malu }));
+  }
+
+  // Küsib serverilt (koos mäluga); vastus, AI-paus või internetita olek tuleb Planeerija sõnumina. Vastus tuli → AI on jälle sees
   function kysi(kusimus) {
     const kokkuvote = planeerijaKokkuvote(andmed, kategooria => kategooriaNimi(kategooria, t), soovitus => tekst(soovitus.tekst), plaaniTekst);
-    kysiPlaneerijalt(vestlus.sessionId, kontekstiga(kusimus), kokkuvote)
+    const saadetud = kontekstiga(kusimus);
+    kysiPlaneerijalt(saadetud, kokkuvote, vestlus)
       .then(vastus => {
         setAiPuhkab(false);
+        jataMeelde(saadetud, vastus);
         lisaSonum({ kes: "planeerija", tekst: vastus.vastus, kiirvastused: vastus.kiirvastused || [], muudatus: vastus.muudatus || null, muudatuseOlek: "eelvaade" });
         // Uus ost on arvutatud (Planeerijal on piisavalt infot): vestlus vahetub plaani aknaks (2r → plaan → kinnitus)
         const m = vastus.muudatus;

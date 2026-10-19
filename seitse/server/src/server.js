@@ -1,8 +1,9 @@
-// server.js – Planeerija server (Express): /health ja POST /planeerija (vestlus). Alus: vinylhub-agent
+// server.js – Planeerija server (Express) lokaalseks arenduseks: /health ja POST /planeerija (vestlus). Alus: vinylhub-agent.
+// Internetis on samad aadressid Vercel'i funktsioonid (api/health.js, api/planeerija.js), mis kasutavad sama agenti
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import { kaivitaAgent, unustaVestlus } from "./agent.js";
+import { vastaParingule } from "./agent.js";
 
 const app = express();
 app.use(express.json());
@@ -14,34 +15,14 @@ const lubatud = (process.env.ALLOWED_ORIGINS || "")
   .filter(Boolean);
 app.use(cors({ origin: lubatud }));
 
-// Kas server on üleval (UptimeRobot kontrollib seda K6b-s)
+// Kas server on üleval (front-end kontrollib enne igat küsimust ja AI-pausi ajal)
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
-// Vestlus: { sessionId, sonum, kokkuvote } → { vastus, kiirvastused, muudatus }. Iga vea korral (Gemini limiit 429,
-// võrguviga, tühi vastus) saab front-end ainult ühtse lühikese teate, toorest errorit ei saadeta (see läheb serveri logisse).
-// kokkuvote = koondnumbrid front-endist (kategooriate summad, eesmärkide seis, palgapäev), tehinguid ega märkmeid pole
+// Vestlus: { sonum, kokkuvote, ajalugu, ost, eelarve } → { vastus, kiirvastused, muudatus, ost, eelarve }.
+// Sama kontroll ja samad vead mis Vercel'is (vastaParingule, agent.js); mälu tuleb brauserist, server ei mäleta midagi
 app.post("/planeerija", async (req, res) => {
-  const { sessionId, sonum, kokkuvote } = req.body ?? {};
-  if (!sessionId || typeof sonum !== "string" || sonum.trim() === "" || !kokkuvote) {
-    return res.status(400).json({ viga: "sessionId, sonum ja kokkuvote on vajalikud" });
-  }
-  try {
-    const vastus = await kaivitaAgent(sessionId, sonum.trim(), kokkuvote);
-    res.json(vastus);
-  } catch (viga) {
-    console.error("Agendi viga:", viga?.status || "", viga?.message || viga);
-    res.status(503).json({ viga: "Planeerija ei saanud praegu vastata." });
-  }
-});
-
-// Testimiseks: unustab ühe vestluse mälu ilma serverit taaskäivitamata
-app.post("/planeerija/unusta", (req, res) => {
-  const { sessionId } = req.body ?? {};
-  if (!sessionId) {
-    return res.status(400).json({ viga: "sessionId on vajalik" });
-  }
-  unustaVestlus(sessionId);
-  res.json({ ok: true });
+  const { staatus, andmed } = await vastaParingule(req.body);
+  res.status(staatus).json(andmed);
 });
 
 // Vigane päring (näiteks katkine JSON): ühtne vastus, toorest errorit ega Expressi veakirjeldust ei saadeta

@@ -159,6 +159,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Eesmärkide ribad ühtseks Ülevaate tumeda variandiga (`variant="tume"`: eesmärkide kaardid, eesmärgi lehe FookusAken vahepunktidega eesmärgi värvis, liikme aken, /naidised FookusAkna näide); eelarve ribasid ei muudetud
 - [x] Lulituse segmendi vari ilma pehme alumise varjuta (`--vari-segment` = `inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(28,47,51,.10)`; raja 4px polsterdusse ei teki enam halli riba; kontrollitud ekraanipildiga 390 × 844 Eelarves)
 - [x] AI-paus: server ei vasta (`/health` 10 s, vastus 60 s) või annab vea → vestluses üks pehme sõnum „Planeerija teeb väikese AI-pausi. Reeglitepõhine planeerimine töötab edasi.“ (endise „Proovi uuesti“ vea asemel), äpp nagu AI väljas (`aiSees`: Planeeri, vihjerida, plaanide „Muuda“), taustakontroll iga 30 s toob AI tagasi ilma lehte laadimata; testitud Chrome'iga (server maas, ripub, tagasi, aeglane vastus)
+- [x] Planeerija Renderist Vercel'i funktsioonideks (haru `vercel-ai`): agent stateless (mälu brauseri sessionStorage'is: viimased 10 sõnumit, viimane ost, ootel eelarve kategooria, kuni vahelehe sulgemiseni), `api/health.js` ja `api/planeerija.js`, Express jääb lokaalseks (sama `vastaParingule()`), `vercel.json` ilma `/api/` ümbersuunamiseta + `maxDuration: 60`, `@google/generative-ai` front-endi paketiks; lokaalsed testid 1, 2, 16–18, 21, 30, 31 ✓; deploy ja Verceli seaded teeb kasutaja
 
 ---
 
@@ -194,6 +195,3 @@ Siin on juhusliku testimise teel saadud paranduste nimekiri. Küsi kui midagi se
 
 
 __________
-
-Mõned uued muudatused:
-

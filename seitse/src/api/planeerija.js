@@ -1,4 +1,4 @@
-// planeerija.js – vestlus Planeerija serveriga (server/, K6a): koondnumbrid ja küsimus serverisse, vastus tagasi
+// planeerija.js – vestlus Planeerija serveriga (lokaalselt server/, Vercel'is api/): koondnumbrid, küsimus ja vestluse mälu serverisse, vastus tagasi
 import { PLANEERIJA_URL } from "../seaded";
 import { saastuKonto } from "../arvutused/planeerija";
 import { periood, paeviPalgapaevani, sissetulek, lisatuluVabaRahas, pysikuludKokku, kulutatudPerioodis, kulutatudKategoorias, suunamataTulud } from "../arvutused/eelarve";
@@ -75,10 +75,11 @@ export function planeerijaVastab() {
     .catch(() => false);
 }
 
-// Küsimus serverile: { vastus, kiirvastused, muudatus }. Internetita viga on eraldi (viga.internetita), et leht saaks
+// Küsimus serverile: { vastus, kiirvastused, muudatus, ost, eelarve }. malu = brauseris hoitav mälu { sessionId, ajalugu, ost, eelarve }
+// (server ise ei mäleta midagi, Vestlus.jsx salvestab vastuse ost ja eelarve). Internetita viga on eraldi (viga.internetita), et leht saaks
 // näidata õiget teadet. Kõigepealt kiire kontroll (server ei vasta 10 s jooksul → kohe viga); siis Gemini vastus 60 s piiriga
 // (vastus võtab tavaliselt 1–19 s). Kõik vead (server ei vasta, 429, aegumine, vigane vastus) on üks ja sama viga (AI-paus)
-export function kysiPlaneerijalt(sessionId, sonum, kokkuvote) {
+export function kysiPlaneerijalt(sonum, kokkuvote, malu) {
   if (!navigator.onLine) {
     const viga = new Error("Internetti pole");
     viga.internetita = true;
@@ -92,7 +93,7 @@ export function kysiPlaneerijalt(sessionId, sonum, kokkuvote) {
       return planeerijaParing("/planeerija", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId, sonum, kokkuvote })
+        body: JSON.stringify({ sessionId: malu.sessionId, sonum, kokkuvote, ajalugu: malu.ajalugu, ost: malu.ost, eelarve: malu.eelarve })
       }, 60000);
     })
     .then(andmed => {
