@@ -164,6 +164,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Logo täpid gradiendis (kasutaja pildi järgi): väikesel Taepiringil kõik 16 täppi diagonaalses gradiendis, ülal paremal `--katkendjoon` → all vasakul `--id-tume`; mõtlemise animatsioon ja suured ringid muutmata
 - [x] Testijate demo nupud (25.10): Ülevaates demorežiimis paremal üleval „Registreeru“ (hall põhinupp → `/registreerimine`, onboarding) ja „Taasta näidisandmed“ (roosa teisene nupp, Teade), et ja en, mobiilis lehe ülaservas, veebis päise all; taastamine kustutab ka Planeerija vestluse mälu. Andmed olid juba enne ainult testija brauseris (localStorage), teised muudatusi ei näe
 - [x] Keelevalik sisselogimisel ja registreerimisel (25.10): paremas ülanurgas kompaktne `KeeleValik` (ET | EN `Lulitus`), keel salvestub nagu Konto → Keel (ühine `components/keeled.js`)
+- [x] Logo gradiendi täpid kadusid mobiilis soovituse kaartidel (25.10): sama värvi logod jagasid gradiendi id-d ja `url(#…)` võttis esimese, mis oli mobiilis peidetud veebipäises (`display: none` → täppe ei joonistata); nüüd igal Taepiringil oma id (`useId()`) gradiendile ja täitumise maskile
 
 ---
 

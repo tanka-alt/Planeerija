@@ -1,4 +1,5 @@
 // Taepiring.jsx – brändi olekuring: keskel kera (valikuliselt ikooniga), ümber täpiring, nurgas valikuline märk
+import { useId } from "react";
 import Ikoon from "./Ikoon";
 import { illustratsioonid } from "../assets/ikoonid";
 
@@ -47,14 +48,18 @@ function Taepiring({ suurus = 36, ikoon, ikoonid, varv = "hall", ring = "protsen
   const k = vaade / 2;
   const punktid = tapid(n, raadius, k);
 
-  // Täitumise mask: ringi pikkus (84 → 527,8) ja maski id (ühesugused ringid võivad sama maski jagada)
+  // Igal ringil oma id maskile ja gradiendile: url(#id) võtab dokumendist esimese sama id-ga elemendi ja kui see on peidetud
+  // (nt veebipäise logo mobiilis, display: none), jäävad teiste ringide täpid nähtamatuks. useId → ainult tähed ja numbrid
+  const unikaalne = useId().replace(/[^a-zA-Z0-9]/g, "");
+
+  // Täitumise mask: ringi pikkus (84 → 527,8) ja maski id
   const ymber = 2 * Math.PI * raadius;
-  const maskId = "taepiring-mask-" + varv + "-" + Math.round(osa * 100);
+  const maskId = "taepiring-mask-" + unikaalne;
 
   // Logo (väike ring, mõtlemata): kõik täpid ühes diagonaalses gradiendis, ülal paremal hele → all vasakul tume.
-  // Gradient on ringi koordinaatides (userSpaceOnUse), nii et iga täpp saab oma kohale vastava tooni; sama värviga logod jagavad id-d
+  // Gradient on ringi koordinaatides (userSpaceOnUse), nii et iga täpp saab oma kohale vastava tooni
   const gradient = vaike && ring !== "motleb";
-  const gradientId = "taepiring-gradient-" + varv;
+  const gradientId = "taepiring-gradient-" + unikaalne;
   const nurgas = raadius * Math.SQRT1_2;
 
   // Klassid: identiteedivärv, väike ring, ilma ringita, mõtleb, täitub, ilmub, linnuke
