@@ -24,6 +24,7 @@ import LisaTehing from "../../components/LisaTehing";
 import AlumineLeht from "../../components/AlumineLeht";
 import EesmargiPopup from "../../components/EesmargiPopup";
 import KategooriaVorm from "../../components/KategooriaVorm";
+import KeeleValik from "../../components/KeeleValik";
 
 function Ylevaade() {
   const { t, i18n } = useTranslation();
@@ -118,10 +119,14 @@ function Ylevaade() {
       {/* Tervitus ja päevi palgapäevani */}
       <div className="ylevaade-tervitus">
         <h1 className="tervitus">{t("ylevaade.tere", { nimi: kasutaja.nimi.split(" ")[0] })}</h1>
-        <span className="palgapaeva-pill">
-          <Ikoon nimi="kalender" suurus={16} />
-          {t("ylevaade.palgapaevani", { count: paevi })}
-        </span>
+        {/* Demorežiimis ajutiselt keelevalik palgapäeva pilliga samal real paremal */}
+        <div className="ylevaade-palgapaev-rida">
+          <span className="palgapaeva-pill">
+            <Ikoon nimi="kalender" suurus={16} />
+            {t("ylevaade.palgapaevani", { count: paevi })}
+          </span>
+          {DEMOREZIIM && <KeeleValik reas />}
+        </div>
       </div>
 
       <Banner pilt={kasutaja.banner} asetus="center 58%" varv={kasutaja.varv} seeme="kasutaja" />

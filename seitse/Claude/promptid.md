@@ -168,6 +168,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Planeerija vestluse sisestuskasti fookusrõngas kasti välisserval (25.10): `outline-offset` −2px → 0; sissepoole jäänud rõngast paistis mobiilis vari väljapoole ja saatmisnupp jäi rõngale 4px kaugusele
 - [x] Kiirtegevuste hover (25.10): kõigil neljal silt ja mulli ikoon `--aktsent` (hiirega üle ja puudutades `:active`, 0,15 s üleminek); enne muutus ainult lingina tehtud „Planeeri“ silt üldise `a:hover` reegliga
 - [x] Kulude graafiku vaate lüliti („Jooksev periood“ / „Aasta“ Tulekul) peidetud (25.10): `KuluGraafik` ilma `Lulitus`eta, stiilid ja tõlked alles, tagasi panemise juhis HILJEM.md → „Kulude graafikud“
+- [x] Ülevaates demorežiimis keelevalik palgapäeva pilliga samal real paremal (`KeeleValik reas`, mobiil ja veeb); veebis demo nupud 24px päise all (enne 80px), tervitus jääb oma kohale
 
 ---
 

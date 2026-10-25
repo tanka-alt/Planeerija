@@ -782,6 +782,11 @@ input[inputmode="decimal"]:focus::placeholder {
   font-size: 14px;
 }
 
+/* Reas (Ülevaade demorežiimis): tavalises voos, mitte nurgas */
+.keele-valik.keele-valik-reas {
+  position: static;
+}
+
 /* Registreerimisel mobiilis tagasi-nupuga ühel kõrgusel */
 .registreerimine .keele-valik {
   top: 28px;

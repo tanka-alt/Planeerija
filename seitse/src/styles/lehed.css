@@ -364,6 +364,14 @@
   font-size: 14px;
 }
 
+/* Veebis lehe 80px ülavahe (Planeeri mulli jaoks, mull on keskel) sisse: nupud 24px päise all, tervitus jääb oma kohale */
+@media (min-width: 1024px) {
+  .demo-nupud {
+    margin-top: -56px;
+    padding-top: 0;
+  }
+}
+
 .ylevaade-pais {
   display: flex;
   align-items: center;
@@ -389,6 +397,19 @@
   flex-direction: column;
   gap: 4px;
   padding: 0 4px 4px;
+}
+
+/* Palgapäeva pill ja demorežiimis paremal keelevalik */
+.ylevaade-palgapaev-rida {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Tervituse plokil on külgedel 4px: keelevalik paremas servas joondub demo nuppudega */
+.ylevaade-palgapaev-rida .keele-valik {
+  margin-right: -4px;
 }
 
 .palgapaeva-pill {
