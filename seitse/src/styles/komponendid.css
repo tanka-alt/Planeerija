@@ -2483,6 +2483,7 @@ input[inputmode="decimal"]:focus::placeholder {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
+  transition: color .15s;
 }
 
 .kiirtegevus:focus-visible {
@@ -2501,6 +2502,16 @@ input[inputmode="decimal"]:focus::placeholder {
   background: var(--kiirtegevus);
   box-shadow: var(--vari-kiirtegevus);
   color: var(--ikoon-kategooria);
+  transition: color .15s;
+}
+
+/* Hiirega üle (ja puuteekraanil vajutades): silt ja mulli ikoon tumedamaks roosaks, kõigil neljal ühtemoodi
+   (enne muutus ainult lingina tehtud "Planeeri" silt üldise a:hover reegliga) */
+.kiirtegevus:hover,
+.kiirtegevus:active,
+.kiirtegevus:hover .kiirtegevus-mull,
+.kiirtegevus:active .kiirtegevus-mull {
+  color: var(--aktsent);
 }
 
 @media (min-width: 1024px) {
