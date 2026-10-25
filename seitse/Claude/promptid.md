@@ -167,6 +167,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Logo gradiendi täpid kadusid mobiilis soovituse kaartidel (25.10): sama värvi logod jagasid gradiendi id-d ja `url(#…)` võttis esimese, mis oli mobiilis peidetud veebipäises (`display: none` → täppe ei joonistata); nüüd igal Taepiringil oma id (`useId()`) gradiendile ja täitumise maskile
 - [x] Planeerija vestluse sisestuskasti fookusrõngas kasti välisserval (25.10): `outline-offset` −2px → 0; sissepoole jäänud rõngast paistis mobiilis vari väljapoole ja saatmisnupp jäi rõngale 4px kaugusele
 - [x] Kiirtegevuste hover (25.10): kõigil neljal silt ja mulli ikoon `--aktsent` (hiirega üle ja puudutades `:active`, 0,15 s üleminek); enne muutus ainult lingina tehtud „Planeeri“ silt üldise `a:hover` reegliga
+- [x] Kulude graafiku vaate lüliti („Jooksev periood“ / „Aasta“ Tulekul) peidetud (25.10): `KuluGraafik` ilma `Lulitus`eta, stiilid ja tõlked alles, tagasi panemise juhis HILJEM.md → „Kulude graafikud“
 
 ---
 

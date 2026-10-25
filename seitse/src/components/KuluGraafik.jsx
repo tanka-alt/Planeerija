@@ -8,8 +8,6 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { graafikuSkaala } from "../arvutused/eelarve";
 import { vormindaSumma } from "../arvutused/yldine";
-import Lulitus from "./Lulitus";
-import Silt from "./Silt";
 
 function KuluGraafik({ kuupaevad, jooned, variant = "ala", silt }) {
   const { t, i18n } = useTranslation();
@@ -71,16 +69,7 @@ function KuluGraafik({ kuupaevad, jooned, variant = "ala", silt }) {
 
   return (
     <figure className={"graafik id-roosa graafik-" + variant} aria-label={silt}>
-      {/* Vaade: jooksev periood (vaikimisi); aasta vaade on tulekul (HILJEM.md) */}
-      <Lulitus
-        silt={t("graafik.vaade")}
-        valitud="periood"
-        muuda={() => {}}
-        valikud={[
-          { vaartus: "periood", silt: t("graafik.periood") },
-          { vaartus: "aasta", silt: <>{t("graafik.aasta")} <Silt variant="tulekul">{t("yldine.tulekul")}</Silt></>, keelatud: true }
-        ]}
-      />
+      {/* Vaate lüliti (jooksev periood / aasta „Tulekul“) on praegu peidus, graafik näitab jooksvat perioodi (HILJEM.md → „Kulude graafikud“) */}
       <div className="graafik-sisu">
         {/* y-telg: 0 … max kolme sammuga */}
         <div className="graafik-y" aria-hidden="true">
