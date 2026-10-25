@@ -762,6 +762,39 @@ input[inputmode="decimal"]:focus::placeholder {
   outline-offset: -2px;
 }
 
+/* KeeleValik: väike lüliti lehe paremas ülanurgas (sisselogimine, registreerimine) */
+.keele-valik {
+  position: absolute;
+  top: 16px;
+  right: var(--mobiil-kylg);
+  z-index: 1;
+}
+
+.keele-valik .lulitus {
+  height: 40px;
+  border-radius: 20px;
+  box-shadow: var(--vari-aken);
+}
+
+.keele-valik .lulitus-valik {
+  min-width: 44px;
+  border-radius: 16px;
+  font-size: 14px;
+}
+
+/* Registreerimisel mobiilis tagasi-nupuga ühel kõrgusel */
+.registreerimine .keele-valik {
+  top: 28px;
+}
+
+@media (min-width: 1024px) {
+  .keele-valik,
+  .registreerimine .keele-valik {
+    top: 24px;
+    right: 24px;
+  }
+}
+
 /* ========== 10. FOOKUSAKEN ========== */
 /* Sama aken, aga hall bänneri gradient ja suurem sisu */
 .aken-fookus {

@@ -348,6 +348,22 @@
 
 /* ========== 3. ÜLEVAADE ========== */
 /* Mobiili päis: kuupäev vasakul, menüünupp paremal (valge, ilma varjuta) */
+/* Demorežiimi ajutised nupud (Registreeru, Taasta näidisandmed): paremal üleval, madalamad kui tavaline nupp */
+.demo-nupud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.demo-nupud .nupp {
+  height: var(--ikoonnupp);
+  padding: 0 16px;
+  border-radius: calc(var(--ikoonnupp) / 2);
+  font-size: 14px;
+}
+
 .ylevaade-pais {
   display: flex;
   align-items: center;
@@ -1029,6 +1045,7 @@
 /* ========== 6. SISSELOGIMINE ========== */
 /* Mobiil (2a): üleval pilt servast servani, selle all valge aken vormiga, all "Pole veel kontot?" */
 .sisselogimine {
+  position: relative;
   padding: 0 var(--mobiil-kylg) 32px;
 }
 
@@ -1167,6 +1184,7 @@
 /* ========== 7. ALUSTAMINE ========== */
 /* Onboarding (2b-2f): mobiilis üks veerg, nupp alati all (vahe täidab ülejäänud ruumi) */
 .alustamine {
+  position: relative;
   min-height: 100vh;
   padding: 20px var(--mobiil-kylg) 32px;
 }

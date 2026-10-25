@@ -12,12 +12,7 @@ import AlumineLeht from "../../components/AlumineLeht";
 import KinnitusDialoog from "../../components/KinnitusDialoog";
 import Banner from "../../components/Banner";
 import { pildiAadress } from "../../components/pildiAadress";
-
-// Keeled, mida saab valida (nimi alati oma keeles)
-const keeled = [
-  { kood: "et", nimi: "Eesti" },
-  { kood: "en", nimi: "English" }
-];
+import { keeled, vahetaKeel } from "../../components/keeled";
 
 function Konto() {
   const { t, i18n } = useTranslation();
@@ -30,10 +25,9 @@ function Konto() {
 
   const praeguneKeel = keeled.find(keel => keel.kood === i18n.language) || keeled[0];
 
-  // Vahetab kogu äpi keele kohe ja jätab valiku meelde (i18n.js loeb selle käivitamisel)
+  // Vahetab kogu äpi keele kohe ja jätab valiku meelde (keeled.js)
   function valiKeel(kood) {
-    i18n.changeLanguage(kood);
-    localStorage.setItem("keel", kood);
+    vahetaKeel(i18n, kood);
     setKeelAvatud(false);
   }
 

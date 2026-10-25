@@ -29,7 +29,7 @@ function Ylevaade() {
   const { t, i18n } = useTranslation();
   const keel = i18n.language;
   const andmed = useContext(EelarveContext);
-  const { tana, kasutaja, kategooriad, tuluallikad, pysikulud, lisaKategooria, kustutaKategooria, aktiivsedSoovitused } = andmed;
+  const { tana, kasutaja, kategooriad, tuluallikad, pysikulud, lisaKategooria, kustutaKategooria, aktiivsedSoovitused, taastaNaidisandmed } = andmed;
   const { naitaTeadet } = useContext(TeadeContext);
 
   // Demorežiimis näitab aadress /?olek=tyhi tühja olekut (tehinguid ja eesmärke pole), andmeid ei muudeta.
@@ -59,6 +59,12 @@ function Ylevaade() {
       return;
     }
     setLisaKuluAvatud(true);
+  }
+
+  // Demorežiimi ajutine nupp testijatele: kõik andmed tagasi Kertu näidisandmeteks (keel jääb)
+  function taasta() {
+    taastaNaidisandmed();
+    naitaTeadet(t("naidised.taastatud"));
   }
 
   // Kandmise paneelis valitud eesmärgi id; null = paneelis on eesmärkide nimekiri
@@ -96,6 +102,14 @@ function Ylevaade() {
 
   return (
     <div className="leht ylevaade">
+      {/* Demorežiimis ajutised testijate nupud paremal üleval: onboardingu proovimine ja algseisu taastamine */}
+      {DEMOREZIIM &&
+        <div className="demo-nupud">
+          <Nupp variant="pohi" to="/registreerimine">{t("ylevaade.registreeru")}</Nupp>
+          <Nupp variant="teisene" onClick={taasta}>{t("naidised.taasta")}</Nupp>
+        </div>
+      }
+
       {/* Mobiili päis: kuupäev (veebis on kuupäev ülemises päises) */}
       <div className="ylevaade-pais">
         <span className="ylevaade-kuupaev">{tanaTekst}</span>

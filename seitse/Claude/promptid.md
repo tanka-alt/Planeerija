@@ -162,6 +162,8 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Planeerija Renderist Vercel'i funktsioonideks (haru `vercel-ai`): agent stateless (mälu brauseri sessionStorage'is: viimased 10 sõnumit, viimane ost, ootel eelarve kategooria, kuni vahelehe sulgemiseni), `api/health.js` ja `api/planeerija.js`, Express jääb lokaalseks (sama `vastaParingule()`), `vercel.json` ilma `/api/` ümbersuunamiseta + `maxDuration: 60`, `@google/generative-ai` front-endi paketiks; lokaalsed testid 1, 2, 16–18, 21, 30, 31 ✓; deploy ja Verceli seaded teeb kasutaja
 - [x] AI „läks kohe offline“ (19.10): põhiaadressil oli `VITE_PLANEERIJA_URL=/api`, aga `master`'is polnud `api/` kausta (`/api/health` andis äpi HTML-i) ja Render oli peatatud („Service Suspended“); `vercel-ai` → `master` (fast-forward, push), Vercelis kontrollitud `/api/health` ja ostu jätk „Kohe“ mäluga ✓
 - [x] Logo täpid gradiendis (kasutaja pildi järgi): väikesel Taepiringil kõik 16 täppi diagonaalses gradiendis, ülal paremal `--katkendjoon` → all vasakul `--id-tume`; mõtlemise animatsioon ja suured ringid muutmata
+- [x] Testijate demo nupud (25.10): Ülevaates demorežiimis paremal üleval „Registreeru“ (hall põhinupp → `/registreerimine`, onboarding) ja „Taasta näidisandmed“ (roosa teisene nupp, Teade), et ja en, mobiilis lehe ülaservas, veebis päise all; taastamine kustutab ka Planeerija vestluse mälu. Andmed olid juba enne ainult testija brauseris (localStorage), teised muudatusi ei näe
+- [x] Keelevalik sisselogimisel ja registreerimisel (25.10): paremas ülanurgas kompaktne `KeeleValik` (ET | EN `Lulitus`), keel salvestub nagu Konto → Keel (ühine `components/keeled.js`)
 
 ---
 

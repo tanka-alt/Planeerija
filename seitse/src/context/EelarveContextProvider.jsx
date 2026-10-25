@@ -947,11 +947,12 @@ function EelarveContextProvider({ children }) {
     laeApist(naidisandmed);
   }
 
-  // Assistendi seis algusesse: peidetud ja nähtud soovitused, plaanide ajalugu (näidisandmete taastamine, uus konto)
+  // Assistendi seis algusesse: peidetud ja nähtud soovitused, plaanide ajalugu ja vestluse mälu (näidisandmete taastamine, uus konto)
   function tyhjendaAssistent() {
     ["peidetudSoovitused", "nahtudSoovitused", "plaanid"].forEach(voti => {
       localStorage.removeItem(voti);
     });
+    sessionStorage.removeItem("planeerijaVestlus");
     setPeidetudSoovitused({});
     setNahtudSoovitused([]);
     setPlaanid([]);

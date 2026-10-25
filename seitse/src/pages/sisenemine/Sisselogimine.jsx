@@ -9,6 +9,7 @@ import Nupp from "../../components/Nupp";
 import VormiViga from "../../components/VormiViga";
 import { kerVeani } from "../../components/kerVeani";
 import Ikoon from "../../components/Ikoon";
+import KeeleValik from "../../components/KeeleValik";
 
 function Sisselogimine() {
   const { t } = useTranslation();
@@ -49,6 +50,8 @@ function Sisselogimine() {
 
   return (
     <div className="leht sisselogimine">
+      <KeeleValik />
+
       {/* Pilt: mobiilis üleval (hajub alt taustaks), veebis vasak pool */}
       <div className="sisselogimine-pilt" aria-hidden="true"></div>
 

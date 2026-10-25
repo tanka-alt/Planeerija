@@ -10,6 +10,7 @@ import Nupp from "../../components/Nupp";
 import Ikoon from "../../components/Ikoon";
 import VormiViga from "../../components/VormiViga";
 import { kerVeani } from "../../components/kerVeani";
+import KeeleValik from "../../components/KeeleValik";
 
 function Registreerimine() {
   const { t } = useTranslation();
@@ -72,6 +73,8 @@ function Registreerimine() {
 
   return (
     <div className="leht alustamine registreerimine">
+      <KeeleValik />
+
       {/* Veebis vasakul pilt, mobiilis peidus */}
       <div className="sisselogimine-pilt alustamine-pilt" aria-hidden="true"></div>
 
