@@ -1,5 +1,6 @@
 // plaan.js – plaani nimi ja kirjeldus ühes kohas (plaanide ajalugu ja vestluse koondnumbrid serverile)
 import { vormindaSumma, vormindaKuupaev } from "../arvutused/yldine";
+import { eesmargiNimi } from "./eesmargiNimi";
 
 // Plaani nimi: "Riided → Väljas söömine", "Kasutamata raha → Toit" (R1 ilma doonorita), "Uus eesmärk: Telefon", "Auto sissemakse" …;
 // nimiIdJargi(id) = kategooria nimi ekraanil
@@ -22,14 +23,16 @@ export function plaaniNimi(plaan, t, keel, nimiIdJargi) {
   if (plaan.tyyp === "limiidid") {
     return nimiIdJargi(plaan.kategooriad[0].id) + " → " + nimiIdJargi(plaan.kategooriad[1].id);
   }
+  // Eesmärgi nimi plaanis on salvestatud kinnitamise hetke keeles; näidiseesmärgi vaikenimi tõlgitakse valitud keelde
+  const eesmark = plaan.nimi ? eesmargiNimi({ id: plaan.eesmarkId, nimi: plaan.nimi }, t) : null;
   if (plaan.tyyp === "sissemakse") {
-    return t("planeerija.plaan_sissemakse", { eesmark: plaan.nimi });
+    return t("planeerija.plaan_sissemakse", { eesmark });
   }
   if (plaan.tyyp === "suunamine") {
-    return plaan.marge + " → " + (plaan.nimi || t("tulud.vaba_raha"));
+    return plaan.marge + " → " + (eesmark || t("tulud.vaba_raha"));
   }
   if (plaan.tyyp === "peatamine") {
-    return t("planeerija.plaan_peatamine", { eesmark: plaan.nimi });
+    return t("planeerija.plaan_peatamine", { eesmark });
   }
   return t("planeerija.plaan_auto");
 }

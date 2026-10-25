@@ -10,6 +10,7 @@ import { parastKannet, parastValjakannet, onYhine, uuedKanded, jaotaKanneteks, v
 import { umarda, isoKuupaev } from "../arvutused/yldine";
 import { jargminePalgapaev } from "../arvutused/eelarve";
 import { soovitused } from "../arvutused/assistent";
+import { eesmargiNimi } from "../components/eesmargiNimi";
 import { DEMOREZIIM } from "../seaded";
 
 // Kategooriate järjekord: vaikekategooria "Muu" on alati olemas ja viimane, teised oma järjekorras (uus kategooria läheb "Muu" ette).
@@ -150,10 +151,14 @@ function EelarveContextProvider({ children }) {
     localStorage.setItem("pinKood", JSON.stringify(uus));
   }
 
+  // Eesmärgid valitud keeles: näidisandmete eesmärkide vaikenimed tõlgitud (eesmargiNimi.js). Lehed, soovitused ja Planeerija
+  // saavad need (Provideri väärtus "eesmargid"); salvestatakse alati "eesmargid" olek, nii et nimi jääb keelest sõltumatuks
+  const eesmargidKeeles = eesmargid.map(eesmark => ({ ...eesmark, nimi: eesmargiNimi(eesmark, t) }));
+
   // Aktiivsed soovitused (arvutused/assistent.js), arvutatakse iga kord, kui andmed muutuvad. Kui soovitused on seadetes
   // välja lülitatud, on nimekiri tühi: Planeeri soovituste aken, vihjeread ja mulli täpp kaovad (staatused jäävad)
   const aktiivsedSoovitused = planeerijaSeaded.naitaSoovitusi
-    ? soovitused({ kasutaja, kategooriad, tehingud, eesmargid, tuluallikad, pysikulud }, tana, peidetudSoovitused)
+    ? soovitused({ kasutaja, kategooriad, tehingud, eesmargid: eesmargidKeeles, tuluallikad, pysikulud }, tana, peidetudSoovitused)
     : [];
 
   // Nähtud soovitused: kui mõnda aktiivset soovitust pole Planeeri lehel veel nähtud, on Planeeri mullil täpp (R6 ei loe)
@@ -357,13 +362,13 @@ function EelarveContextProvider({ children }) {
     }
     if (soovitus.reegel === "R3") {
       const muutus = muudatused.eesmargid[0];
-      const eesmark = eesmargid.find(el => el.id === muutus.id);
+      const eesmark = eesmargidKeeles.find(el => el.id === muutus.id);
       muudaSissemakset(muutus.id, muutus.plaanitudKuus.uus);
       return lisaPlaan({ tyyp: "sissemakse", eesmarkId: muutus.id, nimi: eesmark.nimi, praegu: muutus.plaanitudKuus.praegu,
         uus: muutus.plaanitudKuus.uus, aadress: "/eesmargid/" + muutus.id });
     }
     const tehing = tehingud.find(el => el.id === muudatused.suuna.tehingId);
-    const eesmark = eesmargid.find(el => el.id === muudatused.suuna.eesmarkId);
+    const eesmark = eesmargidKeeles.find(el => el.id === muudatused.suuna.eesmarkId);
     suunaTulu(tehing, muudatused.suuna.eesmarkId);
     return lisaPlaan({ tyyp: "suunamine", tehingId: tehing.id, konto: tehing.konto, summa: tehing.summa, marge: tehing.marge,
       eesmarkId: eesmark ? eesmark.id : null, nimi: eesmark ? eesmark.nimi : null,
@@ -1010,7 +1015,7 @@ function EelarveContextProvider({ children }) {
       tuluallikad, setTuluallikad,
       kontod, setKontod,
       kaardid, setKaardid,
-      eesmargid, setEesmargid,
+      eesmargid: eesmargidKeeles, setEesmargid,
       tehingud, setTehingud,
       peidetudSoovitused,
       peidaSoovitus,

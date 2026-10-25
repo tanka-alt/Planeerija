@@ -169,6 +169,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Kiirtegevuste hover (25.10): kõigil neljal silt ja mulli ikoon `--aktsent` (hiirega üle ja puudutades `:active`, 0,15 s üleminek); enne muutus ainult lingina tehtud „Planeeri“ silt üldise `a:hover` reegliga
 - [x] Kulude graafiku vaate lüliti („Jooksev periood“ / „Aasta“ Tulekul) peidetud (25.10): `KuluGraafik` ilma `Lulitus`eta, stiilid ja tõlked alles, tagasi panemise juhis HILJEM.md → „Kulude graafikud“
 - [x] Ülevaates demorežiimis keelevalik palgapäeva pilliga samal real paremal (`KeeleValik reas`, mobiil ja veeb); veebis demo nupud 24px päise all (enne 80px), tervitus jääb oma kohale
+- [x] Näidiseesmärkide nimed inglise keeles (25.10): New sofa, Lisbon trip, Buffer fund (`eesmargiNimi.js`, tõlge ainult muutmata vaikenimel, võrdlus mõlema keelega); Provider annab eesmärgid valitud keeles (lehed, soovitused, Planeerija), plaanide ajalugu tõlgib salvestatud nime; /naidised ingliskeelsed näidistekstid uuendatud
 
 ---
 

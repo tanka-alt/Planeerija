@@ -401,6 +401,11 @@
     "tagasi_eelarvesse": "Tagasi eelarvesse"
   },
   "eesmargid": {
+    "nimed": {
+      "1": "Uus diivan",
+      "2": "Lissaboni reis",
+      "3": "Puhvrifond"
+    },
     "pealkiri": "Eesmärgid",
     "filter": "Näita eesmärke",
     "koik": "Kõik",
