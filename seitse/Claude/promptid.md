@@ -170,6 +170,7 @@ Kui promptid.md-s pole ühtegi tegemata prompti, ütle seda ja oota, ära mõtle
 - [x] Kulude graafiku vaate lüliti („Jooksev periood“ / „Aasta“ Tulekul) peidetud (25.10): `KuluGraafik` ilma `Lulitus`eta, stiilid ja tõlked alles, tagasi panemise juhis HILJEM.md → „Kulude graafikud“
 - [x] Ülevaates demorežiimis keelevalik palgapäeva pilliga samal real paremal (`KeeleValik reas`, mobiil ja veeb); veebis demo nupud 24px päise all (enne 80px), tervitus jääb oma kohale
 - [x] Näidiseesmärkide nimed inglise keeles (25.10): New sofa, Lisbon trip, Buffer fund (`eesmargiNimi.js`, tõlge ainult muutmata vaikenimel, võrdlus mõlema keelega); Provider annab eesmärgid valitud keeles (lehed, soovitused, Planeerija), plaanide ajalugu tõlgib salvestatud nime; /naidised ingliskeelsed näidistekstid uuendatud
+- [x] /naidised plokk „Värvid ja fondid“ Demo navigatsiooni all (02.11): fondid (Manrope, Figtree), põhivärvid, olekud ja identiteedivärvid nagu disainisüsteemis; hex loetakse muutujad.css-ist (`VarvidJaFondid.jsx`), ET ja EN
 
 ---
 

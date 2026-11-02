@@ -540,6 +540,147 @@
   gap: 12px;
 }
 
+/* Värvid ja fondid: fondikastid hallil taustal suure „Aa“-ga */
+.naidis-fondid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.naidis-font {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--taust);
+  border-radius: var(--ruudu-raadius);
+}
+
+.naidis-font-aa {
+  color: var(--tekst-tumedaim);
+  font-size: 64px;
+  line-height: 1;
+}
+
+.naidis-font-nimi {
+  color: var(--tekst-tumedaim);
+  font-size: var(--pealkiri-2);
+  line-height: var(--pealkiri-2-rida);
+  font-weight: 600;
+}
+
+.naidis-font-pealkiri {
+  font-family: var(--font-pealkiri);
+  font-weight: 700;
+}
+
+/* Põhivärvid vasakul, olekud paremal (kitsal ekraanil üksteise all) */
+.naidis-varvid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+.naidis-varvigrupp {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.naidis-varvid + .naidis-varvigrupp {
+  padding-top: 24px;
+}
+
+.naidis-varvigrupi-nimi {
+  color: var(--tekst-hall);
+  font-weight: 600;
+}
+
+.naidis-pohivarvid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.naidis-proov {
+  height: 96px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(28, 47, 51, .06);
+}
+
+.naidis-varvi-nimi {
+  color: var(--tekst-tumedaim);
+  font-weight: 600;
+}
+
+.naidis-olekud {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+}
+
+.naidis-olek {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.naidis-olek > span:nth-child(2) {
+  flex: 1;
+}
+
+.naidis-olek-proov {
+  flex: none;
+  width: 36px;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(28, 47, 51, .06);
+}
+
+/* Identiteedivärvid: iga värv kaardina, all hele, riba ja tume toon */
+.naidis-identiteet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.naidis-id-kaart {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid var(--eraldusjoon);
+  border-radius: 16px;
+}
+
+.naidis-id-pind {
+  height: 64px;
+  border-radius: 10px;
+  background: var(--id-pind);
+}
+
+.naidis-id-toonid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 6px 0 8px;
+}
+
+.naidis-id-toonid span {
+  height: 10px;
+  border-radius: 3px;
+}
+
+.naidis-id-hex {
+  color: var(--tekst-hall);
+  font-size: 10px;
+  line-height: 14px;
+}
+
 /* ========== 5. EESMÄRK ========== */
 /* Eesmärgi detail (1d, 4p): nimi ja sildid bänneri all */
 .eesmark-pealkiri {

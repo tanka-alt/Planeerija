@@ -30,6 +30,7 @@ import EesmargiKaart from "../../components/EesmargiKaart";
 import Kalender from "../../components/Kalender";
 import KuupaevaSisend from "../../components/KuupaevaSisend";
 import { DEMOREZIIM } from "../../seaded";
+import VarvidJaFondid from "./VarvidJaFondid";
 
 // Demo navigatsioon: kõik lehed ja rasked olekud otse aadressiga (arendaja leht, nimed tõlkimata nagu komponentide nimed)
 const demoLingid = [
@@ -152,6 +153,10 @@ function Naidised() {
           <NimekirjaRida key={link.aadress} ikoon={link.ikoon} nimi={link.nimi} alltekst={link.aadress + (link.demo ? " · demo" : "")} to={link.aadress} nool />
         )}
       </Aken>
+
+      {/* Disainisüsteem: fondid, põhivärvid, olekud ja identiteedivärvid (väärtused muutujad.css-ist) */}
+      <h2 className="naidis-pealkiri">{t("naidised.varvid")}</h2>
+      <VarvidJaFondid />
 
       <h2 className="naidis-pealkiri">Pais</h2>
       <Pais
