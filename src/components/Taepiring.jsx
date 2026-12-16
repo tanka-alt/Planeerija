@@ -16,9 +16,10 @@ function tapid(n, r, k) {
 
 // Vaikimisi on Taepiring logo: väike, hall, 2/3 täidetud, ikoonita
 // ring: "puudub" | "oota" | "tyhi" (kõik täpid heledad: sisu pole, nt "ei leitud") | "motleb" | "protsent" | "tais"; ikoonid: valikuliselt 3 ikooni, mis vahetuvad kera sees (tühi olek 2j)
-function Taepiring({ suurus = 36, ikoon, ikoonid, varv = "hall", ring = "protsent", taidetud = 2 / 3, marge }) {
-  // Väike ring (nagu logo): 16 suuremat täppi, suur ring: 40 väikest täppi
-  const vaike = suurus < 64;
+// teavitus: väikesel ringil üks täpp (üleval paremal) roosa, nt lugemata soovitused Planeeri mullis
+function Taepiring({ suurus = 36, ikoon, ikoonid, varv = "hall", ring = "protsent", taidetud = 2 / 3, marge, teavitus }) {
+  // Väike ring (nagu logo): 16 suuremat täppi, suur ring: 40 väikest täppi. Alla 72px, et ka veebi Planeeri mull (68px) oleks logo
+  const vaike = suurus < 72;
   const vaade = vaike ? 36 : 200;
   const n = vaike ? 16 : 40;
 
@@ -89,8 +90,8 @@ function Taepiring({ suurus = 36, ikoon, ikoonid, varv = "hall", ring = "protsen
           {punktid.map((tapp, i) =>
             <circle
               key={i}
-              className={gradient ? undefined : !taitub && ring !== "motleb" && i < tumedaid ? "taepiring-tume" : "taepiring-hele"}
-              fill={gradient ? "url(#" + gradientId + ")" : undefined}
+              className={teavitus && vaike && i === 2 ? "taepiring-teavitus" : gradient ? undefined : !taitub && ring !== "motleb" && i < tumedaid ? "taepiring-tume" : "taepiring-hele"}
+              fill={gradient && !(teavitus && vaike && i === 2) ? "url(#" + gradientId + ")" : undefined}
               cx={tapp.x}
               cy={tapp.y}
               r={vaike ? 1.6 : 3}

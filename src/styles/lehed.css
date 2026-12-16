@@ -407,9 +407,24 @@
   gap: 8px;
 }
 
-/* Tervituse plokil on külgedel 4px: keelevalik paremas servas joondub demo nuppudega */
+/* Tervituse plokil on külgedel 4px: keelevalik paremas servas joondub demo nuppudega.
+   Pilliga sama kõrge (32px) ja samal kõrgusel (ülaservas 2px), nii et mõlemad on bännerist sama kaugel */
 .ylevaade-palgapaev-rida .keele-valik {
+  align-self: flex-start;
+  margin-top: 2px;
   margin-right: -4px;
+}
+
+.ylevaade-palgapaev-rida .lulitus {
+  height: 32px;
+  padding: 3px;
+  border-radius: 16px;
+}
+
+.ylevaade-palgapaev-rida .lulitus-valik {
+  min-width: 40px;
+  border-radius: 13px;
+  font-size: var(--vaike);
 }
 
 .palgapaeva-pill {

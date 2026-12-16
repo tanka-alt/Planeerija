@@ -1,4 +1,4 @@
-// VeebiPais.jsx – veebi ülemine päis: logo ja kuupäev, menüü, "Lisa kulu" ja profiilipilt (link Kontole) (nähtav alates 1024px)
+// VeebiPais.jsx – veebi ülemine päis: kuupäev, menüü (Planeeri mullis Täpiring), "Lisa kulu" ja profiilipilt (link Kontole) (nähtav alates 1024px)
 import { useContext, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -40,11 +40,8 @@ function VeebiPais() {
     <>
       <header className="veebi-pais">
         <div className="veebi-pais-sisu">
-          {/* Vasakul logo ja tänane kuupäev */}
+          {/* Vasakul tänane kuupäev */}
           <div className="veebi-pais-vasak">
-            <Link to="/" aria-label={t("menyy.ylevaade")}>
-              <Taepiring />
-            </Link>
             <span className="veebi-kuupaev">{kuupaev}</span>
           </div>
 
@@ -59,8 +56,7 @@ function VeebiPais() {
               >
                 {punkt.mull
                   ? <span className="veebi-mull">
-                      <Ikoon nimi={punkt.ikoon} suurus={28} />
-                      {lugemata && <span className="tab-tapp"></span>}
+                      <Taepiring suurus={68} teavitus={lugemata} />
                     </span>
                   : <Ikoon nimi={punkt.ikoon} suurus={20} />
                 }

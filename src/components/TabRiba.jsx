@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { EelarveContext } from "../context/EelarveContext";
 import { menyypunktid, tabRibaPeidus, onAktiivne } from "./menyypunktid";
 import Ikoon from "./Ikoon";
+import Taepiring from "./Taepiring";
 
 function TabRiba() {
   const { t } = useTranslation();
@@ -34,8 +35,7 @@ function TabRiba() {
             {/* Planeeri on mull koos lugemata soovituste täpiga, teised tavaline ikoon */}
             {punkt.mull
               ? <span className="tab-mull">
-                  <Ikoon nimi={punkt.ikoon} suurus={26} />
-                  {lugemata && <span className="tab-tapp"></span>}
+                  <Taepiring suurus={62} teavitus={lugemata} />
                 </span>
               : <Ikoon nimi={punkt.ikoon} />
             }

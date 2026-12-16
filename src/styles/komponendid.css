@@ -444,25 +444,7 @@ input[inputmode="decimal"]:focus::placeholder {
   width: var(--planeeri-mull);
   height: var(--planeeri-mull);
   border-radius: 50%;
-  background: var(--hall-nupp);
-  box-shadow: var(--vari-mull);
-}
-
-.tab-punkt .tab-mull svg {
-  color: var(--ikoon);
-  stroke-width: 1.9;
-}
-
-/* Lugemata soovituste täpp */
-.tab-tapp {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--aken);
-  border-radius: 50%;
-  background: var(--ikoon-kategooria);
+  background: var(--aken);
 }
 
 /* Veebis on tabiriba asemel ülemine päis */
@@ -618,25 +600,15 @@ input[inputmode="decimal"]:focus::placeholder {
   width: var(--veebi-mull);
   height: var(--veebi-mull);
   border-radius: 50%;
-  background: var(--hall-nupp);
-  box-shadow: var(--vari-veebi-mull);
+  background: var(--aken);
 }
 
-.veebi-punkt .veebi-mull svg {
-  color: var(--ikoon);
-  stroke-width: 1.9;
-}
-
-.veebi-mull .tab-tapp {
-  top: 4px;
-  right: 4px;
-}
-
-/* "Lisa kulu" on päises madalam kui tavaline lisa-nupp */
+/* "Lisa kulu" on päises madalam kui tavaline lisa-nupp; kitsamas aknas jääb tekst ühele reale */
 .veebi-pais .nupp-lisa {
   height: var(--ikoonnupp);
   padding: 0 20px;
   border-radius: calc(var(--ikoonnupp) / 2);
+  white-space: nowrap;
 }
 
 /* ========== 7. IKOON ========== */
@@ -992,6 +964,11 @@ input[inputmode="decimal"]:focus::placeholder {
 
 .taepiring-gradient-tume {
   stop-color: var(--id-tume);
+}
+
+/* Teavituse täpp (Planeeri mullis lugemata soovitused) */
+.taepiring-teavitus {
+  fill: var(--ikoon-kategooria);
 }
 
 /* Kera: valgest identiteedivärvi pinnani ja heledani, läige ja vari */
