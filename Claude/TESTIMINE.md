@@ -15,7 +15,7 @@ Leitud viga kirjuta kohe Claude'ile (leht + mis juhtus). See parandatakse enne, 
 **Pärast parandusi brauseris üle vaadata:**
 - [x] Tab-fookus nimekirja ridadel (viga 22): Konto, eesmärgi „…“ menüü, Eelarve menüü
 - [ ] Vestluses „Tahan koguda 300 € prillide jaoks 3 kuuga“ → 100 € kuus, sääste ei puututa (viga 20, TESTID_PLANEERIJA.md test 27); kohalik server taaskäivitada, kui see muudatust ise ei laadinud
-- [ ] Enne Verceli kontrolli: git push (Render saab `src/arvutused/` muudatused: periood 1–31, vaba raha koos lisatuluga, R8 kogumine, ühine väljakanne)
+- [ ] Enne Verceli kontrolli: git push (Vercel saab `src/arvutused/` muudatused: periood 1–31, vaba raha koos lisatuluga, R8 kogumine, ühine väljakanne)
 
 ---
 
@@ -112,7 +112,7 @@ Vaja kohalikku serverit (`cd server`, `npm run dev`) ja `.env.local`-is `VITE_PL
 
 ## 9. Lõppkontroll Vercelis
 
-- [ ] `planeerija.vercel.app`: avaneb, andmed laevad API-st, vestlus Renderi serveriga töötab
+- [ ] `planeerija.vercel.app`: avaneb, andmed laevad API-st, vestlus Planeerijaga (`/api/planeerija`) töötab
 
 ---
 

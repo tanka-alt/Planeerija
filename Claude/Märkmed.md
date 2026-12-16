@@ -111,7 +111,7 @@ Mõlemad on õiged, neil on lihtsalt erinev töö.
 
 **Kus see kajastub:**
 - `import { useState } from "react"` ja `import { Link } from "react-router-dom"` otsivad faile sealt.
-- Kaust on `.gitignore`-is: see on suur ja selle saab alati `package.json`-ist uuesti teha. Vercel ja Render käivitavad ise `npm install`.
+- Kaust on `.gitignore`-is: see on suur ja selle saab alati `package.json`-ist uuesti teha. Vercel käivitab ise `npm install`.
 
 **Mida sellega teha:** mitte midagi, käsitsi ei muudeta. Kui midagi läheb katki, võib kausta kustutada ja `npm install` teeb uuesti. Sellepärast on CLAUDE.md-s reegel „ära lisa uusi npm-teeke ilma küsimata“: iga uus teek on uus rida `package.json`-is ja uus kaust siin.
 
@@ -194,7 +194,6 @@ Kui oskad seda öelda ja ühe näitega näidata (näiteks Ülevaate vaba raha), 
 ### 6. Praktiline enne esitlust
 
 - **Commit ja push**, et viimased muudatused oleksid Vercelis.
-- **Render magab:** ava `planeerija.onrender.com/health` umbes minut enne vestluse näitamist, et server ärkaks.
 - Kui demo ajal läheb andmetega midagi sassi: `/naidised` → **„Taasta näidisandmed“**.
 
 **LÜHIDALT:** kõige tähtsam on Provider (andmed ja nende muutmine), `arvutused/` (numbrid ja kontrollnäited) ja andmete teekond localStorage → Provider → leht → arvutused → ekraan.

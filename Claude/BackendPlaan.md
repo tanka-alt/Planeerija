@@ -6,7 +6,7 @@ Koostatud 05.10.2026. Esitlus on 07.10, aega on umbes poolteist päeva.
 
 - Backend on lisapunkt. Äpp peab esitlusel töötama ka siis, kui Java API ei vasta. Nii on see juba praegu: kui andmeid ei õnnestu laadida, tuleb teade ja näidisandmed.
 - mockAPI asemele tuleb oma Java API, mille andmed on PostgreSQL-is. Selle tegime koolitusel.
-- Planeerija server (Node + Express + Gemini, Render) jääb samaks. See kasutab front-endiga samu arvutusi (`src/arvutused`). Javasse ümber kirjutamine võtaks päevi ja tooks juurde vigu.
+- Planeerija server (Node + Gemini, Vercel'i funktsioon `api/planeerija.js`) jääb samaks. See kasutab front-endiga samu arvutusi (`src/arvutused`). Javasse ümber kirjutamine võtaks päevi ja tooks juurde vigu.
 
 ## 2. Praegune seis
 
@@ -14,7 +14,7 @@ Koostatud 05.10.2026. Esitlus on 07.10, aega on umbes poolteist päeva.
 |---|---|---|
 | Kulud, tulud | mockAPI `GET /kulud`, `GET /tulud` (ainult esimesel avamisel ja „Taasta näidisandmed“ juures) | localStorage `"tehingud"` |
 | Eesmärgid, kategooriad, kontod, püsikulud, tuluallikad, kasutaja, plaanid, seaded | kohalikud näidisandmed | localStorage |
-| Planeerija vastused | Node server (Render) | serveri mälu (sessionId) |
+| Planeerija vastused | Vercel'i funktsioon `/api/planeerija` (Node + Gemini) | vestluse mälu brauseri sessionStorage'is |
 
 ## 3. Ulatus
 
@@ -122,7 +122,7 @@ create table tulu (
 
 - **Arhitektuur:** React (Vercel) suhtleb kahe backendiga.
   - **Spring Boot API + PostgreSQL** hoiab andmeid, praegu tehinguid.
-  - **Node Planeerija** (Render + Gemini) annab soovitusi ja kasutab front-endiga samu arvutusfunktsioone, nii et numbrid ei lähe kunagi lahku.
+  - **Node Planeerija** (Vercel'i funktsioon + Gemini) annab soovitusi ja kasutab front-endiga samu arvutusfunktsioone, nii et numbrid ei lähe kunagi lahku.
 - **Turvalisus:**
   - API-võti ja andmebaasi parool on ainult keskkonnamuutujates.
   - Planeerijale ei saadeta tehinguid ega nimesid, ainult koondnumbrid.

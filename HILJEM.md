@@ -274,7 +274,6 @@ Ajutised lahendused ja millise komponendi või lehe valmimisel need ära vahetat
 ## Planeerija vestlus ja server (K6a)
 
 - Vestluse mälu on brauseri sessionStorage'is (19.10, haru `vercel-ai`) ja kasutaja saab seda ise muuta; server kontrollib ainult kuju ja pikkust (`MEMORY_WINDOW`). Mäluakna suurus on kahes kohas: front-end `PLANEERIJA_MALU` (`seaded.js`) ja server `MEMORY_WINDOW`; muutes muuda mõlemat.
-- Vercel'i funktsioonid (`api/`) on testitud ainult lokaalselt (Express ja võlts `req` / `res`); pärast Vercel'i deploy'd testi `TESTID_PLANEERIJA.md` järgi, eriti jätkuküsimused (2, 17, 18, 30). Kui töötab: README Planeerija serveri aadress (praegu Render) → Vercel, Render ja UptimeRobot välja.
 - Kiirvastused pakub mudel ise; mõni neist võib olla asi, mida äpp ei oska (nt „Tuleta palgapäeval meelde“) → nupp saadab selle lihtsalt küsimusena.
 - Vestluse eelvaate tabeli päises on alati „Kategooria“, ka R3, R4 ja R7 korral, kus read on eesmärgid (SoovitusKaart on tehtud limiitide jaoks).
 - Vestlus pakub muudatusi ainult reeglikihi tüüpidest (R1, R3, R4, R7 aktiivsete soovituste hulgast ja R8 ost). Kui soovitused on Planeerija seadetes välja lülitatud, ei paku vestlus R1–R7 muudatusi (R8 ost töötab).
