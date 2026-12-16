@@ -103,7 +103,7 @@ Mõlemad on õiged, neil on lihtsalt erinev töö.
 
 | Kaust | Teegid | Milleks |
 |---|---|---|
-| `seitse/node_modules` (98 MB) | **dependencies** (lähevad äppi): `react`, `react-dom`, `react-router-dom` (lehed ja aadressid), `i18next` + `react-i18next` (tõlked) | `npm run build` pakib need `dist/assets/index-….js` sisse |
+| `node_modules` (98 MB) | **dependencies** (lähevad äppi): `react`, `react-dom`, `react-router-dom` (lehed ja aadressid), `i18next` + `react-i18next` (tõlked) | `npm run build` pakib need `dist/assets/index-….js` sisse |
 | | **devDependencies** (ainult arendamiseks): `vite` (`npm run dev` ja `build`), `eslint` + pluginad (`npm run lint`, koodi kontroll) | äppi ei lähe |
 | `server/node_modules` | `express` (veebiserver), `cors` (lubab Verceli lehel serveriga rääkida), `dotenv` (loeb API-võtme `.env` failist), `@google/generative-ai` (Gemini) | Planeerija server |
 

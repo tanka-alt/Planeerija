@@ -464,11 +464,11 @@ Ehitusjärjekord: etapp 1 → 2 → 3. Olekud ja variandid on komponendi propsid
 
 ## Server
 
-- **Kus:** kõik on ühes Vercel'i projektis `https://planeerija.vercel.app` (repo `tanka-alt/7-Front-end`, kaust `seitse/`): front-end ja Planeerija funktsioonid `api/health.js`, `api/planeerija.js` samal aadressil (`/api/health`, `/api/planeerija`), seega CORS-i pole vaja. Agendi kood on `seitse/server/src/` (funktsioon impordib selle), lokaalne Express server on ainult arenduseks. Kaustade nimi on „seitse“, veebis „planeerija“.
+- **Kus:** kõik on ühes Vercel'i projektis `https://planeerija.vercel.app` (repo `tanka-alt/Planeerija`, projekt on repo juurkaustas): front-end ja Planeerija funktsioonid `api/health.js`, `api/planeerija.js` samal aadressil (`/api/health`, `/api/planeerija`), seega CORS-i pole vaja. Agendi kood on `server/src/` (funktsioon impordib selle), lokaalne Express server on ainult arenduseks.
 - **Mälu:** server ei mäleta midagi; vestluse mälu on brauseri sessionStorage'is ja tuleb iga päringuga kaasa (vt „Planeerija server“). Sama päring võib minna ükskõik millisele Vercel'i funktsiooni eksemplarile.
 - **vercel.json:** kõikehõlmav ümbersuunamine `"/((?!api/).*)"` → `/` (React Routeri aadressid), `/api/...` jääb funktsioonidele; `functions` → `api/planeerija.js` `maxDuration: 60` (vastus võib võtta kuni 60 s: üks küsimus = kuni 7 Gemini kutset). Kas plaan seda lubab, vaata Vercel'i projekti seadetest (Functions → Max Duration).
 - **Kontroll:** `https://planeerija.vercel.app/api/health` → `{"ok":true}`. Vercel'i funktsioon ei jää magama, seega UptimeRobotit pole vaja; AI-paus ja taustakontroll iga 30 s töötavad nagu enne.
-- **Render ja UptimeRobot** (`https://planeerija.onrender.com`) ei ole enam vajalikud, kui Vercel'i funktsioonid töötavad. Renderi seaded ja `server/` kaust on alles (Render: Root Directory `seitse/server`, Build `npm install`, Start `npm start`).
+- **Render ja UptimeRobot** (`https://planeerija.onrender.com`) ei ole enam vajalikud, kui Vercel'i funktsioonid töötavad. Renderi seaded ja `server/` kaust on alles (Render: Root Directory `server`, Build `npm install`, Start `npm start`).
 - **Käivitamine lokaalselt:** vt eespool (`cd server`, `npm run dev`, port 3000).
 - **Keskkonnamuutujad** (väärtused ainult `server/.env`-is ja Vercel'i seadetes, mitte koodis):
   - Vercel: `GEMINI_API_KEY`, `GEMINI_MODEL`, `MEMORY_WINDOW` (funktsioonid) ja `VITE_PLANEERIJA_URL` = `/api` (front-end; Vite paneb selle koodi sisse ehitamisel, seega pärast muutmist on vaja uut deploy'd). `ALLOWED_ORIGINS` ja `PORT` pole Vercel'is vaja.
