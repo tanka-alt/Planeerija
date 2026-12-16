@@ -66,7 +66,7 @@ API-võti ei ole kunagi front-endi koodis ega GitHubis: kõik AI päringud käiv
 
 ## Litsents
 
-Kood on [MIT litsentsi](LICENSE) all. Kolmandate osapoolte ikoonidel on oma litsentsid (vt allpool).
+© 2026 Tatjana Iljina. Kõik õigused kaitstud. Repo on avalik ainult vaatamiseks: koodi ega disaini ei tohi ilma minu loata kasutada, kopeerida ega muuta (vt [LICENSE](LICENSE)). Kolmandate osapoolte ikoonidel on oma litsentsid (vt allpool).
 
 ## Ikoonid ja litsentsid
 
